@@ -4740,3 +4740,25 @@ a.ptg-coll__page:hover {
     display: none;
   }
 }
+
+/* Layout safety: grid children that hold scrollers or marquees may shrink
+   below their content, so they never push the page wider than the screen. */
+.ptg-videos__inner > *,
+.ptg-proof__grid > *,
+.ptg-hiw__list > *,
+.ptg-faq__list > *,
+.ptg-coll__layout > *,
+.ptg-track__grid > * {
+  min-width: 0;
+}
+@media (max-width: 989px) {
+  .ptg-videos__inner,
+  .ptg-proof__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ptg-faq__inner :where(img, video, iframe),
+.ptg-hiw__text :where(img, video, iframe) {
+  max-width: 100%;
+  height: auto;
+}

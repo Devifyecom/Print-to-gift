@@ -17,7 +17,7 @@
 
   function Collection(root) {
     this.root = root;
-    this.sectionId = root.getAttribute("data-section-id");
+    this.sectionId = root.getAttribute("data-ptg-section-id");
     this.controller = null;
     this.drawerOpen = false;
     this.release = null;

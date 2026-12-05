@@ -1453,3 +1453,248 @@
 .ptg-zoom__nav--next {
   right: 10px;
 }
+
+/* ==========================================================================
+   Mobile / small-screen layout fixes
+   ========================================================================== */
+
+/* Never wider than the screen: grid columns may shrink below their content
+   (otherwise the gallery and scrollers can push the column past 100vw and
+   mobile browsers zoom the whole page out). */
+.ptg-cz {
+  overflow-x: clip;
+}
+.ptg-cz__grid > *,
+.ptg-cz__steps > *,
+.ptg-step__body,
+.ptg-cz__info > *,
+.ptg-gallery,
+.ptg-gallery__viewport {
+  min-width: 0;
+}
+@media (max-width: 989px) {
+  .ptg-cz__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ptg-cz__media {
+    position: static;
+  }
+}
+
+/* Rich text from metafields / settings: keep media and tables inside */
+.ptg-tabs__panel :where(img, video, iframe),
+.ptg-sizeguide :where(img, video, iframe) {
+  max-width: 100%;
+  height: auto;
+}
+.ptg-tabs__panel :where(table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ptg-tabs__panel,
+.ptg-cz__subtitle,
+.ptg-option__label,
+.ptg-extra__title,
+.ptg-extra__desc {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 749px) {
+  .ptg-cz {
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+  .ptg-cz__grid {
+    gap: 18px;
+  }
+
+  /* gallery */
+  .ptg-gallery__track {
+    border-radius: 12px;
+  }
+  .ptg-gallery__arrow {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+  .ptg-gallery__thumbs {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ptg-gallery__thumb {
+    width: 58px;
+    height: 58px;
+  }
+  .ptg-gallery__yourphoto img {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* title + price */
+  .ptg-cz__title {
+    font-size: 24px;
+  }
+  .ptg-cz__now {
+    font-size: 22px;
+  }
+  .ptg-cz__heading {
+    margin-top: 18px;
+    font-size: 20px;
+  }
+
+  /* step header: guide link goes under the title instead of on top of it */
+  .ptg-step {
+    padding: 14px 0 16px;
+  }
+  .ptg-step__legend {
+    margin-bottom: 8px;
+    padding-right: 0;
+    font-size: 16px;
+  }
+  .ptg-step__link {
+    position: static;
+    min-height: 32px;
+    margin: -4px 0 8px;
+  }
+  .ptg-cz__steps--accordion .ptg-step__legend {
+    padding-right: 40px;
+  }
+  .ptg-cz__steps--accordion .ptg-step__link {
+    right: auto;
+  }
+  .ptg-cz__steps--accordion .ptg-step__toggle {
+    right: -6px;
+  }
+
+  /* option cards */
+  .ptg-options {
+    gap: 8px;
+  }
+  .ptg-option__card {
+    min-height: 64px;
+    padding: 10px 6px;
+  }
+  .ptg-option__label {
+    font-size: 13.5px;
+  }
+  .ptg-option__price {
+    font-size: 12px;
+  }
+  .ptg-option__card--wide {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .ptg-option__icon {
+    width: 34px;
+    height: 34px;
+  }
+  .ptg-frame-preview {
+    width: 38px;
+    height: 38px;
+  }
+  .ptg-frame-preview__art {
+    inset: 6px;
+  }
+  .ptg-option__flag {
+    top: -9px;
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+  .ptg-options--5 .ptg-option {
+    margin-top: 4px;
+  }
+
+  /* uploads */
+  .ptg-upload__drop {
+    padding: 14px 12px;
+  }
+  .ptg-upload__cta {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .ptg-upload__icon {
+    width: 40px;
+    height: 40px;
+  }
+  .ptg-upload__cta-text {
+    font-size: 14.5px;
+  }
+  .ptg-later__card {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  /* extras: price moves under the title so the text keeps its width */
+  .ptg-extra__card {
+    grid-template-columns: 40px minmax(0, 1fr) 22px;
+    gap: 4px 10px;
+    padding: 10px 12px;
+  }
+  .ptg-extra__media {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 40px;
+    height: 40px;
+  }
+  .ptg-extra__text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ptg-extra__price {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: baseline;
+    justify-items: start;
+    gap: 6px;
+  }
+  .ptg-extra__check {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .ptg-extras__head {
+    align-items: flex-start;
+  }
+
+  /* breakdown + delivery */
+  .ptg-breakdown {
+    padding: 14px;
+  }
+  .ptg-breakdown__pay {
+    font-size: 20px;
+  }
+  .ptg-delivery__item {
+    font-size: 12.5px;
+  }
+  .ptg-delivery__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* sticky bar */
+  .ptg-sticky__inner {
+    gap: 10px;
+  }
+  .ptg-sticky__price strong {
+    font-size: 16px;
+  }
+  .ptg-sticky__btn {
+    min-width: 0;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+}
+
+/* very small phones (≤360px) */
+@media (max-width: 360px) {
+  .ptg-options--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ptg-delivery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ptg-cz__price {
+    gap: 4px 8px;
+  }
+}
