@@ -1,0 +1,98 @@
+{%- comment -%}
+  Print to Gift: "Explore Gift Ideas" strip. Up to 10 image + label + link
+  blocks. One row on desktop, swipe with snap on mobile. On the storefront,
+  blocks with neither an image nor a link are skipped; the section hides
+  when none are left.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign visible = 0
+  for block in section.blocks
+    if block.settings.image != blank or block.settings.link != blank or request.design_mode
+      assign visible = visible | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if visible > 0 -%}
+  <div
+    class="ptg-scope ptg-ideas ptg-ideas--{{ s.shape }}"
+    style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px; --ptg-ideas-count: {{ visible }};"
+    data-ptg-scroller
+  >
+    <div class="ptg-container">
+      <div class="ptg-ideas__head">
+        {%- if s.heading != blank -%}
+          <h2 class="ptg-section-title ptg-ideas__title">{{ s.heading | escape }}</h2>
+        {%- endif -%}
+        <div class="ptg-ideas__nav">
+          <button type="button" class="ptg-icon-btn ptg-icon-btn--sm" data-ptg-scroller-prev aria-label="{{ 'ptg.general.previous' | t }}">{%- render 'ptg-icon', icon: 'chevron-left', size: 16 -%}</button>
+          <button type="button" class="ptg-icon-btn ptg-icon-btn--sm" data-ptg-scroller-next aria-label="{{ 'ptg.general.next' | t }}">{%- render 'ptg-icon', icon: 'chevron-right', size: 16 -%}</button>
+        </div>
+      </div>
+      <ul class="ptg-ideas__track" role="list" data-ptg-scroller-track>
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.image == blank and b.link == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          <li class="ptg-ideas__item" {{ block.shopify_attributes }}>
+            {%- if b.link != blank -%}<a href="{{ b.link }}" class="ptg-ideas__link">{%- else -%}<div class="ptg-ideas__link">{%- endif -%}
+              <span class="ptg-ideas__media">
+                {%- if b.image != blank -%}
+                  {{ b.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '160, 240, 320, 400', sizes: '(min-width: 990px) 160px, 34vw', class: 'ptg-ideas__img', alt: '' }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'ptg-placeholder ptg-ideas__img' }}
+                {%- endif -%}
+              </span>
+              <span class="ptg-ideas__label">{{ b.label | escape }}</span>
+            {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG Gift ideas: add gift-idea blocks with an image and a link.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Gift ideas strip",
+  "tag": "section",
+  "class": "ptg-section ptg-section--gift-ideas",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore Gift Ideas" },
+    {
+      "type": "select", "id": "shape", "label": "Image shape", "default": "circle",
+      "options": [ { "value": "circle", "label": "Circle" }, { "value": "rounded", "label": "Rounded square" } ]
+    },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "idea",
+      "name": "Gift idea",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Gift idea" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Gift ideas strip",
+      "blocks": [
+        { "type": "idea", "settings": { "label": "For Mum" } },
+        { "type": "idea", "settings": { "label": "For Dad" } },
+        { "type": "idea", "settings": { "label": "For Couples" } },
+        { "type": "idea", "settings": { "label": "Pet Lovers" } },
+        { "type": "idea", "settings": { "label": "Memorial" } },
+        { "type": "idea", "settings": { "label": "Birthdays" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

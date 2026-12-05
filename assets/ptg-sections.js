@@ -201,8 +201,38 @@
     sortBy("recent");
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Social-proof marquee: pause button (WCAG 2.2.2) + pause off-screen   */
+  /* ------------------------------------------------------------------ */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-ptg-marquee-toggle]");
+    if (!btn) return;
+    var root = btn.closest("[data-ptg-marquee]");
+    if (!root) return;
+    var paused = !root.classList.contains("is-paused");
+    root.classList.toggle("is-paused", paused);
+    btn.setAttribute("aria-pressed", paused ? "true" : "false");
+    btn.setAttribute("aria-label", btn.getAttribute(paused ? "data-label-play" : "data-label-pause") || "");
+  });
+
+  var marqueeObserver =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+          });
+        })
+      : null;
+
+  function initMarquee(root) {
+    if (root.__ptgMarquee) return;
+    root.__ptgMarquee = true;
+    if (marqueeObserver) marqueeObserver.observe(root);
+  }
+
   function boot(scope) {
     (scope || document).querySelectorAll("[data-ptg-reviews]").forEach(initReviews);
+    (scope || document).querySelectorAll("[data-ptg-marquee]").forEach(initMarquee);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { boot(); });

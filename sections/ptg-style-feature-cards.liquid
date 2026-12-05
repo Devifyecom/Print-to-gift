@@ -1,0 +1,164 @@
+{%- comment -%}
+  Print to Gift: style / feature cards.
+  Layout "row":  3-column cards with image, coral badge, title, text,
+                 "From $X" and a navy "Shop Now" pill.
+  Layout "grid": multi-row lifestyle gift grid ("The best gifts for every moment").
+  "From" price comes from the chosen product's cheapest variant, or the typed
+  text when no product is chosen. On the storefront, cards with no image and
+  no link are skipped; the section hides when none are left.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign visible = 0
+  for block in section.blocks
+    if block.settings.image != blank or block.settings.link != blank or block.settings.product != blank or request.design_mode
+      assign visible = visible | plus: 1
+    endif
+  endfor
+  if s.layout == 'grid'
+    assign card_sizes = '(min-width: 990px) 25vw, 50vw'
+  else
+    assign card_sizes = '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 85vw'
+  endif
+-%}
+
+{%- if visible > 0 -%}
+  <div
+    class="ptg-scope ptg-styles ptg-styles--{{ s.layout }}"
+    style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px; --ptg-cols: {{ s.columns }};"
+  >
+    <div class="ptg-container">
+      {%- if s.heading != blank -%}
+        <h2 class="ptg-section-title">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if s.subheading != blank -%}
+        <p class="ptg-section-sub">{{ s.subheading | escape }}</p>
+      {%- endif -%}
+
+      <ul class="ptg-styles__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.image == blank and b.link == blank and b.product == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign link = b.link
+            if link == blank and b.product != blank
+              assign link = b.product.url
+            endif
+            assign from_text = b.price_text | escape
+            if b.product != blank
+              assign from_money = b.product.price_min | money
+              assign from_text = 'ptg.product.from_price' | t: price: from_money
+            endif
+            assign card_img = b.image
+            if card_img == blank and b.product != blank
+              assign card_img = b.product.featured_media.preview_image
+            endif
+          -%}
+          <li class="ptg-styles__item" {{ block.shopify_attributes }}>
+            <div class="ptg-style-card">
+              <div class="ptg-style-card__media">
+                {%- if card_img != blank -%}
+                  {%- assign card_alt = card_img.alt | default: b.title | escape -%}
+                  {{ card_img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: card_sizes, class: 'ptg-style-card__img', alt: card_alt }}
+                {%- else -%}
+                  {{ 'lifestyle-2' | placeholder_svg_tag: 'ptg-placeholder ptg-style-card__img' }}
+                {%- endif -%}
+                {%- if b.badge != blank -%}
+                  <span class="ptg-badge ptg-badge--coral ptg-style-card__badge">{{ b.badge | escape }}</span>
+                {%- endif -%}
+              </div>
+              <div class="ptg-style-card__body">
+                {%- if b.title != blank -%}
+                  <h3 class="ptg-style-card__title">
+                    {%- if link != blank -%}
+                      <a href="{{ link }}" class="ptg-style-card__link">{{ b.title | escape }}</a>
+                    {%- else -%}
+                      {{ b.title | escape }}
+                    {%- endif -%}
+                  </h3>
+                {%- endif -%}
+                {%- if b.text != blank and s.layout == 'row' -%}
+                  <p class="ptg-style-card__text">{{ b.text | escape }}</p>
+                {%- endif -%}
+                <div class="ptg-style-card__foot">
+                  {%- if from_text != blank -%}
+                    <span class="ptg-style-card__price">{{ from_text }}</span>
+                  {%- endif -%}
+                  {%- if link != blank and b.button_label != blank and s.layout == 'row' -%}
+                    <span class="ptg-btn ptg-btn--navy ptg-btn--pill ptg-btn--sm ptg-style-card__btn" aria-hidden="true">{{ b.button_label | escape }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG Style cards: add cards with an image and a link or product.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Style cards",
+  "tag": "section",
+  "class": "ptg-section ptg-section--styles",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick your style" },
+    { "type": "text", "id": "subheading", "label": "Subheading (optional)" },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "row",
+      "options": [
+        { "value": "row", "label": "Feature cards (row)" },
+        { "value": "grid", "label": "Lifestyle gift grid (multi-row)" }
+      ]
+    },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Uses the product's image when empty." },
+        { "type": "text", "id": "badge", "label": "Badge (optional)", "info": "e.g. \"New\". Only use claims you can back up." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Style name" },
+        { "type": "text", "id": "text", "label": "Text (row layout)" },
+        { "type": "product", "id": "product", "label": "Product for \"From\" price", "info": "Shows \"From\" + its lowest variant price and links to it." },
+        { "type": "text", "id": "price_text", "label": "Price text when no product", "info": "e.g. \"From $49\". Must match your real prices." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Overrides the product link." },
+        { "type": "text", "id": "button_label", "label": "Button label (row layout)", "default": "Shop Now" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Style cards",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Classic Portrait", "text": "A clean, timeless portrait painted from your photo." } },
+        { "type": "card", "settings": { "title": "Royal Portrait", "text": "Your favourite face in a regal costume and setting." } },
+        { "type": "card", "settings": { "title": "Line Art", "text": "Minimal hand-drawn lines on a soft colour background." } }
+      ]
+    },
+    {
+      "name": "PTG Lifestyle gift grid",
+      "settings": { "heading": "The best gifts for every moment", "layout": "grid", "columns": 4 },
+      "blocks": [
+        { "type": "card", "settings": { "title": "Birthdays" } },
+        { "type": "card", "settings": { "title": "Anniversaries" } },
+        { "type": "card", "settings": { "title": "In Memory" } },
+        { "type": "card", "settings": { "title": "New Home" } },
+        { "type": "card", "settings": { "title": "Mother's Day" } },
+        { "type": "card", "settings": { "title": "Father's Day" } },
+        { "type": "card", "settings": { "title": "Christmas" } },
+        { "type": "card", "settings": { "title": "Just Because" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

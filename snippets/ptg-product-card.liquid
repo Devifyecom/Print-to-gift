@@ -1,0 +1,110 @@
+{%- comment -%}
+  Print to Gift: product card (homepage grids, collection pages).
+  Params:
+    product        product object (blank → placeholder card)
+    show_subtitle  bool, product metafield custom.subtitle
+    show_rating    bool, stars only when reviews.rating metafields exist
+    show_save      bool, coral "Save X%" pill when compare-at > price
+    hover_swap     bool, second image on hover
+    lazy           bool, default true
+    sizes          img sizes attribute
+    index          number, used for the placeholder SVG variety
+  Price: the cheapest variant's price; "From" when variant prices differ.
+  Compare-at and saving come from that same variant, so nothing is invented.
+{%- endcomment -%}
+{%- liquid
+  assign ptg_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign ptg_loading = 'lazy'
+  if lazy == false
+    assign ptg_loading = 'eager'
+  endif
+-%}
+
+{%- if product != blank -%}
+  {%- liquid
+    assign cheapest = product.variants | sort: 'price' | first
+    assign ptg_price = cheapest.price
+    assign ptg_compare = cheapest.compare_at_price | default: 0
+    assign ptg_save_pct = 0
+    if ptg_compare > ptg_price
+      assign ptg_save_pct = ptg_compare | minus: ptg_price | times: 100 | divided_by: ptg_compare
+    endif
+    assign ptg_price_money = ptg_price | money
+    assign ptg_media = product.featured_media
+    assign ptg_media2 = nil
+    if hover_swap
+      for m in product.media
+        if forloop.index == 2 and m.media_type == 'image'
+          assign ptg_media2 = m
+        endif
+      endfor
+    endif
+    assign ptg_subtitle = product.metafields.custom.subtitle.value
+    assign ptg_rating = product.metafields.reviews.rating.value
+    assign ptg_rating_count = product.metafields.reviews.rating_count.value | default: 0
+    assign ptg_alt = product.title | escape
+    if ptg_media.alt != blank
+      assign ptg_alt = ptg_media.alt | escape
+    endif
+  -%}
+  <div class="ptg-card{% if ptg_media2 %} ptg-card--swap{% endif %}">
+    <a href="{{ product.url }}" class="ptg-card__media" tabindex="-1" aria-hidden="true">
+      {%- if ptg_media -%}
+        {{ ptg_media | image_url: width: 900 | image_tag: loading: ptg_loading, widths: '300, 450, 600, 750, 900', sizes: ptg_sizes, class: 'ptg-card__img', alt: ptg_alt }}
+        {%- if ptg_media2 -%}
+          {{ ptg_media2 | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 750, 900', sizes: ptg_sizes, class: 'ptg-card__img ptg-card__img--alt', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder ptg-card__img' }}
+      {%- endif -%}
+      {%- if show_save and ptg_save_pct > 0 and product.available -%}
+        <span class="ptg-badge ptg-badge--coral ptg-card__badge">{{ 'ptg.home.save_percent' | t: percent: ptg_save_pct }}</span>
+      {%- elsif product.available == false -%}
+        <span class="ptg-badge ptg-card__badge ptg-card__badge--soldout">{{ 'ptg.product.sold_out' | t }}</span>
+      {%- endif -%}
+    </a>
+    <div class="ptg-card__body">
+      <h3 class="ptg-card__title">
+        <a href="{{ product.url }}" class="ptg-card__link">{{ product.title | escape }}</a>
+      </h3>
+      {%- if show_subtitle and ptg_subtitle != blank -%}
+        <p class="ptg-card__subtitle">{{ ptg_subtitle | escape }}</p>
+      {%- endif -%}
+      {%- if show_rating and ptg_rating != blank and ptg_rating_count > 0 -%}
+        {%- assign ptg_rating_value = ptg_rating.rating | round: 1 -%}
+        <p class="ptg-card__rating">
+          {%- render 'ptg-stars', rating: ptg_rating_value, size: 14 -%}
+          <span class="ptg-card__rating-count">{{ 'ptg.product.reviews_count' | t: count: ptg_rating_count }}</span>
+        </p>
+      {%- endif -%}
+      <p class="ptg-card__price">
+        {%- if ptg_compare > ptg_price -%}
+          <span class="ptg-visually-hidden">{{ 'ptg.home.sale_price' | t }}</span>
+        {%- endif -%}
+        <span class="ptg-card__now">
+          {%- if product.price_varies -%}
+            {{ 'ptg.product.from_price' | t: price: ptg_price_money }}
+          {%- else -%}
+            {{ ptg_price_money }}
+          {%- endif -%}
+        </span>
+        {%- if ptg_compare > ptg_price -%}
+          <span class="ptg-visually-hidden">{{ 'ptg.home.regular_price' | t }}</span>
+          <s class="ptg-card__was">{{ ptg_compare | money }}</s>
+        {%- endif -%}
+      </p>
+    </div>
+  </div>
+{%- else -%}
+  {%- assign ptg_ph = index | default: 1 | modulo: 6 | plus: 1 -%}
+  <div class="ptg-card ptg-card--placeholder">
+    <div class="ptg-card__media">
+      {%- capture ptg_ph_name -%}product-{{ ptg_ph }}{%- endcapture -%}
+      {{ ptg_ph_name | placeholder_svg_tag: 'ptg-placeholder ptg-card__img' }}
+    </div>
+    <div class="ptg-card__body">
+      <h3 class="ptg-card__title">Sample product</h3>
+      <p class="ptg-card__price"><span class="ptg-card__now">{{ 4900 | money }}</span></p>
+    </div>
+  </div>
+{%- endif -%}

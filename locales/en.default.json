@@ -149,6 +149,15 @@
       "sort_photos": "With photos",
       "sort_highest": "Highest",
       "reviews_summary": "{{ rating }} out of 5 · {{ count }} reviews"
+    },
+    "home": {
+      "save_percent": "Save {{ percent }}%",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price",
+      "marquee_label": "Customer portraits",
+      "press_label": "As featured in",
+      "pause_animation": "Pause animation",
+      "play_animation": "Play animation"
     }
   },
   "homepage": "Home",

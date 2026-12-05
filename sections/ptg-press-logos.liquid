@@ -1,0 +1,74 @@
+{%- comment -%}
+  Print to Gift: "As seen in" press logo strip.
+  Hidden until at least one logo block has an image. Only add outlets that
+  actually featured Print to Gift.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign logos = 0
+  for block in section.blocks
+    if block.settings.image != blank
+      assign logos = logos | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if logos > 0 -%}
+  <div
+    class="ptg-scope ptg-press{% if s.monochrome %} ptg-press--mono{% endif %}"
+    style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px; --ptg-press-h: {{ s.logo_height }}px;"
+  >
+    <div class="ptg-container ptg-press__inner">
+      {%- if s.heading != blank -%}
+        <h2 class="ptg-press__title">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      <ul class="ptg-press__list" role="list" aria-label="{{ 'ptg.home.press_label' | t }}">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.image == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign logo_alt = b.name | default: b.image.alt | escape -%}
+          {%- assign logo_w = b.image.aspect_ratio | times: s.logo_height | round -%}
+          <li class="ptg-press__item" {{ block.shopify_attributes }}>
+            {%- if b.link != blank -%}<a href="{{ b.link }}" class="ptg-press__link" target="_blank" rel="noopener">{%- endif -%}
+            {{ b.image | image_url: height: 120 | image_tag: loading: 'lazy', height: s.logo_height, width: logo_w, class: 'ptg-press__img', alt: logo_alt }}
+            {%- if b.link != blank -%}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG Press logos: hidden until you add a logo. Only add outlets that actually featured Print to Gift.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Press logos",
+  "tag": "section",
+  "class": "ptg-section ptg-section--press",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "paragraph", "content": "Only add outlets that actually featured Print to Gift. The section stays hidden until a logo is added." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "As seen in" },
+    { "type": "checkbox", "id": "monochrome", "label": "Show logos in monochrome", "default": true },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 16, "max": 60, "step": 2, "unit": "px", "default": 28 },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo", "info": "Transparent PNG or SVG works best." },
+        { "type": "text", "id": "name", "label": "Outlet name", "info": "Used as the image's alt text." },
+        { "type": "url", "id": "link", "label": "Link to the article (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "PTG Press logos" }
+  ]
+}
+{% endschema %}

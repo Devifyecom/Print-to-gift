@@ -40,7 +40,17 @@
       </ol>
       {%- if section.settings.cta_label != blank -%}
         <div class="ptg-section-cta">
-          <a href="{{ section.settings.cta_link | default: '#customize' }}" class="ptg-btn ptg-btn--coral ptg-btn--pill" data-ptg-scroll-customizer>{{ section.settings.cta_label | escape }}</a>
+          {%- liquid
+            assign hiw_cta = section.settings.cta_link
+            if hiw_cta == blank
+              if template.name == 'product'
+                assign hiw_cta = '#customize'
+              else
+                assign hiw_cta = routes.all_products_collection_url
+              endif
+            endif
+          -%}
+          <a href="{{ hiw_cta }}" class="ptg-btn ptg-btn--coral ptg-btn--pill" data-ptg-scroll-customizer>{{ section.settings.cta_label | escape }}</a>
         </div>
       {%- endif -%}
     </div>
@@ -62,7 +72,7 @@
     { "type": "text", "id": "subheading", "label": "Subheading" },
     { "type": "url", "id": "guide_page", "label": "Photo guide page (fallback link)", "info": "Used if the photo guide popup can't open." },
     { "type": "text", "id": "cta_label", "label": "Button label" },
-    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Empty = scroll to the customizer on product pages." },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Empty = scroll to the customizer on product pages, all products elsewhere." },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFFFFF" },
     { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
