@@ -1,0 +1,235 @@
+{%- comment -%}
+  Print to Gift: shared modals.
+  Params:
+    modals        comma list of: size, photo, nophoto, zoom, video
+    uid           id suffix (usually section.id)
+    size_option   product option object for sizes (for the size guide)
+    size_guide    rich text (metafield or section setting) for the size guide
+    cfg           section.settings of the customizer (optional; defaults used when absent)
+    tips          array of "photo_tip" blocks (optional)
+  Every modal uses PTG.Dialog: focus trap, ESC, aria-modal, scroll lock,
+  focus returned to the trigger.
+{%- endcomment -%}
+{%- assign ptg_list = modals | default: 'size,photo,nophoto,zoom,video' | split: ',' -%}
+
+{%- if ptg_list contains 'size' -%}
+  <div id="PtgSizeGuide-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal" data-ptg-dialog hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-modal" role="dialog" aria-modal="true" aria-labelledby="PtgSizeGuideTitle-{{ uid }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+      <h2 id="PtgSizeGuideTitle-{{ uid }}" class="ptg-modal__title">{{ 'ptg.product.size_guide' | t }}</h2>
+
+      {%- liquid
+        assign sg_count = 0
+        for value in size_option.values
+          assign norm = value | replace: '×', 'x' | replace: 'X', 'x' | remove: '"' | remove: '”' | remove: '″' | remove: 'in' | remove: ' '
+          assign parts = norm | split: 'x'
+          if parts.size == 2
+            assign w = parts[0] | times: 1
+            assign h = parts[1] | times: 1
+            if w > 0 and h > 0
+              assign sg_count = sg_count | plus: 1
+            endif
+          endif
+        endfor
+      -%}
+
+      {%- if sg_count > 0 -%}
+        <figure class="ptg-sizeguide__wall">
+          <svg viewBox="0 0 160 100" role="img" aria-label="{{ 'ptg.product.size_guide' | t }}" class="ptg-sizeguide__svg">
+            <rect x="0" y="0" width="160" height="100" fill="#F7F8FB"/>
+            <line x1="0" y1="99.5" x2="160" y2="99.5" stroke="#D5D8E0" stroke-width="1"/>
+            {%- comment -%} Sofa silhouette, 84in wide, 34in high {%- endcomment -%}
+            <g fill="#D9DCE6">
+              <rect x="42" y="66" width="76" height="16" rx="3"/>
+              <rect x="38" y="76" width="84" height="18" rx="3"/>
+              <rect x="36" y="72" width="8" height="22" rx="3"/>
+              <rect x="116" y="72" width="8" height="22" rx="3"/>
+              <rect x="42" y="94" width="3" height="6"/>
+              <rect x="115" y="94" width="3" height="6"/>
+            </g>
+            {%- for value in size_option.values -%}
+              {%- liquid
+                assign norm = value | replace: '×', 'x' | replace: 'X', 'x' | remove: '"' | remove: '”' | remove: '″' | remove: 'in' | remove: ' '
+                assign parts = norm | split: 'x'
+                assign w = 0
+                assign h = 0
+                if parts.size == 2
+                  assign w = parts[0] | times: 1.0
+                  assign h = parts[1] | times: 1.0
+                endif
+              -%}
+              {%- if w > 0 and h > 0 -%}
+                {%- liquid
+                  assign rx = w | divided_by: 2.0 | minus: 80 | times: -1
+                  assign ry = 58 | minus: h
+                -%}
+                <g class="ptg-sizeguide__frame" data-ptg-size-value="{{ value | escape }}">
+                  <rect x="{{ rx }}" y="{{ ry }}" width="{{ w }}" height="{{ h }}" rx="0.6"/>
+                  <text x="{{ rx | plus: 1.2 }}" y="{{ ry | plus: 3.6 }}">{{ value | escape }}</text>
+                </g>
+              {%- endif -%}
+            {%- endfor -%}
+          </svg>
+          <figcaption class="ptg-sizeguide__caption">{{ cfg.size_guide_caption | default: 'Shown to scale above an 84" (213 cm) sofa.' | escape }}</figcaption>
+        </figure>
+
+        <div class="ptg-sizeguide__table-wrap">
+          <table class="ptg-sizeguide__table">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'ptg.product.size' | t }}</th>
+                <th scope="col">{{ 'ptg.product.inches' | t }}</th>
+                <th scope="col">{{ 'ptg.product.centimetres' | t }}</th>
+                <th scope="col">{{ 'ptg.product.orientation' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for value in size_option.values -%}
+                {%- liquid
+                  assign norm = value | replace: '×', 'x' | replace: 'X', 'x' | remove: '"' | remove: '”' | remove: '″' | remove: 'in' | remove: ' '
+                  assign parts = norm | split: 'x'
+                  assign w = 0
+                  assign h = 0
+                  if parts.size == 2
+                    assign w = parts[0] | times: 1.0
+                    assign h = parts[1] | times: 1.0
+                  endif
+                -%}
+                {%- if w > 0 and h > 0 -%}
+                  <tr data-ptg-size-value="{{ value | escape }}">
+                    <th scope="row">{{ value | escape }}</th>
+                    <td>{{ parts[0] }} × {{ parts[1] }} in</td>
+                    <td>{{ w | times: 2.54 | round: 1 }} × {{ h | times: 2.54 | round: 1 }} cm</td>
+                    <td>
+                      {%- if h > w -%}{{ 'ptg.product.orientation_portrait' | t }}
+                      {%- elsif w > h -%}{{ 'ptg.product.orientation_landscape' | t }}
+                      {%- else -%}{{ 'ptg.product.orientation_square' | t }}{%- endif -%}
+                    </td>
+                  </tr>
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+
+      {%- if size_guide != blank -%}
+        <div class="ptg-rte ptg-modal__rte">{{ size_guide }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if ptg_list contains 'photo' -%}
+  {%- liquid
+    assign pg_title = cfg.photo_guide_title | default: 'How to take the perfect photo'
+    assign pg_note = cfg.photo_guide_note | default: 'Our team checks every photo and will contact you if we need a better one.'
+    assign pg_min = cfg.min_px | default: 500
+  -%}
+  <div id="PtgPhotoGuide-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal" data-ptg-dialog data-ptg-photo-guide hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-modal ptg-modal--wide" role="dialog" aria-modal="true" aria-labelledby="PtgPhotoGuideTitle-{{ uid }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+      <h2 id="PtgPhotoGuideTitle-{{ uid }}" class="ptg-modal__title">{{ pg_title | escape }}</h2>
+
+      {%- if tips.size > 0 -%}
+        <ul class="ptg-photoguide__grid" role="list">
+          {%- for tip in tips -%}
+            <li class="ptg-photoguide__tip ptg-photoguide__tip--{{ tip.settings.kind }}" {{ tip.shopify_attributes }}>
+              <div class="ptg-photoguide__media">
+                {%- if tip.settings.image != blank -%}
+                  {{ tip.settings.image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 750px) 200px, 45vw' }}
+                {%- else -%}
+                  <span class="ptg-photoguide__icon">{%- render 'ptg-icon', icon: 'camera', size: 28 -%}</span>
+                {%- endif -%}
+                <span class="ptg-photoguide__mark" aria-hidden="true">
+                  {%- if tip.settings.kind == 'do' -%}{%- render 'ptg-icon', icon: 'check', size: 14 -%}{%- else -%}{%- render 'ptg-icon', icon: 'close', size: 14 -%}{%- endif -%}
+                </span>
+              </div>
+              <p class="ptg-photoguide__label">
+                <span class="ptg-visually-hidden">{% if tip.settings.kind == 'do' %}Do:{% else %}Avoid:{% endif %}</span>
+                {{ tip.settings.title | escape }}
+              </p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <div class="ptg-photoguide__lists">
+          <div>
+            <p class="ptg-photoguide__list-title ptg-photoguide__list-title--do">{%- render 'ptg-icon', icon: 'check-circle', size: 18 -%} Do</p>
+            <ul class="ptg-photoguide__list" role="list">
+              <li>Take the photo at eye level</li>
+              <li>Use soft, natural light</li>
+              <li>Keep it in sharp focus</li>
+              <li>Fit the whole head and ears in the frame</li>
+              <li>One subject per photo</li>
+              <li>At least {{ pg_min }}×{{ pg_min }} pixels</li>
+            </ul>
+          </div>
+          <div>
+            <p class="ptg-photoguide__list-title ptg-photoguide__list-title--dont">{%- render 'ptg-icon', icon: 'alert', size: 18 -%} Avoid</p>
+            <ul class="ptg-photoguide__list" role="list">
+              <li>Blurry or moving shots</li>
+              <li>Dark rooms or harsh flash</li>
+              <li>Cropped ears, heads or faces</li>
+              <li>Tiny subjects far from the camera</li>
+              <li>Screenshots or heavy filters</li>
+            </ul>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if cfg.photo_guide_text != blank -%}
+        <div class="ptg-rte ptg-modal__rte">{{ cfg.photo_guide_text }}</div>
+      {%- endif -%}
+      <p class="ptg-photoguide__note">{%- render 'ptg-icon', icon: 'shield', size: 18 -%}{{ pg_note | escape }}</p>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if ptg_list contains 'nophoto' -%}
+  <div id="PtgNoPhoto-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal" data-ptg-dialog hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-modal ptg-modal--narrow" role="dialog" aria-modal="true" aria-labelledby="PtgNoPhotoTitle-{{ uid }}" aria-describedby="PtgNoPhotoText-{{ uid }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+      <span class="ptg-modal__icon">{%- render 'ptg-icon', icon: 'camera', size: 28 -%}</span>
+      <h2 id="PtgNoPhotoTitle-{{ uid }}" class="ptg-modal__title">{{ cfg.nophoto_title | default: "Don't have the photo handy?" | escape }}</h2>
+      <p id="PtgNoPhotoText-{{ uid }}" class="ptg-modal__text">
+        {{- cfg.nophoto_text | default: "That's fine. Order now and we'll email you a link to upload it whenever you're ready, or add it right now." | escape -}}
+      </p>
+      <div class="ptg-modal__actions">
+        <button type="button" class="ptg-btn ptg-btn--navy ptg-btn--block" data-ptg-nophoto-upload data-ptg-autofocus>
+          {%- render 'ptg-icon', icon: 'upload', size: 18 -%}
+          {{ cfg.nophoto_upload_label | default: 'Upload now' | escape }}
+        </button>
+        <button type="button" class="ptg-btn ptg-btn--outline ptg-btn--block" data-ptg-nophoto-later>
+          {%- render 'ptg-icon', icon: 'clock', size: 18 -%}
+          {{ cfg.nophoto_later_label | default: 'Send it later' | escape }}
+        </button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if ptg_list contains 'zoom' -%}
+  <div id="PtgZoom-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--zoom" data-ptg-dialog hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-zoom" role="dialog" aria-modal="true" aria-label="{{ 'ptg.product.zoom' | t }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-zoom__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 22 -%}</button>
+      <div class="ptg-zoom__stage" data-ptg-zoom-stage></div>
+      <button type="button" class="ptg-icon-btn ptg-zoom__nav ptg-zoom__nav--prev" data-ptg-zoom-prev aria-label="{{ 'ptg.general.previous' | t }}">{%- render 'ptg-icon', icon: 'chevron-left', size: 22 -%}</button>
+      <button type="button" class="ptg-icon-btn ptg-zoom__nav ptg-zoom__nav--next" data-ptg-zoom-next aria-label="{{ 'ptg.general.next' | t }}">{%- render 'ptg-icon', icon: 'chevron-right', size: 22 -%}</button>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if ptg_list contains 'video' -%}
+  <div id="PtgVideoLightbox" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--video" data-ptg-dialog data-ptg-video-lightbox hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-video-lightbox" role="dialog" aria-modal="true" aria-label="{{ 'ptg.product.play_video' | t }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-video-lightbox__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 22 -%}</button>
+      <div class="ptg-video-lightbox__stage" data-ptg-video-stage></div>
+    </div>
+  </div>
+{%- endif -%}

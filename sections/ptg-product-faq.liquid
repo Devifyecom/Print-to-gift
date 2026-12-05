@@ -1,0 +1,103 @@
+{%- comment -%}
+  Print to Gift: FAQ accordion (one open at a time) + FAQPage JSON-LD.
+{%- endcomment -%}
+{%- assign faq_blocks = section.blocks | where: 'type', 'question' -%}
+{%- if faq_blocks.size > 0 -%}
+  <div
+    class="ptg-scope ptg-faq"
+    data-ptg-faq
+    data-single="{{ section.settings.single_open }}"
+    style="--ptg-sec-pt: {{ section.settings.padding_top }}px; --ptg-sec-pb: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="ptg-container ptg-container--narrow">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ptg-section-title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="ptg-faq__list">
+        {%- for block in faq_blocks -%}
+          {%- assign q_id = 'PtgFaq-' | append: section.id | append: '-' | append: forloop.index -%}
+          {%- assign q_open = false -%}
+          {%- if forloop.first and section.settings.open_first -%}{%- assign q_open = true -%}{%- endif -%}
+          <div class="ptg-faq__item{% if q_open %} is-open{% endif %}" {{ block.shopify_attributes }}>
+            <h3 class="ptg-faq__q">
+              <button type="button" class="ptg-faq__btn" id="{{ q_id }}-btn" aria-expanded="{{ q_open }}" aria-controls="{{ q_id }}" data-ptg-faq-btn>
+                <span>{{ block.settings.question | escape }}</span>
+                <span class="ptg-faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ptg-faq__panel" id="{{ q_id }}" role="region" aria-labelledby="{{ q_id }}-btn" {% unless q_open %}inert{% endunless %}>
+              <div class="ptg-faq__inner ptg-rte">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.cta_label != blank -%}
+        <div class="ptg-section-cta">
+          <a href="{{ section.settings.cta_link | default: '#customize' }}" class="ptg-btn ptg-btn--coral ptg-btn--pill" data-ptg-scroll-customizer>
+            {{- section.settings.cta_label | escape -}}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.jsonld -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for block in faq_blocks -%}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | strip_html | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG FAQ: add question blocks.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG FAQ",
+  "tag": "section",
+  "class": "ptg-section ptg-section--faq",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" },
+    { "type": "checkbox", "id": "single_open", "label": "Only one answer open at a time", "default": true },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first answer", "default": false },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Create yours now" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll to the product customizer on the same page." },
+    { "type": "checkbox", "id": "jsonld", "label": "Add FAQ structured data (SEO)", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Can I see my portrait before it's printed?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes. We email you a digital preview first, and only print once you approve it.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "Can I see my portrait before it's printed?", "answer": "<p>Yes. We email you a digital preview first, and only print once you approve it. You can ask for changes until you're happy.</p>" } },
+        { "type": "question", "settings": { "question": "Is my photo good enough?", "answer": "<p>Most phone photos work well. Choose a sharp, well-lit photo taken at eye level, with the whole head and ears in view. Our team checks every photo and will contact you if we need a better one.</p>" } },
+        { "type": "question", "settings": { "question": "What if I don't have the photo yet?", "answer": "<p>Choose \"Order now, send your photo later\" and we'll email you an upload link. Your price is locked in.</p>" } },
+        { "type": "question", "settings": { "question": "Can I combine several photos into one portrait?", "answer": "<p>Yes. Choose how many subjects you'd like and upload one photo for each. We'll bring them together in one design.</p>" } },
+        { "type": "question", "settings": { "question": "Where do you ship?", "answer": "<p>Shipping options and costs for your address are shown at checkout.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

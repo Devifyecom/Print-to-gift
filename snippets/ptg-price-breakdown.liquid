@@ -1,0 +1,44 @@
+{%- comment -%}
+  Print to Gift: live price breakdown above ADD TO CART.
+  All values are filled in by assets/ptg-customizer.js (integer cents,
+  shop money format). The Liquid render shows the selected variant so the
+  block is correct before JS runs.
+  Params: variant (selected variant), promo_text (string, optional)
+{%- endcomment -%}
+<div class="ptg-breakdown" data-ptg-breakdown aria-live="polite">
+  <dl class="ptg-breakdown__rows">
+    <div class="ptg-breakdown__row ptg-breakdown__row--was" data-ptg-bd-was-row {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>
+      <dt>{{ 'ptg.product.was' | t }}</dt>
+      <dd><s data-ptg-bd-was>{{ variant.compare_at_price | money }}</s></dd>
+    </div>
+    <div class="ptg-breakdown__row">
+      <dt>{{ 'ptg.product.price' | t }}</dt>
+      <dd data-ptg-bd-price>{{ variant.price | money }}</dd>
+    </div>
+    <div class="ptg-breakdown__row ptg-breakdown__row--promo" data-ptg-bd-promo-row {% if promo_text == blank %}hidden{% endif %}>
+      <dt>{{ 'ptg.product.promo' | t }}</dt>
+      <dd>
+        <span data-ptg-bd-promo>{{ promo_text | escape }}</span>
+        <small>({{ 'ptg.product.applied_at_checkout' | t }})</small>
+      </dd>
+    </div>
+    <div class="ptg-breakdown__row ptg-breakdown__row--shipping" data-ptg-bd-ship-row hidden>
+      <dt>{{ 'ptg.product.shipping' | t }}</dt>
+      <dd data-ptg-bd-ship></dd>
+    </div>
+  </dl>
+  <div class="ptg-breakdown__total">
+    <span class="ptg-breakdown__pay-label">{{ 'ptg.product.you_pay' | t }}</span>
+    <span class="ptg-breakdown__pay" data-ptg-bd-pay>{{ variant.price | money }}</span>
+  </div>
+  <p class="ptg-breakdown__save" data-ptg-bd-save {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>
+    {%- if variant.compare_at_price > variant.price -%}
+      {%- liquid
+        assign bd_save = variant.compare_at_price | minus: variant.price
+        assign bd_pct = bd_save | times: 100 | divided_by: variant.compare_at_price
+        assign bd_money = bd_save | money
+      -%}
+      {{ 'ptg.product.you_save_pct' | t: amount: bd_money, percent: bd_pct }}
+    {%- endif -%}
+  </p>
+</div>

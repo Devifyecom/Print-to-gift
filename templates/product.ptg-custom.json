@@ -1,0 +1,141 @@
+/*
+ * Print to Gift: personalised product template (product.ptg-custom).
+ * Assign it in Products > [product] > Theme template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ptg-product-customizer",
+      "blocks": {
+        "extra_priority": {
+          "type": "extra_priority",
+          "settings": {}
+        },
+        "extra_digital": {
+          "type": "extra_digital",
+          "settings": {}
+        },
+        "extra_gift": {
+          "type": "extra_gift_message",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "extra_priority",
+        "extra_digital",
+        "extra_gift"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "ptg-product-faq",
+      "blocks": {
+        "faq_question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see my portrait before it's printed?",
+            "answer": "<p>Yes. We email you a digital preview first, and only print once you approve it. You can ask for changes until you're happy.</p>"
+          }
+        },
+        "faq_question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is my photo good enough?",
+            "answer": "<p>Most phone photos work well. Choose a sharp, well-lit photo taken at eye level, with the whole head and ears in view. Our team checks every photo and will contact you if we need a better one.</p>"
+          }
+        },
+        "faq_question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What if I don't have the photo yet?",
+            "answer": "<p>Choose \"Order now, send your photo later\" and we'll email you an upload link. Your price is locked in.</p>"
+          }
+        },
+        "faq_question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I combine several photos into one portrait?",
+            "answer": "<p>Yes. Choose how many subjects you'd like and upload one photo for each. We'll bring them together in one design.</p>"
+          }
+        },
+        "faq_question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>Shipping options and costs for your address are shown at checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_question_1",
+        "faq_question_2",
+        "faq_question_3",
+        "faq_question_4",
+        "faq_question_5"
+      ],
+      "settings": {}
+    },
+    "videos": {
+      "type": "ptg-video-reactions",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    },
+    "how": {
+      "type": "ptg-how-it-works",
+      "blocks": {
+        "how_step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "paint",
+            "title": "Choose your style",
+            "text": "<p>Pick a style, size and frame you love.</p>"
+          }
+        },
+        "how_step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "upload",
+            "title": "Upload your photo",
+            "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
+            "show_guide_link": true
+          }
+        },
+        "how_step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Preview, approve & we print",
+            "text": "<p>We email a digital preview to approve before anything is printed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "how_step_1",
+        "how_step_2",
+        "how_step_3"
+      ],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "ptg-dark-testimonials",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "ptg-masonry-reviews",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "faq",
+    "videos",
+    "how",
+    "testimonials",
+    "reviews"
+  ]
+}

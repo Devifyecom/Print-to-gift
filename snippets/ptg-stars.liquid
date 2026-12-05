@@ -1,0 +1,22 @@
+{%- comment -%}
+  Print to Gift: star rating (only render when real rating data exists).
+  Params: rating (number), max (default 5), size (px, default 16), class
+{%- endcomment -%}
+{%- liquid
+  assign ptg_max = max | default: 5
+  assign ptg_size = size | default: 16
+  assign ptg_pct = rating | times: 100.0 | divided_by: ptg_max | at_most: 100 | at_least: 0
+-%}
+<span
+  class="ptg-stars {{ class }}"
+  style="--ptg-stars-pct: {{ ptg_pct }}%; --ptg-star-size: {{ ptg_size }}px;"
+  role="img"
+  aria-label="{{ 'ptg.product.rating_label' | t: rating: rating, max: ptg_max }}"
+>
+  <span class="ptg-stars__base" aria-hidden="true">
+    {%- for i in (1..ptg_max) -%}{%- render 'ptg-icon', icon: 'star', size: ptg_size -%}{%- endfor -%}
+  </span>
+  <span class="ptg-stars__fill" aria-hidden="true">
+    {%- for i in (1..ptg_max) -%}{%- render 'ptg-icon', icon: 'star', size: ptg_size -%}{%- endfor -%}
+  </span>
+</span>

@@ -1,0 +1,1123 @@
+{%- comment -%}
+  Print to Gift: "Create yours now" product customizer.
+  Used by templates/product.ptg-custom.json. Logic lives in assets/ptg-customizer.js.
+
+  Per-product configuration (product metafields, section settings as fallback):
+    custom.subtitle (single line text)        custom.max_subjects (integer 1–4)
+    custom.subject_label (single line text)   custom.frame_bestseller (single line text)
+    custom.size_guide (rich text)             custom.production_days (integer)
+    custom.extras (list of products; replaces the extra blocks when set)
+
+  Expected variant options (names editable below):
+    Subjects: 1 / 2 / 3 / 4
+    Size: 8"×10" / 12"×18" / 16"×24" / 24"×36" / Digital Download
+    Frame: Unframed / Black / Gold / White / Silver / None (Digital Download only)
+  Any other option is rendered as a generic step. Missing options are skipped.
+{%- endcomment -%}
+{%- liquid
+  assign uid = section.id
+  assign s = section.settings
+  assign mf = product.metafields.custom
+  assign current = product.selected_or_first_available_variant
+
+  assign subject_label = mf.subject_label.value | default: s.subject_label | default: 'pet'
+  assign max_subjects = mf.max_subjects.value | default: s.max_subjects | default: 4 | at_most: 4 | at_least: 1
+  assign bestseller_frame = mf.frame_bestseller.value | default: s.bestseller_frame | downcase | strip
+  assign production_days = mf.production_days.value | default: s.ship_days
+  if mf.size_guide.value != blank
+    assign size_guide_html = mf.size_guide | metafield_tag
+  else
+    assign size_guide_html = s.size_guide
+  endif
+
+  assign n_subjects = s.subjects_option_name | downcase | strip
+  assign n_size = s.size_option_name | downcase | strip
+  assign n_frame = s.frame_option_name | downcase | strip
+  assign digital_value = s.digital_value | downcase | strip
+  assign none_value = s.frame_none_value | downcase | strip
+
+  assign opt_subjects = nil
+  assign opt_size = nil
+  assign opt_frame = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase | strip
+    if oname == n_subjects
+      assign opt_subjects = option
+    elsif oname == n_size
+      assign opt_size = option
+    elsif oname == n_frame
+      assign opt_frame = option
+    endif
+  endfor
+
+  assign subj_idx = -1
+  assign size_idx = -1
+  assign frame_idx = -1
+  if opt_subjects
+    assign subj_idx = opt_subjects.position | minus: 1
+  endif
+  if opt_size
+    assign size_idx = opt_size.position | minus: 1
+  endif
+  if opt_frame
+    assign frame_idx = opt_frame.position | minus: 1
+  endif
+
+  assign has_digital = false
+  if opt_size
+    for value in opt_size.values
+      assign v_down = value | downcase | strip
+      if v_down == digital_value
+        assign has_digital = true
+      endif
+    endfor
+  endif
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+
+  assign extras_from_metafield = false
+  if mf.extras.value != blank
+    assign extras_from_metafield = true
+  endif
+
+  assign step = 0
+  assign form_id = 'PtgProductForm-' | append: uid
+  assign photo_tips = section.blocks | where: 'type', 'photo_tip'
+  assign subject_plural = subject_label | append: 's'
+-%}
+
+{{ 'ptg-customizer.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="ptg-scope ptg-cz"
+  id="PtgCustomizer-{{ uid }}"
+  data-ptg-customizer
+  data-section-id="{{ uid }}"
+  data-product-id="{{ product.id }}"
+  style="--ptg-cz-pad-top: {{ s.padding_top }}px; --ptg-cz-pad-bottom: {{ s.padding_bottom }}px;"
+>
+  <div class="ptg-container ptg-cz__grid">
+    {%- comment -%} ============ LEFT: media gallery ============ {%- endcomment -%}
+    <div class="ptg-cz__media">
+      <div class="ptg-gallery" data-ptg-gallery>
+        <div class="ptg-gallery__viewport">
+          <ul class="ptg-gallery__track" data-ptg-gallery-track role="list" aria-label="{{ 'ptg.product.thumbnails' | t }}">
+            {%- for media in product.media -%}
+              <li
+                class="ptg-gallery__slide{% if media.id == current.featured_media.id or forloop.first and current.featured_media == blank %} is-active{% endif %}"
+                data-ptg-slide
+                data-media-id="{{ media.id }}"
+                aria-label="{{ 'ptg.product.slide_label' | t: index: forloop.index, count: product.media.size }}"
+              >
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    <button
+                      type="button"
+                      class="ptg-gallery__zoom"
+                      data-ptg-zoom-open
+                      data-zoom-src="{{ media | image_url: width: 2400 }}"
+                      aria-label="{{ 'ptg.product.zoom' | t }}: {{ media.alt | default: product.title | escape }}"
+                    >
+                      {%- liquid
+                        assign img_alt = media.alt | default: product.title
+                        if forloop.first
+                          assign img_loading = 'eager'
+                          assign img_priority = 'high'
+                        else
+                          assign img_loading = 'lazy'
+                          assign img_priority = 'auto'
+                        endif
+                      -%}
+                      {{
+                        media
+                        | image_url: width: 1400
+                        | image_tag:
+                          widths: '400, 600, 800, 1000, 1200, 1400',
+                          sizes: '(min-width: 990px) min(50vw, 660px), 100vw',
+                          loading: img_loading,
+                          fetchpriority: img_priority,
+                          class: 'ptg-gallery__img',
+                          alt: img_alt
+                      }}
+                    </button>
+                  {%- when 'video', 'external_video' -%}
+                    <div class="ptg-gallery__video">
+                      {%- if media.media_type == 'video' -%}
+                        {{ media | video_tag: controls: true, preload: 'none', playsinline: true, class: 'ptg-gallery__img' }}
+                      {%- else -%}
+                        {{ media | external_video_tag: class: 'ptg-gallery__img', loading: 'lazy' }}
+                      {%- endif -%}
+                    </div>
+                  {%- else -%}
+                    <div class="ptg-gallery__video">{{ media | media_tag: image_size: '1200x' }}</div>
+                {%- endcase -%}
+              </li>
+            {%- else -%}
+              <li class="ptg-gallery__slide is-active" data-ptg-slide>
+                {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder ptg-gallery__img' }}
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if product.media.size > 1 -%}
+            <button type="button" class="ptg-icon-btn ptg-gallery__arrow ptg-gallery__arrow--prev" data-ptg-gallery-prev aria-label="{{ 'ptg.general.previous' | t }}">
+              {%- render 'ptg-icon', icon: 'chevron-left', size: 20 -%}
+            </button>
+            <button type="button" class="ptg-icon-btn ptg-gallery__arrow ptg-gallery__arrow--next" data-ptg-gallery-next aria-label="{{ 'ptg.general.next' | t }}">
+              {%- render 'ptg-icon', icon: 'chevron-right', size: 20 -%}
+            </button>
+          {%- endif -%}
+
+          <div class="ptg-gallery__yourphoto" data-ptg-yourphoto hidden>
+            <img alt="" width="72" height="72" data-ptg-yourphoto-img>
+            <span>{{ 'ptg.product.your_photo' | t }}</span>
+          </div>
+
+          {%- if s.media_badge != blank -%}
+            <span class="ptg-badge ptg-badge--coral ptg-gallery__badge">{{ s.media_badge | escape }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if s.show_thumbnails and product.media.size > 1 -%}
+          <ul class="ptg-gallery__thumbs" role="list" data-ptg-gallery-thumbs>
+            {%- for media in product.media -%}
+              <li>
+                <button
+                  type="button"
+                  class="ptg-gallery__thumb{% if media.id == current.featured_media.id or forloop.first and current.featured_media == blank %} is-active{% endif %}"
+                  data-ptg-thumb="{{ media.id }}"
+                  aria-label="{{ 'ptg.product.slide_label' | t: index: forloop.index, count: product.media.size }}"
+                  {% if media.id == current.featured_media.id or forloop.first and current.featured_media == blank %}aria-current="true"{% endif %}
+                >
+                  {{ media.preview_image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', width: 80, height: 80, alt: '' }}
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                    <span class="ptg-gallery__thumb-play">{%- render 'ptg-icon', icon: 'play', size: 14 -%}</span>
+                  {%- endif -%}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} ============ RIGHT: info + steps ============ {%- endcomment -%}
+    <div class="ptg-cz__info">
+      {%- if s.promo_badge != blank -%}
+        <p class="ptg-cz__promo-strip">{%- render 'ptg-icon', icon: 'gift', size: 16 -%}{{ s.promo_badge | escape }}</p>
+      {%- endif -%}
+
+      <h1 class="ptg-cz__title">{{ product.title | escape }}</h1>
+      {%- if mf.subtitle.value != blank -%}
+        <p class="ptg-cz__subtitle">{{ mf.subtitle.value | escape }}</p>
+      {%- elsif s.subtitle_fallback != blank -%}
+        <p class="ptg-cz__subtitle">{{ s.subtitle_fallback | escape }}</p>
+      {%- endif -%}
+
+      {%- if rating != blank and rating_count > 0 -%}
+        <a href="#{{ s.reviews_anchor | default: 'reviews' }}" class="ptg-cz__rating">
+          {%- render 'ptg-stars', rating: rating.rating, max: rating.scale_max, size: 16 -%}
+          <span>{{ rating.rating | round: 1 }}</span>
+          <span class="ptg-cz__rating-count">{{ 'ptg.product.reviews_count' | t: count: rating_count }}</span>
+        </a>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="ptg-cz__app">{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <div class="ptg-cz__price" data-ptg-price-block>
+        <span class="ptg-cz__now">
+          <span class="ptg-cz__now-label">{{ 'ptg.product.now' | t }}</span>
+          <span data-ptg-price-now>{{ current.price | money }}</span>
+        </span>
+        <s class="ptg-cz__was" data-ptg-price-was {% unless current.compare_at_price > current.price %}hidden{% endunless %}>
+          <span class="ptg-visually-hidden">{{ 'ptg.product.was' | t }}</span>{{ current.compare_at_price | money }}
+        </s>
+        <span class="ptg-badge ptg-badge--coral" data-ptg-price-save {% unless current.compare_at_price > current.price %}hidden{% endunless %}>
+          {%- if current.compare_at_price > current.price -%}
+            {%- assign save_money = current.compare_at_price | minus: current.price | money -%}
+            {{ 'ptg.product.you_save' | t: amount: save_money }}
+          {%- endif -%}
+        </span>
+      </div>
+
+      {%- form 'product', product, id: form_id, class: 'ptg-cz__form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current.id }}" data-ptg-variant-input>
+        {%- if s.show_payment_terms -%}
+          <div class="ptg-cz__installments">{{ form | payment_terms }}</div>
+        {%- endif -%}
+        <noscript>
+          <select name="id" class="ptg-cz__noscript-select">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" {% if variant == current %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                {{ variant.title | escape }} · {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+          <button type="submit" class="ptg-btn ptg-btn--green ptg-btn--block">{{ 'ptg.product.add_to_cart' | t }}</button>
+        </noscript>
+      {%- endform -%}
+
+      <span id="customize" class="ptg-anchor" aria-hidden="true"></span>
+      {%- if s.heading != blank -%}
+        <h2 class="ptg-cz__heading">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+
+      <p class="ptg-cz__restored" data-ptg-restored role="status" hidden>
+        {%- render 'ptg-icon', icon: 'info', size: 16 -%}{{ 'ptg.product.restored' | t }}
+      </p>
+
+      <div class="ptg-cz__steps{% if s.accordion_mobile %} ptg-cz__steps--accordion{% endif %}" data-ptg-steps>
+        {%- comment -%} ---------- STEP: Subjects ---------- {%- endcomment -%}
+        {%- if opt_subjects -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="ptg-step" data-ptg-step="subjects" data-option-position="{{ opt_subjects.position }}">
+            <legend class="ptg-step__legend">
+              <span class="ptg-step__num">{{ step }}.</span>
+              <span class="ptg-step__title">{{ s.subjects_title | replace: '[subject]', subject_plural | replace: '[Subject]', subject_plural | escape }}</span>
+              <span class="ptg-step__choice" data-ptg-step-choice></span>
+            </legend>
+            <button type="button" class="ptg-step__toggle" data-ptg-step-toggle aria-expanded="true">{%- render 'ptg-icon', icon: 'chevron-down', size: 18 -%}<span class="ptg-visually-hidden">{{ s.subjects_title | escape }}</span></button>
+            <div class="ptg-step__body">
+              <div class="ptg-options ptg-options--4">
+                {%- for value in opt_subjects.values -%}
+                  {%- assign n = value | split: ' ' | first | times: 1 -%}
+                  {%- if n > max_subjects -%}{%- continue -%}{%- endif -%}
+                  {%- assign input_id = 'PtgSubj-' | append: uid | append: '-' | append: forloop.index -%}
+                  <div class="ptg-option">
+                    <input
+                      type="radio"
+                      class="ptg-option__input"
+                      id="{{ input_id }}"
+                      name="ptg-opt-{{ uid }}-{{ opt_subjects.position }}"
+                      value="{{ value | escape }}"
+                      data-ptg-option="{{ opt_subjects.position }}"
+                      {% if current.options[subj_idx] == value %}checked{% endif %}
+                    >
+                    <label for="{{ input_id }}" class="ptg-option__card">
+                      <span class="ptg-dots ptg-dots--lg" aria-hidden="true">
+                        {%- assign dots = n | at_least: 1 | at_most: 4 -%}
+                        {%- for i in (1..dots) -%}<span class="ptg-dots__dot"></span>{%- endfor -%}
+                      </span>
+                      <span class="ptg-option__label">{{ value | escape }}</span>
+                      <span class="ptg-option__price" data-ptg-option-price></span>
+                    </label>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- comment -%} ---------- STEP: Size ---------- {%- endcomment -%}
+        {%- if opt_size -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="ptg-step" data-ptg-step="size" data-option-position="{{ opt_size.position }}">
+            <legend class="ptg-step__legend">
+              <span class="ptg-step__num">{{ step }}.</span>
+              <span class="ptg-step__title">{{ s.size_title | escape }}</span>
+              <span class="ptg-step__choice" data-ptg-step-choice></span>
+            </legend>
+            <button type="button" class="ptg-step__link" data-ptg-open="PtgSizeGuide-{{ uid }}">{%- render 'ptg-icon', icon: 'info', size: 16 -%}{{ 'ptg.product.size_guide' | t }}</button>
+            <button type="button" class="ptg-step__toggle" data-ptg-step-toggle aria-expanded="true">{%- render 'ptg-icon', icon: 'chevron-down', size: 18 -%}<span class="ptg-visually-hidden">{{ s.size_title | escape }}</span></button>
+            <div class="ptg-step__body">
+              <div class="ptg-options ptg-options--4">
+                {%- for value in opt_size.values -%}
+                  {%- assign v_down = value | downcase | strip -%}
+                  {%- if v_down == digital_value -%}{%- continue -%}{%- endif -%}
+                  {%- assign input_id = 'PtgSize-' | append: uid | append: '-' | append: forloop.index -%}
+                  <div class="ptg-option">
+                    <input
+                      type="radio"
+                      class="ptg-option__input"
+                      id="{{ input_id }}"
+                      name="ptg-opt-{{ uid }}-{{ opt_size.position }}"
+                      value="{{ value | escape }}"
+                      data-ptg-option="{{ opt_size.position }}"
+                      {% if current.options[size_idx] == value %}checked{% endif %}
+                    >
+                    <label for="{{ input_id }}" class="ptg-option__card ptg-option__card--size">
+                      <span class="ptg-option__label">{{ value | escape }}</span>
+                      <span class="ptg-option__price" data-ptg-option-price></span>
+                    </label>
+                  </div>
+                {%- endfor -%}
+              </div>
+              {%- if has_digital -%}
+                {%- for value in opt_size.values -%}
+                  {%- assign v_down = value | downcase | strip -%}
+                  {%- if v_down == digital_value -%}
+                    {%- assign input_id = 'PtgSizeDigital-' | append: uid -%}
+                    <div class="ptg-option ptg-option--wide">
+                      <input
+                        type="radio"
+                        class="ptg-option__input"
+                        id="{{ input_id }}"
+                        name="ptg-opt-{{ uid }}-{{ opt_size.position }}"
+                        value="{{ value | escape }}"
+                        data-ptg-option="{{ opt_size.position }}"
+                        data-ptg-digital
+                        {% if current.options[size_idx] == value %}checked{% endif %}
+                      >
+                      <label for="{{ input_id }}" class="ptg-option__card ptg-option__card--wide">
+                        <span class="ptg-option__icon">{%- render 'ptg-icon', icon: 'image', size: 22 -%}</span>
+                        <span class="ptg-option__text">
+                          <span class="ptg-option__label">{{ value | escape }}{% if s.digital_suffix != blank %} · {{ s.digital_suffix | escape }}{% endif %}</span>
+                          {%- if s.digital_text != blank -%}
+                            <span class="ptg-option__desc">{{ s.digital_text | escape }}</span>
+                          {%- endif -%}
+                        </span>
+                        <span class="ptg-option__price" data-ptg-option-price></span>
+                      </label>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- comment -%} ---------- STEP: Frame ---------- {%- endcomment -%}
+        {%- if opt_frame -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="ptg-step" data-ptg-step="frame" data-option-position="{{ opt_frame.position }}">
+            <legend class="ptg-step__legend">
+              <span class="ptg-step__num">{{ step }}.</span>
+              <span class="ptg-step__title">{{ s.frame_title | escape }}</span>
+              <span class="ptg-step__choice" data-ptg-step-choice></span>
+            </legend>
+            <button type="button" class="ptg-step__toggle" data-ptg-step-toggle aria-expanded="true">{%- render 'ptg-icon', icon: 'chevron-down', size: 18 -%}<span class="ptg-visually-hidden">{{ s.frame_title | escape }}</span></button>
+            <div class="ptg-step__body">
+              <p class="ptg-step__disabled-note" data-ptg-frame-note hidden>{{ s.frame_digital_note | escape }}</p>
+              <div class="ptg-options ptg-options--5">
+                {%- for value in opt_frame.values -%}
+                  {%- assign v_down = value | downcase | strip -%}
+                  {%- if v_down == none_value -%}{%- continue -%}{%- endif -%}
+                  {%- assign input_id = 'PtgFrame-' | append: uid | append: '-' | append: forloop.index -%}
+                  <div class="ptg-option">
+                    <input
+                      type="radio"
+                      class="ptg-option__input"
+                      id="{{ input_id }}"
+                      name="ptg-opt-{{ uid }}-{{ opt_frame.position }}"
+                      value="{{ value | escape }}"
+                      data-ptg-option="{{ opt_frame.position }}"
+                      {% if current.options[frame_idx] == value %}checked{% endif %}
+                    >
+                    <label for="{{ input_id }}" class="ptg-option__card ptg-option__card--frame">
+                      {%- if bestseller_frame != blank and v_down == bestseller_frame -%}
+                        <span class="ptg-badge ptg-badge--gold ptg-option__flag">{{ 'ptg.product.bestseller' | t }}</span>
+                      {%- endif -%}
+                      <span class="ptg-frame-preview ptg-frame-preview--{{ value | handle }}" aria-hidden="true">
+                        <span class="ptg-frame-preview__art"></span>
+                      </span>
+                      <span class="ptg-option__label">{{ value | escape }}</span>
+                      <span class="ptg-option__price" data-ptg-option-price></span>
+                    </label>
+                  </div>
+                {%- endfor -%}
+              </div>
+              {%- comment -%} Hidden radio for the "None" frame used by Digital Download {%- endcomment -%}
+              {%- for value in opt_frame.values -%}
+                {%- assign v_down = value | downcase | strip -%}
+                {%- if v_down == none_value -%}
+                  <input
+                    type="radio"
+                    class="ptg-visually-hidden"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    name="ptg-opt-{{ uid }}-{{ opt_frame.position }}"
+                    value="{{ value | escape }}"
+                    data-ptg-option="{{ opt_frame.position }}"
+                    data-ptg-frame-none
+                    {% if current.options[frame_idx] == value %}checked{% endif %}
+                  >
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if s.frame_reassurance != blank -%}
+                <p class="ptg-step__note">{%- render 'ptg-icon', icon: 'shield', size: 16 -%}{{ s.frame_reassurance | escape }}</p>
+              {%- endif -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- comment -%} ---------- Generic steps for any other option ---------- {%- endcomment -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign oname = option.name | downcase | strip -%}
+          {%- if oname == n_subjects or oname == n_size or oname == n_frame -%}{%- continue -%}{%- endif -%}
+          {%- if product.has_only_default_variant -%}{%- continue -%}{%- endif -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="ptg-step" data-ptg-step="generic" data-option-position="{{ option.position }}">
+            <legend class="ptg-step__legend">
+              <span class="ptg-step__num">{{ step }}.</span>
+              <span class="ptg-step__title">{{ option.name | escape }}</span>
+              <span class="ptg-step__choice" data-ptg-step-choice></span>
+            </legend>
+            <div class="ptg-step__body">
+              <div class="ptg-options ptg-options--pills">
+                {%- for value in option.values -%}
+                  {%- assign input_id = 'PtgOpt-' | append: uid | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                  <div class="ptg-option">
+                    <input
+                      type="radio"
+                      class="ptg-option__input"
+                      id="{{ input_id }}"
+                      name="ptg-opt-{{ uid }}-{{ option.position }}"
+                      value="{{ value | escape }}"
+                      data-ptg-option="{{ option.position }}"
+                      {% if option.selected_value == value %}checked{% endif %}
+                    >
+                    <label for="{{ input_id }}" class="ptg-option__card ptg-option__card--pill">
+                      <span class="ptg-option__label">{{ value | escape }}</span>
+                      <span class="ptg-option__price" data-ptg-option-price></span>
+                    </label>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </fieldset>
+        {%- endfor -%}
+
+        {%- comment -%} ---------- STEP: Upload ---------- {%- endcomment -%}
+        {%- if s.show_upload -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="ptg-step" data-ptg-step="upload">
+            <legend class="ptg-step__legend">
+              <span class="ptg-step__num">{{ step }}.</span>
+              <span class="ptg-step__title">{{ s.upload_title | escape }}</span>
+              <span class="ptg-step__choice" data-ptg-step-choice></span>
+            </legend>
+            <button type="button" class="ptg-step__link" data-ptg-open="PtgPhotoGuide-{{ uid }}">{%- render 'ptg-icon', icon: 'camera', size: 16 -%}{{ 'ptg.product.photo_guide' | t }}</button>
+            <button type="button" class="ptg-step__toggle" data-ptg-step-toggle aria-expanded="true">{%- render 'ptg-icon', icon: 'chevron-down', size: 18 -%}<span class="ptg-visually-hidden">{{ s.upload_title | escape }}</span></button>
+            <div class="ptg-step__body">
+              <div class="ptg-uploads" data-ptg-uploads>
+                {%- for i in (1..max_subjects) -%}
+                  {%- capture up_label -%}{{ s.upload_label | replace: '[subject]', subject_label | replace: '[n]', i }}{%- endcapture -%}
+                  {%- assign file_id = 'PtgFile-' | append: uid | append: '-' | append: i -%}
+                  <div class="ptg-upload" data-ptg-upload="{{ i }}" {% if i > 1 %}hidden{% endif %}>
+                    <p class="ptg-upload__label" id="{{ file_id }}-label">{{ up_label | escape }}</p>
+                    <div class="ptg-upload__drop" data-ptg-drop>
+                      <input
+                        type="file"
+                        id="{{ file_id }}"
+                        class="ptg-upload__input"
+                        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+                        aria-labelledby="{{ file_id }}-label {{ file_id }}-cta"
+                        aria-describedby="{{ file_id }}-msg"
+                        data-ptg-file
+                      >
+                      <label for="{{ file_id }}" class="ptg-upload__cta" id="{{ file_id }}-cta">
+                        <span class="ptg-upload__icon">{%- render 'ptg-icon', icon: 'upload', size: 22 -%}</span>
+                        <span class="ptg-upload__cta-text">
+                          <strong>{{ 'ptg.product.choose_image' | t }}</strong>
+                          <span class="ptg-upload__hint">{{ 'ptg.product.drop_here' | t }}</span>
+                        </span>
+                      </label>
+                      <input
+                        type="file"
+                        id="{{ file_id }}-camera"
+                        class="ptg-upload__input"
+                        accept="image/*"
+                        capture="environment"
+                        tabindex="-1"
+                        data-ptg-file
+                      >
+                      <label for="{{ file_id }}-camera" class="ptg-upload__camera">
+                        {%- render 'ptg-icon', icon: 'camera', size: 16 -%}{{ 'ptg.product.take_photo' | t }}
+                      </label>
+                    </div>
+                    <div class="ptg-upload__preview" data-ptg-preview hidden>
+                      <span class="ptg-upload__thumb" data-ptg-thumb-wrap></span>
+                      <span class="ptg-upload__meta">
+                        <span class="ptg-upload__name" data-ptg-filename></span>
+                        <span class="ptg-upload__res" data-ptg-res hidden></span>
+                        <span class="ptg-upload__progress" data-ptg-progress hidden><span data-ptg-progress-bar></span></span>
+                      </span>
+                      <span class="ptg-upload__actions">
+                        <button type="button" class="ptg-upload__action" data-ptg-file-change>{{ 'ptg.product.change' | t }}</button>
+                        <button type="button" class="ptg-upload__action ptg-upload__action--remove" data-ptg-file-remove>{{ 'ptg.product.remove' | t }}</button>
+                      </span>
+                    </div>
+                    <p class="ptg-upload__msg" id="{{ file_id }}-msg" data-ptg-file-msg aria-live="polite" hidden></p>
+                  </div>
+                {%- endfor -%}
+              </div>
+
+              {%- if s.send_later_enabled -%}
+                <div class="ptg-or" aria-hidden="true"><span>{{ s.or_label | default: 'or' | escape }}</span></div>
+                <div class="ptg-later">
+                  <input type="checkbox" id="PtgLater-{{ uid }}" class="ptg-later__input" data-ptg-send-later>
+                  <label for="PtgLater-{{ uid }}" class="ptg-later__card">
+                    <span class="ptg-later__check" aria-hidden="true">{%- render 'ptg-icon', icon: 'check', size: 14 -%}</span>
+                    <span class="ptg-later__text">
+                      <strong>{{ s.send_later_title | escape }}</strong>
+                      {%- if s.send_later_text != blank -%}<span>{{ s.send_later_text | escape }}</span>{%- endif -%}
+                    </span>
+                    <span class="ptg-later__icon" aria-hidden="true">{%- render 'ptg-icon', icon: 'clock', size: 22 -%}</span>
+                  </label>
+                </div>
+              {%- endif -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- comment -%} ---------- STEP: Names ---------- {%- endcomment -%}
+        {%- if s.names_enabled -%}
+          {%- assign step = step | plus: 1 -%}
+          <fieldset class="ptg-step" data-ptg-step="names">
+            <legend class="ptg-step__legend">
+              <span class="ptg-step__num">{{ step }}.</span>
+              <span class="ptg-step__title">{{ s.names_title | replace: '[subject]', subject_label | escape }}</span>
+              <span class="ptg-step__choice" data-ptg-step-choice></span>
+            </legend>
+            <button type="button" class="ptg-step__toggle" data-ptg-step-toggle aria-expanded="true">{%- render 'ptg-icon', icon: 'chevron-down', size: 18 -%}<span class="ptg-visually-hidden">{{ s.names_title | escape }}</span></button>
+            <div class="ptg-step__body">
+              <div class="ptg-names">
+                {%- for i in (1..max_subjects) -%}
+                  {%- assign name_id = 'PtgName-' | append: uid | append: '-' | append: i -%}
+                  {%- capture nm_label -%}{{ s.name_label | replace: '[subject]', subject_label | replace: '[Subject]', subject_label | replace: '[n]', i }}{%- endcapture -%}
+                  <div class="ptg-name" data-ptg-name-wrap="{{ i }}" {% if i > 1 %}hidden{% endif %}>
+                    <label for="{{ name_id }}" class="ptg-name__label">{{ nm_label | slice: 0 | upcase | escape }}{{ nm_label | slice: 1, 200 | escape }}</label>
+                    <div class="ptg-name__field">
+                      <input
+                        type="text"
+                        id="{{ name_id }}"
+                        class="ptg-input"
+                        maxlength="{{ s.name_max }}"
+                        autocomplete="off"
+                        placeholder="{{ s.name_placeholder | escape }}"
+                        aria-describedby="{{ name_id }}-count"
+                        data-ptg-name="{{ i }}"
+                      >
+                      <button type="button" class="ptg-name__clear" data-ptg-name-clear hidden aria-label="{{ 'ptg.product.clear' | t }}">{%- render 'ptg-icon', icon: 'close', size: 14 -%}</button>
+                    </div>
+                    <span class="ptg-name__count" id="{{ name_id }}-count" data-ptg-name-count aria-live="polite">{{ 'ptg.product.characters_left' | t: count: s.name_max }}</span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- comment -%} ---------- EXTRAS ---------- {%- endcomment -%}
+        {%- capture extras_html -%}
+          {%- if extras_from_metafield -%}
+            {%- for xp in mf.extras.value -%}
+              {%- if xp.available == false -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign xkind = 'generic'
+                for tag in xp.tags
+                  assign t_down = tag | downcase
+                  case t_down
+                    when 'ptg-extra:priority'
+                      assign xkind = 'priority'
+                    when 'ptg-extra:digital'
+                      assign xkind = 'digital'
+                    when 'ptg-extra:certificate'
+                      assign xkind = 'certificate'
+                    when 'ptg-extra:gift-message'
+                      assign xkind = 'gift_message'
+                  endcase
+                endfor
+                assign xv = xp.selected_or_first_available_variant
+                assign x_desc = xp.description | strip_html | truncate: 110
+              -%}
+              {%- render 'ptg-extra',
+                uid: uid,
+                key: xp.id,
+                kind: xkind,
+                variant: xv,
+                title: xp.title,
+                description: x_desc,
+                image: xp.featured_media,
+                fast_hours: s.fast_hours,
+                gift_label: s.gift_label,
+                gift_placeholder: s.gift_placeholder,
+                gift_max: 250,
+                block: nil
+              -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- assign btype = block.type | slice: 0, 6 -%}
+              {%- if btype != 'extra_' -%}{%- continue -%}{%- endif -%}
+              {%- assign bp = block.settings.product -%}
+              {%- if bp == blank or bp.available == false -%}{%- continue -%}{%- endif -%}
+              {%- assign xkind = block.type | remove_first: 'extra_' -%}
+              {%- assign x_title = block.settings.title | default: bp.title -%}
+              {%- assign x_variant = bp.selected_or_first_available_variant -%}
+              {%- render 'ptg-extra',
+                uid: uid,
+                key: block.id,
+                kind: xkind,
+                variant: x_variant,
+                title: x_title,
+                description: block.settings.description,
+                image: block.settings.image,
+                icon: block.settings.icon,
+                fast_hours: block.settings.fast_hours,
+                gift_label: block.settings.gift_label,
+                gift_placeholder: block.settings.gift_placeholder,
+                gift_max: block.settings.gift_max,
+                block: block
+              -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endcapture -%}
+
+        {%- if extras_html contains 'data-ptg-extra' -%}
+          <div class="ptg-step ptg-step--extras" data-ptg-step="extras">
+            <div class="ptg-extras__head">
+              <h3 class="ptg-step__title ptg-extras__title">{{ s.extras_title | escape }}</h3>
+              <label class="ptg-extras__all">
+                <input type="checkbox" class="ptg-switch__input" data-ptg-extras-all>
+                <span class="ptg-switch" aria-hidden="true"></span>
+                <span>{{ s.extras_all_label | escape }}</span>
+                <span class="ptg-extras__all-price" data-ptg-extras-all-price></span>
+              </label>
+            </div>
+            <p class="ptg-extras__bundle" data-ptg-extras-bundle hidden></p>
+            <div class="ptg-extras" data-ptg-extras>{{ extras_html }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ---------- Breakdown + ATC ---------- {%- endcomment -%}
+      {%- capture promo_preview -%}{%- if s.show_promo -%}{{ settings.ptg_promo_text }}{%- endif -%}{%- endcapture -%}
+      {%- render 'ptg-price-breakdown', variant: current, promo_text: promo_preview -%}
+
+      <div class="ptg-cz__atc-wrap">
+        <button
+          type="button"
+          class="ptg-btn ptg-btn--green ptg-btn--block ptg-btn--lg ptg-cz__atc"
+          data-ptg-atc
+          {% unless current.available %}disabled{% endunless %}
+        >
+          <span class="ptg-cz__atc-spinner" aria-hidden="true"></span>
+          <span data-ptg-atc-label>{% if current.available %}{{ s.atc_label | default: 'Add to cart' | escape }}{% else %}{{ 'ptg.product.sold_out' | t }}{% endif %}</span>
+        </button>
+        <p class="ptg-cz__error" data-ptg-atc-error role="alert" hidden></p>
+      </div>
+
+      {%- if s.show_delivery -%}
+        <ul class="ptg-delivery" role="list" data-ptg-delivery>
+          {%- if s.preview_days > 0 -%}
+            <li class="ptg-delivery__item">
+              <span class="ptg-delivery__icon">{%- render 'ptg-icon', icon: 'paint', size: 20 -%}</span>
+              <span data-ptg-delivery-preview>&nbsp;</span>
+            </li>
+          {%- endif -%}
+          {%- if production_days > 0 -%}
+            <li class="ptg-delivery__item">
+              <span class="ptg-delivery__icon">{%- render 'ptg-icon', icon: 'truck', size: 20 -%}</span>
+              <span data-ptg-delivery-ship>&nbsp;</span>
+            </li>
+          {%- endif -%}
+          {%- if s.edits_text != blank -%}
+            <li class="ptg-delivery__item">
+              <span class="ptg-delivery__icon">{%- render 'ptg-icon', icon: 'refresh', size: 20 -%}</span>
+              <span>{{ s.edits_text | escape }}</span>
+            </li>
+          {%- endif -%}
+          {%- if settings.ptg_free_shipping_threshold > 0 -%}
+            <li class="ptg-delivery__item ptg-delivery__item--ship" data-ptg-delivery-free hidden>
+              <span class="ptg-delivery__icon">{%- render 'ptg-icon', icon: 'check-circle', size: 20 -%}</span>
+              <span>{{ 'ptg.product.free_shipping_unlocked' | t }}</span>
+            </li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+
+      {%- comment -%} ---------- Tabs ---------- {%- endcomment -%}
+      {%- liquid
+        assign tab_details = product.description
+        if mf.details.value != blank
+          assign tab_details = mf.details | metafield_tag
+        endif
+        assign tab_shipping = s.tab_shipping
+        if mf.shipping_info.value != blank
+          assign tab_shipping = mf.shipping_info | metafield_tag
+        endif
+      -%}
+      <div class="ptg-tabs" data-ptg-tabs>
+        <div class="ptg-tabs__list" role="tablist" aria-label="{{ product.title | escape }}">
+          {%- if tab_details != blank -%}<button type="button" role="tab" class="ptg-tabs__tab" id="PtgTab-{{ uid }}-1" aria-controls="PtgPanel-{{ uid }}-1" aria-selected="true" data-ptg-tab>{{ s.tab_details_title | escape }}</button>{%- endif -%}
+          {%- if s.tab_guarantee != blank -%}<button type="button" role="tab" class="ptg-tabs__tab" id="PtgTab-{{ uid }}-2" aria-controls="PtgPanel-{{ uid }}-2" aria-selected="false" tabindex="-1" data-ptg-tab>{{ s.tab_guarantee_title | escape }}</button>{%- endif -%}
+          {%- if s.tab_photo != blank -%}<button type="button" role="tab" class="ptg-tabs__tab" id="PtgTab-{{ uid }}-3" aria-controls="PtgPanel-{{ uid }}-3" aria-selected="false" tabindex="-1" data-ptg-tab>{{ s.tab_photo_title | escape }}</button>{%- endif -%}
+          {%- if tab_shipping != blank -%}<button type="button" role="tab" class="ptg-tabs__tab" id="PtgTab-{{ uid }}-4" aria-controls="PtgPanel-{{ uid }}-4" aria-selected="false" tabindex="-1" data-ptg-tab>{{ s.tab_shipping_title | escape }}</button>{%- endif -%}
+        </div>
+        {%- for n in (1..4) -%}
+          {%- liquid
+            case n
+              when 1
+                assign t_title = s.tab_details_title
+                assign t_body = tab_details
+              when 2
+                assign t_title = s.tab_guarantee_title
+                assign t_body = s.tab_guarantee
+              when 3
+                assign t_title = s.tab_photo_title
+                assign t_body = s.tab_photo
+              when 4
+                assign t_title = s.tab_shipping_title
+                assign t_body = tab_shipping
+            endcase
+          -%}
+          {%- if t_body != blank -%}
+            <button type="button" class="ptg-tabs__acc" aria-expanded="{% if n == 1 %}true{% else %}false{% endif %}" aria-controls="PtgPanel-{{ uid }}-{{ n }}" data-ptg-tab-acc>
+              <span>{{ t_title | escape }}</span>{%- render 'ptg-icon', icon: 'chevron-down', size: 18 -%}
+            </button>
+            <div class="ptg-tabs__panel ptg-rte" role="tabpanel" id="PtgPanel-{{ uid }}-{{ n }}" aria-labelledby="PtgTab-{{ uid }}-{{ n }}" tabindex="0" {% if n != 1 %}hidden{% endif %} data-ptg-tab-panel>
+              {{ t_body }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ---------- Sticky add-to-cart bar ---------- {%- endcomment -%}
+  {%- if s.sticky_bar -%}
+    <div class="ptg-sticky" data-ptg-sticky aria-hidden="true">
+      <div class="ptg-container ptg-sticky__inner">
+        <span class="ptg-sticky__thumb" data-ptg-sticky-thumb>
+          {%- if current.featured_media or product.featured_media -%}
+            {%- assign sticky_media = current.featured_media | default: product.featured_media -%}
+            {{ sticky_media | image_url: width: 120, height: 120, crop: 'center' | image_tag: width: 48, height: 48, alt: '', loading: 'lazy' }}
+          {%- endif -%}
+        </span>
+        <span class="ptg-sticky__info">
+          <span class="ptg-sticky__title">{{ product.title | escape }}</span>
+          <span class="ptg-sticky__summary" data-ptg-sticky-summary>{{ current.title | escape }}</span>
+        </span>
+        <span class="ptg-sticky__price">
+          <span class="ptg-sticky__pay-label">{{ 'ptg.product.you_pay' | t }}</span>
+          <strong data-ptg-sticky-pay>{{ current.price | money }}</strong>
+          <s data-ptg-sticky-was {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ current.compare_at_price | money }}</s>
+        </span>
+        <button type="button" class="ptg-btn ptg-btn--green ptg-sticky__btn" data-ptg-atc data-ptg-sticky-btn tabindex="-1" {% unless current.available %}disabled{% endunless %}>
+          <span class="ptg-cz__atc-spinner" aria-hidden="true"></span>
+          <span data-ptg-atc-label>{% if current.available %}{{ s.atc_label | default: 'Add to cart' | escape }}{% else %}{{ 'ptg.product.sold_out' | t }}{% endif %}</span>
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- render 'ptg-modals',
+    modals: 'size,photo,nophoto,zoom',
+    uid: uid,
+    size_option: opt_size,
+    size_guide: size_guide_html,
+    cfg: s,
+    tips: photo_tips
+  -%}
+
+  {%- comment -%} ---------- Config for ptg-customizer.js ---------- {%- endcomment -%}
+  <script type="application/json" data-ptg-config>
+    {
+      "sectionId": {{ uid | json }},
+      "productId": {{ product.id | json }},
+      "productTitle": {{ product.title | json }},
+      "productUrl": {{ product.url | json }},
+      "currentVariantId": {{ current.id | json }},
+      "options": [{%- for option in product.options_with_values -%}{ "name": {{ option.name | json }}, "position": {{ option.position }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+      "positions": {
+        "subjects": {% if opt_subjects %}{{ opt_subjects.position }}{% else %}null{% endif %},
+        "size": {% if opt_size %}{{ opt_size.position }}{% else %}null{% endif %},
+        "frame": {% if opt_frame %}{{ opt_frame.position }}{% else %}null{% endif %}
+      },
+      "values": {
+        "digital": {{ s.digital_value | json }},
+        "frameNone": {{ s.frame_none_value | json }},
+        "unframed": {{ s.unframed_value | json }}
+      },
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id }},
+            "title": {{ v.title | json }},
+            "options": {{ v.options | json }},
+            "price": {{ v.price }},
+            "compare": {{ v.compare_at_price | default: 0 }},
+            "available": {{ v.available | json }},
+            "media": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %},
+            "image": {% if v.featured_media %}{{ v.featured_media | image_url: width: 120, height: 120, crop: 'center' | json }}{% else %}null{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "maxSubjects": {{ max_subjects | json }},
+      "subjectLabel": {{ subject_label | json }},
+      "upload": {
+        "enabled": {{ s.show_upload | json }},
+        "maxMB": {{ s.max_file_mb | json }},
+        "minPx": {{ s.min_px | json }},
+        "provider": {{ s.upload_provider | json }},
+        "cloudinaryCloud": {{ s.cloudinary_cloud | json }},
+        "cloudinaryPreset": {{ s.cloudinary_preset | json }},
+        "uploadcareKey": {{ s.uploadcare_key | json }},
+        "uploadcareCdn": {{ s.uploadcare_cdn | default: 'https://ucarecdn.com' | json }},
+        "sendLaterValue": {{ s.send_later_value | default: 'Sending later' | json }},
+        "photoProperty": {{ s.photo_property | default: 'Photo' | json }}
+      },
+      "names": {
+        "enabled": {{ s.names_enabled | json }},
+        "max": {{ s.name_max | json }},
+        "property": {{ s.name_property | default: 'Name' | json }}
+      },
+      "properties": {
+        "subjects": {{ s.subjects_option_name | json }},
+        "size": {{ s.size_option_name | json }},
+        "frame": {{ s.frame_option_name | json }}
+      },
+      "extrasBundlePct": {{ s.extras_bundle_pct | default: 0 | json }},
+      "delivery": {
+        "previewDays": {{ s.preview_days | json }},
+        "shipDays": {{ production_days | json }},
+        "cutoffHour": {{ s.cutoff_hour | json }},
+        "holidays": {{ s.holidays | json }},
+        "tzOffset": {{ 'now' | date: '%z' | json }}
+      },
+      "strings": {
+        "addToCart": {{ s.atc_label | default: 'Add to cart' | json }},
+        "adding": {{ 'ptg.product.adding' | t | json }},
+        "uploading": {{ 'ptg.product.uploading' | t: percent: '[percent]' | json }},
+        "soldOut": {{ 'ptg.product.sold_out' | t | json }},
+        "unavailable": {{ 'ptg.product.unavailable' | t | json }},
+        "included": {{ 'ptg.product.included' | t | json }},
+        "youSave": {{ 'ptg.product.you_save' | t: amount: '[amount]' | json }},
+        "youSavePct": {{ 'ptg.product.you_save_pct' | t: amount: '[amount]', percent: '[percent]' | json }},
+        "free": {{ 'ptg.product.free' | t | json }},
+        "addForFree": {{ 'ptg.product.add_for_free_shipping' | t: amount: '[amount]' | json }},
+        "appliedAtCheckout": {{ 'ptg.product.applied_at_checkout' | t | json }},
+        "photoGreat": {{ 'ptg.product.photo_great' | t | json }},
+        "photoSmall": {{ 'ptg.product.photo_small' | t | json }},
+        "photoHeic": {{ 'ptg.product.photo_heic' | t | json }},
+        "photoType": {{ 'ptg.product.photo_type_error' | t | json }},
+        "photoSize": {{ 'ptg.product.photo_size_error' | t: size: '[size]' | json }},
+        "photoUploadError": {{ 'ptg.product.photo_upload_error' | t | json }},
+        "photoUploading": {{ 'ptg.product.photo_uploading' | t: percent: '[percent]' | json }},
+        "charsLeft": {{ 'ptg.product.characters_left' | t: count: '[count]' | json }},
+        "previewBy": {{ 'ptg.product.preview_by' | t: date: '[date]' | json }},
+        "previewWithin": {{ 'ptg.product.preview_within' | t: hours: '[hours]' | json }},
+        "shipsBy": {{ 'ptg.product.ships_by' | t: date: '[date]' | json }},
+        "error": {{ 'ptg.product.error_generic' | t | json }},
+        "sendLaterChoice": {{ s.send_later_title | json }},
+        "photosChoice": {{ s.photos_choice | default: '[count] of [total] added' | json }},
+        "bundlePreview": {{ s.extras_bundle_text | default: 'Add all and save [percent]%: [amount] off, [applied]' | json }},
+        "frameSuffix": {{ s.frame_suffix | default: 'frame' | json }}
+      }
+    }
+  </script>
+</div>
+
+{%- render 'ptg-jsonld-product' -%}
+
+{% schema %}
+{
+  "name": "PTG Product customizer",
+  "tag": "section",
+  "class": "ptg-section ptg-section--customizer",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 48 },
+    { "type": "checkbox", "id": "show_thumbnails", "label": "Show thumbnail strip", "default": true },
+    { "type": "text", "id": "media_badge", "label": "Badge on main image", "info": "Optional, e.g. \"See customer photos\"." },
+    { "type": "text", "id": "promo_badge", "label": "Promo strip above title", "info": "Optional." },
+    { "type": "text", "id": "subtitle_fallback", "label": "Subtitle fallback", "info": "Used when the product has no custom.subtitle metafield." },
+    { "type": "text", "id": "reviews_anchor", "label": "Reviews anchor id", "default": "reviews", "info": "The star rating links to #this-id. Masonry reviews uses \"reviews\"." },
+    { "type": "checkbox", "id": "show_payment_terms", "label": "Show Shop Pay Installments message", "default": true },
+    { "type": "text", "id": "heading", "label": "Steps heading", "default": "Create yours now" },
+    { "type": "checkbox", "id": "accordion_mobile", "label": "Collapsible steps on mobile", "default": false },
+
+    { "type": "header", "content": "Variant options" },
+    { "type": "paragraph", "content": "Names must match your product options. Matching is not case-sensitive. Products without an option simply skip that step." },
+    { "type": "text", "id": "subjects_option_name", "label": "Subjects option name", "default": "Subjects" },
+    { "type": "text", "id": "size_option_name", "label": "Size option name", "default": "Size" },
+    { "type": "text", "id": "frame_option_name", "label": "Frame option name", "default": "Frame" },
+    { "type": "text", "id": "digital_value", "label": "Digital size value", "default": "Digital Download" },
+    { "type": "text", "id": "frame_none_value", "label": "\"No frame\" value (digital only)", "default": "None" },
+    { "type": "text", "id": "unframed_value", "label": "Unframed value (price base for frame differences)", "default": "Unframed" },
+    { "type": "text", "id": "subject_label", "label": "Subject word (fallback)", "default": "pet", "info": "Overridden by the custom.subject_label metafield, e.g. person." },
+    { "type": "range", "id": "max_subjects", "label": "Max subjects (fallback)", "min": 1, "max": 4, "step": 1, "default": 4 },
+
+    { "type": "header", "content": "Step titles" },
+    { "type": "text", "id": "subjects_title", "label": "Subjects step", "default": "How many [subject]?" },
+    { "type": "text", "id": "size_title", "label": "Size step", "default": "Size" },
+    { "type": "text", "id": "digital_suffix", "label": "Digital card label suffix", "default": "no print" },
+    { "type": "text", "id": "digital_text", "label": "Digital card text", "default": "Hi-res file emailed after you approve your preview" },
+    { "type": "richtext", "id": "size_guide", "label": "Size guide text (fallback)", "info": "Overridden by the custom.size_guide metafield." },
+    { "type": "text", "id": "size_guide_caption", "label": "Size guide wall caption", "default": "Shown to scale above an 84\" (213 cm) sofa." },
+    { "type": "text", "id": "frame_title", "label": "Frame step", "default": "Frame" },
+    { "type": "text", "id": "frame_suffix", "label": "Frame word in summaries", "default": "frame" },
+    { "type": "text", "id": "bestseller_frame", "label": "Bestseller frame (fallback)", "info": "Frame name that gets a Bestseller pill, e.g. Black. Leave empty for no pill. Overridden by custom.frame_bestseller." },
+    { "type": "text", "id": "frame_reassurance", "label": "Reassurance under frames", "default": "Ready to hang, with hanging hardware included." },
+    { "type": "text", "id": "frame_digital_note", "label": "Note when Digital Download is selected", "default": "No frame needed for a digital file." },
+
+    { "type": "header", "content": "Photo upload" },
+    { "type": "checkbox", "id": "show_upload", "label": "Show photo upload step", "default": true },
+    { "type": "text", "id": "upload_title", "label": "Upload step title", "default": "Upload your photo" },
+    { "type": "text", "id": "upload_label", "label": "Upload box label", "default": "Photo of [subject] [n]", "info": "[subject] and [n] are replaced." },
+    { "type": "text", "id": "photos_choice", "label": "Upload progress text", "default": "[count] of [total] added" },
+    { "type": "range", "id": "max_file_mb", "label": "Max file size", "min": 5, "max": 20, "step": 1, "unit": "MB", "default": 15 },
+    { "type": "range", "id": "min_px", "label": "Minimum recommended size", "min": 300, "max": 1500, "step": 50, "unit": "px", "default": 500 },
+    {
+      "type": "select",
+      "id": "upload_provider",
+      "label": "Upload provider",
+      "options": [
+        { "value": "native", "label": "Shopify (native file upload)" },
+        { "value": "cloudinary", "label": "Cloudinary (unsigned preset)" },
+        { "value": "uploadcare", "label": "Uploadcare (public key)" }
+      ],
+      "default": "native",
+      "info": "Native uploads the file with the cart line. If native fails on your store, choose a provider and fill in its keys."
+    },
+    { "type": "text", "id": "cloudinary_cloud", "label": "Cloudinary cloud name" },
+    { "type": "text", "id": "cloudinary_preset", "label": "Cloudinary unsigned upload preset" },
+    { "type": "text", "id": "uploadcare_key", "label": "Uploadcare public key" },
+    { "type": "text", "id": "uploadcare_cdn", "label": "Uploadcare CDN base", "default": "https://ucarecdn.com" },
+    { "type": "text", "id": "photo_property", "label": "Photo property name", "default": "Photo", "info": "Saved as Photo 1, Photo 2…" },
+    { "type": "checkbox", "id": "send_later_enabled", "label": "Offer \"send your photo later\"", "default": true },
+    { "type": "text", "id": "or_label", "label": "Divider text", "default": "or" },
+    { "type": "text", "id": "send_later_title", "label": "Send later title", "default": "Order now, send your photo later" },
+    { "type": "text", "id": "send_later_text", "label": "Send later text", "default": "We'll email you an upload link. Today's price is locked in." },
+    { "type": "text", "id": "send_later_value", "label": "Send later property value", "default": "Sending later" },
+    { "type": "text", "id": "photo_guide_title", "label": "Photo guide title", "default": "How to take the perfect photo" },
+    { "type": "richtext", "id": "photo_guide_text", "label": "Photo guide extra text" },
+    { "type": "text", "id": "photo_guide_note", "label": "Photo guide reassurance", "default": "Our team checks every photo and will contact you if we need a better one." },
+    { "type": "text", "id": "nophoto_title", "label": "No-photo popup heading", "default": "Don't have the photo handy?" },
+    { "type": "textarea", "id": "nophoto_text", "label": "No-photo popup text", "default": "That's fine. Order now and we'll email you a link to upload it whenever you're ready, or add it right now." },
+    { "type": "text", "id": "nophoto_upload_label", "label": "Upload button", "default": "Upload now" },
+    { "type": "text", "id": "nophoto_later_label", "label": "Send later button", "default": "Send it later" },
+
+    { "type": "header", "content": "Names" },
+    { "type": "checkbox", "id": "names_enabled", "label": "Show name step", "default": true },
+    { "type": "text", "id": "names_title", "label": "Name step title", "default": "Name (optional)" },
+    { "type": "text", "id": "name_label", "label": "Name field label", "default": "[subject]'s name (optional)", "info": "[subject] and [n] are replaced." },
+    { "type": "text", "id": "name_placeholder", "label": "Name placeholder", "default": "e.g. Biscuit" },
+    { "type": "range", "id": "name_max", "label": "Max characters", "min": 5, "max": 40, "step": 1, "default": 20 },
+    { "type": "text", "id": "name_property", "label": "Name property name", "default": "Name", "info": "Saved as Name 1, Name 2…" },
+
+    { "type": "header", "content": "Extras" },
+    { "type": "text", "id": "extras_title", "label": "Extras heading", "default": "Make it extra special" },
+    { "type": "text", "id": "extras_all_label", "label": "Add all label", "default": "Add all extras" },
+    { "type": "number", "id": "extras_bundle_pct", "label": "Extras bundle discount % (preview only)", "info": "Leave empty unless you created a matching Shopify automatic discount. Shown as a preview labelled \"applied at checkout\"." },
+    { "type": "text", "id": "extras_bundle_text", "label": "Bundle preview text", "default": "Add all and save [percent]%: [amount] off, [applied]" },
+    { "type": "text", "id": "fast_hours", "label": "Priority hours for custom.extras products", "default": "24", "info": "Used only when extras come from the custom.extras metafield." },
+    { "type": "text", "id": "gift_label", "label": "Gift message label (metafield extras)", "default": "Your gift message" },
+    { "type": "text", "id": "gift_placeholder", "label": "Gift message placeholder (metafield extras)", "default": "Happy birthday! Love, Sam" },
+
+    { "type": "header", "content": "Price & button" },
+    { "type": "checkbox", "id": "show_promo", "label": "Show promo preview in price breakdown", "info": "Uses Theme settings → Print to Gift → Promo text.", "default": true },
+    { "type": "text", "id": "atc_label", "label": "Button label", "default": "Add to cart" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Sticky add-to-cart bar", "default": true },
+
+    { "type": "header", "content": "Delivery dates" },
+    { "type": "paragraph", "content": "Dates count business days (Mon–Fri) in your store's time zone. Match these to what your print partner actually does." },
+    { "type": "checkbox", "id": "show_delivery", "label": "Show delivery row", "default": true },
+    { "type": "range", "id": "preview_days", "label": "Preview ready in", "min": 0, "max": 10, "step": 1, "unit": "d", "default": 2, "info": "Business days. 0 hides it." },
+    { "type": "range", "id": "ship_days", "label": "Ships within (fallback)", "min": 0, "max": 30, "step": 1, "unit": "d", "default": 5, "info": "Business days from the order. Overridden by custom.production_days. 0 hides it." },
+    { "type": "range", "id": "cutoff_hour", "label": "Daily cutoff hour", "min": 0, "max": 23, "step": 1, "unit": "h", "default": 14, "info": "Orders after this hour start the next business day." },
+    { "type": "text", "id": "holidays", "label": "Holidays to skip", "info": "Comma-separated YYYY-MM-DD, e.g. 2026-12-25, 2027-01-01" },
+    { "type": "text", "id": "edits_text", "label": "Edits promise", "default": "Unlimited free edits" },
+
+    { "type": "header", "content": "Tabs" },
+    { "type": "paragraph", "content": "Details uses the custom.details metafield or the product description. Shipping uses custom.shipping_info when set. Empty tabs are hidden." },
+    { "type": "text", "id": "tab_details_title", "label": "Details tab title", "default": "Details" },
+    { "type": "text", "id": "tab_guarantee_title", "label": "Guarantee tab title", "default": "Satisfaction Guarantee" },
+    { "type": "richtext", "id": "tab_guarantee", "label": "Guarantee text", "default": "<p>We'll keep editing your preview until you love it. If something arrives damaged or misprinted, contact us and we'll make it right.</p>" },
+    { "type": "text", "id": "tab_photo_title", "label": "Photo guide tab title", "default": "Photo Guide" },
+    { "type": "richtext", "id": "tab_photo", "label": "Photo guide tab text", "default": "<p>Use a sharp, well-lit photo taken at eye level, with the whole head and ears in frame. One subject per photo works best. Our team checks every photo before we start.</p>" },
+    { "type": "text", "id": "tab_shipping_title", "label": "Shipping tab title", "default": "Shipping" },
+    { "type": "richtext", "id": "tab_shipping", "label": "Shipping text", "default": "<p>Every piece is made to order. You'll get a digital preview by email to approve before we print. Delivery times and costs are shown at checkout.</p>" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "extra_priority",
+      "name": "Extra: Get it faster",
+      "limit": 1,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Add-on product", "info": "Its first available variant price is used." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Get it faster" },
+        { "type": "text", "id": "description", "label": "Description", "default": "Priority preview within [hours] hours" },
+        { "type": "text", "id": "fast_hours", "label": "Preview hours", "default": "24" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "clock", "options": [{ "value": "clock", "label": "Clock" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "truck", "label": "Truck" }] }
+      ]
+    },
+    {
+      "type": "extra_digital",
+      "name": "Extra: Digital download",
+      "limit": 1,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Add-on product" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Add the digital file" },
+        { "type": "text", "id": "description", "label": "Description", "default": "Hi-res file to share or print again" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "image", "options": [{ "value": "image", "label": "Image" }, { "value": "upload", "label": "Download" }] }
+      ]
+    },
+    {
+      "type": "extra_certificate",
+      "name": "Extra: Certificate",
+      "limit": 1,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Add-on product" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Certificate of authenticity" },
+        { "type": "text", "id": "description", "label": "Description", "default": "Signed card for a gift-ready finish" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [{ "value": "shield", "label": "Shield" }, { "value": "sparkle", "label": "Sparkle" }] }
+      ]
+    },
+    {
+      "type": "extra_gift_message",
+      "name": "Extra: Gift message card",
+      "limit": 1,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Add-on product" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Gift message card" },
+        { "type": "text", "id": "description", "label": "Description", "default": "A printed card with your words, packed with the gift" },
+        { "type": "text", "id": "gift_label", "label": "Message label", "default": "Your gift message" },
+        { "type": "text", "id": "gift_placeholder", "label": "Message placeholder", "default": "Happy birthday! Love, Sam" },
+        { "type": "range", "id": "gift_max", "label": "Max characters", "min": 50, "max": 250, "step": 10, "default": 250 },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "gift", "options": [{ "value": "gift", "label": "Gift" }, { "value": "chat", "label": "Message" }] }
+      ]
+    },
+    {
+      "type": "extra_generic",
+      "name": "Extra: Add-on",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Add-on product" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "description", "label": "Description" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "sparkle", "options": [{ "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }, { "value": "heart", "label": "Heart" }, { "value": "image", "label": "Image" }] }
+      ]
+    },
+    {
+      "type": "photo_tip",
+      "name": "Photo guide tip",
+      "settings": [
+        { "type": "select", "id": "kind", "label": "Type", "default": "do", "options": [{ "value": "do", "label": "Do" }, { "value": "dont", "label": "Avoid" }] },
+        { "type": "text", "id": "title", "label": "Text", "default": "Eye level" },
+        { "type": "image_picker", "id": "image", "label": "Example image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Product customizer"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

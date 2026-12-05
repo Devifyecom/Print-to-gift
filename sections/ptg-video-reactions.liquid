@@ -1,0 +1,120 @@
+{%- comment -%}
+  Print to Gift: video reactions band. Lavender band, intro card + 9:16 video cards.
+  Videos load only on click (lightbox): Shopify-hosted video, MP4 URL, YouTube or TikTok.
+{%- endcomment -%}
+{%- assign videos = section.blocks | where: 'type', 'video' -%}
+{%- if videos.size > 0 -%}
+  <div
+    class="ptg-scope ptg-videos"
+    style="--ptg-sec-bg: {{ section.settings.bg_color }}; --ptg-sec-pt: {{ section.settings.padding_top }}px; --ptg-sec-pb: {{ section.settings.padding_bottom }}px;"
+    data-ptg-scroller
+  >
+    <div class="ptg-container ptg-videos__inner">
+      <div class="ptg-videos__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ptg-videos__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="ptg-videos__text ptg-rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.rating != blank -%}
+          <p class="ptg-videos__rating">
+            {%- render 'ptg-stars', rating: section.settings.rating, size: 18 -%}
+          </p>
+        {%- endif -%}
+        <div class="ptg-videos__nav">
+          <button type="button" class="ptg-icon-btn ptg-icon-btn--sm" data-ptg-scroller-prev aria-label="{{ 'ptg.general.previous' | t }}">{%- render 'ptg-icon', icon: 'chevron-left', size: 16 -%}</button>
+          <button type="button" class="ptg-icon-btn ptg-icon-btn--sm" data-ptg-scroller-next aria-label="{{ 'ptg.general.next' | t }}">{%- render 'ptg-icon', icon: 'chevron-right', size: 16 -%}</button>
+        </div>
+      </div>
+      <ul class="ptg-videos__track" role="list" data-ptg-scroller-track>
+        {%- for block in videos -%}
+          {%- liquid
+            assign v_type = ''
+            assign v_src = ''
+            if block.settings.video != blank
+              assign v_type = 'shopify'
+            elsif block.settings.video_url != blank
+              assign v_src = block.settings.video_url
+              assign v_down = v_src | downcase
+              if v_down contains 'youtube.com' or v_down contains 'youtu.be'
+                assign v_type = 'youtube'
+              elsif v_down contains 'tiktok.com'
+                assign v_type = 'tiktok'
+              else
+                assign v_type = 'mp4'
+              endif
+            endif
+            assign v_label = block.settings.caption | default: block.settings.name | default: 'Video'
+          -%}
+          <li class="ptg-videos__card" {{ block.shopify_attributes }}>
+            <button
+              type="button"
+              class="ptg-videos__btn"
+              data-ptg-video-open
+              data-type="{{ v_type }}"
+              data-src="{{ v_src | escape }}"
+              aria-label="{{ 'ptg.product.play_video' | t }}: {{ v_label | escape }}"
+              {% if v_type == '' %}disabled{% endif %}
+            >
+              {%- if block.settings.poster != blank -%}
+                {{ block.settings.poster | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 240px, 60vw', class: 'ptg-videos__poster', alt: '' }}
+              {%- elsif block.settings.video != blank and block.settings.video.preview_image -%}
+                {{ block.settings.video.preview_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 240px, 60vw', class: 'ptg-videos__poster', alt: '' }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'ptg-placeholder ptg-videos__poster' }}
+              {%- endif -%}
+              <span class="ptg-videos__play" aria-hidden="true">{%- render 'ptg-icon', icon: 'play', size: 22 -%}</span>
+              {%- if block.settings.name != blank or block.settings.caption != blank -%}
+                <span class="ptg-videos__caption">
+                  {%- if block.settings.caption != blank -%}<span>{{ block.settings.caption | escape }}</span>{%- endif -%}
+                  {%- if block.settings.name != blank -%}<strong>{{ block.settings.name | escape }}</strong>{%- endif -%}
+                </span>
+              {%- endif -%}
+            </button>
+            {%- if v_type == 'shopify' -%}
+              <template data-ptg-video-template>
+                {{ block.settings.video | video_tag: autoplay: true, controls: true, playsinline: true, preload: 'metadata', class: 'ptg-video-lightbox__media' }}
+              </template>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+  {%- render 'ptg-modals', modals: 'video', uid: section.id -%}
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG Video reactions: add video blocks (real customer videos only). The section stays hidden until you do.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Video reactions",
+  "tag": "section",
+  "class": "ptg-section ptg-section--videos",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real reactions" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>The moment they unwrap it. Sample text: replace with your own.</p>" },
+    { "type": "text", "id": "rating", "label": "Star rating (optional)", "info": "e.g. 4.9. Only use your real average rating. Leave empty to hide." },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#EEF0FA" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+        { "type": "url", "id": "video_url", "label": "Or video URL", "info": "MP4 file, YouTube or TikTok link. Used when no Shopify video is chosen." },
+        { "type": "image_picker", "id": "poster", "label": "Poster image (9:16)" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "text", "id": "name", "label": "Customer name" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "PTG Video reactions" }
+  ]
+}
+{% endschema %}
