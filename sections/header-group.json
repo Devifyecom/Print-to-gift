@@ -39,8 +39,7 @@
         "checkbox_close_announcement": true,
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "#ecf5e9"
-      },
-      "disabled": true
+      }
     },
     "header": {
       "type": "page-header",
@@ -102,7 +101,9 @@
         "suggestions_title": "Top Sellers",
         "suggestions_menu": "main-menu"
       },
-      "disabled": true
+      "custom_css": [
+        ".wt-header__logo {opacity: 1;}"
+      ]
     },
     "page_header_logo_banner_DJLpfi": {
       "type": "page-header-logo-banner",
@@ -163,88 +164,9 @@
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)"
       }
-    },
-    "ptg_announcement_bar": {
-      "type": "ptg-announcement-bar",
-      "blocks": {
-        "message_ptg1": {
-          "type": "message",
-          "settings": {
-            "text": "Free digital preview on every portrait",
-            "link": ""
-          }
-        },
-        "message_ptg2": {
-          "type": "message",
-          "settings": {
-            "text": "Buy 2 portraits, get 30% off the cheaper one",
-            "link": ""
-          }
-        },
-        "message_ptg3": {
-          "type": "message",
-          "settings": {
-            "text": "Free shipping over $75",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "message_ptg1",
-        "message_ptg2",
-        "message_ptg3"
-      ],
-      "settings": {
-        "bg_color": "#F25C78",
-        "text_color": "#FFFFFF",
-        "autoplay": true,
-        "interval": 5
-      }
-    },
-    "ptg_header": {
-      "type": "ptg-header",
-      "blocks": {
-        "mega_menu_ptg1": {
-          "type": "mega_menu",
-          "settings": {
-            "menu_title": "Pet Portraits",
-            "promo_eyebrow": "Wall art offer",
-            "promo_title": "Buy 2 portraits, get 30% off the cheaper one",
-            "promo_text": "Applied automatically at checkout.",
-            "promo_link_label": "Shop the offer",
-            "max_columns": 3,
-            "dots_column": "How Many Subjects?",
-            "best_heading": "Best sellers this week",
-            "best_count": 2,
-            "util_1_label": "How it works",
-            "util_2_label": "Photo guide",
-            "util_3_label": "Free previews & revisions"
-          }
-        }
-      },
-      "block_order": [
-        "mega_menu_ptg1"
-      ],
-      "settings": {
-        "logo_text": "Print to Gift",
-        "logo_width": 150,
-        "logo_width_mobile": 115,
-        "show_search": true,
-        "search_placeholder": "Search portraits, gifts or styles",
-        "show_account": true,
-        "menu": "main-menu",
-        "cta_text": "Start Your Portrait",
-        "sticky": true,
-        "hide_on_scroll": false,
-        "bg_color": "#FFFFFF",
-        "text_color": "#1A1E3A",
-        "show_border": true
-      }
     }
   },
   "order": [
-    "ptg_announcement_bar",
-    "ptg_header",
     "announcement-bar",
     "header",
     "page_header_logo_banner_DJLpfi",
