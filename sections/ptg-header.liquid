@@ -1,0 +1,494 @@
+{%- comment -%}
+  Print to Gift: 2-tier sticky header.
+  Top tier: logo · predictive search · rating link · account · cart.
+  Bottom tier (desktop): menu from a link_list setting + CTA pill.
+  Mega menus: one "Mega menu" block per top-level item, matched by title.
+  Mobile: hamburger → slide-out drawer (snippets/ptg-mobile-menu.liquid).
+{%- endcomment -%}
+{%- liquid
+  assign main_menu = section.settings.menu
+  assign mega_blocks = section.blocks | where: 'type', 'mega_menu'
+  assign show_rating = false
+  if section.settings.rating_value != blank or section.settings.rating_text != blank
+    assign show_rating = true
+  endif
+  assign drawer_id = 'PtgMobileNav-' | append: section.id
+  assign logo_alt = section.settings.logo.alt | default: shop.name
+-%}
+
+<div
+  class="ptg-scope ptg-header-host"
+  data-ptg-header
+  data-sticky="{{ section.settings.sticky }}"
+  data-hide-on-scroll="{{ section.settings.hide_on_scroll }}"
+  style="
+    --ptg-header-bg: {{ section.settings.bg_color }};
+    --ptg-header-fg: {{ section.settings.text_color }};
+    --ptg-logo-w: {{ section.settings.logo_width }}px;
+    --ptg-logo-w-mobile: {{ section.settings.logo_width_mobile }}px;
+  "
+>
+  <header class="ptg-header{% if section.settings.show_border %} ptg-header--border{% endif %}">
+    <div class="ptg-header__top">
+      <div class="ptg-container ptg-header__top-inner">
+        <button
+          type="button"
+          class="ptg-header__burger ptg-icon-btn"
+          aria-controls="{{ drawer_id }}"
+          aria-expanded="false"
+          data-ptg-open="{{ drawer_id }}"
+        >
+          {%- render 'ptg-icon', icon: 'menu', size: 24 -%}
+          <span class="ptg-visually-hidden">{{ 'ptg.general.open_menu' | t }}</span>
+        </button>
+
+        <a href="{{ routes.root_url }}" class="ptg-header__logo">
+          {%- if section.settings.logo != blank -%}
+            {%- assign logo_w2 = section.settings.logo_width | times: 2 -%}
+            {{
+              section.settings.logo
+              | image_url: width: logo_w2
+              | image_tag:
+                class: 'ptg-header__logo-img',
+                alt: logo_alt,
+                widths: '120, 180, 240, 320, 400, 480',
+                sizes: '(min-width: 990px) var(--ptg-logo-w), var(--ptg-logo-w-mobile)',
+                fetchpriority: 'high',
+                loading: 'eager'
+            }}
+          {%- else -%}
+            <span class="ptg-header__logo-text">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+
+        {%- if section.settings.show_search -%}
+          <div class="ptg-header__search">
+            {%- render 'ptg-search-form', id: section.id, placeholder: section.settings.search_placeholder -%}
+          </div>
+        {%- endif -%}
+
+        <div class="ptg-header__actions">
+          {%- if show_rating -%}
+            {%- if section.settings.rating_link != blank -%}
+              <a href="{{ section.settings.rating_link }}" class="ptg-header__rating">
+            {%- else -%}
+              <span class="ptg-header__rating">
+            {%- endif -%}
+              {%- render 'ptg-icon', icon: 'star', size: 16, class: 'ptg-header__rating-star' -%}
+              {%- if section.settings.rating_value != blank -%}
+                <strong>{{ section.settings.rating_value | escape }}</strong>
+              {%- endif -%}
+              {%- if section.settings.rating_text != blank -%}
+                <span>{{ section.settings.rating_text | escape }}</span>
+              {%- endif -%}
+            {%- if section.settings.rating_link != blank -%}
+              </a>
+            {%- else -%}
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+            <a
+              href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+              class="ptg-header__icon ptg-icon-btn ptg-header__account"
+            >
+              {%- render 'ptg-icon', icon: 'user', size: 22 -%}
+              <span class="ptg-header__icon-label">{% if customer %}{{ 'ptg.header.account' | t }}{% else %}{{ 'ptg.header.log_in' | t }}{% endif %}</span>
+            </a>
+          {%- endif -%}
+
+          <a
+            href="{{ routes.cart_url }}"
+            class="ptg-header__icon ptg-icon-btn ptg-header__cart{% unless settings.ptg_cart_drawer_enabled %} wt-cart__trigger{% endunless %}"
+            data-ptg-cart-open
+            {% if settings.ptg_cart_drawer_enabled %}aria-haspopup="dialog"{% endif %}
+          >
+            {%- render 'ptg-icon', icon: 'cart', size: 24 -%}
+            <span class="ptg-visually-hidden">{{ 'ptg.header.cart' | t }}</span>
+            <span class="ptg-cart-count" data-ptg-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>
+              {{- cart.item_count -}}
+            </span>
+          </a>
+          {%- unless settings.ptg_cart_drawer_enabled -%}
+            {%- comment -%}
+              The theme's cart drawer re-renders #cart-icon-bubble after every
+              change. This hidden target keeps that working while the PTG
+              header is active; ptg-cart.js keeps the visible badge in sync.
+            {%- endcomment -%}
+            <span id="cart-icon-bubble" hidden></span>
+          {%- endunless -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if main_menu.links.size > 0 or section.settings.cta_text != blank -%}
+      {%- capture nav_label -%}{%- if main_menu.title != blank -%}{{ main_menu.title }}{%- else -%}{{ 'ptg.general.menu' | t }}{%- endif -%}{%- endcapture -%}
+      <nav class="ptg-header__nav" aria-label="{{ nav_label | escape }}">
+        <div class="ptg-container ptg-header__nav-inner">
+          {%- if main_menu.links.size > 0 -%}
+            <ul class="ptg-nav" role="list">
+              {%- for link in main_menu.links -%}
+                {%- liquid
+                  assign mega = nil
+                  assign link_key = link.title | downcase | strip
+                  for b in mega_blocks
+                    assign b_key = b.settings.menu_title | downcase | strip
+                    if b_key == link_key
+                      assign mega = b
+                      break
+                    endif
+                  endfor
+                  assign panel_id = 'PtgNavPanel-' | append: section.id | append: '-' | append: forloop.index
+                  assign has_panel = false
+                  if mega or link.links.size > 0
+                    assign has_panel = true
+                  endif
+                -%}
+                <li class="ptg-nav__item{% if mega %} ptg-nav__item--mega{% endif %}" {% if has_panel %}data-ptg-nav-item{% endif %}>
+                  <a
+                    href="{{ link.url }}"
+                    class="ptg-nav__link{% if link.active or link.child_active %} is-active{% endif %}"
+                    {% if link.current %}aria-current="page"{% endif %}
+                    {% if has_panel %}aria-expanded="false" aria-controls="{{ panel_id }}"{% endif %}
+                  >
+                    {{- link.title | escape -}}
+                    {%- if has_panel -%}{%- render 'ptg-icon', icon: 'chevron-down', size: 14, class: 'ptg-nav__chevron' -%}{%- endif -%}
+                  </a>
+                  {%- if mega -%}
+                    {%- render 'ptg-mega-menu', link: link, block: mega, panel_id: panel_id -%}
+                  {%- elsif link.links.size > 0 -%}
+                    <div class="ptg-dropdown" id="{{ panel_id }}" data-ptg-nav-panel>
+                      <ul class="ptg-dropdown__list" role="list">
+                        {%- for child in link.links -%}
+                          <li>
+                            <a href="{{ child.url }}" class="ptg-dropdown__link" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- if section.settings.cta_text != blank -%}
+            <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="ptg-btn ptg-btn--navy ptg-btn--pill ptg-btn--sm ptg-header__cta">
+              {{- section.settings.cta_text | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      </nav>
+    {%- endif -%}
+  </header>
+  <div class="ptg-nav-backdrop" data-ptg-nav-backdrop aria-hidden="true"></div>
+</div>
+
+{%- render 'ptg-mobile-menu',
+  drawer_id: drawer_id,
+  menu: main_menu,
+  utility_menu: section.settings.utility_menu,
+  section: section
+-%}
+
+{% schema %}
+{
+  "name": "PTG Header",
+  "tag": "div",
+  "class": "ptg-section ptg-section--header",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Text logo (used when no image)",
+      "default": "Print to Gift"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width (desktop)",
+      "min": 80,
+      "max": 260,
+      "step": 5,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "Logo width (mobile)",
+      "min": 60,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 115
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show predictive search",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search portraits, gifts or styles"
+    },
+    {
+      "type": "header",
+      "content": "Rating link"
+    },
+    {
+      "type": "paragraph",
+      "content": "Hidden when both fields are empty. Only enter a rating you can back up with real reviews."
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Rating number",
+      "info": "e.g. 4.9"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text",
+      "info": "e.g. Reviews"
+    },
+    {
+      "type": "url",
+      "id": "rating_link",
+      "label": "Rating link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "info": "Only shown when customer accounts are enabled.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu",
+      "info": "Suggested: Best Sellers · Pet Portraits · Family Portraits · Clothing · Home & Gifts · Photo Gifts · Seasonal Gifts · New. Add a Mega menu block with the same title to turn an item into a mega menu."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA button text",
+      "default": "Start Your Portrait"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA button link"
+    },
+    {
+      "type": "link_list",
+      "id": "utility_menu",
+      "label": "Mobile drawer utility links",
+      "info": "Shown at the bottom of the mobile menu, e.g. Reviews · Track my order · How it works & photo guide · Help & contact."
+    },
+    {
+      "type": "header",
+      "content": "Behaviour"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_scroll",
+      "label": "Hide when scrolling down, show when scrolling up",
+      "info": "Requires sticky header.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text and icons",
+      "default": "#1A1E3A"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show bottom border",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "Mega menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu item title",
+          "info": "Must match the top-level menu item exactly, e.g. Pet Portraits. Its child links become the columns, and their child links the links."
+        },
+        {
+          "type": "header",
+          "content": "Promo card"
+        },
+        {
+          "type": "image_picker",
+          "id": "promo_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "promo_eyebrow",
+          "label": "Eyebrow",
+          "default": "Wall art offer"
+        },
+        {
+          "type": "text",
+          "id": "promo_title",
+          "label": "Title",
+          "default": "Buy 2 portraits, get 30% off the cheaper one"
+        },
+        {
+          "type": "textarea",
+          "id": "promo_text",
+          "label": "Text",
+          "default": "Applied automatically at checkout."
+        },
+        {
+          "type": "url",
+          "id": "promo_link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "promo_link_label",
+          "label": "Link label",
+          "default": "Shop the offer"
+        },
+        {
+          "type": "header",
+          "content": "Columns"
+        },
+        {
+          "type": "range",
+          "id": "max_columns",
+          "label": "Maximum link columns",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "text",
+          "id": "dots_column",
+          "label": "Column with dot indicators",
+          "info": "Title of the column that should show • •• ••• •••• before each link, e.g. How Many Subjects?"
+        },
+        {
+          "type": "header",
+          "content": "Best sellers column"
+        },
+        {
+          "type": "collection",
+          "id": "best_collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "best_heading",
+          "label": "Heading",
+          "default": "Best sellers this week"
+        },
+        {
+          "type": "range",
+          "id": "best_count",
+          "label": "Products",
+          "min": 2,
+          "max": 3,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "header",
+          "content": "Bottom utility strip"
+        },
+        {
+          "type": "text",
+          "id": "util_1_label",
+          "label": "Link 1 label",
+          "default": "How it works"
+        },
+        {
+          "type": "url",
+          "id": "util_1_link",
+          "label": "Link 1"
+        },
+        {
+          "type": "text",
+          "id": "util_2_label",
+          "label": "Link 2 label",
+          "default": "Photo guide"
+        },
+        {
+          "type": "url",
+          "id": "util_2_link",
+          "label": "Link 2"
+        },
+        {
+          "type": "text",
+          "id": "util_3_label",
+          "label": "Link 3 label",
+          "default": "Free previews & revisions"
+        },
+        {
+          "type": "url",
+          "id": "util_3_link",
+          "label": "Link 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Header"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

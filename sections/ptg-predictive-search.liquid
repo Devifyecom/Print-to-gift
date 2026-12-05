@@ -1,0 +1,123 @@
+{%- comment -%}
+  Print to Gift: predictive search results.
+  Not added to any template. Fetched by assets/ptg-header.js from
+  /search/suggest?q=…&section_id=ptg-predictive-search
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign ps = predictive_search.resources
+    assign total = ps.products.size | plus: ps.collections.size | plus: ps.pages.size | plus: ps.queries.size
+    assign opt = 0
+  -%}
+  <div class="ptg-ps" data-ptg-ps-count="{{ total }}">
+    <ul class="ptg-ps__list" role="listbox" aria-label="{{ 'ptg.header.search' | t }}">
+      {%- if ps.queries.size > 0 -%}
+        <li role="group" aria-labelledby="PtgPsQueries" class="ptg-ps__group">
+          <span id="PtgPsQueries" class="ptg-ps__heading">{{ 'ptg.header.search_suggestions' | t }}</span>
+          <ul role="presentation" class="ptg-ps__items ptg-ps__items--queries">
+            {%- for query in ps.queries -%}
+              {%- assign opt = opt | plus: 1 -%}
+              <li role="option" id="PtgPsOpt-{{ opt }}" aria-selected="false" class="ptg-ps__option ptg-ps__option--query">
+                <a href="{{ query.url }}" tabindex="-1">
+                  {%- render 'ptg-icon', icon: 'search', size: 14 -%}
+                  <span>{{ query.styled_text }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endif -%}
+
+      {%- if ps.products.size > 0 -%}
+        <li role="group" aria-labelledby="PtgPsProducts" class="ptg-ps__group">
+          <span id="PtgPsProducts" class="ptg-ps__heading">{{ 'ptg.header.search_products' | t }}</span>
+          <ul role="presentation" class="ptg-ps__items">
+            {%- for product in ps.products -%}
+              {%- assign opt = opt | plus: 1 -%}
+              <li role="option" id="PtgPsOpt-{{ opt }}" aria-selected="false" class="ptg-ps__option">
+                <a href="{{ product.url }}" tabindex="-1" class="ptg-ps__product">
+                  <span class="ptg-ps__thumb">
+                    {%- if product.featured_media -%}
+                      {{
+                        product.featured_media
+                        | image_url: width: 120, height: 120, crop: 'center'
+                        | image_tag: loading: 'lazy', width: 56, height: 56, alt: ''
+                      }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder' }}
+                    {%- endif -%}
+                  </span>
+                  <span class="ptg-ps__product-body">
+                    <span class="ptg-ps__title">{{ product.title | escape }}</span>
+                    <span class="ptg-ps__price">
+                      {%- if product.price_varies -%}
+                        {%- assign ptg_min_price = product.price_min | money -%}
+                        {{ 'ptg.product.from_price' | t: price: ptg_min_price }}
+                      {%- else -%}
+                        {{ product.price | money }}
+                      {%- endif -%}
+                      {%- if product.compare_at_price > product.price -%}
+                        <s class="ptg-ps__compare">{{ product.compare_at_price | money }}</s>
+                      {%- endif -%}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endif -%}
+
+      {%- if ps.collections.size > 0 -%}
+        <li role="group" aria-labelledby="PtgPsCollections" class="ptg-ps__group">
+          <span id="PtgPsCollections" class="ptg-ps__heading">{{ 'ptg.header.search_collections' | t }}</span>
+          <ul role="presentation" class="ptg-ps__items">
+            {%- for collection in ps.collections -%}
+              {%- assign opt = opt | plus: 1 -%}
+              <li role="option" id="PtgPsOpt-{{ opt }}" aria-selected="false" class="ptg-ps__option">
+                <a href="{{ collection.url }}" tabindex="-1">{{ collection.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endif -%}
+
+      {%- if ps.pages.size > 0 -%}
+        <li role="group" aria-labelledby="PtgPsPages" class="ptg-ps__group">
+          <span id="PtgPsPages" class="ptg-ps__heading">{{ 'ptg.header.search_pages' | t }}</span>
+          <ul role="presentation" class="ptg-ps__items">
+            {%- for page in ps.pages -%}
+              {%- assign opt = opt | plus: 1 -%}
+              <li role="option" id="PtgPsOpt-{{ opt }}" aria-selected="false" class="ptg-ps__option">
+                <a href="{{ page.url }}" tabindex="-1">{{ page.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endif -%}
+
+      {%- if total == 0 -%}
+        <li role="presentation" class="ptg-ps__empty">
+          {{ 'ptg.header.search_no_results' | t: terms: predictive_search.terms | escape }}
+        </li>
+      {%- endif -%}
+
+      {%- assign opt = opt | plus: 1 -%}
+      <li role="option" id="PtgPsOpt-{{ opt }}" aria-selected="false" class="ptg-ps__option ptg-ps__option--all">
+        <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&amp;options%5Bprefix%5D=last" tabindex="-1">
+          {{- 'ptg.header.search_view_all' | t: terms: predictive_search.terms | escape -}}
+          {%- render 'ptg-icon', icon: 'arrow-right', size: 16 -%}
+        </a>
+      </li>
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Predictive search",
+  "tag": "div",
+  "class": "ptg-section ptg-section--predictive-search",
+  "settings": []
+}
+{% endschema %}

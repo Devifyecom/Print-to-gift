@@ -1,0 +1,308 @@
+{%- comment -%}
+  Print to Gift: footer.
+  Link columns (menu blocks), optional text block, newsletter (native customer
+  form), localization selectors (only when there is a choice), payment icons,
+  social icons from Theme settings → Social media, copyright.
+{%- endcomment -%}
+{%- liquid
+  assign newsletter_id = 'PtgFooterNewsletter-' | append: section.id
+  assign show_country = false
+  if section.settings.show_country and localization.available_countries.size > 1
+    assign show_country = true
+  endif
+  assign show_language = false
+  if section.settings.show_language and localization.available_languages.size > 1
+    assign show_language = true
+  endif
+  assign socials = 'facebook,instagram,tiktok,pinterest,youtube,twitter,snapchat,tumblr,vimeo' | split: ','
+  assign has_social = false
+  for s in socials
+    assign key = 'social_' | append: s | append: '_link'
+    if settings[key] != blank
+      assign has_social = true
+    endif
+  endfor
+-%}
+
+<footer
+  class="ptg-scope ptg-footer"
+  style="--ptg-footer-bg: {{ section.settings.bg_color }}; --ptg-footer-fg: {{ section.settings.text_color }};"
+>
+  <div class="ptg-container">
+    <div class="ptg-footer__top">
+      {%- if section.blocks.size > 0 -%}
+        <div class="ptg-footer__columns" style="--ptg-footer-cols: {{ section.blocks.size }};">
+          {%- for block in section.blocks -%}
+            <div class="ptg-footer__col" {{ block.shopify_attributes }}>
+              {%- case block.type -%}
+                {%- when 'menu' -%}
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="ptg-footer__heading">{{ block.settings.heading | escape }}</h2>
+                  {%- endif -%}
+                  {%- if block.settings.menu.links.size > 0 -%}
+                    <ul class="ptg-footer__links" role="list">
+                      {%- for link in block.settings.menu.links -%}
+                        <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                {%- when 'text' -%}
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="ptg-footer__heading">{{ block.settings.heading | escape }}</h2>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <div class="ptg-footer__text ptg-rte">{{ block.settings.text }}</div>
+                  {%- endif -%}
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_newsletter -%}
+        <div class="ptg-footer__newsletter">
+          {%- if section.settings.newsletter_heading != blank -%}
+            <h2 class="ptg-footer__heading ptg-footer__heading--lg">{{ section.settings.newsletter_heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.newsletter_text != blank -%}
+            <p class="ptg-footer__newsletter-text">{{ section.settings.newsletter_text | escape }}</p>
+          {%- endif -%}
+          {%- form 'customer', id: newsletter_id, class: 'ptg-footer__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="ptg-footer__field">
+              <label for="{{ newsletter_id }}-email" class="ptg-visually-hidden">{{ 'ptg.footer.newsletter_placeholder' | t }}</label>
+              <input
+                id="{{ newsletter_id }}-email"
+                type="email"
+                name="contact[email]"
+                class="ptg-footer__input"
+                value="{{ form.email }}"
+                placeholder="{{ 'ptg.footer.newsletter_placeholder' | t }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+                {% if form.errors %}aria-invalid="true" aria-describedby="{{ newsletter_id }}-msg"{% endif %}
+              >
+              <button type="submit" class="ptg-footer__submit" aria-label="{{ 'ptg.footer.newsletter_submit' | t }}">
+                {%- render 'ptg-icon', icon: 'arrow-right', size: 18 -%}
+              </button>
+            </div>
+            {%- if form.posted_successfully? -%}
+              <p id="{{ newsletter_id }}-msg" class="ptg-footer__msg ptg-footer__msg--success" role="status">
+                {%- render 'ptg-icon', icon: 'check', size: 16 -%}
+                {{ 'ptg.footer.newsletter_success' | t }}
+              </p>
+            {%- elsif form.errors -%}
+              <p id="{{ newsletter_id }}-msg" class="ptg-footer__msg ptg-footer__msg--error" role="alert">
+                {%- render 'ptg-icon', icon: 'alert', size: 16 -%}
+                {{ 'ptg.footer.newsletter_error' | t }}
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+
+          {%- if section.settings.show_social and has_social -%}
+            <ul class="ptg-footer__social" role="list" aria-label="{{ 'ptg.footer.social' | t }}">
+              {%- for s in socials -%}
+                {%- assign key = 'social_' | append: s | append: '_link' -%}
+                {%- if settings[key] != blank -%}
+                  <li>
+                    <a href="{{ settings[key] }}" class="ptg-footer__social-link" target="_blank" rel="noopener">
+                      {%- render 'ptg-icon', icon: s, size: 20 -%}
+                      <span class="ptg-visually-hidden">{{ s | capitalize }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="ptg-footer__bottom">
+      {%- if show_country or show_language -%}
+        {%- form 'localization', id: 'PtgFooterLocalization', class: 'ptg-footer__localization' -%}
+          {%- if show_country -%}
+            <div class="ptg-footer__select-wrap">
+              <label for="PtgFooterCountry" class="ptg-visually-hidden">{{ 'ptg.footer.country' | t }}</label>
+              {%- render 'ptg-icon', icon: 'globe', size: 16 -%}
+              <select id="PtgFooterCountry" name="country_code" class="ptg-footer__select" data-ptg-autosubmit>
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                    {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+          {%- if show_language -%}
+            <div class="ptg-footer__select-wrap">
+              <label for="PtgFooterLanguage" class="ptg-visually-hidden">{{ 'ptg.footer.language' | t }}</label>
+              <select id="PtgFooterLanguage" name="locale_code" class="ptg-footer__select" data-ptg-autosubmit>
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                    {{ language.endonym_name | capitalize }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+          <noscript><button type="submit" class="ptg-btn ptg-btn--sm ptg-btn--outline-light">OK</button></noscript>
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="ptg-footer__payments" role="list" aria-label="{{ 'ptg.footer.payment_methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'ptg-footer__payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <p class="ptg-footer__copy">
+        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name | escape }}
+        {%- if section.settings.copyright_extra != blank %} · {{ section.settings.copyright_extra | escape }}{% endif -%}
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "PTG Footer",
+  "tag": "div",
+  "class": "ptg-section ptg-section--footer",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#0F1115"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "info": "Signups appear in Customers with the tag \"newsletter\" and email marketing consent.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Heading",
+      "default": "Get new styles and gift ideas first"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Text",
+      "default": "One friendly email when we launch something new. Unsubscribe any time."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons",
+      "info": "Links come from Theme settings → Social media.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country",
+      "label": "Show country/currency selector",
+      "info": "Only shown when you sell in more than one market.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "Show language selector",
+      "info": "Only shown when more than one language is published.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_name",
+      "label": "Copyright name",
+      "default": "Print to Gift"
+    },
+    {
+      "type": "text",
+      "id": "copyright_extra",
+      "label": "Extra copyright text (optional)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "About Print to Gift"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Personalised portraits and photo gifts, made from your own photos.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Footer",
+      "blocks": [
+        { "type": "menu", "settings": { "heading": "Discover", "menu": "footer" } },
+        { "type": "menu", "settings": { "heading": "Help", "menu": "footer" } },
+        { "type": "menu", "settings": { "heading": "Info", "menu": "footer" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

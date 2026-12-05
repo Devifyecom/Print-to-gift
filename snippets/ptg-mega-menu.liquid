@@ -1,0 +1,148 @@
+{%- comment -%}
+  Print to Gift: desktop mega menu panel.
+  Params:
+    link      top-level menu link (its child links = columns, grandchildren = links)
+    block     the ptg-header "mega_menu" block
+    panel_id  id used by aria-controls on the top-level link
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign has_promo = false
+  if s.promo_image != blank or s.promo_title != blank or s.promo_text != blank
+    assign has_promo = true
+  endif
+  assign best = s.best_collection
+  assign has_best = false
+  if best != blank and best.products_count > 0
+    assign has_best = true
+  endif
+  assign dots_key = s.dots_column | downcase | strip
+  assign has_util = false
+  if s.util_1_label != blank and s.util_1_link != blank
+    assign has_util = true
+  elsif s.util_2_label != blank and s.util_2_link != blank
+    assign has_util = true
+  elsif s.util_3_label != blank and s.util_3_link != blank
+    assign has_util = true
+  endif
+-%}
+<div class="ptg-mega" id="{{ panel_id }}" data-ptg-nav-panel {{ block.shopify_attributes }}>
+  <div class="ptg-container ptg-mega__inner">
+    <div class="ptg-mega__grid{% if has_promo %} has-promo{% endif %}{% if has_best %} has-best{% endif %}">
+      {%- if has_promo -%}
+        <div class="ptg-mega__promo">
+          {%- if s.promo_image != blank -%}
+            <div class="ptg-mega__promo-media">
+              {{
+                s.promo_image
+                | image_url: width: 640
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '320, 480, 640',
+                  sizes: '280px',
+                  class: 'ptg-mega__promo-img'
+              }}
+            </div>
+          {%- endif -%}
+          <div class="ptg-mega__promo-body">
+            {%- if s.promo_eyebrow != blank -%}
+              <p class="ptg-eyebrow ptg-mega__promo-eyebrow">{{ s.promo_eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if s.promo_title != blank -%}
+              <p class="ptg-mega__promo-title">{{ s.promo_title | escape }}</p>
+            {%- endif -%}
+            {%- if s.promo_text != blank -%}
+              <p class="ptg-mega__promo-text">{{ s.promo_text | escape }}</p>
+            {%- endif -%}
+            {%- if s.promo_link != blank -%}
+              <a href="{{ s.promo_link }}" class="ptg-mega__promo-link">
+                {{- s.promo_link_label | default: link.title | escape -}}
+                {%- render 'ptg-icon', icon: 'arrow-right', size: 16 -%}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if link.links.size > 0 -%}
+        <div class="ptg-mega__columns" style="--ptg-mega-cols: {{ link.links.size | at_most: s.max_columns }};">
+          {%- for column in link.links limit: s.max_columns -%}
+            {%- assign column_key = column.title | downcase | strip -%}
+            <div class="ptg-mega__column">
+              <a href="{{ column.url }}" class="ptg-mega__heading">{{ column.title | escape }}</a>
+              {%- if column.links.size > 0 -%}
+                <ul class="ptg-mega__list" role="list">
+                  {%- for item in column.links -%}
+                    <li>
+                      <a href="{{ item.url }}" class="ptg-mega__link" {% if item.current %}aria-current="page"{% endif %}>
+                        {%- if dots_key != blank and column_key == dots_key -%}
+                          {%- assign dot_count = forloop.index | at_most: 4 -%}
+                          <span class="ptg-dots" aria-hidden="true">
+                            {%- for i in (1..dot_count) -%}<span class="ptg-dots__dot"></span>{%- endfor -%}
+                          </span>
+                        {%- endif -%}
+                        <span>{{ item.title | escape }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if has_best -%}
+        <div class="ptg-mega__best">
+          {%- if s.best_heading != blank -%}
+            <p class="ptg-mega__heading">{{ s.best_heading | escape }}</p>
+          {%- endif -%}
+          <ul class="ptg-mega__best-list" role="list">
+            {%- for product in best.products limit: s.best_count -%}
+              <li>
+                <a href="{{ product.url }}" class="ptg-mini-card">
+                  <span class="ptg-mini-card__media">
+                    {%- if product.featured_media -%}
+                      {{
+                        product.featured_media
+                        | image_url: width: 240
+                        | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '96px', alt: product.title
+                      }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder' }}
+                    {%- endif -%}
+                  </span>
+                  <span class="ptg-mini-card__body">
+                    <span class="ptg-mini-card__title">{{ product.title | escape }}</span>
+                    <span class="ptg-mini-card__price">
+                      {%- if product.price_varies -%}
+                        {%- assign ptg_min_price = product.price_min | money -%}
+                        {{ 'ptg.product.from_price' | t: price: ptg_min_price }}
+                      {%- else -%}
+                        {{ product.price | money }}
+                      {%- endif -%}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if has_util -%}
+      <ul class="ptg-mega__util" role="list">
+        {%- if s.util_1_label != blank and s.util_1_link != blank -%}
+          <li><a href="{{ s.util_1_link }}">{%- render 'ptg-icon', icon: 'sparkle', size: 16 -%}{{ s.util_1_label | escape }}</a></li>
+        {%- endif -%}
+        {%- if s.util_2_label != blank and s.util_2_link != blank -%}
+          <li><a href="{{ s.util_2_link }}">{%- render 'ptg-icon', icon: 'camera', size: 16 -%}{{ s.util_2_label | escape }}</a></li>
+        {%- endif -%}
+        {%- if s.util_3_label != blank and s.util_3_link != blank -%}
+          <li><a href="{{ s.util_3_link }}">{%- render 'ptg-icon', icon: 'refresh', size: 16 -%}{{ s.util_3_label | escape }}</a></li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>

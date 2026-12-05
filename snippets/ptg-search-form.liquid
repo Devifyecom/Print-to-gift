@@ -1,0 +1,39 @@
+{%- comment -%}
+  Print to Gift: predictive search form (custom element <ptg-predictive-search>).
+  Params: id (unique suffix), placeholder (optional)
+  Results come from sections/ptg-predictive-search.liquid via /search/suggest.
+{%- endcomment -%}
+{%- assign ptg_sid = id | default: 'main' -%}
+{%- capture ptg_placeholder -%}{%- if placeholder != blank -%}{{ placeholder }}{%- else -%}{{ 'ptg.header.search_placeholder' | t }}{%- endif -%}{%- endcapture -%}
+<ptg-predictive-search class="ptg-search" data-limit="4">
+  <form action="{{ routes.search_url }}" method="get" role="search" class="ptg-search__form">
+    <label for="PtgSearch-{{ ptg_sid }}" class="ptg-visually-hidden">{{ 'ptg.header.search' | t }}</label>
+    <input
+      id="PtgSearch-{{ ptg_sid }}"
+      class="ptg-search__input"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ ptg_placeholder | escape }}"
+      role="combobox"
+      aria-expanded="false"
+      aria-owns="PtgSearchResults-{{ ptg_sid }}"
+      aria-controls="PtgSearchResults-{{ ptg_sid }}"
+      aria-haspopup="listbox"
+      aria-autocomplete="list"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+    >
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="reset" class="ptg-search__clear ptg-icon-btn" aria-label="{{ 'ptg.header.search_clear' | t }}" hidden>
+      {%- render 'ptg-icon', icon: 'close', size: 16 -%}
+    </button>
+    <button type="submit" class="ptg-search__submit ptg-icon-btn" aria-label="{{ 'ptg.header.search_submit' | t }}">
+      {%- render 'ptg-icon', icon: 'search', size: 18 -%}
+    </button>
+  </form>
+  <div id="PtgSearchResults-{{ ptg_sid }}" class="ptg-search__results" data-ptg-search-results hidden></div>
+  <span class="ptg-visually-hidden" role="status" aria-live="polite" data-ptg-search-status></span>
+</ptg-predictive-search>

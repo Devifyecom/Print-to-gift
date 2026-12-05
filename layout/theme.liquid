@@ -59,6 +59,9 @@
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'base.js' | asset_url }}" defer="defer"></script>
+    {%- comment -%} ptg:start {%- endcomment -%}
+    {%- render 'ptg-head' -%}
+    {%- comment -%} ptg:end {%- endcomment -%}
 
     <script src="{{ 'color-swatch.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
@@ -228,6 +231,12 @@
     {% else %}
       <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
     {% endif %}
+
+    {%- comment -%} ptg:start {%- endcomment -%}
+    {%- if settings.ptg_cart_drawer_enabled and template.name != 'cart' -%}
+      {% section 'ptg-cart-drawer' %}
+    {%- endif -%}
+    {%- comment -%} ptg:end {%- endcomment -%}
 
     {% render 'localization-drawer' %}
 

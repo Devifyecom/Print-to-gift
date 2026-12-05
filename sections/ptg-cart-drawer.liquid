@@ -1,0 +1,463 @@
+{%- comment -%}
+  Print to Gift: AJAX cart drawer.
+  Rendered once from layout/theme.liquid with {% section 'ptg-cart-drawer' %}
+  and re-rendered through the Section Rendering API (?sections=ptg-cart-drawer).
+  Only the [data-ptg-cart-inner] part is swapped on re-render.
+{%- endcomment -%}
+{%- liquid
+  assign threshold_base = settings.ptg_free_shipping_threshold | default: 0
+  assign threshold_cents = threshold_base | times: 100 | round
+
+  assign protection_product = section.settings.protection_product
+  assign protection_variant = blank
+  if protection_product != blank and protection_product.available
+    assign protection_variant = protection_product.selected_or_first_available_variant
+  endif
+
+  assign parent_bundles = '|'
+  assign in_cart_ids = '|'
+  assign protection_line = nil
+  assign compare_savings = 0
+  for item in cart.items
+    assign in_cart_ids = in_cart_ids | append: item.product_id | append: '|'
+    if protection_variant != blank and item.variant_id == protection_variant.id
+      assign protection_line = item
+    endif
+    assign b_id = item.properties['_bundle_id']
+    assign b_parent = item.properties['_parent']
+    if b_id != blank and b_parent == blank
+      assign parent_bundles = parent_bundles | append: b_id | append: '|'
+    endif
+    if item.variant.compare_at_price > item.original_price
+      assign diff = item.variant.compare_at_price | minus: item.original_price | times: item.quantity
+      assign compare_savings = compare_savings | plus: diff
+    endif
+  endfor
+  assign total_savings = compare_savings | plus: cart.total_discount
+
+  assign fs_total = cart.total_price
+  assign shown_count = cart.item_count
+  if protection_line
+    assign fs_total = fs_total | minus: protection_line.final_line_price
+    assign shown_count = shown_count | minus: protection_line.quantity
+  endif
+  assign fs_remaining = threshold_cents | minus: fs_total
+  if threshold_cents > 0
+    assign fs_pct = fs_total | times: 100 | divided_by: threshold_cents | at_most: 100 | at_least: 0
+  else
+    assign fs_pct = 0
+  endif
+-%}
+
+<ptg-cart-drawer
+  id="PtgCartDrawer"
+  class="ptg-scope ptg-dialog ptg-dialog--right ptg-cart"
+  data-ptg-dialog
+  data-section-id="{{ section.id }}"
+  hidden
+>
+  <div class="ptg-dialog__overlay" data-ptg-close></div>
+  <div
+    class="ptg-dialog__panel ptg-drawer ptg-cart__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="PtgCartTitle"
+    tabindex="-1"
+  >
+    <div class="ptg-cart__inner" data-ptg-cart-inner data-count="{{ cart.item_count }}">
+      <div class="ptg-drawer__header ptg-cart__header">
+        <h2 id="PtgCartTitle" class="ptg-drawer__title">
+          {%- if section.settings.heading != blank -%}{{ section.settings.heading | escape }}{%- else -%}{{ 'ptg.cart.title' | t }}{%- endif -%}
+          {%- if shown_count > 0 %} <span class="ptg-cart__count">({{ shown_count }})</span>{% endif -%}
+        </h2>
+        <button type="button" class="ptg-icon-btn ptg-drawer__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">
+          {%- render 'ptg-icon', icon: 'close', size: 22 -%}
+        </button>
+      </div>
+
+      {%- if threshold_cents > 0 and section.settings.show_free_shipping and cart.item_count > 0 -%}
+        <div
+          class="ptg-fs{% if fs_remaining <= 0 %} is-unlocked{% endif %}"
+          data-ptg-fs
+          data-total="{{ fs_total }}"
+        >
+          <p class="ptg-fs__text" data-ptg-fs-text>
+            {%- if fs_remaining <= 0 -%}
+              {%- render 'ptg-icon', icon: 'truck', size: 16 -%}
+              {{ 'ptg.cart.free_shipping_unlocked' | t }}
+            {%- else -%}
+              {%- assign fs_money = fs_remaining | money -%}
+              {{ 'ptg.cart.free_shipping_away' | t: amount: fs_money }}
+            {%- endif -%}
+          </p>
+          <div class="ptg-fs__track" aria-hidden="true">
+            <span class="ptg-fs__bar" data-ptg-fs-bar style="width: {{ fs_pct }}%;"></span>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if cart.item_count == 0 -%}
+        <div class="ptg-cart__empty">
+          <span class="ptg-cart__empty-icon">{%- render 'ptg-icon', icon: 'cart', size: 32 -%}</span>
+          <p class="ptg-cart__empty-title">{%- if section.settings.empty_heading != blank -%}{{ section.settings.empty_heading | escape }}{%- else -%}{{ 'ptg.cart.empty' | t }}{%- endif -%}</p>
+          {%- if section.settings.empty_text != blank -%}
+            <p class="ptg-cart__empty-text">{{ section.settings.empty_text | escape }}</p>
+          {%- endif -%}
+          <a
+            href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}"
+            class="ptg-btn ptg-btn--coral ptg-btn--pill"
+          >
+            {%- if section.settings.empty_button != blank -%}{{ section.settings.empty_button | escape }}{%- else -%}{{ 'ptg.cart.continue' | t }}{%- endif -%}
+          </a>
+
+          {%- assign empty_coll = section.settings.empty_collection -%}
+          {%- if empty_coll != blank and empty_coll.products_count > 0 -%}
+            <div class="ptg-cart__empty-products">
+              {%- if section.settings.empty_collection_heading != blank -%}
+                <p class="ptg-cart__section-title">{{ section.settings.empty_collection_heading | escape }}</p>
+              {%- endif -%}
+              <ul class="ptg-cart__mini-grid" role="list">
+                {%- for product in empty_coll.products limit: 4 -%}
+                  <li>
+                    <a href="{{ product.url }}" class="ptg-mini-card ptg-mini-card--stack">
+                      <span class="ptg-mini-card__media">
+                        {%- if product.featured_media -%}
+                          {{
+                            product.featured_media
+                            | image_url: width: 300
+                            | image_tag: loading: 'lazy', widths: '150, 225, 300', sizes: '150px', alt: product.title
+                          }}
+                        {%- else -%}
+                          {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder' }}
+                        {%- endif -%}
+                      </span>
+                      <span class="ptg-mini-card__title">{{ product.title | escape }}</span>
+                      <span class="ptg-mini-card__price">
+                        {%- if product.price_varies -%}
+                          {%- assign ptg_min_price = product.price_min | money -%}
+                          {{ 'ptg.product.from_price' | t: price: ptg_min_price }}
+                        {%- else -%}
+                          {{ product.price | money }}
+                        {%- endif -%}
+                      </span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="ptg-cart__body">
+          <form action="{{ routes.cart_url }}" method="post" id="PtgCartForm" class="ptg-cart__form" novalidate>
+            <ul class="ptg-cart__items" role="list">
+              {%- for item in cart.items -%}
+                {%- liquid
+                  assign skip_line = false
+                  if protection_line and item.key == protection_line.key
+                    assign skip_line = true
+                  endif
+                  assign b_id = item.properties['_bundle_id']
+                  assign b_parent = item.properties['_parent']
+                  assign b_token = '|' | append: b_id | append: '|'
+                  if b_id != blank and b_parent != blank and parent_bundles contains b_token
+                    assign skip_line = true
+                  endif
+                -%}
+                {%- if skip_line -%}
+                {%- elsif b_id != blank and b_parent == blank -%}
+                  {%- render 'ptg-cart-line', item: item, child: false, bundle: b_id -%}
+                  {%- for addon in cart.items -%}
+                    {%- assign a_id = addon.properties['_bundle_id'] -%}
+                    {%- assign a_parent = addon.properties['_parent'] -%}
+                    {%- if a_id == b_id and a_parent != blank -%}
+                      {%- render 'ptg-cart-line', item: addon, child: true, bundle: b_id -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- render 'ptg-cart-line', item: item, child: false, bundle: '' -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </form>
+
+          {%- liquid
+            assign xsell = section.settings.cross_sell_products
+            assign xsell_count = 0
+            for product in xsell
+              assign token = '|' | append: product.id | append: '|'
+              if product.available and in_cart_ids contains token
+              elsif product.available
+                assign xsell_count = xsell_count | plus: 1
+              endif
+            endfor
+          -%}
+          {%- if xsell_count > 0 -%}
+            <div class="ptg-cart__xsell" data-ptg-scroller>
+              <div class="ptg-cart__xsell-head">
+                <p class="ptg-cart__section-title">{{ section.settings.cross_sell_heading | escape }}</p>
+                <div class="ptg-cart__xsell-nav">
+                  <button type="button" class="ptg-icon-btn ptg-icon-btn--sm" data-ptg-scroller-prev aria-label="{{ 'ptg.general.previous' | t }}">
+                    {%- render 'ptg-icon', icon: 'chevron-left', size: 16 -%}
+                  </button>
+                  <button type="button" class="ptg-icon-btn ptg-icon-btn--sm" data-ptg-scroller-next aria-label="{{ 'ptg.general.next' | t }}">
+                    {%- render 'ptg-icon', icon: 'chevron-right', size: 16 -%}
+                  </button>
+                </div>
+              </div>
+              <ul class="ptg-cart__xsell-track" role="list" data-ptg-scroller-track>
+                {%- for product in xsell -%}
+                  {%- assign token = '|' | append: product.id | append: '|' -%}
+                  {%- if product.available == false or in_cart_ids contains token -%}{%- continue -%}{%- endif -%}
+                  {%- assign xv = product.selected_or_first_available_variant -%}
+                  <li class="ptg-xsell">
+                    <a href="{{ product.url }}" class="ptg-xsell__media" tabindex="-1" aria-hidden="true">
+                      {%- if product.featured_media -%}
+                        {{
+                          product.featured_media
+                          | image_url: width: 160, height: 160, crop: 'center'
+                          | image_tag: loading: 'lazy', width: 64, height: 64, alt: ''
+                        }}
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder' }}
+                      {%- endif -%}
+                    </a>
+                    <div class="ptg-xsell__body">
+                      <a href="{{ product.url }}" class="ptg-xsell__title">{{ product.title | escape }}</a>
+                      <span class="ptg-xsell__price">
+                        {%- if product.price_varies -%}
+                          {%- assign ptg_min_price = product.price_min | money -%}
+                          {{ 'ptg.product.from_price' | t: price: ptg_min_price }}
+                        {%- else -%}
+                          {{ product.price | money }}
+                        {%- endif -%}
+                      </span>
+                    </div>
+                    {%- if product.has_only_default_variant and product.template_suffix != 'ptg-custom' -%}
+                      <button
+                        type="button"
+                        class="ptg-btn ptg-btn--outline ptg-btn--xs ptg-btn--pill"
+                        data-ptg-xsell-add="{{ xv.id }}"
+                        data-ptg-focus-id="xsell-{{ product.id }}"
+                        aria-label="{{ 'ptg.cart.add' | t }}: {{ product.title | escape }}"
+                      >
+                        {{- 'ptg.cart.add' | t -}}
+                      </button>
+                    {%- else -%}
+                      <a href="{{ product.url }}" class="ptg-btn ptg-btn--outline ptg-btn--xs ptg-btn--pill">{{ 'ptg.cart.choose' | t }}</a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="ptg-cart__footer">
+          {%- if protection_variant != blank -%}
+            <label class="ptg-cart__protection">
+              <input
+                type="checkbox"
+                class="ptg-switch__input"
+                data-ptg-protection="{{ protection_variant.id }}"
+                data-ptg-focus-id="protection"
+                {% if protection_line %}checked data-line-key="{{ protection_line.key }}"{% endif %}
+              >
+              <span class="ptg-switch" aria-hidden="true"></span>
+              <span class="ptg-cart__protection-body">
+                <span class="ptg-cart__protection-title">
+                  {%- render 'ptg-icon', icon: 'shield', size: 16 -%}
+                  {{ section.settings.protection_title | default: protection_product.title | escape }}
+                  <span class="ptg-cart__protection-price">{{ protection_variant.price | money }}</span>
+                </span>
+                {%- if section.settings.protection_text != blank -%}
+                  <span class="ptg-cart__protection-text">{{ section.settings.protection_text | escape }}</span>
+                {%- endif -%}
+              </span>
+            </label>
+          {%- endif -%}
+
+          {%- if section.settings.show_note -%}
+            <details class="ptg-cart__note" {% if cart.note != blank %}open{% endif %}>
+              <summary>
+                {%- render 'ptg-icon', icon: 'gift', size: 16 -%}
+                {%- if section.settings.note_label != blank -%}{{ section.settings.note_label | escape }}{%- else -%}{{ 'ptg.cart.note' | t }}{%- endif -%}
+                {%- render 'ptg-icon', icon: 'chevron-down', size: 16, class: 'ptg-cart__note-chevron' -%}
+              </summary>
+              <label for="PtgCartNote" class="ptg-visually-hidden">{{ 'ptg.cart.note_label' | t }}</label>
+              <textarea
+                id="PtgCartNote"
+                name="note"
+                form="PtgCartForm"
+                class="ptg-textarea"
+                maxlength="500"
+                rows="3"
+                data-ptg-note
+                data-ptg-focus-id="note"
+              >{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          <dl class="ptg-cart__totals">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <div class="ptg-cart__row ptg-cart__row--discount">
+                <dt>{%- render 'ptg-icon', icon: 'gift', size: 14 -%} {{ discount.title | escape }}</dt>
+                <dd>−{{ discount.total_allocated_amount | money }}</dd>
+              </div>
+            {%- endfor -%}
+            {%- if section.settings.show_savings and total_savings > 0 -%}
+              <div class="ptg-cart__row ptg-cart__row--savings">
+                <dt>{{ 'ptg.cart.savings' | t }}</dt>
+                <dd>{{ total_savings | money }}</dd>
+              </div>
+            {%- endif -%}
+            <div class="ptg-cart__row ptg-cart__row--subtotal">
+              <dt>{{ 'ptg.cart.subtotal' | t }}</dt>
+              <dd>{{ cart.total_price | money_with_currency }}</dd>
+            </div>
+          </dl>
+          <p class="ptg-cart__tax">{{ 'ptg.cart.taxes' | t }}</p>
+          <button type="submit" name="checkout" form="PtgCartForm" class="ptg-btn ptg-btn--green ptg-btn--block ptg-btn--lg ptg-cart__checkout">
+            {%- render 'ptg-icon', icon: 'lock', size: 18 -%}
+            {%- if section.settings.checkout_label != blank -%}{{ section.settings.checkout_label | escape }}{%- else -%}{{ 'ptg.cart.checkout' | t }}{%- endif -%}
+          </button>
+        </div>
+      {%- endif -%}
+
+      <div class="ptg-cart__error" data-ptg-cart-error role="alert" hidden></div>
+    </div>
+    <p class="ptg-visually-hidden" role="status" aria-live="polite" data-ptg-cart-live></p>
+  </div>
+</ptg-cart-drawer>
+
+{% schema %}
+{
+  "name": "PTG Cart drawer",
+  "tag": "div",
+  "class": "ptg-section ptg-section--cart-drawer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Turn the drawer on or off in Theme settings → Print to Gift. The free-shipping threshold is set there too."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping",
+      "label": "Show free-shipping progress bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "Show total savings",
+      "info": "Compare-at savings plus Shopify discounts already applied to the cart.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button",
+      "default": "Checkout"
+    },
+    {
+      "type": "header",
+      "content": "Order / gift note"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show order note",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "note_label",
+      "label": "Note label",
+      "default": "Add an order or gift note"
+    },
+    {
+      "type": "header",
+      "content": "Cross-sell"
+    },
+    {
+      "type": "text",
+      "id": "cross_sell_heading",
+      "label": "Heading",
+      "default": "Made with your photo"
+    },
+    {
+      "type": "product_list",
+      "id": "cross_sell_products",
+      "label": "Products",
+      "limit": 8,
+      "info": "Products already in the cart are hidden. Products with options, or using the Print to Gift customizer template, show a \"Choose\" link instead of \"+ Add\"."
+    },
+    {
+      "type": "header",
+      "content": "Shipping protection"
+    },
+    {
+      "type": "product",
+      "id": "protection_product",
+      "label": "Protection product",
+      "info": "Optional. Its first available variant is added when the customer ticks the toggle. Always unticked by default."
+    },
+    {
+      "type": "text",
+      "id": "protection_title",
+      "label": "Title",
+      "default": "Shipping protection"
+    },
+    {
+      "type": "text",
+      "id": "protection_text",
+      "label": "Text",
+      "default": "Covers loss, theft or damage in transit."
+    },
+    {
+      "type": "header",
+      "content": "Empty cart"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "default": "Your cart is empty"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text",
+      "default": "Turn a favourite photo into a gift they'll keep forever."
+    },
+    {
+      "type": "text",
+      "id": "empty_button",
+      "label": "Button label",
+      "default": "Start your portrait"
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "Button link"
+    },
+    {
+      "type": "collection",
+      "id": "empty_collection",
+      "label": "Best sellers collection"
+    },
+    {
+      "type": "text",
+      "id": "empty_collection_heading",
+      "label": "Best sellers heading",
+      "default": "Customer favourites"
+    }
+  ]
+}
+{% endschema %}

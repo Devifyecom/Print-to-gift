@@ -2,8 +2,53 @@
   "type": "footer",
   "name": "Footer Group",
   "sections": {
+    "ptg_footer": {
+      "type": "ptg-footer",
+      "blocks": {
+        "menu_ptg1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Discover",
+            "menu": "footer"
+          }
+        },
+        "menu_ptg2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "customer-service"
+          }
+        },
+        "menu_ptg3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Info",
+            "menu": "information"
+          }
+        }
+      },
+      "block_order": [
+        "menu_ptg1",
+        "menu_ptg2",
+        "menu_ptg3"
+      ],
+      "settings": {
+        "bg_color": "#0F1115",
+        "text_color": "#FFFFFF",
+        "show_newsletter": true,
+        "newsletter_heading": "Get new styles and gift ideas first",
+        "newsletter_text": "One friendly email when we launch something new. Unsubscribe any time.",
+        "show_social": true,
+        "show_country": true,
+        "show_language": true,
+        "show_payment": true,
+        "copyright_name": "Print to Gift",
+        "copyright_extra": ""
+      }
+    },
     "footer": {
       "type": "page-footer",
+      "disabled": true,
       "blocks": {
         "menu_TyWCqJ": {
           "type": "menu",
@@ -59,6 +104,7 @@
     }
   },
   "order": [
+    "ptg_footer",
     "footer"
   ]
 }

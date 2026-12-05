@@ -1,0 +1,181 @@
+{%- comment -%}
+  Print to Gift: announcement bar.
+  Message blocks (optional link) rotate when there are 2 or more.
+  Optional countdown block hides itself when the end date has passed.
+{%- endcomment -%}
+{%- liquid
+  assign messages = section.blocks | where: 'type', 'message'
+  assign countdowns = section.blocks | where: 'type', 'countdown'
+  assign message_count = 0
+  for m in messages
+    if m.settings.text != blank
+      assign message_count = message_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if message_count > 0 or countdowns.size > 0 -%}
+  <div
+    class="ptg-scope ptg-announcement"
+    style="--ptg-ann-bg: {{ section.settings.bg_color }}; --ptg-ann-fg: {{ section.settings.text_color }};"
+    data-ptg-announcement
+    data-interval="{{ section.settings.interval | times: 1000 }}"
+    data-autoplay="{{ section.settings.autoplay }}"
+    role="region"
+    aria-label="{{ 'ptg.announcement.label' | t }}"
+    aria-roledescription="carousel"
+  >
+    <div class="ptg-container ptg-announcement__inner">
+      {%- if message_count > 1 -%}
+        <button type="button" class="ptg-announcement__arrow" data-ptg-ann-prev aria-label="{{ 'ptg.general.previous' | t }}">
+          {%- render 'ptg-icon', icon: 'chevron-left', size: 16 -%}
+        </button>
+      {%- endif -%}
+
+      <div class="ptg-announcement__viewport" aria-live="{% if message_count > 1 and section.settings.autoplay %}off{% else %}polite{% endif %}">
+        {%- assign msg_index = 0 -%}
+        {%- for block in messages -%}
+          {%- if block.settings.text != blank -%}
+            <div
+              class="ptg-announcement__slide{% if msg_index == 0 %} is-active{% endif %}"
+              data-ptg-ann-slide
+              role="group"
+              aria-roledescription="slide"
+              aria-label="{{ msg_index | plus: 1 }} / {{ message_count }}"
+              {% unless msg_index == 0 %}aria-hidden="true"{% endunless %}
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="ptg-announcement__text ptg-announcement__link" {% unless msg_index == 0 %}tabindex="-1"{% endunless %}>
+                  {{- block.settings.text | escape -}}
+                </a>
+              {%- else -%}
+                <p class="ptg-announcement__text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+            {%- assign msg_index = msg_index | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- for block in countdowns -%}
+        {%- if block.settings.end_date != blank -%}
+          <div
+            class="ptg-announcement__countdown"
+            data-ptg-countdown="{{ block.settings.end_date | escape }}"
+            data-tz="{{ 'now' | date: '%z' }}"
+            hidden
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.label != blank -%}
+              <span class="ptg-announcement__countdown-label">{{ block.settings.label | escape }}</span>
+            {%- endif -%}
+            <span class="ptg-announcement__countdown-time" data-ptg-countdown-time aria-live="off">
+              <span data-unit="d">00</span>{{ 'ptg.announcement.days' | t }}
+              <span data-unit="h">00</span>{{ 'ptg.announcement.hours' | t }}
+              <span data-unit="m">00</span>{{ 'ptg.announcement.minutes' | t }}
+              <span data-unit="s">00</span>{{ 'ptg.announcement.seconds' | t }}
+            </span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if message_count > 1 -%}
+        <button type="button" class="ptg-announcement__arrow" data-ptg-ann-next aria-label="{{ 'ptg.general.next' | t }}">
+          {%- render 'ptg-icon', icon: 'chevron-right', size: 16 -%}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Announcement bar",
+  "tag": "section",
+  "class": "ptg-section ptg-section--announcement",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F25C78"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate messages",
+      "info": "Only with 2 or more messages. Pauses on hover and focus, and is off for visitors who prefer reduced motion.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Seconds per message",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free digital preview on every portrait"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Order for the holidays, ends in"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "End date and time",
+          "info": "Format YYYY-MM-DD HH:MM in your store's time zone, e.g. 2026-12-15 23:59. The countdown hides itself once this time has passed."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Free digital preview on every portrait" } },
+        { "type": "message", "settings": { "text": "Buy 2 portraits, get 30% off the cheaper one" } },
+        { "type": "message", "settings": { "text": "Free shipping over $75" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

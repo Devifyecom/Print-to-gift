@@ -1,0 +1,173 @@
+{%- comment -%}
+  Print to Gift: one cart drawer line.
+  Params:
+    item    cart line item
+    child   true when this is an add-on rendered under its parent
+    bundle  the line's _bundle_id (may be blank)
+  Properties starting with "_" are never shown. URL values show as "View photo".
+{%- endcomment -%}
+{%- liquid
+  assign photo_url = blank
+  assign photo_later = false
+  for p in item.properties
+    assign p_name = p.first | append: ''
+    assign p_value = p.last | append: ''
+    assign p_prefix = p_name | slice: 0, 5
+    if p_prefix == 'Photo'
+      if photo_url == blank and p_value contains '://'
+        assign photo_url = p_value
+      endif
+      assign p_value_down = p_value | downcase
+      if p_value_down contains 'later'
+        assign photo_later = true
+      endif
+    endif
+  endfor
+  assign line_title = item.product.title | default: item.title
+  assign compare_line = 0
+  if item.variant.compare_at_price > item.original_price
+    assign compare_line = item.variant.compare_at_price | times: item.quantity
+  elsif item.original_line_price > item.final_line_price
+    assign compare_line = item.original_line_price
+  endif
+-%}
+<li
+  class="ptg-line{% if child %} ptg-line--child{% endif %}"
+  data-ptg-line
+  data-key="{{ item.key }}"
+  data-qty="{{ item.quantity }}"
+  {% if bundle != blank and child != true %}data-bundle="{{ bundle | escape }}"{% endif %}
+  {% if child %}data-child-of="{{ bundle | escape }}"{% endif %}
+>
+  <a href="{{ item.url }}" class="ptg-line__media" tabindex="-1" aria-hidden="true">
+    {%- if photo_url != blank -%}
+      <img src="{{ photo_url | escape }}" alt="" width="96" height="96" loading="lazy" class="ptg-line__img">
+    {%- elsif item.image -%}
+      {{
+        item.image
+        | image_url: width: 192, height: 192, crop: 'center'
+        | image_tag: loading: 'lazy', width: 96, height: 96, alt: '', class: 'ptg-line__img'
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'ptg-placeholder ptg-line__img' }}
+    {%- endif -%}
+  </a>
+
+  <div class="ptg-line__body">
+    <div class="ptg-line__top">
+      <div class="ptg-line__heading">
+        {%- if child -%}
+          <span class="ptg-line__addon-label">{{ 'ptg.cart.addon_for' | t: title: item.properties['_parent'] | escape }}</span>
+        {%- endif -%}
+        <a href="{{ item.url }}" class="ptg-line__title">{{ line_title | escape }}</a>
+        {%- unless item.product.has_only_default_variant or item.variant.title == blank -%}
+          <p class="ptg-line__variant">{{ item.variant.title | escape }}</p>
+        {%- endunless -%}
+      </div>
+      <div class="ptg-line__price">
+        <span class="ptg-line__final">{{ item.final_line_price | money }}</span>
+        {%- if compare_line > item.final_line_price -%}
+          <s class="ptg-line__compare">{{ compare_line | money }}</s>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if photo_later -%}
+      <span class="ptg-badge ptg-badge--warning ptg-line__badge">
+        {%- render 'ptg-icon', icon: 'clock', size: 14 -%}{{ 'ptg.cart.photo_later' | t }}
+      </span>
+    {%- endif -%}
+
+    {%- liquid
+      assign has_props = false
+      for p in item.properties
+        assign p_first = p.first | slice: 0
+        if p_first != '_' and p.last != blank
+          assign has_props = true
+          break
+        endif
+      endfor
+    -%}
+    {%- if has_props -%}
+      <dl class="ptg-line__props">
+        {%- for p in item.properties -%}
+          {%- assign p_first = p.first | slice: 0 -%}
+          {%- if p_first != '_' and p.last != blank -%}
+            {%- assign p_value = p.last | append: '' -%}
+            <div class="ptg-line__prop">
+              <dt>{{ p.first | escape }}:</dt>
+              <dd>
+                {%- if p_value contains '://' -%}
+                  <a href="{{ p_value | escape }}" target="_blank" rel="noopener">{{ 'ptg.cart.view_photo' | t }}</a>
+                {%- else -%}
+                  {{ p_value | escape }}
+                {%- endif -%}
+              </dd>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if item.selling_plan_allocation -%}
+      <p class="ptg-line__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+    {%- endif -%}
+
+    {%- for allocation in item.line_level_discount_allocations -%}
+      <p class="ptg-line__discount">
+        {%- render 'ptg-icon', icon: 'gift', size: 14 -%}
+        {{ allocation.discount_application.title | escape }} (−{{ allocation.amount | money }})
+      </p>
+    {%- endfor -%}
+
+    <div class="ptg-line__controls">
+      {%- unless child -%}
+        <div class="ptg-qty" role="group" aria-label="{{ 'ptg.cart.quantity' | t }}">
+          <button
+            type="button"
+            class="ptg-qty__btn"
+            data-ptg-qty-minus
+            data-ptg-focus-id="minus-{{ item.key }}"
+            aria-label="{{ 'ptg.cart.decrease' | t: title: line_title | escape }}"
+          >
+            {%- render 'ptg-icon', icon: 'minus', size: 14 -%}
+          </button>
+          <input
+            class="ptg-qty__input"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+            step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+            value="{{ item.quantity }}"
+            data-ptg-qty
+            data-ptg-focus-id="qty-{{ item.key }}"
+            aria-label="{{ 'ptg.cart.quantity' | t }}: {{ line_title | escape }}"
+          >
+          <button
+            type="button"
+            class="ptg-qty__btn"
+            data-ptg-qty-plus
+            data-ptg-focus-id="plus-{{ item.key }}"
+            aria-label="{{ 'ptg.cart.increase' | t: title: line_title | escape }}"
+          >
+            {%- render 'ptg-icon', icon: 'plus', size: 14 -%}
+          </button>
+        </div>
+      {%- else -%}
+        <span class="ptg-line__qty-static">× {{ item.quantity }}</span>
+      {%- endunless -%}
+      <button
+        type="button"
+        class="ptg-line__remove"
+        data-ptg-remove
+        data-ptg-focus-id="remove-{{ item.key }}"
+        aria-label="{{ 'ptg.cart.remove_item' | t: title: line_title | escape }}"
+      >
+        {%- render 'ptg-icon', icon: 'trash', size: 16 -%}
+        <span>{{ 'ptg.cart.remove' | t }}</span>
+      </button>
+    </div>
+    <p class="ptg-line__error" data-ptg-line-error role="alert" hidden></p>
+  </div>
+</li>

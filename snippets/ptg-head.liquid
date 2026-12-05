@@ -1,0 +1,92 @@
+{%- comment -%}
+  Print to Gift: everything the ptg sections need in <head>.
+  Rendered once from layout/theme.liquid (inside a ptg:start / ptg:end block).
+  - Brand fonts (non-blocking) or the theme's own fonts
+  - ptg-theme.css
+  - Colour tokens from Theme settings → Print to Gift
+  - window.PTG config for the ptg scripts
+  - Deferred ptg scripts (later phases add page-specific scripts here)
+{%- endcomment -%}
+
+{%- if settings.ptg_use_brand_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  </noscript>
+{%- endif -%}
+
+{{ 'ptg-theme.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign ptg_threshold = settings.ptg_free_shipping_threshold | default: 0
+  assign ptg_threshold_cents = ptg_threshold | times: 100 | round
+-%}
+
+{% style %}
+  .ptg-scope {
+    --ptg-bg-navy: {{ settings.ptg_color_navy | default: '#1A1E3A' }};
+    --ptg-ink-primary: {{ settings.ptg_color_navy | default: '#1A1E3A' }};
+    --ptg-accent-coral: {{ settings.ptg_color_coral | default: '#F25C78' }};
+    --ptg-accent-coral-hover: {{ settings.ptg_color_coral_hover | default: '#DC4865' }};
+    --ptg-cta-green: {{ settings.ptg_color_green | default: '#0E9F6E' }};
+    --ptg-cta-green-hover: {{ settings.ptg_color_green_hover | default: '#0A7E56' }};
+    --ptg-bg-lavender: {{ settings.ptg_color_lavender | default: '#EEF0FA' }};
+    --ptg-bg-footer: {{ settings.ptg_color_footer | default: '#0F1115' }};
+    {%- if settings.ptg_use_brand_fonts %}
+      --ptg-font-heading: 'Plus Jakarta Sans', var(--font-headline, system-ui), sans-serif;
+      --ptg-font-body: 'Inter', var(--font-base, system-ui), sans-serif;
+    {%- else %}
+      --ptg-font-heading: var(--font-headline, system-ui);
+      --ptg-font-body: var(--font-base, system-ui);
+    {%- endif %}
+  }
+{% endstyle %}
+
+<script>
+  window.PTG = window.PTG || {};
+  window.PTG.config = {
+    root: {{ routes.root_url | json }},
+    routes: {
+      cart: {{ routes.cart_url | json }},
+      cartAdd: {{ routes.cart_add_url | json }},
+      cartChange: {{ routes.cart_change_url | json }},
+      cartUpdate: {{ routes.cart_update_url | json }},
+      search: {{ routes.search_url | json }},
+      predictiveSearch: {{ routes.predictive_search_url | json }}
+    },
+    moneyFormat: {{ shop.money_format | strip_html | json }},
+    currency: {{ cart.currency.iso_code | json }},
+    locale: {{ request.locale.iso_code | json }},
+    template: {{ template.name | json }},
+    templateSuffix: {{ template.suffix | json }},
+    cartDrawer: {{ settings.ptg_cart_drawer_enabled | json }},
+    freeShippingBaseCents: {{ ptg_threshold_cents | json }},
+    promoText: {{ settings.ptg_promo_text | json }},
+    designMode: {{ request.design_mode | json }}
+  };
+  window.PTG.strings = {
+    close: {{ 'ptg.general.close' | t | json }},
+    error: {{ 'ptg.general.error' | t | json }},
+    networkError: {{ 'ptg.general.network_error' | t | json }},
+    loading: {{ 'ptg.general.loading' | t | json }},
+    freeShippingAway: {{ 'ptg.cart.free_shipping_away' | t: amount: '[amount]' | json }},
+    freeShippingUnlocked: {{ 'ptg.cart.free_shipping_unlocked' | t | json }},
+    cartUpdating: {{ 'ptg.cart.updating' | t | json }},
+    cartUpdated: {{ 'ptg.cart.updated' | t | json }},
+    added: {{ 'ptg.cart.added' | t | json }},
+    add: {{ 'ptg.cart.add' | t | json }},
+    searchViewAll: {{ 'ptg.header.search_view_all' | t: terms: '[terms]' | json }},
+    searchResults: {{ 'ptg.header.search_results_status' | t: number: '[number]' | json }}
+  };
+</script>
+
+<script src="{{ 'ptg-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-header.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-cart.js' | asset_url }}" defer="defer"></script>

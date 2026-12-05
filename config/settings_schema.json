@@ -8,6 +8,101 @@
     "theme_support_url": "https://www.wonder-theme.com"
   },
   {
+    "name": "Print to Gift",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Global settings for the Print to Gift (ptg) sections. These are additions only: switching features off restores the original Wonder behaviour."
+      },
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "checkbox",
+        "id": "ptg_use_brand_fonts",
+        "label": "Use Print to Gift brand fonts",
+        "info": "Plus Jakarta Sans for headings, Inter for text. Untick to use the theme's own font settings (Typography) instead.",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Cart drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "ptg_cart_drawer_enabled",
+        "label": "Use the Print to Gift cart drawer",
+        "info": "Untick to give back the theme's original cart drawer and add-to-cart behaviour.",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "ptg_free_shipping_threshold",
+        "label": "Free-shipping threshold",
+        "info": "In your store's default currency, e.g. 75. Leave empty to hide all free-shipping messages. This only changes the messages: create the matching free-shipping rate in Settings → Shipping and delivery.",
+        "default": 75
+      },
+      {
+        "type": "header",
+        "content": "Promotion"
+      },
+      {
+        "type": "text",
+        "id": "ptg_promo_text",
+        "label": "Promo text",
+        "info": "Shown on product pages and in the price breakdown, always labelled \"applied at checkout\". The real discount must be a Shopify automatic discount. Leave empty to hide.",
+        "default": "Buy 2 portraits, get 30% off the cheaper one"
+      },
+      {
+        "type": "header",
+        "content": "Brand colours"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_navy",
+        "label": "Navy (headings, dark bands)",
+        "default": "#1A1E3A"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_coral",
+        "label": "Coral accent",
+        "default": "#F25C78"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_coral_hover",
+        "label": "Coral accent hover",
+        "default": "#DC4865"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_green",
+        "label": "Green (add to cart, success)",
+        "default": "#0E9F6E"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_green_hover",
+        "label": "Green hover",
+        "default": "#0A7E56"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_lavender",
+        "label": "Lavender band",
+        "default": "#EEF0FA"
+      },
+      {
+        "type": "color",
+        "id": "ptg_color_footer",
+        "label": "Footer background",
+        "default": "#0F1115"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.favicon.name",
     "settings": [
       {

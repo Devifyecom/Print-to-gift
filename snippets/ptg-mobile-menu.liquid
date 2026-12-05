@@ -1,0 +1,124 @@
+{%- comment -%}
+  Print to Gift: mobile slide-out navigation drawer.
+  Params: drawer_id, menu (linklist), utility_menu (linklist, optional), section
+  Nested levels open as accordions (button + region). Uses PTG.Dialog for
+  focus trap, ESC, scroll lock and focus return.
+{%- endcomment -%}
+<div
+  id="{{ drawer_id }}"
+  class="ptg-scope ptg-dialog ptg-dialog--left ptg-mobile-nav"
+  data-ptg-dialog
+  data-ptg-mobile-nav
+  hidden
+>
+  <div class="ptg-dialog__overlay" data-ptg-close></div>
+  <div
+    class="ptg-dialog__panel ptg-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'ptg.general.menu' | t }}"
+    tabindex="-1"
+  >
+    <div class="ptg-drawer__header">
+      <span class="ptg-drawer__title">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+      <button type="button" class="ptg-icon-btn ptg-drawer__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">
+        {%- render 'ptg-icon', icon: 'close', size: 22 -%}
+      </button>
+    </div>
+
+    <div class="ptg-drawer__body">
+      {%- if section.settings.show_search -%}
+        <div class="ptg-mobile-nav__search">
+          {%- render 'ptg-search-form', id: 'mobile', placeholder: section.settings.search_placeholder -%}
+        </div>
+      {%- endif -%}
+
+      {%- if menu.links.size > 0 -%}
+        <nav aria-label="{{ 'ptg.general.menu' | t }}">
+          <ul class="ptg-mnav" role="list">
+            {%- for link in menu.links -%}
+              {%- assign l1_id = drawer_id | append: '-l1-' | append: forloop.index -%}
+              <li class="ptg-mnav__item">
+                {%- if link.links.size > 0 -%}
+                  <button
+                    type="button"
+                    class="ptg-mnav__toggle{% if link.active or link.child_active %} is-active{% endif %}"
+                    aria-expanded="false"
+                    aria-controls="{{ l1_id }}"
+                    data-ptg-accordion-toggle
+                  >
+                    <span>{{ link.title | escape }}</span>
+                    {%- render 'ptg-icon', icon: 'chevron-down', size: 18, class: 'ptg-mnav__chevron' -%}
+                  </button>
+                  <div id="{{ l1_id }}" class="ptg-mnav__panel" hidden>
+                    <ul class="ptg-mnav__sub" role="list">
+                      <li>
+                        <a href="{{ link.url }}" class="ptg-mnav__link ptg-mnav__link--all">
+                          {{- 'ptg.general.view_all' | t }} · {{ link.title | escape -}}
+                        </a>
+                      </li>
+                      {%- for child in link.links -%}
+                        {%- assign l2_id = l1_id | append: '-' | append: forloop.index -%}
+                        <li>
+                          {%- if child.links.size > 0 -%}
+                            <button
+                              type="button"
+                              class="ptg-mnav__toggle ptg-mnav__toggle--l2"
+                              aria-expanded="false"
+                              aria-controls="{{ l2_id }}"
+                              data-ptg-accordion-toggle
+                            >
+                              <span>{{ child.title | escape }}</span>
+                              {%- render 'ptg-icon', icon: 'chevron-down', size: 16, class: 'ptg-mnav__chevron' -%}
+                            </button>
+                            <div id="{{ l2_id }}" class="ptg-mnav__panel" hidden>
+                              <ul class="ptg-mnav__sub ptg-mnav__sub--l3" role="list">
+                                <li><a href="{{ child.url }}" class="ptg-mnav__link ptg-mnav__link--all">{{ 'ptg.general.view_all' | t }} · {{ child.title | escape }}</a></li>
+                                {%- for grandchild in child.links -%}
+                                  <li>
+                                    <a href="{{ grandchild.url }}" class="ptg-mnav__link" {% if grandchild.current %}aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a>
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            </div>
+                          {%- else -%}
+                            <a href="{{ child.url }}" class="ptg-mnav__link" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="ptg-mnav__toggle ptg-mnav__toggle--link{% if link.active %} is-active{% endif %}" {% if link.current %}aria-current="page"{% endif %}>
+                    {{- link.title | escape -}}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if section.settings.cta_text != blank -%}
+        <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="ptg-btn ptg-btn--navy ptg-btn--pill ptg-btn--block ptg-mobile-nav__cta">
+          {{- section.settings.cta_text | escape -}}
+        </a>
+      {%- endif -%}
+
+      {%- if utility_menu.links.size > 0 -%}
+        <ul class="ptg-mobile-nav__util" role="list">
+          {%- for link in utility_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="ptg-mobile-nav__account">
+          {%- render 'ptg-icon', icon: 'user', size: 20 -%}
+          {% if customer %}{{ 'ptg.header.account' | t }}{% else %}{{ 'ptg.header.log_in' | t }}{% endif %}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
