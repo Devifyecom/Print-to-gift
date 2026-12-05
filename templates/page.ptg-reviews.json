@@ -1,0 +1,34 @@
+/*
+ * Print to Gift: reviews page template. Assign in Pages › [page] › Theme template.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "ptg-page-header",
+      "settings": {
+        "eyebrow": "Reviews",
+        "show_page_content": true
+      }
+    },
+    "reviews": {
+      "type": "ptg-masonry-reviews",
+      "settings": {
+        "heading": ""
+      }
+    },
+    "videos": {
+      "type": "ptg-video-reactions",
+      "settings": {}
+    },
+    "cta": {
+      "type": "ptg-cta-banner",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "reviews",
+    "videos",
+    "cta"
+  ]
+}

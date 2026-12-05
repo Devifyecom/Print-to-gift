@@ -1,0 +1,110 @@
+{%- comment -%}
+  Print to Gift: process detail. Alternating image / text rows, one per step.
+  Timings ("preview within …", "ships in …") are plain text settings so they
+  can match what your print partner actually does.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign rows = section.blocks | where: 'type', 'row' -%}
+{%- if rows.size > 0 -%}
+  <div
+    class="ptg-scope ptg-process"
+    style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;"
+  >
+    <div class="ptg-container">
+      {%- if s.heading != blank -%}
+        <h2 class="ptg-section-title">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if s.subheading != blank -%}
+        <p class="ptg-section-sub">{{ s.subheading | escape }}</p>
+      {%- endif -%}
+      <ol class="ptg-process__list" role="list">
+        {%- for block in rows -%}
+          {%- assign b = block.settings -%}
+          <li class="ptg-process__row{% if s.start_right %} ptg-process__row--flip{% endif %}" {{ block.shopify_attributes }}>
+            <div class="ptg-process__media">
+              {%- if b.image != blank -%}
+                {%- assign row_alt = b.image.alt | default: b.title | escape -%}
+                {{ b.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000', sizes: '(min-width: 990px) 45vw, 100vw', class: 'ptg-process__img', alt: row_alt }}
+              {%- else -%}
+                <span class="ptg-process__icon">{%- render 'ptg-icon', icon: b.icon, size: 48 -%}</span>
+              {%- endif -%}
+            </div>
+            <div class="ptg-process__copy">
+              <p class="ptg-process__step">{{ s.step_label | escape }} {{ forloop.index }}</p>
+              {%- if b.title != blank -%}
+                <h3 class="ptg-process__title">{{ b.title | escape }}</h3>
+              {%- endif -%}
+              {%- if b.text != blank -%}
+                <div class="ptg-process__text ptg-rte">{{ b.text }}</div>
+              {%- endif -%}
+              {%- if b.note != blank -%}
+                <p class="ptg-process__note">{%- render 'ptg-icon', icon: 'clock', size: 16 -%}<span>{{ b.note | escape }}</span></p>
+              {%- endif -%}
+              {%- if b.link_label != blank and b.link != blank -%}
+                <a href="{{ b.link }}" class="ptg-process__link">{{ b.link_label | escape }} {%- render 'ptg-icon', icon: 'arrow-right', size: 16 -%}</a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG Process detail: add a step row.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Process detail",
+  "tag": "section",
+  "class": "ptg-section ptg-section--process",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From your photo to their wall" },
+    { "type": "text", "id": "subheading", "label": "Subheading (optional)" },
+    { "type": "text", "id": "step_label", "label": "Step label", "default": "Step" },
+    { "type": "checkbox", "id": "start_right", "label": "First image on the right", "default": false },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "icon", "label": "Icon when no image", "default": "sparkle",
+          "options": [
+            { "value": "paint", "label": "Paint brush" },
+            { "value": "upload", "label": "Upload" },
+            { "value": "camera", "label": "Camera" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "check-circle", "label": "Check" },
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "chat", "label": "Chat" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "note", "label": "Timing note (optional)", "info": "e.g. \"Preview in your inbox within 2 business days\". Match what you actually deliver." },
+        { "type": "text", "id": "link_label", "label": "Link label (optional)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Process detail",
+      "blocks": [
+        { "type": "row", "settings": { "icon": "paint", "title": "Choose your style and size", "text": "<p>Pick the look you love, the size that fits your wall and a frame, or go digital-only.</p>" } },
+        { "type": "row", "settings": { "icon": "upload", "title": "Upload your photo", "text": "<p>Any clear phone photo works. Not sure which one? You can send it after you order.</p>" } },
+        { "type": "row", "settings": { "icon": "sparkle", "title": "Get your digital preview", "text": "<p>We create your design and email you a preview. Ask for changes until it feels right.</p>" } },
+        { "type": "row", "settings": { "icon": "truck", "title": "Approve, and we print and ship", "text": "<p>Once you approve, we print, pack and send it to you, or straight to the person it's for.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

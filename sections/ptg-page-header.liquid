@@ -1,0 +1,50 @@
+{%- comment -%}
+  Print to Gift: page header for the supporting pages (How it works, Photo
+  guide, Reviews, Track order). Title defaults to the page title; the page's
+  own content can be shown below it.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign title = s.heading | default: page.title
+-%}
+<div
+  class="ptg-scope ptg-pagehead ptg-pagehead--{{ s.align }}"
+  style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;"
+>
+  <div class="ptg-container ptg-container--narrow">
+    {%- if s.eyebrow != blank -%}
+      <p class="ptg-eyebrow">{{ s.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h1 class="ptg-pagehead__title">{{ title | escape }}</h1>
+    {%- if s.text != blank -%}
+      <div class="ptg-pagehead__text ptg-rte">{{ s.text }}</div>
+    {%- endif -%}
+    {%- if s.show_page_content and page.content != blank -%}
+      <div class="ptg-pagehead__content ptg-rte">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PTG Page header",
+  "tag": "section",
+  "class": "ptg-section ptg-section--pagehead",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow (optional)" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "richtext", "id": "text", "label": "Intro text (optional)" },
+    { "type": "checkbox", "id": "show_page_content", "label": "Show the page's own content", "default": true, "info": "The text you write in Online Store › Pages." },
+    {
+      "type": "select", "id": "align", "label": "Alignment", "default": "center",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" } ]
+    },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#EEF0FA" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [
+    { "name": "PTG Page header" }
+  ]
+}
+{% endschema %}

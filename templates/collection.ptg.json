@@ -1,0 +1,52 @@
+/*
+ * Print to Gift: collection template. Assign in Collections › [collection] › Theme template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ptg-collection-grid",
+      "settings": {}
+    },
+    "why": {
+      "type": "ptg-why-choose-us",
+      "settings": {
+        "bg_color": "#F7F8FC"
+      },
+      "blocks": {
+        "why_column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "camera",
+            "title": "Made from your photo",
+            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.</p>"
+          }
+        },
+        "why_column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Preview before we print",
+            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.</p>"
+          }
+        },
+        "why_column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "gift",
+            "title": "Ready to give",
+            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "why_column_1",
+        "why_column_2",
+        "why_column_3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "why"
+  ]
+}

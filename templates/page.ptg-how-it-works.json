@@ -1,0 +1,153 @@
+/*
+ * Print to Gift: "How it works" page template. Assign in Pages › [page] › Theme template.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "ptg-page-header",
+      "settings": {
+        "eyebrow": "How it works",
+        "show_page_content": true
+      }
+    },
+    "steps": {
+      "type": "ptg-how-it-works",
+      "settings": {},
+      "blocks": {
+        "how_step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "paint",
+            "title": "Choose your style",
+            "text": "<p>Pick a style, size and frame you love.</p>"
+          }
+        },
+        "how_step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "upload",
+            "title": "Upload your photo",
+            "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
+            "show_guide_link": true
+          }
+        },
+        "how_step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Preview, approve & we print",
+            "text": "<p>We email a digital preview to approve before anything is printed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "how_step_1",
+        "how_step_2",
+        "how_step_3"
+      ]
+    },
+    "process": {
+      "type": "ptg-process-detail",
+      "settings": {},
+      "blocks": {
+        "process_row_1": {
+          "type": "row",
+          "settings": {
+            "icon": "paint",
+            "title": "Choose your style and size",
+            "text": "<p>Pick the look you love, the size that fits your wall and a frame, or go digital-only.</p>"
+          }
+        },
+        "process_row_2": {
+          "type": "row",
+          "settings": {
+            "icon": "upload",
+            "title": "Upload your photo",
+            "text": "<p>Any clear phone photo works. Not sure which one? You can send it after you order.</p>"
+          }
+        },
+        "process_row_3": {
+          "type": "row",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Get your digital preview",
+            "text": "<p>We create your design and email you a preview. Ask for changes until it feels right.</p>"
+          }
+        },
+        "process_row_4": {
+          "type": "row",
+          "settings": {
+            "icon": "truck",
+            "title": "Approve, and we print and ship",
+            "text": "<p>Once you approve, we print, pack and send it to you, or straight to the person it's for.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "process_row_1",
+        "process_row_2",
+        "process_row_3",
+        "process_row_4"
+      ]
+    },
+    "faq": {
+      "type": "ptg-product-faq",
+      "settings": {},
+      "blocks": {
+        "faq_question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see my portrait before it's printed?",
+            "answer": "<p>Yes. We email you a digital preview first, and only print once you approve it. You can ask for changes until you're happy.</p>"
+          }
+        },
+        "faq_question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is my photo good enough?",
+            "answer": "<p>Most phone photos work well. Choose a sharp, well-lit photo taken at eye level, with the whole head and ears in view. Our team checks every photo and will contact you if we need a better one.</p>"
+          }
+        },
+        "faq_question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What if I don't have the photo yet?",
+            "answer": "<p>Choose \"Order now, send your photo later\" and we'll email you an upload link. Your price is locked in.</p>"
+          }
+        },
+        "faq_question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I combine several photos into one portrait?",
+            "answer": "<p>Yes. Choose how many subjects you'd like and upload one photo for each. We'll bring them together in one design.</p>"
+          }
+        },
+        "faq_question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>Shipping options and costs for your address are shown at checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_question_1",
+        "faq_question_2",
+        "faq_question_3",
+        "faq_question_4",
+        "faq_question_5"
+      ]
+    },
+    "cta": {
+      "type": "ptg-cta-banner",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "steps",
+    "process",
+    "faq",
+    "cta"
+  ]
+}

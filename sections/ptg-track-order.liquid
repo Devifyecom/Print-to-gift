@@ -1,0 +1,145 @@
+{%- comment -%}
+  Print to Gift: "Track your order".
+  Never shows tracking data itself. It points the shopper to the real sources:
+    1. the shipping confirmation email (it has Shopify's order status link),
+    2. their customer account (orders + tracking, when accounts are enabled),
+    3. an order number + email form, sent to you through Shopify's contact
+       form so a person can reply with the status.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign fid = 'PtgTrack-' | append: section.id
+  assign fid_title = fid | append: '-title'
+  assign contact_url = s.contact_link | default: '/pages/contact'
+-%}
+<div
+  class="ptg-scope ptg-track"
+  style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;"
+>
+  <div class="ptg-container ptg-track__grid">
+    <div class="ptg-track__ways">
+      {%- if s.ways_heading != blank -%}
+        <h2 class="ptg-track__heading">{{ s.ways_heading | escape }}</h2>
+      {%- endif -%}
+      <ol class="ptg-track__list" role="list">
+        <li class="ptg-track__way">
+          <span class="ptg-track__icon">{%- render 'ptg-icon', icon: 'mail', size: 22 -%}</span>
+          <div>
+            <h3 class="ptg-track__way-title">{{ s.email_title | escape }}</h3>
+            <div class="ptg-rte">{{ s.email_text }}</div>
+          </div>
+        </li>
+        {%- if shop.customer_accounts_enabled -%}
+          <li class="ptg-track__way">
+            <span class="ptg-track__icon">{%- render 'ptg-icon', icon: 'user', size: 22 -%}</span>
+            <div>
+              <h3 class="ptg-track__way-title">{{ s.account_title | escape }}</h3>
+              <div class="ptg-rte">{{ s.account_text }}</div>
+              <a href="{{ routes.account_url }}" class="ptg-btn ptg-btn--navy ptg-btn--pill ptg-btn--sm ptg-track__account">{{ s.account_label | escape }}</a>
+            </div>
+          </li>
+        {%- endif -%}
+        <li class="ptg-track__way">
+          <span class="ptg-track__icon">{%- render 'ptg-icon', icon: 'package', size: 22 -%}</span>
+          <div>
+            <h3 class="ptg-track__way-title">{{ s.timing_title | escape }}</h3>
+            <div class="ptg-rte">{{ s.timing_text }}</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="ptg-track__card">
+      <h2 class="ptg-track__heading" id="{{ fid }}-title">{{ s.form_heading | escape }}</h2>
+      {%- if s.form_text != blank -%}
+        <div class="ptg-track__intro ptg-rte">{{ s.form_text }}</div>
+      {%- endif -%}
+      {%- form 'contact', id: fid, class: 'ptg-track__form', aria-labelledby: fid_title -%}
+        {%- if form.posted_successfully? -%}
+          <div class="ptg-track__msg ptg-track__msg--success" role="status" tabindex="-1">
+            {%- render 'ptg-icon', icon: 'check-circle', size: 20 -%}
+            <span>{{ s.success_text | escape }}</span>
+          </div>
+        {%- elsif form.errors -%}
+          <div class="ptg-track__msg ptg-track__msg--error" role="alert">
+            {%- render 'ptg-icon', icon: 'alert', size: 20 -%}
+            <span>{{ form.errors | default_errors }}</span>
+          </div>
+        {%- endif -%}
+        <input type="hidden" name="contact[{{ 'ptg.pages.request' | t }}]" value="{{ 'ptg.pages.track_request' | t }}">
+        <div class="ptg-track__field">
+          <label for="{{ fid }}-order" class="ptg-track__label">{{ 'ptg.pages.order_number' | t }}</label>
+          <input
+            type="text"
+            id="{{ fid }}-order"
+            name="contact[{{ 'ptg.pages.order_number' | t }}]"
+            class="ptg-input"
+            placeholder="#1001"
+            autocomplete="off"
+            required
+          >
+        </div>
+        <div class="ptg-track__field">
+          <label for="{{ fid }}-email" class="ptg-track__label">{{ 'ptg.pages.email' | t }}</label>
+          <input
+            type="email"
+            id="{{ fid }}-email"
+            name="contact[email]"
+            class="ptg-input"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+            value="{{ form.email | escape }}"
+            {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
+          >
+        </div>
+        <div class="ptg-track__field">
+          <label for="{{ fid }}-body" class="ptg-track__label">{{ 'ptg.pages.message_optional' | t }}</label>
+          <textarea id="{{ fid }}-body" name="contact[body]" class="ptg-input ptg-track__textarea" rows="3">{{ form.body | escape }}</textarea>
+        </div>
+        <button type="submit" class="ptg-btn ptg-btn--green ptg-btn--pill ptg-btn--block">{{ s.submit_label | escape }}</button>
+        {%- if s.privacy_note != blank -%}
+          <p class="ptg-track__privacy">{%- render 'ptg-icon', icon: 'lock', size: 14 -%}<span>{{ s.privacy_note | escape }}</span></p>
+        {%- endif -%}
+      {%- endform -%}
+      {%- if s.contact_label != blank -%}
+        <p class="ptg-track__help">{{ s.help_text | escape }} <a href="{{ contact_url }}">{{ s.contact_label | escape }}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PTG Track order",
+  "tag": "section",
+  "class": "ptg-section ptg-section--track",
+  "settings": [
+    { "type": "paragraph", "content": "This page never shows tracking data itself. It sends shoppers to their shipping email or account, and sends order questions to you through the contact form." },
+    { "type": "text", "id": "ways_heading", "label": "Heading", "default": "Where's my order?" },
+    { "type": "text", "id": "email_title", "label": "Email: title", "default": "Check your shipping email" },
+    { "type": "richtext", "id": "email_text", "label": "Email: text", "default": "<p>When your order ships, we email you a link to its live status and tracking. Check your spam folder if you can't find it.</p>" },
+    { "type": "text", "id": "account_title", "label": "Account: title", "default": "Sign in to your account" },
+    { "type": "richtext", "id": "account_text", "label": "Account: text", "default": "<p>Use the email address from your order to see every order and its tracking.</p>" },
+    { "type": "text", "id": "account_label", "label": "Account: button", "default": "Go to my orders" },
+    { "type": "text", "id": "timing_title", "label": "Timing: title", "default": "How long it takes" },
+    { "type": "richtext", "id": "timing_text", "label": "Timing: text", "default": "<p>Personalised orders are made after you approve your preview, then shipped. Update this text to match your real production and delivery times.</p>" },
+    { "type": "header", "content": "Order question form" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Still can't find it? Ask us" },
+    { "type": "richtext", "id": "form_text", "label": "Form intro", "default": "<p>Send us your order number and email and we'll reply with an update.</p>" },
+    { "type": "text", "id": "submit_label", "label": "Button label", "default": "Send to our team" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "Thanks, we've got your request and will reply by email." },
+    { "type": "text", "id": "privacy_note", "label": "Privacy note (optional)", "default": "We only use your email to reply about this order." },
+    { "type": "text", "id": "help_text", "label": "Help text", "default": "Something else?" },
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact us" },
+    { "type": "url", "id": "contact_link", "label": "Contact link", "info": "Defaults to \/pages\/contact." },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [
+    { "name": "PTG Track order" }
+  ]
+}
+{% endschema %}

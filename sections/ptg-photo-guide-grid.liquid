@@ -1,0 +1,141 @@
+{%- comment -%}
+  Print to Gift: photo guide page. Do / Don't example grid plus tips per
+  subject type (pets, people, couples, memorial …). Examples without an
+  image show as text cards, so nothing looks broken before photos are added.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign examples = section.blocks | where: 'type', 'example'
+  assign tips = section.blocks | where: 'type', 'subject'
+-%}
+{%- if examples.size > 0 or tips.size > 0 -%}
+  <div
+    class="ptg-scope ptg-pguide"
+    style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;"
+  >
+    <div class="ptg-container">
+      {%- if examples.size > 0 -%}
+        {%- if s.examples_heading != blank -%}
+          <h2 class="ptg-section-title">{{ s.examples_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if s.examples_text != blank -%}
+          <p class="ptg-section-sub">{{ s.examples_text | escape }}</p>
+        {%- endif -%}
+        <ul class="ptg-pguide__grid" role="list">
+          {%- for block in examples -%}
+            {%- assign b = block.settings -%}
+            <li class="ptg-pguide__card ptg-pguide__card--{{ b.kind }}" {{ block.shopify_attributes }}>
+              <div class="ptg-pguide__media">
+                {%- if b.image != blank -%}
+                  {%- assign ex_alt = b.image.alt | default: b.caption | escape -%}
+                  {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', class: 'ptg-pguide__img', alt: ex_alt }}
+                {%- else -%}
+                  <span class="ptg-pguide__ph">{%- render 'ptg-icon', icon: 'camera', size: 36 -%}</span>
+                {%- endif -%}
+                <span class="ptg-pguide__mark">
+                  {%- if b.kind == 'do' -%}
+                    {%- render 'ptg-icon', icon: 'check', size: 16 -%}<span class="ptg-visually-hidden">{{ 'ptg.pages.do' | t }}</span>
+                  {%- else -%}
+                    {%- render 'ptg-icon', icon: 'close', size: 16 -%}<span class="ptg-visually-hidden">{{ 'ptg.pages.dont' | t }}</span>
+                  {%- endif -%}
+                </span>
+              </div>
+              {%- if b.caption != blank -%}
+                <p class="ptg-pguide__caption">{{ b.caption | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if tips.size > 0 -%}
+        <div class="ptg-pguide__tips-wrap">
+          {%- if s.tips_heading != blank -%}
+            <h2 class="ptg-section-title">{{ s.tips_heading | escape }}</h2>
+          {%- endif -%}
+          <ul class="ptg-pguide__tips" role="list">
+            {%- for block in tips -%}
+              {%- assign b = block.settings -%}
+              <li class="ptg-pguide__tip" {{ block.shopify_attributes }}>
+                <span class="ptg-pguide__tip-icon">{%- render 'ptg-icon', icon: b.icon, size: 24 -%}</span>
+                <h3 class="ptg-pguide__tip-title">{{ b.title | escape }}</h3>
+                {%- if b.text != blank -%}
+                  <div class="ptg-pguide__tip-text ptg-rte">{{ b.text }}</div>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="ptg-scope ptg-editor-note">PTG Photo guide: add example or subject-tip blocks.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Photo guide",
+  "tag": "section",
+  "class": "ptg-section ptg-section--photo-guide",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "examples_heading", "label": "Examples heading", "default": "What makes a great photo" },
+    { "type": "text", "id": "examples_text", "label": "Examples intro", "default": "Phone photos are perfect. Here's what helps us most." },
+    { "type": "text", "id": "tips_heading", "label": "Tips heading", "default": "Tips by subject" },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "example",
+      "name": "Do / Don't example",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Example photo" },
+        {
+          "type": "select", "id": "kind", "label": "Type", "default": "do",
+          "options": [ { "value": "do", "label": "Do" }, { "value": "dont", "label": "Don't" } ]
+        },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Caption" }
+      ]
+    },
+    {
+      "type": "subject",
+      "name": "Subject tips",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "heart",
+          "options": [
+            { "value": "heart", "label": "Heart" },
+            { "value": "camera", "label": "Camera" },
+            { "value": "image", "label": "Picture" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "user", "label": "Person" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Subject", "default": "Pets" },
+        { "type": "richtext", "id": "text", "label": "Tips" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Photo guide",
+      "blocks": [
+        { "type": "example", "settings": { "kind": "do", "caption": "Eye level, face clearly visible" } },
+        { "type": "example", "settings": { "kind": "do", "caption": "Soft daylight, no harsh shadows" } },
+        { "type": "example", "settings": { "kind": "do", "caption": "In focus, close enough to see detail" } },
+        { "type": "example", "settings": { "kind": "dont", "caption": "Blurry or taken in low light" } },
+        { "type": "example", "settings": { "kind": "dont", "caption": "Face hidden, turned away or cut off" } },
+        { "type": "example", "settings": { "kind": "dont", "caption": "Tiny in the frame or heavily filtered" } },
+        { "type": "subject", "settings": { "icon": "heart", "title": "Pets", "text": "<p>Get down to their eye level and call their name to catch an alert look. Ears and whiskers should be in the shot.</p>" } },
+        { "type": "subject", "settings": { "icon": "user", "title": "People", "text": "<p>Use a photo where the face is well lit and at least a third of the frame. Glasses glare and sunglasses make details harder to see.</p>" } },
+        { "type": "subject", "settings": { "icon": "sparkle", "title": "Couples and families", "text": "<p>Separate photos are fine. Upload one per person or pet and we'll bring everyone together in the design.</p>" } },
+        { "type": "subject", "settings": { "icon": "image", "title": "Older or memorial photos", "text": "<p>Scan or photograph prints flat, in daylight, without glare. Send the best copy you have and we'll tell you if it works.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

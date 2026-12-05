@@ -1,0 +1,119 @@
+/*
+ * Print to Gift: photo guide page template. Assign in Pages › [page] › Theme template.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "ptg-page-header",
+      "settings": {
+        "eyebrow": "Photo guide",
+        "text": "<p>The better the photo, the better the portrait. A few quick tips before you upload.</p>"
+      }
+    },
+    "guide": {
+      "type": "ptg-photo-guide-grid",
+      "settings": {},
+      "blocks": {
+        "guide_example_1": {
+          "type": "example",
+          "settings": {
+            "kind": "do",
+            "caption": "Eye level, face clearly visible"
+          }
+        },
+        "guide_example_2": {
+          "type": "example",
+          "settings": {
+            "kind": "do",
+            "caption": "Soft daylight, no harsh shadows"
+          }
+        },
+        "guide_example_3": {
+          "type": "example",
+          "settings": {
+            "kind": "do",
+            "caption": "In focus, close enough to see detail"
+          }
+        },
+        "guide_example_4": {
+          "type": "example",
+          "settings": {
+            "kind": "dont",
+            "caption": "Blurry or taken in low light"
+          }
+        },
+        "guide_example_5": {
+          "type": "example",
+          "settings": {
+            "kind": "dont",
+            "caption": "Face hidden, turned away or cut off"
+          }
+        },
+        "guide_example_6": {
+          "type": "example",
+          "settings": {
+            "kind": "dont",
+            "caption": "Tiny in the frame or heavily filtered"
+          }
+        },
+        "guide_subject_7": {
+          "type": "subject",
+          "settings": {
+            "icon": "heart",
+            "title": "Pets",
+            "text": "<p>Get down to their eye level and call their name to catch an alert look. Ears and whiskers should be in the shot.</p>"
+          }
+        },
+        "guide_subject_8": {
+          "type": "subject",
+          "settings": {
+            "icon": "user",
+            "title": "People",
+            "text": "<p>Use a photo where the face is well lit and at least a third of the frame. Glasses glare and sunglasses make details harder to see.</p>"
+          }
+        },
+        "guide_subject_9": {
+          "type": "subject",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Couples and families",
+            "text": "<p>Separate photos are fine. Upload one per person or pet and we'll bring everyone together in the design.</p>"
+          }
+        },
+        "guide_subject_10": {
+          "type": "subject",
+          "settings": {
+            "icon": "image",
+            "title": "Older or memorial photos",
+            "text": "<p>Scan or photograph prints flat, in daylight, without glare. Send the best copy you have and we'll tell you if it works.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "guide_example_1",
+        "guide_example_2",
+        "guide_example_3",
+        "guide_example_4",
+        "guide_example_5",
+        "guide_example_6",
+        "guide_subject_7",
+        "guide_subject_8",
+        "guide_subject_9",
+        "guide_subject_10"
+      ]
+    },
+    "cta": {
+      "type": "ptg-cta-banner",
+      "settings": {
+        "heading": "Got your photo?",
+        "text": "<p>Upload it in a minute. Not sure it's good enough? We'll check it for you before anything is printed.</p>",
+        "style": "lavender"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "guide",
+    "cta"
+  ]
+}

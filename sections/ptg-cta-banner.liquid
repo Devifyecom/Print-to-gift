@@ -1,0 +1,64 @@
+{%- comment -%}
+  Print to Gift: call-to-action band (end of supporting pages, anywhere else).
+  Hidden when heading and button are both empty.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.heading != blank or s.cta_label != blank -%}
+  <div
+    class="ptg-scope ptg-cta ptg-cta--{{ s.style }}{% if s.image != blank %} ptg-cta--image{% endif %}"
+    style="--ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;"
+  >
+    <div class="ptg-container">
+      <div class="ptg-cta__box">
+        {%- if s.image != blank -%}
+          <div class="ptg-cta__media">
+            {%- assign cta_alt = s.image.alt | escape -%}
+            {{ s.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 40vw, 100vw', class: 'ptg-cta__img', alt: cta_alt }}
+          </div>
+        {%- endif -%}
+        <div class="ptg-cta__copy">
+          {%- if s.heading != blank -%}
+            <h2 class="ptg-cta__title">{{ s.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if s.text != blank -%}
+            <div class="ptg-cta__text ptg-rte">{{ s.text }}</div>
+          {%- endif -%}
+          {%- if s.cta_label != blank -%}
+            <a href="{{ s.cta_link | default: routes.all_products_collection_url }}" class="ptg-btn ptg-btn--coral ptg-btn--pill ptg-btn--lg ptg-cta__btn">
+              {{ s.cta_label | escape }}
+              {%- render 'ptg-icon', icon: 'arrow-right', size: 18 -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Call to action",
+  "tag": "section",
+  "class": "ptg-section ptg-section--cta",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ready to make yours?" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pick a style, upload your photo and we'll send you a preview before anything is printed.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Create yours now" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Defaults to all products." },
+    { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+    {
+      "type": "select", "id": "style", "label": "Style", "default": "navy",
+      "options": [
+        { "value": "navy", "label": "Navy" },
+        { "value": "lavender", "label": "Lavender" },
+        { "value": "sky", "label": "Sky" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [
+    { "name": "PTG Call to action" }
+  ]
+}
+{% endschema %}

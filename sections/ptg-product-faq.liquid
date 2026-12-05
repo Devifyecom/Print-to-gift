@@ -33,7 +33,17 @@
       </div>
       {%- if section.settings.cta_label != blank -%}
         <div class="ptg-section-cta">
-          <a href="{{ section.settings.cta_link | default: '#customize' }}" class="ptg-btn ptg-btn--coral ptg-btn--pill" data-ptg-scroll-customizer>
+          {%- liquid
+            assign faq_cta = section.settings.cta_link
+            if faq_cta == blank
+              if template.name == 'product'
+                assign faq_cta = '#customize'
+              else
+                assign faq_cta = routes.all_products_collection_url
+              endif
+            endif
+          -%}
+          <a href="{{ faq_cta }}" class="ptg-btn ptg-btn--coral ptg-btn--pill" data-ptg-scroll-customizer>
             {{- section.settings.cta_label | escape -}}
           </a>
         </div>
@@ -72,7 +82,7 @@
     { "type": "checkbox", "id": "single_open", "label": "Only one answer open at a time", "default": true },
     { "type": "checkbox", "id": "open_first", "label": "Open the first answer", "default": false },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Create yours now" },
-    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll to the product customizer on the same page." },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll to the customizer on product pages, or go to all products elsewhere." },
     { "type": "checkbox", "id": "jsonld", "label": "Add FAQ structured data (SEO)", "default": true },
     { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }

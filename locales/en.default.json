@@ -158,6 +158,42 @@
       "press_label": "As featured in",
       "pause_animation": "Pause animation",
       "play_animation": "Play animation"
+    },
+    "collection": {
+      "filters": "Filters",
+      "sort_by": "Sort by",
+      "apply": "Apply",
+      "products_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "show_results": {
+        "one": "Show {{ count }} result",
+        "other": "Show {{ count }} results"
+      },
+      "showing": "Showing {{ shown }} of {{ total }}",
+      "clear_all": "Clear all",
+      "remove_filter": "Remove filter",
+      "price_from": "From",
+      "price_to": "To",
+      "load_more": "Load more",
+      "pagination": "Pagination",
+      "page": "Page {{ number }}",
+      "previous_page": "Previous page",
+      "next_page": "Next page",
+      "empty_title": "Nothing here yet",
+      "empty_text": "We're adding new designs soon. In the meantime, have a look at everything else.",
+      "empty_filtered_title": "No products match these filters",
+      "empty_filtered_text": "Try removing a filter or two."
+    },
+    "pages": {
+      "do": "Do",
+      "dont": "Don't",
+      "request": "Request",
+      "track_request": "Order status question",
+      "order_number": "Order number",
+      "email": "Email",
+      "message_optional": "Message (optional)"
     }
   },
   "homepage": "Home",

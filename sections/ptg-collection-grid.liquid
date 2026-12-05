@@ -1,0 +1,414 @@
+{%- comment -%}
+  Print to Gift: collection page (templates/collection.ptg.json).
+  - Banner: collection image / title / description, or a custom promo.
+  - Filters from collection.filters (Search & Discovery app): desktop sidebar,
+    mobile drawer, checkbox lists, price range, active-filter pills, clear all.
+  - Sort + product count. Grid with the shared ptg-product-card.
+  - Pagination: numbered pages or "Load more".
+  - Works without JavaScript (plain GET form + links). With JavaScript,
+    assets/ptg-collection.js updates via the Section Rendering API and
+    keeps the URL in sync (back/forward work).
+{%- endcomment -%}
+<script src="{{ 'ptg-collection.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign active_count = 0
+  for filter in collection.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+  assign show_filters = false
+  if s.enable_filtering and collection.filters.size > 0
+    assign show_filters = true
+  endif
+  case s.columns
+    when 3
+      assign card_sizes = '(min-width: 1200px) 380px, (min-width: 750px) 30vw, 50vw'
+    when 2
+      assign card_sizes = '(min-width: 750px) 45vw, 50vw'
+    else
+      assign card_sizes = '(min-width: 1200px) 290px, (min-width: 750px) 30vw, 50vw'
+  endcase
+  if show_filters
+    assign card_sizes = card_sizes | replace: '380px', '300px' | replace: '290px', '230px'
+  endif
+  assign clear_url = collection.url | append: '?sort_by=' | append: sort_by
+-%}
+
+<div
+  class="ptg-scope ptg-coll{% if show_filters %} ptg-coll--has-filters{% endif %}"
+  data-ptg-collection
+  data-section-id="{{ section.id }}"
+  data-url="{{ collection.url }}"
+  data-mode="{{ s.pagination }}"
+  style="--ptg-cols: {{ s.columns }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;"
+>
+  {%- comment -%} Banner {%- endcomment -%}
+  {%- if s.show_banner -%}
+    {%- liquid
+      assign b_img = s.banner_image | default: collection.image
+      assign b_title = s.promo_heading | default: collection.title
+      if s.promo_text != blank
+        assign b_text = s.promo_text
+      elsif s.show_description
+        assign b_text = collection.description
+      else
+        assign b_text = blank
+      endif
+    -%}
+    <div class="ptg-coll__banner{% if b_img != blank %} ptg-coll__banner--image{% endif %}" style="--ptg-sec-bg: {{ s.banner_bg }};">
+      <div class="ptg-container ptg-coll__banner-inner">
+        <div class="ptg-coll__banner-copy">
+          {%- if s.banner_eyebrow != blank -%}
+            <p class="ptg-eyebrow">{{ s.banner_eyebrow | escape }}</p>
+          {%- endif -%}
+          <h1 class="ptg-coll__title">{{ b_title | escape }}</h1>
+          {%- if b_text != blank -%}
+            <div class="ptg-coll__desc ptg-rte">{{ b_text }}</div>
+          {%- endif -%}
+        </div>
+        {%- if b_img != blank -%}
+          <div class="ptg-coll__banner-media">
+            {%- assign b_alt = b_img.alt | default: b_title | escape -%}
+            {{ b_img | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 45vw, 100vw', class: 'ptg-coll__banner-img', alt: b_alt }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <h1 class="ptg-visually-hidden">{{ collection.title | escape }}</h1>
+  {%- endif -%}
+
+  <div class="ptg-container ptg-coll__body">
+    {%- comment -%} Toolbar {%- endcomment -%}
+    <div class="ptg-coll__toolbar">
+      {%- if show_filters -%}
+        <button
+          type="button"
+          class="ptg-btn ptg-btn--outline ptg-btn--sm ptg-btn--pill ptg-coll__filter-btn"
+          data-ptg-filters-open
+          aria-controls="PtgFilters-{{ section.id }}"
+          aria-expanded="false"
+        >
+          {%- render 'ptg-icon', icon: 'filter', size: 16 -%}
+          <span>{{ 'ptg.collection.filters' | t }}</span>
+          <span class="ptg-coll__filter-count" data-ptg-active-count{% if active_count == 0 %} hidden{% endif %}>{{ active_count }}</span>
+        </button>
+      {%- endif -%}
+      <p class="ptg-coll__count" data-ptg-coll-count role="status">
+        {{ 'ptg.collection.products_count' | t: count: collection.products_count }}
+      </p>
+      {%- if s.enable_sorting -%}
+        <form class="ptg-coll__sort" action="{{ collection.url }}" method="get" data-ptg-sort-form>
+          {%- comment -%} keep the current filters when sorting without JS {%- endcomment -%}
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil -%}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | remove: ',' }}">{%- endif -%}
+              {%- if filter.max_value.value != nil -%}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | remove: ',' }}">{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <label for="PtgSort-{{ section.id }}" class="ptg-coll__sort-label">{{ 'ptg.collection.sort_by' | t }}</label>
+          <div class="ptg-select">
+            <select id="PtgSort-{{ section.id }}" name="sort_by" class="ptg-select__input" data-ptg-sort>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+            {%- render 'ptg-icon', icon: 'chevron-down', size: 16, class: 'ptg-select__icon' -%}
+          </div>
+          <noscript><button type="submit" class="ptg-btn ptg-btn--sm ptg-btn--navy">{{ 'ptg.collection.apply' | t }}</button></noscript>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Active filter pills {%- endcomment -%}
+    <div class="ptg-coll__active" data-ptg-coll-active{% if active_count == 0 %} hidden{% endif %}>
+      {%- if active_count > 0 -%}
+        <ul class="ptg-coll__pills" role="list">
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <li>
+                <a href="{{ value.url_to_remove }}" class="ptg-pill ptg-coll__pill" data-ptg-filter-link>
+                  <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+                  {%- render 'ptg-icon', icon: 'close', size: 12 -%}
+                  <span class="ptg-visually-hidden">{{ 'ptg.collection.remove_filter' | t }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                {%- liquid
+                  assign p_min = filter.min_value.value | default: 0 | money
+                  if filter.max_value.value != nil
+                    assign p_max = filter.max_value.value | money
+                  else
+                    assign p_max = filter.range_max | money
+                  endif
+                -%}
+                <li>
+                  <a href="{{ filter.url_to_remove }}" class="ptg-pill ptg-coll__pill" data-ptg-filter-link>
+                    <span>{{ p_min }} – {{ p_max }}</span>
+                    {%- render 'ptg-icon', icon: 'close', size: 12 -%}
+                    <span class="ptg-visually-hidden">{{ 'ptg.collection.remove_filter' | t }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <li>
+            <a href="{{ clear_url }}" class="ptg-coll__clear" data-ptg-filter-link>{{ 'ptg.collection.clear_all' | t }}</a>
+          </li>
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="ptg-coll__layout">
+      {%- comment -%} Filters: sidebar ≥990px, drawer below {%- endcomment -%}
+      {%- if show_filters -%}
+        <div class="ptg-coll__filters" id="PtgFilters-{{ section.id }}" data-ptg-filters>
+          <div class="ptg-coll__filters-overlay" data-ptg-filters-close></div>
+          <div class="ptg-coll__filters-panel" data-ptg-filters-panel tabindex="-1" aria-labelledby="PtgFiltersTitle-{{ section.id }}">
+            <div class="ptg-coll__filters-head">
+              <h2 id="PtgFiltersTitle-{{ section.id }}" class="ptg-coll__filters-title">{{ 'ptg.collection.filters' | t }}</h2>
+              <button type="button" class="ptg-icon-btn ptg-coll__filters-x" data-ptg-filters-close aria-label="{{ 'ptg.general.close' | t }}">
+                {%- render 'ptg-icon', icon: 'close', size: 20 -%}
+              </button>
+            </div>
+
+            <form class="ptg-coll__filter-form" action="{{ collection.url }}" method="get" data-ptg-filter-form>
+              <input type="hidden" name="sort_by" value="{{ sort_by | escape }}" data-ptg-filter-sort>
+              <div class="ptg-coll__groups" data-ptg-filter-groups>
+                {%- for filter in collection.filters -%}
+                  {%- liquid
+                    assign f_active = filter.active_values.size
+                    if filter.type == 'price_range'
+                      if filter.min_value.value != nil or filter.max_value.value != nil
+                        assign f_active = 1
+                      endif
+                    endif
+                    assign f_open = false
+                    if forloop.index <= s.open_groups or f_active > 0
+                      assign f_open = true
+                    endif
+                  -%}
+                  <details class="ptg-coll__group" data-ptg-filter-group="{{ filter.param_name | escape }}"{% if f_open %} open{% endif %}>
+                    <summary class="ptg-coll__group-head">
+                      <span>{{ filter.label | escape }}</span>
+                      {%- if f_active > 0 -%}<span class="ptg-coll__group-count">{{ f_active }}</span>{%- endif -%}
+                      {%- render 'ptg-icon', icon: 'chevron-down', size: 16, class: 'ptg-coll__group-icon' -%}
+                    </summary>
+                    <div class="ptg-coll__group-body">
+                      {%- case filter.type -%}
+                        {%- when 'price_range' -%}
+                          {%- liquid
+                            assign r_max = filter.range_max | money_without_currency | remove: ','
+                            assign v_min = ''
+                            assign v_max = ''
+                            if filter.min_value.value != nil
+                              assign v_min = filter.min_value.value | money_without_currency | remove: ','
+                            endif
+                            if filter.max_value.value != nil
+                              assign v_max = filter.max_value.value | money_without_currency | remove: ','
+                            endif
+                          -%}
+                          <div class="ptg-coll__price">
+                            <label class="ptg-coll__price-field">
+                              <span class="ptg-coll__price-label">{{ 'ptg.collection.price_from' | t }}</span>
+                              <span class="ptg-coll__price-input">
+                                <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                                <input type="number" inputmode="decimal" min="0" max="{{ r_max }}" step="1" name="{{ filter.min_value.param_name }}" value="{{ v_min }}" placeholder="0" data-ptg-price>
+                              </span>
+                            </label>
+                            <label class="ptg-coll__price-field">
+                              <span class="ptg-coll__price-label">{{ 'ptg.collection.price_to' | t }}</span>
+                              <span class="ptg-coll__price-input">
+                                <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                                <input type="number" inputmode="decimal" min="0" max="{{ r_max }}" step="1" name="{{ filter.max_value.param_name }}" value="{{ v_max }}" placeholder="{{ r_max }}" data-ptg-price>
+                              </span>
+                            </label>
+                          </div>
+                        {%- else -%}
+                          <ul class="ptg-coll__values" role="list">
+                            {%- for value in filter.values -%}
+                              {%- liquid
+                                assign v_disabled = false
+                                if value.count == 0 and value.active == false
+                                  assign v_disabled = true
+                                endif
+                                assign v_id = 'PtgF-' | append: section.id | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index
+                              -%}
+                              <li class="ptg-coll__value{% if v_disabled %} is-disabled{% endif %}">
+                                <input
+                                  type="checkbox"
+                                  class="ptg-coll__check-input"
+                                  id="{{ v_id }}"
+                                  name="{{ value.param_name }}"
+                                  value="{{ value.value | escape }}"
+                                  {% if value.active %}checked{% endif %}
+                                  {% if v_disabled %}disabled{% endif %}
+                                >
+                                <label for="{{ v_id }}" class="ptg-coll__check">
+                                  <span class="ptg-coll__box" aria-hidden="true">{%- render 'ptg-icon', icon: 'check', size: 12 -%}</span>
+                                  {%- if value.swatch.color != blank -%}
+                                    <span class="ptg-coll__swatch" style="--ptg-swatch: {{ value.swatch.color }};" aria-hidden="true"></span>
+                                  {%- elsif value.swatch.image != blank -%}
+                                    <span class="ptg-coll__swatch" style="--ptg-swatch: url('{{ value.swatch.image | image_url: width: 48 }}');" aria-hidden="true"></span>
+                                  {%- endif -%}
+                                  <span class="ptg-coll__value-label">{{ value.label | escape }}</span>
+                                  <span class="ptg-coll__value-count">({{ value.count }})</span>
+                                </label>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                      {%- endcase -%}
+                    </div>
+                  </details>
+                {%- endfor -%}
+              </div>
+
+              <div class="ptg-coll__filters-foot">
+                <a href="{{ clear_url }}" class="ptg-btn ptg-btn--outline ptg-btn--pill ptg-coll__filters-clear" data-ptg-filter-link>{{ 'ptg.collection.clear_all' | t }}</a>
+                <button type="submit" class="ptg-btn ptg-btn--green ptg-btn--pill ptg-coll__filters-apply" data-ptg-filters-apply>
+                  <span class="ptg-coll__apply-nojs">{{ 'ptg.collection.apply' | t }}</span>
+                  <span class="ptg-coll__apply-js" data-ptg-show-results>{{ 'ptg.collection.show_results' | t: count: collection.products_count }}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Results {%- endcomment -%}
+      <div class="ptg-coll__results" data-ptg-coll-results aria-busy="false">
+        {%- paginate collection.products by s.products_per_page -%}
+          {%- if collection.products.size > 0 -%}
+            <ul class="ptg-coll__grid" role="list" data-ptg-coll-grid>
+              {%- for product in collection.products -%}
+                {%- liquid
+                  assign card_lazy = true
+                  if forloop.index <= 4 and paginate.current_page == 1 and s.show_banner == false
+                    assign card_lazy = false
+                  endif
+                -%}
+                <li class="ptg-coll__item">
+                  {%- render 'ptg-product-card',
+                    product: product,
+                    show_subtitle: s.show_subtitle,
+                    show_rating: s.show_rating,
+                    show_save: s.show_save,
+                    hover_swap: s.hover_swap,
+                    lazy: card_lazy,
+                    sizes: card_sizes
+                  -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+
+            {%- if paginate.pages > 1 -%}
+              {%- if s.pagination == 'load_more' -%}
+                <div class="ptg-coll__more" data-ptg-coll-more-wrap>
+                  <p class="ptg-coll__progress">
+                    {%- assign shown_to = paginate.current_offset | plus: collection.products.size -%}
+                    {{ 'ptg.collection.showing' | t: shown: shown_to, total: paginate.items }}
+                  </p>
+                  {%- if paginate.next -%}
+                    <a href="{{ paginate.next.url }}" class="ptg-btn ptg-btn--outline ptg-btn--pill" data-ptg-coll-more>
+                      <span>{{ 'ptg.collection.load_more' | t }}</span>
+                      <span class="ptg-coll__spinner" aria-hidden="true"></span>
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- else -%}
+                <nav class="ptg-coll__pages" aria-label="{{ 'ptg.collection.pagination' | t }}">
+                  <ul role="list">
+                    {%- if paginate.previous -%}
+                      <li><a href="{{ paginate.previous.url }}" class="ptg-icon-btn" data-ptg-filter-link aria-label="{{ 'ptg.collection.previous_page' | t }}">{%- render 'ptg-icon', icon: 'chevron-left', size: 16 -%}</a></li>
+                    {%- endif -%}
+                    {%- for part in paginate.parts -%}
+                      <li>
+                        {%- if part.is_link -%}
+                          <a href="{{ part.url }}" class="ptg-coll__page" data-ptg-filter-link aria-label="{{ 'ptg.collection.page' | t: number: part.title }}">{{ part.title }}</a>
+                        {%- elsif part.title == paginate.current_page -%}
+                          <span class="ptg-coll__page is-current" aria-current="page">{{ part.title }}</span>
+                        {%- else -%}
+                          <span class="ptg-coll__page ptg-coll__page--gap">{{ part.title }}</span>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                    {%- if paginate.next -%}
+                      <li><a href="{{ paginate.next.url }}" class="ptg-icon-btn" data-ptg-filter-link aria-label="{{ 'ptg.collection.next_page' | t }}">{%- render 'ptg-icon', icon: 'chevron-right', size: 16 -%}</a></li>
+                    {%- endif -%}
+                  </ul>
+                </nav>
+              {%- endif -%}
+            {%- endif -%}
+          {%- else -%}
+            <div class="ptg-coll__empty">
+              {%- render 'ptg-icon', icon: 'search', size: 32 -%}
+              {%- if active_count > 0 -%}
+                <h2 class="ptg-coll__empty-title">{{ 'ptg.collection.empty_filtered_title' | t }}</h2>
+                <p>{{ 'ptg.collection.empty_filtered_text' | t }}</p>
+                <a href="{{ clear_url }}" class="ptg-btn ptg-btn--coral ptg-btn--pill" data-ptg-filter-link>{{ 'ptg.collection.clear_all' | t }}</a>
+              {%- else -%}
+                <h2 class="ptg-coll__empty-title">{{ 'ptg.collection.empty_title' | t }}</h2>
+                <p>{{ 'ptg.collection.empty_text' | t }}</p>
+                <a href="{{ routes.all_products_collection_url }}" class="ptg-btn ptg-btn--coral ptg-btn--pill">{{ 'ptg.general.shop_now' | t }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PTG Collection",
+  "tag": "section",
+  "class": "ptg-section ptg-section--collection",
+  "settings": [
+    { "type": "header", "content": "Banner" },
+    { "type": "checkbox", "id": "show_banner", "label": "Show banner", "default": true },
+    { "type": "text", "id": "banner_eyebrow", "label": "Eyebrow (optional)" },
+    { "type": "text", "id": "promo_heading", "label": "Custom heading", "info": "Leave empty to use the collection title." },
+    { "type": "richtext", "id": "promo_text", "label": "Custom text", "info": "Leave empty to use the collection description." },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "image_picker", "id": "banner_image", "label": "Custom image", "info": "Leave empty to use the collection image." },
+    { "type": "color", "id": "banner_bg", "label": "Banner background", "default": "#EEF0FA" },
+    { "type": "header", "content": "Filters and sorting" },
+    { "type": "paragraph", "content": "Filters come from the free Search & Discovery app: Apps › Search & Discovery › Filters." },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filters", "default": true },
+    { "type": "range", "id": "open_groups", "label": "Filter groups open by default", "min": 0, "max": 6, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
+    { "type": "header", "content": "Grid" },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 4, "info": "3 on tablet, 2 on mobile." },
+    {
+      "type": "select", "id": "pagination", "label": "Pagination", "default": "load_more",
+      "options": [
+        { "value": "load_more", "label": "\"Load more\" button" },
+        { "value": "pages", "label": "Numbered pages" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_subtitle", "label": "Show subtitle", "default": true, "info": "From the product metafield custom.subtitle." },
+    { "type": "checkbox", "id": "show_rating", "label": "Show star rating", "default": true, "info": "Only appears for products with review-app rating data." },
+    { "type": "checkbox", "id": "show_save", "label": "Show \"Save X%\" when on sale", "default": true },
+    { "type": "checkbox", "id": "hover_swap", "label": "Show second image on hover", "default": true },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "enabled_on": {
+    "templates": ["collection"]
+  }
+}
+{% endschema %}

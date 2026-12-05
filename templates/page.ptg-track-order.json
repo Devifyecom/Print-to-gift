@@ -1,0 +1,21 @@
+/*
+ * Print to Gift: track order page template. Assign in Pages › [page] › Theme template.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "ptg-page-header",
+      "settings": {
+        "show_page_content": true
+      }
+    },
+    "track": {
+      "type": "ptg-track-order",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "track"
+  ]
+}
