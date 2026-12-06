@@ -57,6 +57,7 @@
     },
     "ptg_best_sellers": {
       "type": "ptg-product-grid",
+      "disabled": true,
       "settings": {
         "heading": "Best Sellers",
         "subheading": "",
@@ -129,6 +130,7 @@
         "ideas_idea_5",
         "ideas_idea_6"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Explore Gift Ideas",
         "shape": "circle",
@@ -182,6 +184,7 @@
         "styles_card_2",
         "styles_card_3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Pick your style",
         "subheading": "",
@@ -194,6 +197,71 @@
     },
     "ptg_testimonials": {
       "type": "ptg-dark-testimonials",
+      "blocks": {
+        "review_BVFHdd": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "verified": false
+          }
+        },
+        "review_iMEUp4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "verified": false
+          }
+        },
+        "review_JxGFPC": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "verified": false
+          }
+        },
+        "review_jC8Vpp": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "verified": false
+          }
+        },
+        "review_HakKex": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "verified": false
+          }
+        },
+        "review_hNyt8M": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "",
+            "name": "",
+            "verified": false
+          }
+        }
+      },
+      "block_order": [
+        "review_BVFHdd",
+        "review_iMEUp4",
+        "review_JxGFPC",
+        "review_jC8Vpp",
+        "review_HakKex",
+        "review_hNyt8M"
+      ],
+      "disabled": true,
       "settings": {
         "pill": "",
         "heading": "Loved by the people who gave them",
