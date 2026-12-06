@@ -38,12 +38,13 @@
       ],
       "name": "PTG Hero",
       "settings": {
+        "image": "shopify://shop_images/Instant-Pet-Portraits-Homepage_d323d376-fed3-4c4e-b7b9-f7032b0f89b3.webp",
         "focal_desktop": "center",
         "focal_mobile": "center",
         "height": "large",
         "overlay": 0,
         "curve": true,
-        "curve_color": "#FFFFFF",
+        "curve_color": "#ffffff",
         "card_position": "left",
         "eyebrow": "Personalised photo gifts",
         "heading": "Turn a favourite photo into a gift they'll treasure",
@@ -51,6 +52,432 @@
         "cta_label": "Create yours now",
         "cta_link": "",
         "trust": ""
+      }
+    },
+    "ptg_best_sellers": {
+      "type": "ptg-product-grid",
+      "settings": {
+        "heading": "Best Sellers",
+        "subheading": "",
+        "collection": "",
+        "products_to_show": 8,
+        "columns": 4,
+        "mobile_slider": false,
+        "show_subtitle": true,
+        "show_rating": true,
+        "show_save": true,
+        "hover_swap": true,
+        "cta_label": "Shop All",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ptg_gift_ideas": {
+      "type": "ptg-gift-ideas-strip",
+      "blocks": {
+        "ideas_idea_1": {
+          "type": "idea",
+          "settings": {
+            "label": "For Mum",
+            "link": ""
+          }
+        },
+        "ideas_idea_2": {
+          "type": "idea",
+          "settings": {
+            "label": "For Dad",
+            "link": ""
+          }
+        },
+        "ideas_idea_3": {
+          "type": "idea",
+          "settings": {
+            "label": "For Couples",
+            "link": ""
+          }
+        },
+        "ideas_idea_4": {
+          "type": "idea",
+          "settings": {
+            "label": "Pet Lovers",
+            "link": ""
+          }
+        },
+        "ideas_idea_5": {
+          "type": "idea",
+          "settings": {
+            "label": "Memorial",
+            "link": ""
+          }
+        },
+        "ideas_idea_6": {
+          "type": "idea",
+          "settings": {
+            "label": "Birthdays",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "ideas_idea_1",
+        "ideas_idea_2",
+        "ideas_idea_3",
+        "ideas_idea_4",
+        "ideas_idea_5",
+        "ideas_idea_6"
+      ],
+      "settings": {
+        "heading": "Explore Gift Ideas",
+        "shape": "circle",
+        "bg_color": "",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "ptg_styles": {
+      "type": "ptg-style-feature-cards",
+      "blocks": {
+        "styles_card_1": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Classic Portrait",
+            "text": "A clean, timeless portrait painted from your photo.",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "styles_card_2": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Royal Portrait",
+            "text": "Your favourite face in a regal costume and setting.",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "styles_card_3": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Line Art",
+            "text": "Minimal hand-drawn lines on a soft colour background.",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "styles_card_1",
+        "styles_card_2",
+        "styles_card_3"
+      ],
+      "settings": {
+        "heading": "Pick your style",
+        "subheading": "",
+        "layout": "row",
+        "columns": 3,
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ptg_testimonials": {
+      "type": "ptg-dark-testimonials",
+      "settings": {
+        "pill": "",
+        "heading": "Loved by the people who gave them",
+        "bg_color": "#1a1e3a",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "ptg_how_it_works": {
+      "type": "ptg-how-it-works",
+      "blocks": {
+        "how_step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "paint",
+            "title": "Choose your style",
+            "text": "<p>Pick a style, size and frame you love.</p>",
+            "show_guide_link": false
+          }
+        },
+        "how_step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "upload",
+            "title": "Upload your photo",
+            "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
+            "show_guide_link": true
+          }
+        },
+        "how_step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Preview, approve & we print",
+            "text": "<p>We email a digital preview to approve before anything is printed.</p>",
+            "show_guide_link": false
+          }
+        }
+      },
+      "block_order": [
+        "how_step_1",
+        "how_step_2",
+        "how_step_3"
+      ],
+      "settings": {
+        "heading": "How it works",
+        "subheading": "",
+        "guide_page": "",
+        "cta_label": "",
+        "cta_link": "",
+        "bg_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "ptg_merch": {
+      "type": "ptg-product-grid",
+      "settings": {
+        "heading": "Merch & Gifts",
+        "subheading": "",
+        "collection": "",
+        "products_to_show": 4,
+        "columns": 4,
+        "mobile_slider": true,
+        "show_subtitle": true,
+        "show_rating": true,
+        "show_save": true,
+        "hover_swap": true,
+        "cta_label": "Shop All",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ptg_gift_grid": {
+      "type": "ptg-style-feature-cards",
+      "blocks": {
+        "moments_card_1": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Birthdays",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_2": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Anniversaries",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_3": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "In Memory",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_4": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "New Home",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_5": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Mother's Day",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_6": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Father's Day",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_7": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Christmas",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        },
+        "moments_card_8": {
+          "type": "card",
+          "settings": {
+            "badge": "",
+            "title": "Just Because",
+            "text": "",
+            "product": "",
+            "price_text": "",
+            "link": "",
+            "button_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "moments_card_1",
+        "moments_card_2",
+        "moments_card_3",
+        "moments_card_4",
+        "moments_card_5",
+        "moments_card_6",
+        "moments_card_7",
+        "moments_card_8"
+      ],
+      "settings": {
+        "heading": "The best gifts for every moment",
+        "subheading": "",
+        "layout": "grid",
+        "columns": 4,
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ptg_press": {
+      "type": "ptg-press-logos",
+      "settings": {
+        "heading": "As seen in",
+        "monochrome": true,
+        "logo_height": 28,
+        "bg_color": "",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "ptg_social_proof": {
+      "type": "ptg-social-proof-marquee",
+      "settings": {
+        "number": "",
+        "number_label": "happy gift-givers",
+        "heading": "Real photos, turned into gifts people keep for years",
+        "bullet_1": "Made from your own photo",
+        "bullet_2": "Digital preview before we print",
+        "bullet_3": "Printed and shipped to your door",
+        "cta_label": "Create yours now",
+        "cta_link": "",
+        "speed": 50,
+        "bg_color": "#eef0fa",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "ptg_new_season": {
+      "type": "ptg-product-grid",
+      "settings": {
+        "heading": "New This Season",
+        "subheading": "",
+        "collection": "",
+        "products_to_show": 4,
+        "columns": 4,
+        "mobile_slider": true,
+        "show_subtitle": true,
+        "show_rating": true,
+        "show_save": true,
+        "hover_swap": true,
+        "cta_label": "Shop All",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ptg_why": {
+      "type": "ptg-why-choose-us",
+      "blocks": {
+        "why_column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "camera",
+            "title": "Made from your photo",
+            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.</p>"
+          }
+        },
+        "why_column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Preview before we print",
+            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.</p>"
+          }
+        },
+        "why_column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "gift",
+            "title": "Ready to give",
+            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "why_column_1",
+        "why_column_2",
+        "why_column_3"
+      ],
+      "settings": {
+        "heading": "Why choose Print to Gift",
+        "subheading": "",
+        "columns": 3,
+        "cta_label": "",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "1649160937e2665513": {
@@ -91,259 +518,6 @@
         "margin-top": 100,
         "margin-bottom": 100
       }
-    },
-    "ptg_best_sellers": {
-      "type": "ptg-product-grid",
-      "settings": {}
-    },
-    "ptg_gift_ideas": {
-      "type": "ptg-gift-ideas-strip",
-      "blocks": {
-        "ideas_idea_1": {
-          "type": "idea",
-          "settings": {
-            "label": "For Mum"
-          }
-        },
-        "ideas_idea_2": {
-          "type": "idea",
-          "settings": {
-            "label": "For Dad"
-          }
-        },
-        "ideas_idea_3": {
-          "type": "idea",
-          "settings": {
-            "label": "For Couples"
-          }
-        },
-        "ideas_idea_4": {
-          "type": "idea",
-          "settings": {
-            "label": "Pet Lovers"
-          }
-        },
-        "ideas_idea_5": {
-          "type": "idea",
-          "settings": {
-            "label": "Memorial"
-          }
-        },
-        "ideas_idea_6": {
-          "type": "idea",
-          "settings": {
-            "label": "Birthdays"
-          }
-        }
-      },
-      "block_order": [
-        "ideas_idea_1",
-        "ideas_idea_2",
-        "ideas_idea_3",
-        "ideas_idea_4",
-        "ideas_idea_5",
-        "ideas_idea_6"
-      ],
-      "settings": {}
-    },
-    "ptg_styles": {
-      "type": "ptg-style-feature-cards",
-      "blocks": {
-        "styles_card_1": {
-          "type": "card",
-          "settings": {
-            "title": "Classic Portrait",
-            "text": "A clean, timeless portrait painted from your photo."
-          }
-        },
-        "styles_card_2": {
-          "type": "card",
-          "settings": {
-            "title": "Royal Portrait",
-            "text": "Your favourite face in a regal costume and setting."
-          }
-        },
-        "styles_card_3": {
-          "type": "card",
-          "settings": {
-            "title": "Line Art",
-            "text": "Minimal hand-drawn lines on a soft colour background."
-          }
-        }
-      },
-      "block_order": [
-        "styles_card_1",
-        "styles_card_2",
-        "styles_card_3"
-      ],
-      "settings": {}
-    },
-    "ptg_testimonials": {
-      "type": "ptg-dark-testimonials",
-      "settings": {}
-    },
-    "ptg_how_it_works": {
-      "type": "ptg-how-it-works",
-      "blocks": {
-        "how_step_1": {
-          "type": "step",
-          "settings": {
-            "icon": "paint",
-            "title": "Choose your style",
-            "text": "<p>Pick a style, size and frame you love.</p>"
-          }
-        },
-        "how_step_2": {
-          "type": "step",
-          "settings": {
-            "icon": "upload",
-            "title": "Upload your photo",
-            "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
-            "show_guide_link": true
-          }
-        },
-        "how_step_3": {
-          "type": "step",
-          "settings": {
-            "icon": "check-circle",
-            "title": "Preview, approve & we print",
-            "text": "<p>We email a digital preview to approve before anything is printed.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "how_step_1",
-        "how_step_2",
-        "how_step_3"
-      ],
-      "settings": {}
-    },
-    "ptg_merch": {
-      "type": "ptg-product-grid",
-      "settings": {
-        "heading": "Merch & Gifts",
-        "products_to_show": 4,
-        "mobile_slider": true
-      }
-    },
-    "ptg_gift_grid": {
-      "type": "ptg-style-feature-cards",
-      "blocks": {
-        "moments_card_1": {
-          "type": "card",
-          "settings": {
-            "title": "Birthdays"
-          }
-        },
-        "moments_card_2": {
-          "type": "card",
-          "settings": {
-            "title": "Anniversaries"
-          }
-        },
-        "moments_card_3": {
-          "type": "card",
-          "settings": {
-            "title": "In Memory"
-          }
-        },
-        "moments_card_4": {
-          "type": "card",
-          "settings": {
-            "title": "New Home"
-          }
-        },
-        "moments_card_5": {
-          "type": "card",
-          "settings": {
-            "title": "Mother's Day"
-          }
-        },
-        "moments_card_6": {
-          "type": "card",
-          "settings": {
-            "title": "Father's Day"
-          }
-        },
-        "moments_card_7": {
-          "type": "card",
-          "settings": {
-            "title": "Christmas"
-          }
-        },
-        "moments_card_8": {
-          "type": "card",
-          "settings": {
-            "title": "Just Because"
-          }
-        }
-      },
-      "block_order": [
-        "moments_card_1",
-        "moments_card_2",
-        "moments_card_3",
-        "moments_card_4",
-        "moments_card_5",
-        "moments_card_6",
-        "moments_card_7",
-        "moments_card_8"
-      ],
-      "settings": {
-        "heading": "The best gifts for every moment",
-        "layout": "grid",
-        "columns": 4
-      }
-    },
-    "ptg_press": {
-      "type": "ptg-press-logos",
-      "settings": {}
-    },
-    "ptg_social_proof": {
-      "type": "ptg-social-proof-marquee",
-      "settings": {}
-    },
-    "ptg_new_season": {
-      "type": "ptg-product-grid",
-      "settings": {
-        "heading": "New This Season",
-        "products_to_show": 4,
-        "mobile_slider": true
-      }
-    },
-    "ptg_why": {
-      "type": "ptg-why-choose-us",
-      "blocks": {
-        "why_column_1": {
-          "type": "column",
-          "settings": {
-            "icon": "camera",
-            "title": "Made from your photo",
-            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.</p>"
-          }
-        },
-        "why_column_2": {
-          "type": "column",
-          "settings": {
-            "icon": "check-circle",
-            "title": "Preview before we print",
-            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.</p>"
-          }
-        },
-        "why_column_3": {
-          "type": "column",
-          "settings": {
-            "icon": "gift",
-            "title": "Ready to give",
-            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "why_column_1",
-        "why_column_2",
-        "why_column_3"
-      ],
-      "settings": {}
     }
   },
   "order": [
