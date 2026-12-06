@@ -473,6 +473,52 @@
     },
     "ptg_social_proof": {
       "type": "ptg-social-proof-marquee",
+      "blocks": {
+        "image_gtmc3F": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/meetmaverickandtoast_84590778_1844946168983144_8134901153210780181_n.jpg"
+          }
+        },
+        "image_XGgfjD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/piglet_thesausagedog_81403446_199014364597743_5304304200954828377_n.jpg"
+          }
+        },
+        "image_HPnWLU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/elvirathepug_67092907_2423178697961381_5636610333334712730_n.jpg"
+          }
+        },
+        "image_zTUrqX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lionelthehog_67616860_660517911094061_847695089673961477_n.jpg"
+          }
+        },
+        "image_QxMbRb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lululittlelegs_71190751_178381696540086_8705950386044291710_n.jpg"
+          }
+        },
+        "image_DTpY7w": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/carolineandpenelope_94020851_704586363678033_3166050851289484073_n_cee832f7-0cc3-4c82-ba11-7161dd7fade8.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_gtmc3F",
+        "image_XGgfjD",
+        "image_HPnWLU",
+        "image_zTUrqX",
+        "image_QxMbRb",
+        "image_DTpY7w"
+      ],
       "settings": {
         "number": "",
         "number_label": "happy gift-givers",
