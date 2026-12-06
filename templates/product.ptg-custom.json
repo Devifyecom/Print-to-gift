@@ -1,6 +1,11 @@
 /*
- * Print to Gift: personalised product template (product.ptg-custom).
- * Assign it in Products > [product] > Theme template.
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
  */
 {
   "sections": {
@@ -9,15 +14,34 @@
       "blocks": {
         "extra_priority": {
           "type": "extra_priority",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "title": "Get it faster",
+            "description": "Priority preview within [hours] hours",
+            "fast_hours": "24",
+            "icon": "clock"
+          }
         },
         "extra_digital": {
           "type": "extra_digital",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "title": "Add the digital file",
+            "description": "Hi-res file to share or print again",
+            "icon": "image"
+          }
         },
         "extra_gift": {
           "type": "extra_gift_message",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "title": "Gift message card",
+            "description": "A printed card with your words, packed with the gift",
+            "gift_label": "Your gift message",
+            "gift_placeholder": "Happy birthday! Love, Sam",
+            "gift_max": 250,
+            "icon": "gift"
+          }
         }
       },
       "block_order": [
@@ -25,7 +49,89 @@
         "extra_digital",
         "extra_gift"
       ],
-      "settings": {}
+      "settings": {
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "show_thumbnails": true,
+        "media_badge": "",
+        "promo_badge": "",
+        "subtitle_fallback": "",
+        "reviews_anchor": "reviews",
+        "show_payment_terms": true,
+        "heading": "Create yours now",
+        "accordion_mobile": false,
+        "subjects_option_name": "Subjects",
+        "size_option_name": "Size",
+        "frame_option_name": "Frame",
+        "digital_value": "Digital Download",
+        "frame_none_value": "None",
+        "unframed_value": "Unframed",
+        "subject_label": "pet",
+        "max_subjects": 4,
+        "subjects_title": "How many [subject]?",
+        "size_title": "Size",
+        "digital_suffix": "no print",
+        "digital_text": "Hi-res file emailed after you approve your preview",
+        "size_guide": "",
+        "size_guide_caption": "Shown to scale above an 84\" (213 cm) sofa.",
+        "frame_title": "Frame",
+        "frame_suffix": "frame",
+        "bestseller_frame": "",
+        "frame_reassurance": "Ready to hang, with hanging hardware included.",
+        "frame_digital_note": "No frame needed for a digital file.",
+        "show_upload": true,
+        "upload_title": "Upload your photo",
+        "upload_label": "Photo of [subject] [n]",
+        "photos_choice": "[count] of [total] added",
+        "max_file_mb": 15,
+        "min_px": 500,
+        "upload_provider": "native",
+        "cloudinary_cloud": "",
+        "cloudinary_preset": "",
+        "uploadcare_key": "",
+        "uploadcare_cdn": "https://ucarecdn.com",
+        "photo_property": "Photo",
+        "send_later_enabled": true,
+        "or_label": "or",
+        "send_later_title": "Order now, send your photo later",
+        "send_later_text": "We'll email you an upload link. Today's price is locked in.",
+        "send_later_value": "Sending later",
+        "photo_guide_title": "How to take the perfect photo",
+        "photo_guide_text": "",
+        "photo_guide_note": "Our team checks every photo and will contact you if we need a better one.",
+        "nophoto_title": "Don't have the photo handy?",
+        "nophoto_text": "That's fine. Order now and we'll email you a link to upload it whenever you're ready, or add it right now.",
+        "nophoto_upload_label": "Upload now",
+        "nophoto_later_label": "Send it later",
+        "names_enabled": true,
+        "names_title": "Name (optional)",
+        "name_label": "[subject]'s name (optional)",
+        "name_placeholder": "e.g. Biscuit",
+        "name_max": 20,
+        "name_property": "Name",
+        "extras_title": "Make it extra special",
+        "extras_all_label": "Add all extras",
+        "extras_bundle_text": "Add all and save [percent]%: [amount] off, [applied]",
+        "fast_hours": "24",
+        "gift_label": "Your gift message",
+        "gift_placeholder": "Happy birthday! Love, Sam",
+        "show_promo": true,
+        "atc_label": "Add to cart",
+        "sticky_bar": true,
+        "show_delivery": true,
+        "preview_days": 2,
+        "ship_days": 5,
+        "cutoff_hour": 14,
+        "holidays": "",
+        "edits_text": "Unlimited free edits",
+        "tab_details_title": "Details",
+        "tab_guarantee_title": "Satisfaction Guarantee",
+        "tab_guarantee": "<p>We'll keep editing your preview until you love it. If something arrives damaged or misprinted, contact us and we'll make it right.</p>",
+        "tab_photo_title": "Photo Guide",
+        "tab_photo": "<p>Use a sharp, well-lit photo taken at eye level, with the whole head and ears in frame. One subject per photo works best. Our team checks every photo before we start.</p>",
+        "tab_shipping_title": "Shipping",
+        "tab_shipping": "<p>Every piece is made to order. You'll get a digital preview by email to approve before we print. Delivery times and costs are shown at checkout.</p>"
+      }
     },
     "faq": {
       "type": "ptg-product-faq",
@@ -73,13 +179,27 @@
         "faq_question_4",
         "faq_question_5"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "single_open": true,
+        "open_first": false,
+        "cta_label": "Create yours now",
+        "cta_link": "",
+        "jsonld": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     },
     "videos": {
       "type": "ptg-video-reactions",
-      "blocks": {},
-      "block_order": [],
-      "settings": {}
+      "settings": {
+        "heading": "Real reactions",
+        "text": "<p>The moment they unwrap it. Sample text: replace with your own.</p>",
+        "rating": "",
+        "bg_color": "#eef0fa",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     },
     "how": {
       "type": "ptg-how-it-works",
@@ -89,7 +209,8 @@
           "settings": {
             "icon": "paint",
             "title": "Choose your style",
-            "text": "<p>Pick a style, size and frame you love.</p>"
+            "text": "<p>Pick a style, size and frame you love.</p>",
+            "show_guide_link": false
           }
         },
         "how_step_2": {
@@ -106,7 +227,8 @@
           "settings": {
             "icon": "check-circle",
             "title": "Preview, approve & we print",
-            "text": "<p>We email a digital preview to approve before anything is printed.</p>"
+            "text": "<p>We email a digital preview to approve before anything is printed.</p>",
+            "show_guide_link": false
           }
         }
       },
@@ -115,19 +237,88 @@
         "how_step_2",
         "how_step_3"
       ],
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "heading": "How it works",
+        "subheading": "",
+        "guide_page": "",
+        "cta_label": "",
+        "cta_link": "",
+        "bg_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "ptg_how_it_works_YQGxBn": {
+      "type": "ptg-how-it-works",
+      "blocks": {
+        "step_LdaeCx": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_pe1ah4pe1ah4pe1a.jpg",
+            "icon": "paint",
+            "title": "Choose your style",
+            "text": "<p>Pick a style, size and frame you love.</p>",
+            "show_guide_link": false
+          }
+        },
+        "step_GmPYNM": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_b4bkzhb4bkzhb4bk.jpg",
+            "icon": "upload",
+            "title": "Upload your photo",
+            "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
+            "show_guide_link": true
+          }
+        },
+        "step_8TBHDF": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_ehw6twehw6twehw6.jpg",
+            "icon": "check-circle",
+            "title": "Preview, approve & we print",
+            "text": "<p>We email a digital preview to approve before anything is printed.</p>",
+            "show_guide_link": false
+          }
+        }
+      },
+      "block_order": [
+        "step_LdaeCx",
+        "step_GmPYNM",
+        "step_8TBHDF"
+      ],
+      "settings": {
+        "heading": "How it works",
+        "subheading": "",
+        "guide_page": "",
+        "cta_label": "",
+        "cta_link": "",
+        "bg_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     },
     "testimonials": {
       "type": "ptg-dark-testimonials",
-      "blocks": {},
-      "block_order": [],
-      "settings": {}
+      "settings": {
+        "pill": "",
+        "heading": "Loved by the people who gave them",
+        "bg_color": "#1a1e3a",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     },
     "reviews": {
       "type": "ptg-masonry-reviews",
-      "blocks": {},
-      "block_order": [],
-      "settings": {}
+      "settings": {
+        "heading": "Customer reviews",
+        "anchor": "reviews",
+        "summary_source": "blocks",
+        "page_size": 8,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
@@ -135,6 +326,7 @@
     "faq",
     "videos",
     "how",
+    "ptg_how_it_works_YQGxBn",
     "testimonials",
     "reviews"
   ]
