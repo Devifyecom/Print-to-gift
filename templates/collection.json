@@ -265,15 +265,6 @@
     "features_banner_48DfGA": {
       "type": "features-banner",
       "blocks": {
-        "image_LpU9LC": {
-          "type": "image",
-          "settings": {
-            "select_icon": "bag",
-            "heading": "Vegan",
-            "text": "<p>Our entire collection is vegan and cruelty free.</p>",
-            "link": ""
-          }
-        },
         "image_CKCXhM": {
           "type": "image",
           "settings": {
@@ -283,17 +274,27 @@
             "link": ""
           }
         },
+        "image_LpU9LC": {
+          "type": "image",
+          "settings": {
+            "select_icon": "bag",
+            "heading": "Secure checkout",
+            "text": "<p>Credit card, Apple Pay, Google Pay, Shop Pay or Klarna.</p>",
+            "link": ""
+          }
+        },
         "image_VGUkeA": {
           "type": "image",
           "settings": {
             "select_icon": "bag",
-            "heading": "Natural",
-            "text": "<p>We only use the finest natural ingredients.</p>",
+            "heading": "Customer service",
+            "text": "<p>Any questions? Write to us via our</p>",
             "link": ""
           }
         },
         "image_McECbz": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "select_icon": "bag",
             "heading": "Recyclable",
@@ -303,8 +304,8 @@
         }
       },
       "block_order": [
-        "image_LpU9LC",
         "image_CKCXhM",
+        "image_LpU9LC",
         "image_VGUkeA",
         "image_McECbz"
       ],
@@ -317,7 +318,7 @@
         "icon_width_mobile": 36,
         "icon_width_desktop": 48,
         "icon_layout": "center",
-        "columns_desktop": "4",
+        "columns_desktop": "3",
         "icon_layout_mobile": "grid",
         "color_body_icon": "rgba(0,0,0,0)",
         "color_background_icon": "rgba(0,0,0,0)",
