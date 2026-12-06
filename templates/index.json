@@ -346,6 +346,7 @@
         "moments_card_1": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Custom_Music_Fridge_Magnet6.webp",
             "badge": "",
             "title": "Birthdays",
             "text": "",
@@ -358,6 +359,7 @@
         "moments_card_2": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Custom_Music_Fridge_Magnet1.webp",
             "badge": "",
             "title": "Anniversaries",
             "text": "",
@@ -369,7 +371,9 @@
         },
         "moments_card_3": {
           "type": "card",
+          "disabled": true,
           "settings": {
+            "image": "shopify://shop_images/samoyed.juno.jpg",
             "badge": "",
             "title": "In Memory",
             "text": "",
@@ -381,6 +385,7 @@
         },
         "moments_card_4": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "badge": "",
             "title": "New Home",
@@ -393,6 +398,7 @@
         },
         "moments_card_5": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "badge": "",
             "title": "Mother's Day",
@@ -405,6 +411,7 @@
         },
         "moments_card_6": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "badge": "",
             "title": "Father's Day",
@@ -418,6 +425,7 @@
         "moments_card_7": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-539170_130d503e-163d-4575-9d01-3af7962b9c1c.jpg",
             "badge": "",
             "title": "Christmas",
             "text": "",
@@ -430,6 +438,7 @@
         "moments_card_8": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/pop-your-pup-original-pet-pop-art-poster-159722.jpg",
             "badge": "",
             "title": "Just Because",
             "text": "",
@@ -462,6 +471,7 @@
     },
     "ptg_press": {
       "type": "ptg-press-logos",
+      "disabled": true,
       "settings": {
         "heading": "As seen in",
         "monochrome": true,
@@ -539,7 +549,7 @@
       "settings": {
         "heading": "New This Season",
         "subheading": "",
-        "collection": "",
+        "collection": "pod",
         "products_to_show": 4,
         "columns": 4,
         "mobile_slider": true,
