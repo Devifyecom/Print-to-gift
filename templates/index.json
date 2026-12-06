@@ -208,6 +208,7 @@
         "how_step_1": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_pe1ah4pe1ah4pe1a.jpg",
             "icon": "paint",
             "title": "Choose your style",
             "text": "<p>Pick a style, size and frame you love.</p>",
@@ -217,6 +218,7 @@
         "how_step_2": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_b4bkzhb4bkzhb4bk.jpg",
             "icon": "upload",
             "title": "Upload your photo",
             "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
@@ -226,6 +228,7 @@
         "how_step_3": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_ehw6twehw6twehw6.jpg",
             "icon": "check-circle",
             "title": "Preview, approve & we print",
             "text": "<p>We email a digital preview to approve before anything is printed.</p>",
