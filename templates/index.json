@@ -39,6 +39,7 @@
       "name": "PTG Hero",
       "settings": {
         "image": "shopify://shop_images/CrownandPawheaderdesktop_upscaled2.webp",
+        "image_mobile": "shopify://shop_images/CrownandPawheaderdesktop_upscaled2.webp",
         "focal_desktop": "center",
         "focal_mobile": "center",
         "height": "large",
