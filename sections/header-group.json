@@ -38,7 +38,7 @@
         "animation_speed": "150",
         "checkbox_close_announcement": true,
         "color-body-text": "rgba(0,0,0,0)",
-        "background_color": "#ecf5e9"
+        "background_color": "#EEF0FA"
       }
     },
     "header": {
@@ -75,6 +75,9 @@
       "block_order": [
         "column_W3ihtQ"
       ],
+      "custom_css": [
+        ".wt-header__logo {opacity: 1;}"
+      ],
       "settings": {
         "layout": "option_4",
         "sticky_header": true,
@@ -100,10 +103,7 @@
         "typing_search": "Find a product...",
         "suggestions_title": "Top Sellers",
         "suggestions_menu": "main-menu"
-      },
-      "custom_css": [
-        ".wt-header__logo {opacity: 1;}"
-      ]
+      }
     },
     "page_header_logo_banner_DJLpfi": {
       "type": "page-header-logo-banner",
