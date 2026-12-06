@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "breadcrumbs": {
@@ -99,21 +108,27 @@
         "heading_xcypf6": {
           "type": "heading",
           "settings": {
+            "advanced_heading": false,
             "heading": "Top Beauty Products",
+            "heading_richtext": "<h2>Your headline here</h2>",
             "disable_on_mobile": false,
             "size_heading": 100,
-            "size_heading_mobile": 100
+            "size_heading_mobile": 100,
+            "heading_richtext_color": "rgba(0,0,0,0)",
+            "heading_richtext_gradient": ""
           }
         }
       },
       "block_order": [
         "heading_xcypf6"
       ],
+      "disabled": true,
       "settings": {
         "section_width": "regular",
         "desktop_text_horizontal_position": "center",
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)",
+        "background_gradient": "",
         "margin-top": 0,
         "margin-bottom": 8
       }
@@ -132,8 +147,7 @@
             "button_label": "Check now",
             "button_disable_on_mobile": false,
             "button_link": "",
-            "button_link_in_new_window": false,
-            "desktop_image": ""
+            "button_link_in_new_window": false
           }
         },
         "column_kh4Bab": {
@@ -147,8 +161,7 @@
             "button_label": "Check now",
             "button_disable_on_mobile": false,
             "button_link": "",
-            "button_link_in_new_window": false,
-            "desktop_image": ""
+            "button_link_in_new_window": false
           }
         },
         "column_qjBE93": {
@@ -162,8 +175,7 @@
             "button_label": "Check now",
             "button_disable_on_mobile": false,
             "button_link": "",
-            "button_link_in_new_window": false,
-            "desktop_image": ""
+            "button_link_in_new_window": false
           }
         }
       },
@@ -172,6 +184,7 @@
         "column_kh4Bab",
         "column_qjBE93"
       ],
+      "disabled": true,
       "settings": {
         "advanced_heading": false,
         "heading": "",
@@ -194,7 +207,7 @@
         "column_xc8mrj": {
           "type": "column",
           "settings": {
-            "image_collection": "",
+            "collection": "",
             "heading": "",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "#faece6"
@@ -203,7 +216,7 @@
         "column_nkp8dz": {
           "type": "column",
           "settings": {
-            "image_collection": "",
+            "collection": "",
             "heading": "",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "#ebf4fa"
@@ -212,7 +225,7 @@
         "column_d7bUHp": {
           "type": "column",
           "settings": {
-            "image_collection": "",
+            "collection": "",
             "heading": "",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "#ecf7ee"
@@ -221,7 +234,7 @@
         "column_igNhkc": {
           "type": "column",
           "settings": {
-            "image_collection": "",
+            "collection": "",
             "heading": "Essential Oils",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "#fcfbe8"
@@ -234,6 +247,7 @@
         "column_d7bUHp",
         "column_igNhkc"
       ],
+      "disabled": true,
       "settings": {
         "advanced_heading": false,
         "heading": "Didn't find the product you're looking for?\nCheck out other collections:",
@@ -254,7 +268,6 @@
         "image_LpU9LC": {
           "type": "image",
           "settings": {
-            "desktop_image": "",
             "select_icon": "bag",
             "heading": "Vegan",
             "text": "<p>Our entire collection is vegan and cruelty free.</p>",
@@ -264,7 +277,6 @@
         "image_CKCXhM": {
           "type": "image",
           "settings": {
-            "desktop_image": "",
             "select_icon": "bag",
             "heading": "Fast & Free Shipping",
             "text": "<p>Doorstep delivery to most of the US.</p>",
@@ -274,7 +286,6 @@
         "image_VGUkeA": {
           "type": "image",
           "settings": {
-            "desktop_image": "",
             "select_icon": "bag",
             "heading": "Natural",
             "text": "<p>We only use the finest natural ingredients.</p>",
@@ -284,7 +295,6 @@
         "image_McECbz": {
           "type": "image",
           "settings": {
-            "desktop_image": "",
             "select_icon": "bag",
             "heading": "Recyclable",
             "text": "<p>All packaging is recyclable and eco conscious.</p>",
@@ -351,7 +361,7 @@
       ],
       "settings": {
         "color-body-text": "rgba(0,0,0,0)",
-        "background_color": "#ecf5f4",
+        "background_color": "#EEF0FA",
         "margin-top": 100,
         "margin-bottom": 100
       }
