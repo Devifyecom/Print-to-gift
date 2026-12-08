@@ -115,7 +115,7 @@
         "fast_hours": "24",
         "gift_label": "Your gift message",
         "gift_placeholder": "Happy birthday! Love, Sam",
-        "show_promo": true,
+        "show_promo": false,
         "atc_label": "Add to cart",
         "sticky_bar": true,
         "show_delivery": true,
