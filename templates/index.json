@@ -276,7 +276,7 @@
         "how_step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_pe1ah4pe1ah4pe1a.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_nc8y2znc8y2znc8y.jpg",
             "icon": "paint",
             "title": "Choose your style",
             "text": "<p>Pick a style, size and frame you love.</p>",
@@ -286,7 +286,7 @@
         "how_step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_b4bkzhb4bkzhb4bk.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_hx91o7hx91o7hx91.jpg",
             "icon": "upload",
             "title": "Upload your photo",
             "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
@@ -296,7 +296,7 @@
         "how_step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_ehw6twehw6twehw6.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_aukz71aukz71aukz.jpg",
             "icon": "check-circle",
             "title": "Preview, approve & we print",
             "text": "<p>We email a digital preview to approve before anything is printed.</p>",
@@ -500,37 +500,37 @@
         "image_gtmc3F": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-367542_a1ed9743-771a-4d68-9c18-4b7e1eaa2996.jpg"
+            "image": "shopify://shop_images/78011e59-b263-4647-9605-71ab55f45d75.jpg"
           }
         },
         "image_XGgfjD": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/SuperPortrait_PopYourPup.png"
+            "image": "shopify://shop_images/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg"
           }
         },
         "image_HPnWLU": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/PartysHereFleeceBlanket_PopYourPup.png"
+            "image": "shopify://shop_images/cc8af139-7f45-4ef2-9ace-3744548caae3.jpg"
           }
         },
         "image_zTUrqX": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/custom-pet-art-fleece-blanket-PopYourPup.jpg"
+            "image": "shopify://shop_images/2036379877273.jpg"
           }
         },
         "image_QxMbRb": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/fleece-blanket-pop-art--15-PopYourPup.jpg"
+            "image": "shopify://shop_images/1724409119109.jpg"
           }
         },
         "image_DTpY7w": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-539170_130d503e-163d-4575-9d01-3af7962b9c1c.jpg"
+            "image": "shopify://shop_images/1744411332863.jpg"
           }
         }
       },
