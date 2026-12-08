@@ -1051,8 +1051,16 @@
     var extras = this.checkedExtras();
     var cartApi = PTG.cart;
     var useDrawer = !!(cartApi && cartApi.enabled && document.getElementById("PtgCartDrawer"));
+    // Ask Shopify for the freshly rendered drawer in the same response, so
+    // the new item shows the moment the drawer opens (no second request)
+    if (useDrawer && !extras.length) {
+      fd.append("sections", cartApi.sectionId || "ptg-cart-drawer");
+      fd.append("sections_url", window.location.pathname);
+    }
 
     return this.postAdd(fd, hasFiles).then(function (line) {
+      var rendered = false;
+      if (useDrawer && line && line.sections) rendered = cartApi.renderSections(line.sections) === true;
       self.el.atcs.forEach(function (btn) {
         var l = btn.querySelector("[data-ptg-atc-label]");
         if (l) l.textContent = self.s.adding;
@@ -1076,7 +1084,10 @@
               method: "POST",
               body: { items: items },
             });
-        after = addExtras.catch(function (err) {
+        after = addExtras.then(function (res) {
+          if (res && res.ptgRendered) rendered = true;
+        });
+        after = after.catch(function (err) {
           // Roll back the main line so the cart never holds half a bundle
           var changeUrl = (cartApi && cartApi.url.change) || (PTG.config.routes.cartChange || "/cart/change") + ".js";
           return PTG.fetchJSON(changeUrl, {
@@ -1085,7 +1096,7 @@
           })
             .catch(function () {})
             .then(function () {
-              if (cartApi) cartApi.syncCount();
+              if (cartApi) cartApi.refresh();
               var e = new Error(self.s.error);
               e.cause = err;
               throw e;
@@ -1099,7 +1110,7 @@
         self.clearSaved();
         self.fetchCartTotal();
         PTG.emit("ptg:cart:updated", {});
-        return self.openCart(useDrawer, extras.length > 0);
+        return self.openCart(useDrawer, rendered);
       });
     });
   };

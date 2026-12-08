@@ -150,6 +150,8 @@
     headers["X-Requested-With"] = "XMLHttpRequest";
     options.headers = headers;
     options.credentials = "same-origin";
+    // Cart / section reads must never come from the browser cache
+    if (!options.body && !options.cache) options.cache = "no-store";
     return fetch(url, options).then(
       function (res) {
         return res

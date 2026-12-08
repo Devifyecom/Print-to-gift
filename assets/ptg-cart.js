@@ -45,6 +45,29 @@
       el.textContent = count;
       el.hidden = count === 0;
     });
+    updateThemeBubble(count);
+  }
+
+  /*
+   * The theme's own header cart icon (Wonder: a#cart-icon-bubble with a
+   * .wt-header__panel__counter span that only exists when the cart is not
+   * empty). Only the number is touched, so a custom bag icon stays as is.
+   */
+  function updateThemeBubble(count) {
+    document.querySelectorAll("#cart-icon-bubble, .wt-cart__trigger").forEach(function (link) {
+      var counter = link.querySelector(".wt-header__panel__counter");
+      if (count > 0) {
+        if (!counter) {
+          counter = document.createElement("span");
+          counter.className = "wt-header__panel__counter";
+          var label = link.querySelector(".wt-header__panel__label");
+          link.insertBefore(counter, label || null);
+        }
+        counter.textContent = count;
+      } else if (counter) {
+        counter.remove();
+      }
+    });
   }
 
   function syncCountFromServer() {
@@ -226,7 +249,14 @@
       if (enabled && getDrawer() && options.render !== false) sectionsPayload(body);
     }
     return PTG.fetchJSON(url.add, { method: "POST", body: body }).then(function (res) {
-      if (options.render !== false && res.sections) renderSections(res.sections);
+      var rendered = options.render !== false && res && res.sections ? renderSections(res.sections) : false;
+      if (res && typeof res === "object") {
+        try {
+          Object.defineProperty(res, "ptgRendered", { value: rendered === true });
+        } catch (e) {
+          /* frozen response: ignore */
+        }
+      }
       PTG.emit("ptg:cart:added", { response: res });
       return res;
     });
@@ -475,11 +505,17 @@
 
     var data = new FormData(form);
     addItems(data)
-      .then(function () {
+      .then(function (res) {
         closeThemeQuickBuy();
-        return syncCountFromServer().then(function (cart) {
-          publishTheme(cart);
+        // Drawer HTML came back with the add response: open it right away
+        if (res && res.ptgRendered) {
           open(submitter);
+          syncCountFromServer().then(publishTheme);
+          return;
+        }
+        // No sections in the response: fetch the drawer, then open it
+        return refresh({ open: true, opener: submitter }).then(function () {
+          return syncCountFromServer().then(publishTheme);
         });
       })
       .catch(function (err) {
