@@ -322,6 +322,7 @@
     },
     "ptg_merch": {
       "type": "ptg-product-grid",
+      "disabled": true,
       "settings": {
         "heading": "Merch & Gifts",
         "subheading": "",
