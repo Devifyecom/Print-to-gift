@@ -38,7 +38,7 @@
         "animation_speed": "150",
         "checkbox_close_announcement": true,
         "color-body-text": "rgba(0,0,0,0)",
-        "background_color": "#EEF0FA"
+        "background_color": "#eef0fa"
       }
     },
     "header": {
@@ -79,7 +79,7 @@
         ".wt-header__logo {opacity: 1;}"
       ],
       "settings": {
-        "layout": "option_4",
+        "layout": "option_1",
         "sticky_header": true,
         "sticky_header_always": false,
         "header_bg_opacity": 100,
