@@ -368,6 +368,13 @@
             "show_inventory_quantity": true
           }
         },
+        "bulletpoints_Cz7LMj": {
+          "type": "bulletpoints",
+          "settings": {
+            "metafield": "",
+            "default_text": "Bulletpoint text 1\nBulletpoint text 2\nBulletpoint text 3"
+          }
+        },
         "buy_buttons_EqPUJF": {
           "type": "buy_buttons",
           "settings": {
@@ -378,14 +385,6 @@
             "button-text-hover": "transparent",
             "button-background-hover": "transparent",
             "show_qty_selector": true
-          }
-        },
-        "bulletpoints_Cz7LMj": {
-          "type": "bulletpoints",
-          "disabled": true,
-          "settings": {
-            "metafield": "",
-            "default_text": "Bulletpoint text 1\nBulletpoint text 2\nBulletpoint text 3"
           }
         },
         "separator_Qg8wp7": {
@@ -434,8 +433,8 @@
         "price_6ttMrJ",
         "variant_picker_GN7FC7",
         "inventory_D7fPzM",
-        "buy_buttons_EqPUJF",
         "bulletpoints_Cz7LMj",
+        "buy_buttons_EqPUJF",
         "separator_Qg8wp7",
         "description_cpNWxU",
         "separator_tY7jUE",
@@ -801,10 +800,10 @@
     "ptg_how_it_works",
     "featured_product_GyMra9",
     "ptg_merch",
-    "ptg_gift_grid",
     "ptg_press",
     "ptg_social_proof",
     "ptg_new_season",
+    "ptg_gift_grid",
     "ptg_why",
     "1649160937e2665513"
   ]
