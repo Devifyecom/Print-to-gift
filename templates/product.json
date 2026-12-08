@@ -83,12 +83,6 @@
             "enable-striped-rows": true
           }
         },
-        "ptg_personalize": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% render 'ptg-personalize', product: product %}"
-          }
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -273,7 +267,6 @@
         "separator_Qt7zAY",
         "price",
         "variant_picker",
-        "ptg_personalize",
         "buy_buttons",
         "promo_67ttgj",
         "payments_badge_EFynmG",
@@ -312,186 +305,6 @@
         "background_color": "rgba(0,0,0,0)",
         "margin-top": 4,
         "margin-bottom": 28
-      }
-    },
-    "background_video_axipNV": {
-      "type": "background-video",
-      "blocks": {
-        "text_EeTEnd": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Created In Harmony with Nature</p>",
-            "disable_on_mobile": false
-          }
-        },
-        "heading_6nnq9e": {
-          "type": "heading",
-          "settings": {
-            "heading": "100% Natural Ingredients",
-            "disable_on_mobile": false,
-            "size_heading": 260,
-            "size_heading_mobile": 160
-          }
-        }
-      },
-      "block_order": [
-        "text_EeTEnd",
-        "heading_6nnq9e"
-      ],
-      "name": "t:sections.background-video.presets.name",
-      "settings": {
-        "advanced_heading": false,
-        "heading": "",
-        "heading_richtext": "<h2>Your headline here</h2>",
-        "full-width-enabled": true,
-        "autoplay": true,
-        "video_controls": false,
-        "video_custom_play_controls": true,
-        "video_custom_mute_controls": false,
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "original_ratio": "fixed_height",
-        "desktop_fixed_height": 500,
-        "mobile_fixed_height": 320,
-        "color-body-heading": "#ffffff",
-        "color-overlay": "rgba(0,0,0,0)",
-        "color-overlay-opacity": 100,
-        "color-body-text": "#ffffff",
-        "desktop_text_vertical_position": "center",
-        "desktop_text_horizontal_position": "center",
-        "mobile_text_vertical_position": "center",
-        "mobile_text_horizontal_position": "center",
-        "margin-top": 0,
-        "margin-bottom": 4
-      }
-    },
-    "benefits_product_fbMnEC": {
-      "type": "benefits-product",
-      "blocks": {
-        "benefit_NHJhhT": {
-          "type": "benefit",
-          "settings": {
-            "item_heading": "Vegan",
-            "text": "<p>Our entire collection is vegan and cruelty free.</p>"
-          }
-        },
-        "benefit_WpTbd9": {
-          "type": "benefit",
-          "settings": {
-            "item_heading": "Ocean Bound Plastic",
-            "text": "<p>Support a Sustainable Future with our Environmentally Conscious Goods.</p>"
-          }
-        },
-        "benefit_TxDR8i": {
-          "type": "benefit",
-          "settings": {
-            "item_heading": "Recyclable",
-            "text": "<p>All packaging is recyclable and eco conscious.</p>"
-          }
-        },
-        "benefit_rRagEV": {
-          "type": "benefit",
-          "settings": {
-            "item_heading": "Natural",
-            "text": "<p>We only use the finest natural ingredients.</p>"
-          }
-        },
-        "benefit_iY6k6j": {
-          "type": "benefit",
-          "settings": {
-            "item_heading": "Parabens Free",
-            "text": "<p>Our products do not contain harmful substances.</p>"
-          }
-        },
-        "benefit_EE4gW8": {
-          "type": "benefit",
-          "settings": {
-            "item_heading": "Best Quality",
-            "text": "<p>Explore the Unmatched Quality of Products.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "benefit_NHJhhT",
-        "benefit_WpTbd9",
-        "benefit_TxDR8i",
-        "benefit_rRagEV",
-        "benefit_iY6k6j",
-        "benefit_EE4gW8"
-      ],
-      "name": "t:sections.benefits_product.name",
-      "settings": {
-        "advanced_heading": false,
-        "heading": "Product Benefits",
-        "heading_richtext": "<h2>Your headline here</h2>",
-        "full-width-enabled": false,
-        "section_height_mode": "fixed_height",
-        "desktop_section_height": 74,
-        "desktop_section_max_height": 920,
-        "desktop_width": 60,
-        "desktop_max_width": 680,
-        "button_label": "",
-        "button_link": "",
-        "quick_buy_product": "",
-        "button_select": "primary",
-        "size_heading": 110,
-        "size_heading_mobile": 120,
-        "color-body-heading": "rgba(0,0,0,0)",
-        "color-overlay": "rgba(0,0,0,0)",
-        "color-overlay-opacity": 100,
-        "color-body-text": "rgba(0,0,0,0)",
-        "margin-top": 20,
-        "margin-bottom": 60
-      }
-    },
-    "before_and_after_AFCUre": {
-      "type": "before-and-after",
-      "blocks": {
-        "heading_9WVPE8": {
-          "type": "heading",
-          "settings": {
-            "heading": "We know you are unique.",
-            "disable_on_mobile": false,
-            "size_heading": 160,
-            "size_heading_mobile": 140
-          }
-        },
-        "text_Dra7CK": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Take care of your complexion to make it healthy and radiant. In the range of facial care products you will find creams, scrubs, masks, toners, gels and much more.</p>",
-            "text_style": "body",
-            "disable_on_mobile": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_9WVPE8",
-        "text_Dra7CK"
-      ],
-      "settings": {
-        "advanced_heading": false,
-        "title": "",
-        "heading_richtext": "<h2>Your headline here</h2>",
-        "layout": "image_first",
-        "desktop-percentage-image-width": 58,
-        "full-width-enabled": true,
-        "slide_height": "adapt_to_first_image",
-        "desktop_fixed_height": 320,
-        "mobile_fixed_height": 460,
-        "enable_badges": true,
-        "before_badge": "Before",
-        "after_badge": "After",
-        "section-color-body-text": "rgba(0,0,0,0)",
-        "section-color-overlay": "rgba(0,0,0,0)",
-        "section-color-overlay-opacity": 100,
-        "color-body-text": "rgba(0,0,0,0)",
-        "color-overlay": "#f7efe3",
-        "color-overlay-opacity": 100,
-        "desktop_text_vertical_position": "center",
-        "desktop_text_horizontal_position": "center",
-        "mobile_text_horizontal_position": "center",
-        "margin-top": 0,
-        "margin-bottom": 0
       }
     },
     "image_with_text_WxXpEB": {
@@ -553,60 +366,6 @@
         "margin-bottom": 60
       }
     },
-    "video_reels_dqWnMm": {
-      "type": "video-reels",
-      "blocks": {
-        "product_bi68pi": {
-          "type": "product",
-          "settings": {
-            "featured_product": ""
-          }
-        },
-        "product_pUBFTB": {
-          "type": "product",
-          "settings": {
-            "featured_product": ""
-          }
-        },
-        "product_PaaDXj": {
-          "type": "product",
-          "settings": {
-            "featured_product": ""
-          }
-        },
-        "product_AYNM9a": {
-          "type": "product",
-          "settings": {
-            "featured_product": ""
-          }
-        },
-        "product_TwBDzA": {
-          "type": "product",
-          "settings": {
-            "featured_product": ""
-          }
-        }
-      },
-      "block_order": [
-        "product_bi68pi",
-        "product_pUBFTB",
-        "product_PaaDXj",
-        "product_AYNM9a",
-        "product_TwBDzA"
-      ],
-      "settings": {
-        "advanced_heading": false,
-        "heading": "Recommended by our Customers",
-        "heading_richtext": "<h2>Your headline here</h2>",
-        "quick-add-enabled": true,
-        "hide-brand-name": false,
-        "video_button": true,
-        "color-body-text": "rgba(0,0,0,0)",
-        "background_color": "rgba(0,0,0,0)",
-        "margin-top": 40,
-        "margin-bottom": 68
-      }
-    },
     "newsletter_dznx9H": {
       "type": "newsletter",
       "blocks": {
@@ -650,11 +409,7 @@
   "order": [
     "breadcrumbs",
     "main",
-    "background_video_axipNV",
-    "benefits_product_fbMnEC",
-    "before_and_after_AFCUre",
     "image_with_text_WxXpEB",
-    "video_reels_dqWnMm",
     "newsletter_dznx9H"
   ]
 }
