@@ -309,6 +309,7 @@
         "how_step_2",
         "how_step_3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "How it works",
         "subheading": "",
