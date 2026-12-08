@@ -1,0 +1,85 @@
+{%- comment -%}
+  Print to Gift: photo editor dialog (crop, zoom, rotate) and desktop camera
+  dialog. Used by sections/ptg-product-customizer.liquid and
+  snippets/ptg-personalize.liquid. Logic: assets/ptg-photo-studio.js.
+  Params:
+    uid        id suffix (dialogs are PtgStudio-{uid} and PtgCamera-{uid})
+    studio_on  render the photo editor
+    camera_on  render the desktop camera
+{%- endcomment -%}
+{%- if studio_on -%}
+  <div id="PtgStudio-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--studio" data-ptg-dialog data-ptg-studio hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-modal ptg-studio" role="dialog" aria-modal="true" aria-labelledby="PtgStudioTitle-{{ uid }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+      <h2 id="PtgStudioTitle-{{ uid }}" class="ptg-modal__title ptg-studio__title">{{ 'ptg.product.edit_title' | t }}</h2>
+      <div class="ptg-studio__tabs" role="group" aria-label="{{ 'ptg.product.choose_photo_to_adjust' | t }}" data-ptg-studio-tabs hidden></div>
+      <div class="ptg-studio__body">
+        <div class="ptg-studio__stage-wrap">
+          <div class="ptg-studio__stage" data-ptg-studio-stage>
+            <canvas
+              class="ptg-studio__canvas"
+              data-ptg-studio-canvas
+              tabindex="0"
+              role="img"
+              aria-label="{{ 'ptg.product.edit_title' | t }}"
+              aria-describedby="PtgStudioHint-{{ uid }}"
+            ></canvas>
+          </div>
+        </div>
+        <div class="ptg-studio__side">
+          <p class="ptg-studio__hint" id="PtgStudioHint-{{ uid }}">{%- render 'ptg-icon', icon: 'move', size: 16 -%}<span>{{ 'ptg.product.edit_hint' | t }}</span></p>
+          <p class="ptg-upload__msg" data-ptg-studio-msg aria-live="polite" hidden></p>
+          <div class="ptg-studio__control">
+            <label for="PtgStudioZoom-{{ uid }}" class="ptg-studio__label">{{ 'ptg.product.zoom_label' | t }}</label>
+            <div class="ptg-studio__range">
+              <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-zoom="-1" aria-label="{{ 'ptg.product.zoom_out' | t }}">{%- render 'ptg-icon', icon: 'minus', size: 18 -%}</button>
+              <input type="range" id="PtgStudioZoom-{{ uid }}" class="ptg-studio__slider" min="25" max="500" step="1" value="100" data-ptg-studio-zoom-range>
+              <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-zoom="1" aria-label="{{ 'ptg.product.zoom_in' | t }}">{%- render 'ptg-icon', icon: 'plus', size: 18 -%}</button>
+            </div>
+          </div>
+          <div class="ptg-studio__control">
+            <label for="PtgStudioRotate-{{ uid }}" class="ptg-studio__label">{{ 'ptg.product.rotate_label' | t }}</label>
+            <div class="ptg-studio__range">
+              <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-rotate="-90" aria-label="{{ 'ptg.product.rotate_left' | t }}">{%- render 'ptg-icon', icon: 'rotate-ccw', size: 18 -%}</button>
+              <input type="range" id="PtgStudioRotate-{{ uid }}" class="ptg-studio__slider" min="-45" max="45" step="1" value="0" data-ptg-studio-rotate-range>
+              <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-rotate="90" aria-label="{{ 'ptg.product.rotate_right' | t }}">{%- render 'ptg-icon', icon: 'rotate-cw', size: 18 -%}</button>
+            </div>
+          </div>
+          <div class="ptg-studio__tools">
+            <button type="button" class="ptg-studio__tool" data-ptg-studio-fit>{{ 'ptg.product.fit' | t }}</button>
+            <button type="button" class="ptg-studio__tool" data-ptg-studio-fill>{{ 'ptg.product.fill' | t }}</button>
+            <button type="button" class="ptg-studio__tool" data-ptg-studio-reset>{%- render 'ptg-icon', icon: 'refresh', size: 14 -%}{{ 'ptg.product.reset' | t }}</button>
+          </div>
+          <div class="ptg-studio__tools ptg-studio__tools--file">
+            <button type="button" class="ptg-studio__tool" data-ptg-studio-replace>{%- render 'ptg-icon', icon: 'image', size: 14 -%}{{ 'ptg.product.change' | t }}</button>
+            <button type="button" class="ptg-studio__tool ptg-studio__tool--remove" data-ptg-studio-remove>{%- render 'ptg-icon', icon: 'trash', size: 14 -%}{{ 'ptg.product.remove' | t }}</button>
+          </div>
+          <button type="button" class="ptg-btn ptg-btn--green ptg-btn--block ptg-studio__done" data-ptg-close>{{ 'ptg.product.done' | t }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if camera_on -%}
+  <div id="PtgCamera-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--camera" data-ptg-dialog data-ptg-camera-dialog hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-modal ptg-camera" role="dialog" aria-modal="true" aria-labelledby="PtgCameraTitle-{{ uid }}" tabindex="-1">
+      <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+      <h2 id="PtgCameraTitle-{{ uid }}" class="ptg-modal__title">{{ 'ptg.product.take_photo' | t }}</h2>
+      <div class="ptg-camera__stage">
+        <video class="ptg-camera__video" data-ptg-camera-video playsinline muted autoplay></video>
+        <canvas class="ptg-camera__still" data-ptg-camera-still hidden></canvas>
+        <p class="ptg-camera__status" data-ptg-camera-status role="status" hidden></p>
+      </div>
+      <div class="ptg-camera__actions">
+        <button type="button" class="ptg-btn ptg-btn--outline" data-ptg-camera-switch hidden>{%- render 'ptg-icon', icon: 'refresh', size: 16 -%}{{ 'ptg.product.camera_switch' | t }}</button>
+        <button type="button" class="ptg-btn ptg-btn--green" data-ptg-camera-shoot disabled>{%- render 'ptg-icon', icon: 'camera', size: 18 -%}{{ 'ptg.product.camera_capture' | t }}</button>
+        <button type="button" class="ptg-btn ptg-btn--outline" data-ptg-camera-retake hidden>{{ 'ptg.product.camera_retake' | t }}</button>
+        <button type="button" class="ptg-btn ptg-btn--green" data-ptg-camera-use hidden>{%- render 'ptg-icon', icon: 'check', size: 18 -%}{{ 'ptg.product.camera_use' | t }}</button>
+        <button type="button" class="ptg-btn ptg-btn--outline" data-ptg-camera-files hidden>{%- render 'ptg-icon', icon: 'image', size: 16 -%}{{ 'ptg.product.choose_files' | t }}</button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

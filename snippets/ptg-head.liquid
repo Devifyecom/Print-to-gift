@@ -5,7 +5,8 @@
   - ptg-theme.css
   - Colour tokens from Theme settings → Print to Gift
   - window.PTG config for the ptg scripts
-  - Deferred ptg scripts; ptg-photo-studio.js + ptg-customizer.js only on the product.ptg-custom template
+  - Deferred ptg scripts; ptg-photo-studio.js + ptg-customizer.js only on the product.ptg-custom template,
+    plus ptg-personalize.js on other product templates when PTG personalisation is on
 {%- endcomment -%}
 
 {%- if settings.ptg_use_brand_fonts -%}
@@ -97,4 +98,9 @@
   <link rel="preload" href="{{ 'ptg-customizer.css' | asset_url }}" as="style">
   <script src="{{ 'ptg-photo-studio.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'ptg-customizer.js' | asset_url }}" defer="defer"></script>
+{%- elsif template.name == 'product' and settings.ptg_pz_enabled -%}
+  <link rel="preload" href="{{ 'ptg-customizer.css' | asset_url }}" as="style">
+  <script src="{{ 'ptg-photo-studio.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'ptg-customizer.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'ptg-personalize.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}

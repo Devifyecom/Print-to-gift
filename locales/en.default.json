@@ -118,6 +118,8 @@
       "choose_files": "Choose from files / gallery",
       "file_types": "JPG, PNG, HEIC and more, up to {{ size }} MB",
       "take_photo_hint": "Use your phone or computer camera",
+      "photos_added": "{{ count }} of {{ total }} added",
+      "or": "or",
       "google_drive": "Import from Google Drive",
       "change": "Replace",
       "remove": "Remove",

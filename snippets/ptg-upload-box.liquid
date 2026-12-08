@@ -1,0 +1,81 @@
+{%- comment -%}
+  Print to Gift: one photo upload box (files / gallery, camera, Google Drive,
+  drag and drop, then thumbnail with Adjust / Replace / Remove).
+  Used by sections/ptg-product-customizer.liquid and snippets/ptg-personalize.liquid.
+  Logic: assets/ptg-customizer.js + assets/ptg-photo-studio.js.
+  Params:
+    uid          id suffix
+    i            box number (1-4)
+    label        visible label, e.g. "Photo of pet 1"
+    max_file_mb  shown in the hint
+    drive_on     true to show "Import from Google Drive"
+    studio_on    true to show the Adjust button (photo editor)
+    hidden       true to render the box hidden (extra subjects)
+{%- endcomment -%}
+{%- liquid
+  assign file_id = 'PtgFile-' | append: uid | append: '-' | append: i
+  assign photo_accept = 'image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,image/gif,image/bmp,image/tiff,.jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.gif,.bmp,.tif,.tiff'
+-%}
+<div class="ptg-upload" data-ptg-upload="{{ i }}" {% if hidden %}hidden{% endif %}>
+  <p class="ptg-upload__label" id="{{ file_id }}-label">{{ label | escape }}</p>
+  <div class="ptg-upload__drop" data-ptg-drop>
+    <div class="ptg-upload__choices">
+      <input
+        type="file"
+        id="{{ file_id }}"
+        class="ptg-upload__input"
+        accept="{{ photo_accept }}"
+        aria-labelledby="{{ file_id }}-label {{ file_id }}-cta"
+        aria-describedby="{{ file_id }}-types {{ file_id }}-msg"
+        data-ptg-file
+      >
+      <label for="{{ file_id }}" class="ptg-upload__choice ptg-upload__choice--primary" id="{{ file_id }}-cta">
+        <span class="ptg-upload__icon">{%- render 'ptg-icon', icon: 'image', size: 22 -%}</span>
+        <span class="ptg-upload__cta-text">
+          <strong>{{ 'ptg.product.choose_files' | t }}</strong>
+          <span class="ptg-upload__hint" id="{{ file_id }}-types">{{ 'ptg.product.file_types' | t: size: max_file_mb }}</span>
+        </span>
+      </label>
+      <input
+        type="file"
+        id="{{ file_id }}-camera"
+        class="ptg-upload__input"
+        accept="image/*"
+        capture="environment"
+        tabindex="-1"
+        aria-hidden="true"
+        data-ptg-file
+        data-ptg-camera-input
+      >
+      <button type="button" class="ptg-upload__choice" data-ptg-camera>
+        <span class="ptg-upload__icon ptg-upload__icon--light">{%- render 'ptg-icon', icon: 'camera', size: 22 -%}</span>
+        <span class="ptg-upload__cta-text">
+          <strong>{{ 'ptg.product.take_photo' | t }}</strong>
+          <span class="ptg-upload__hint">{{ 'ptg.product.take_photo_hint' | t }}</span>
+        </span>
+      </button>
+    </div>
+    {%- if drive_on -%}
+      <button type="button" class="ptg-upload__drive" data-ptg-drive>
+        {%- render 'ptg-icon', icon: 'cloud', size: 18 -%}{{ 'ptg.product.google_drive' | t }}
+      </button>
+    {%- endif -%}
+    <p class="ptg-upload__dnd">{{ 'ptg.product.drop_here' | t }}</p>
+  </div>
+  <div class="ptg-upload__preview" data-ptg-preview hidden>
+    <span class="ptg-upload__thumb" data-ptg-thumb-wrap></span>
+    <span class="ptg-upload__meta">
+      <span class="ptg-upload__name" data-ptg-filename></span>
+      <span class="ptg-upload__res" data-ptg-res hidden></span>
+      <span class="ptg-upload__progress" data-ptg-progress hidden><span data-ptg-progress-bar></span></span>
+    </span>
+    <span class="ptg-upload__actions">
+      {%- if studio_on -%}
+        <button type="button" class="ptg-upload__action ptg-upload__action--edit" data-ptg-file-edit hidden>{%- render 'ptg-icon', icon: 'crop', size: 16 -%}{{ 'ptg.product.adjust' | t }}</button>
+      {%- endif -%}
+      <button type="button" class="ptg-upload__action" data-ptg-file-change>{{ 'ptg.product.change' | t }}</button>
+      <button type="button" class="ptg-upload__action ptg-upload__action--remove" data-ptg-file-remove>{{ 'ptg.product.remove' | t }}</button>
+    </span>
+  </div>
+  <p class="ptg-upload__msg" id="{{ file_id }}-msg" data-ptg-file-msg aria-live="polite" hidden></p>
+</div>

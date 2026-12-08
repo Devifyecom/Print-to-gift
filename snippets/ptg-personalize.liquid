@@ -1,0 +1,235 @@
+{%- comment -%}
+  Print to Gift: photo personalisation for the Default product template (and
+  any template using Wonder's Main product section).
+  Rendered by a "Custom Liquid" block in Main product:
+    {% render 'ptg-personalize', product: product %}
+  Settings: Theme settings → PTG personalisation.
+  Logic: assets/ptg-personalize.js (reuses ptg-customizer.js and
+  ptg-photo-studio.js). Photos, crops and names are added to Wonder's own
+  product form when Add to cart is pressed; nothing else on the page changes.
+
+  Per-product overrides (optional):
+    custom.max_subjects (integer 1–4)   custom.mockup (image, product or variant)
+    custom.print_area ("left,top,width,height" in %, product or variant)
+{%- endcomment -%}
+{%- liquid
+  assign pz_show = false
+  if settings.ptg_pz_enabled and product != blank
+    if settings.ptg_pz_scope == 'tagged'
+      assign pz_tag = settings.ptg_pz_tag | strip
+      if pz_tag != blank and product.tags contains pz_tag
+        assign pz_show = true
+      endif
+    else
+      assign pz_show = true
+    endif
+  endif
+-%}
+{%- if pz_show -%}
+  {%- liquid
+    assign uid = 'pz-' | append: product.id
+    assign mf = product.metafields.custom
+
+    assign subjects_name = settings.ptg_pz_subjects_option | default: 'Subjects' | downcase | strip
+    assign size_name = settings.ptg_pz_size_option | default: 'Size' | downcase | strip
+    assign opt_subjects = nil
+    assign opt_size = nil
+    for option in product.options_with_values
+      assign oname = option.name | downcase | strip
+      if oname == subjects_name
+        assign opt_subjects = option
+      elsif oname == size_name
+        assign opt_size = option
+      endif
+    endfor
+
+    assign max_subjects = 1
+    if opt_subjects
+      for value in opt_subjects.values
+        assign n = value | plus: 0
+        if n > max_subjects
+          assign max_subjects = n
+        endif
+      endfor
+    endif
+    if mf.max_subjects.value != blank
+      assign max_subjects = mf.max_subjects.value
+    endif
+    assign max_subjects = max_subjects | at_most: 4 | at_least: 1
+
+    assign studio_on = settings.ptg_pz_editor
+    assign drive_on = false
+    if settings.ptg_pz_gdrive_api_key != blank and settings.ptg_pz_gdrive_client_id != blank and settings.ptg_pz_gdrive_app_id != blank
+      assign drive_on = true
+    endif
+    assign modal_list = 'photo'
+    if settings.ptg_pz_send_later
+      assign modal_list = 'photo,nophoto'
+    endif
+    assign name_max = settings.ptg_pz_name_max | default: 20
+  -%}
+
+  {{ 'ptg-customizer.css' | asset_url | stylesheet_tag }}
+
+  <div class="ptg-scope ptg-pz" id="PtgPersonalize-{{ uid }}" data-ptg-personalize data-ptg-section-id="{{ uid }}">
+    <fieldset class="ptg-step ptg-pz__step" data-ptg-step="upload">
+      <legend class="ptg-step__legend">
+        <span class="ptg-step__title">{{ settings.ptg_pz_title | default: 'Upload your photo' | escape }}</span>
+        <span class="ptg-step__choice" data-ptg-step-choice></span>
+      </legend>
+      {%- if settings.ptg_pz_photo_guide -%}
+        <button type="button" class="ptg-step__link" data-ptg-open="PtgPhotoGuide-{{ uid }}">{%- render 'ptg-icon', icon: 'camera', size: 16 -%}{{ 'ptg.product.photo_guide' | t }}</button>
+      {%- endif -%}
+      <div class="ptg-step__body">
+        <div class="ptg-uploads" data-ptg-uploads>
+          {%- for i in (1..max_subjects) -%}
+            {%- liquid
+              assign up_label = settings.ptg_pz_upload_label | default: 'Photo [n]' | replace: '[n]', i
+              assign box_hidden = false
+              if i > 1
+                assign box_hidden = true
+              endif
+            -%}
+            {%- render 'ptg-upload-box', uid: uid, i: i, label: up_label, max_file_mb: settings.ptg_pz_max_file_mb, drive_on: drive_on, studio_on: studio_on, hidden: box_hidden -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if settings.ptg_pz_send_later -%}
+          <div class="ptg-or" aria-hidden="true"><span>{{ 'ptg.product.or' | t }}</span></div>
+          <div class="ptg-later">
+            <input type="checkbox" id="PtgLater-{{ uid }}" class="ptg-later__input" data-ptg-send-later>
+            <label for="PtgLater-{{ uid }}" class="ptg-later__card">
+              <span class="ptg-later__check" aria-hidden="true">{%- render 'ptg-icon', icon: 'check', size: 14 -%}</span>
+              <span class="ptg-later__text">
+                <strong>{{ settings.ptg_pz_send_later_title | escape }}</strong>
+                {%- if settings.ptg_pz_send_later_text != blank -%}<span>{{ settings.ptg_pz_send_later_text | escape }}</span>{%- endif -%}
+              </span>
+              <span class="ptg-later__icon" aria-hidden="true">{%- render 'ptg-icon', icon: 'clock', size: 22 -%}</span>
+            </label>
+          </div>
+        {%- endif -%}
+      </div>
+    </fieldset>
+
+    {%- if settings.ptg_pz_names -%}
+      <fieldset class="ptg-step ptg-pz__step" data-ptg-step="names">
+        <legend class="ptg-step__legend">
+          <span class="ptg-step__title">{{ settings.ptg_pz_names_title | escape }}</span>
+          <span class="ptg-step__choice" data-ptg-step-choice></span>
+        </legend>
+        <div class="ptg-step__body">
+          <div class="ptg-names">
+            {%- for i in (1..max_subjects) -%}
+              {%- assign name_id = 'PtgName-' | append: uid | append: '-' | append: i -%}
+              {%- assign nm_label = settings.ptg_pz_name_label | default: 'Name [n]' | replace: '[n]', i -%}
+              <div class="ptg-name" data-ptg-name-wrap="{{ i }}" {% if i > 1 %}hidden{% endif %}>
+                <label for="{{ name_id }}" class="ptg-name__label">{{ nm_label | escape }}</label>
+                <div class="ptg-name__field">
+                  <input
+                    type="text"
+                    id="{{ name_id }}"
+                    class="ptg-input"
+                    maxlength="{{ name_max }}"
+                    autocomplete="off"
+                    placeholder="{{ settings.ptg_pz_name_placeholder | escape }}"
+                    aria-describedby="{{ name_id }}-count"
+                    data-ptg-name="{{ i }}"
+                  >
+                  <button type="button" class="ptg-name__clear" data-ptg-name-clear hidden aria-label="{{ 'ptg.product.clear' | t }}">{%- render 'ptg-icon', icon: 'close', size: 14 -%}</button>
+                </div>
+                <span class="ptg-name__count" id="{{ name_id }}-count" data-ptg-name-count aria-live="polite">{{ 'ptg.product.characters_left' | t: count: name_max }}</span>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </fieldset>
+    {%- endif -%}
+
+    <p class="ptg-pz__error" data-ptg-atc-error role="alert" hidden></p>
+
+    {%- render 'ptg-photo-dialogs', uid: uid, studio_on: studio_on, camera_on: true -%}
+    {%- render 'ptg-modals', modals: modal_list, uid: uid -%}
+
+    <script type="application/json" data-ptg-config>
+      {
+        "sectionId": {{ uid | json }},
+        "productId": {{ product.id | json }},
+        "positions": {
+          "subjects": {% if opt_subjects %}{{ opt_subjects.position }}{% else %}null{% endif %},
+          "size": {% if opt_size %}{{ opt_size.position }}{% else %}null{% endif %}
+        },
+        "variants": [
+          {%- for v in product.variants -%}
+            {%- liquid
+              assign v_mock = v.metafields.custom.mockup.value | default: mf.mockup.value | default: v.featured_media.preview_image | default: product.featured_media.preview_image
+              assign v_area = v.metafields.custom.print_area.value | default: mf.print_area.value
+            -%}
+            {
+              "id": {{ v.id }},
+              "options": {{ v.options | json }},
+              "mockup": {% if v_mock != blank %}{{ v_mock | image_url: width: 1600 | json }}{% else %}null{% endif %},
+              "area": {{ v_area | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "maxSubjects": {{ max_subjects | json }},
+        "required": {{ settings.ptg_pz_required | json }},
+        "upload": {
+          "enabled": true,
+          "maxMB": {{ settings.ptg_pz_max_file_mb | json }},
+          "minPx": {{ settings.ptg_pz_min_px | json }},
+          "provider": {{ settings.ptg_pz_provider | default: 'native' | json }},
+          "cloudinaryCloud": {{ settings.ptg_pz_cloudinary_cloud | json }},
+          "cloudinaryPreset": {{ settings.ptg_pz_cloudinary_preset | json }},
+          "uploadcareKey": {{ settings.ptg_pz_uploadcare_key | json }},
+          "uploadcareCdn": "https://ucarecdn.com",
+          "sendLaterValue": "Sending later",
+          "photoProperty": "Photo"
+        },
+        "names": {
+          "enabled": {{ settings.ptg_pz_names | json }},
+          "property": "Name"
+        },
+        "studio": {
+          "enabled": {{ studio_on | json }},
+          "area": [0, 0, 100, 100],
+          "followSize": true,
+          "mode": "over",
+          "blend": "normal",
+          "layout": "split",
+          "autoOpen": {{ settings.ptg_pz_auto_open | json }},
+          "previewProperty": "Preview",
+          "designMode": false
+        },
+        "drive": {% if drive_on %}{
+          "apiKey": {{ settings.ptg_pz_gdrive_api_key | strip | json }},
+          "clientId": {{ settings.ptg_pz_gdrive_client_id | strip | json }},
+          "appId": {{ settings.ptg_pz_gdrive_app_id | strip | json }}
+        }{% else %}null{% endif %},
+        "strings": {
+          "adding": {{ 'ptg.product.adding' | t | json }},
+          "uploading": {{ 'ptg.product.uploading' | t: percent: '[percent]' | json }},
+          "photoGreat": {{ 'ptg.product.photo_great' | t | json }},
+          "photoSmall": {{ 'ptg.product.photo_small' | t | json }},
+          "photoHeic": {{ 'ptg.product.photo_heic' | t | json }},
+          "photoType": {{ 'ptg.product.photo_type_error' | t | json }},
+          "photoSize": {{ 'ptg.product.photo_size_error' | t: size: '[size]' | json }},
+          "photoUploadError": {{ 'ptg.product.photo_upload_error' | t | json }},
+          "photoUploading": {{ 'ptg.product.photo_uploading' | t: percent: '[percent]' | json }},
+          "photoZoomLow": {{ 'ptg.product.photo_zoom_low' | t | json }},
+          "photoN": {{ 'ptg.product.photo_n' | t: n: '[n]' | json }},
+          "cameraStarting": {{ 'ptg.product.camera_starting' | t | json }},
+          "cameraError": {{ 'ptg.product.camera_error' | t | json }},
+          "driveLoading": {{ 'ptg.product.drive_loading' | t | json }},
+          "driveError": {{ 'ptg.product.drive_error' | t | json }},
+          "previewAlt": {{ 'ptg.product.preview_alt' | t | json }},
+          "sampleArea": {{ 'ptg.product.print_area' | t | json }},
+          "charsLeft": {{ 'ptg.product.characters_left' | t: count: '[count]' | json }},
+          "error": {{ 'ptg.product.error_generic' | t | json }},
+          "sendLaterChoice": {{ settings.ptg_pz_send_later_title | json }},
+          "photosChoice": {{ 'ptg.product.photos_added' | t: count: '[count]', total: '[total]' | json }}
+        }
+      }
+    </script>
+  </div>
+{%- endif -%}
