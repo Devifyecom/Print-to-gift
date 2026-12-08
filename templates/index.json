@@ -320,6 +320,148 @@
         "padding_bottom": 64
       }
     },
+    "featured_product_GyMra9": {
+      "type": "featured-product",
+      "blocks": {
+        "title_GVh7EC": {
+          "type": "title",
+          "settings": {
+            "brand": "",
+            "enable_vendor_link": false,
+            "size_text": 140,
+            "size_text_mobile": 100
+          }
+        },
+        "price_6ttMrJ": {
+          "type": "price",
+          "settings": {
+            "show_tax_included": true,
+            "show_shipping_policy": true,
+            "size_text": 140,
+            "size_text_mobile": 100
+          }
+        },
+        "variant_picker_GN7FC7": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "color_swatch_names": "",
+            "variant_picture_swatch_names": "",
+            "thumb_size": 60,
+            "radius": "default",
+            "border_radius": 0,
+            "dropdown_swatch_names": "",
+            "margin-top": 8,
+            "margin-bottom": 8,
+            "size_icon": "check_mark",
+            "size_link": "",
+            "variant_name": "",
+            "size_content": "",
+            "metafield": "",
+            "enable-striped-rows": true
+          }
+        },
+        "inventory_D7fPzM": {
+          "type": "inventory",
+          "settings": {
+            "inventory_threshold": 10,
+            "show_inventory_quantity": true
+          }
+        },
+        "buy_buttons_EqPUJF": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "button-background": "transparent",
+            "button-text": "transparent",
+            "button-text-hover": "transparent",
+            "button-background-hover": "transparent",
+            "show_qty_selector": true
+          }
+        },
+        "bulletpoints_Cz7LMj": {
+          "type": "bulletpoints",
+          "disabled": true,
+          "settings": {
+            "metafield": "",
+            "default_text": "Bulletpoint text 1\nBulletpoint text 2\nBulletpoint text 3"
+          }
+        },
+        "separator_Qg8wp7": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {
+            "show-separator-line": true,
+            "color-background": "#000000",
+            "margin-top": 8,
+            "margin-bottom": 8
+          }
+        },
+        "description_cpNWxU": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "is_open": false,
+            "icon": "none"
+          }
+        },
+        "separator_tY7jUE": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {
+            "show-separator-line": true,
+            "color-background": "#000000",
+            "margin-top": 8,
+            "margin-bottom": 8
+          }
+        },
+        "share_buttons_Y9UVz3": {
+          "type": "share_buttons",
+          "disabled": true,
+          "settings": {
+            "heading": "Share",
+            "social_facebook_link": true,
+            "social_twitter_link": true,
+            "social_pinterest_link": true,
+            "social_whatsapp_link": true,
+            "mail_link": true
+          }
+        }
+      },
+      "block_order": [
+        "title_GVh7EC",
+        "price_6ttMrJ",
+        "variant_picker_GN7FC7",
+        "inventory_D7fPzM",
+        "buy_buttons_EqPUJF",
+        "bulletpoints_Cz7LMj",
+        "separator_Qg8wp7",
+        "description_cpNWxU",
+        "separator_tY7jUE",
+        "share_buttons_Y9UVz3"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "advanced_heading": false,
+        "heading": "Featured product",
+        "heading_richtext": "<h2>Your headline here</h2>",
+        "product": "custom-pet-art-fleece-blanket",
+        "desktop-media-size": "normal",
+        "desktop-layout": "carousel-vertical",
+        "desktop-image-ratio": "original",
+        "enable_video_looping": false,
+        "video_controls": false,
+        "video_custom_play_controls": false,
+        "video_custom_mute_controls": false,
+        "enable-preselected-variant": true,
+        "enable-image-zoom": true,
+        "mobile-image": "normal",
+        "show-thumbnails-mobile": false,
+        "margin-top": 20,
+        "margin-bottom": 20
+      }
+    },
     "ptg_merch": {
       "type": "ptg-product-grid",
       "disabled": true,
@@ -547,6 +689,7 @@
     },
     "ptg_new_season": {
       "type": "ptg-product-grid",
+      "disabled": true,
       "settings": {
         "heading": "New This Season",
         "subheading": "",
@@ -656,6 +799,7 @@
     "ptg_styles",
     "ptg_testimonials",
     "ptg_how_it_works",
+    "featured_product_GyMra9",
     "ptg_merch",
     "ptg_gift_grid",
     "ptg_press",
