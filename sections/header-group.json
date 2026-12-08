@@ -93,7 +93,7 @@
         "mobile_footer_menu": "footer",
         "teaser_menu": "main-menu",
         "teaser_menu_limit": 3,
-        "transparent_header_color": "#000000",
+        "transparent_header_color": "#EEF0FA",
         "show_country_selector": true,
         "show_country_selector_label": false,
         "show_country_selector_flag": true,
