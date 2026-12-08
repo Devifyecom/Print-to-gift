@@ -84,6 +84,12 @@
             "enable-striped-rows": true
           }
         },
+        "ptg_personalize": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'ptg-personalize', product: product %}"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -268,6 +274,7 @@
         "separator_Qt7zAY",
         "price",
         "variant_picker",
+        "ptg_personalize",
         "buy_buttons",
         "promo_67ttgj",
         "payments_badge_EFynmG",
