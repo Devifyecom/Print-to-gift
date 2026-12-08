@@ -79,7 +79,7 @@
         ".wt-header__logo {opacity: 1;}"
       ],
       "settings": {
-        "layout": "option_4",
+        "layout": "option_3",
         "sticky_header": true,
         "sticky_header_always": false,
         "header_bg_opacity": 100,
