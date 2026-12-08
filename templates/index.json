@@ -380,10 +380,10 @@
           "settings": {
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": true,
-            "button-background": "transparent",
-            "button-text": "transparent",
-            "button-text-hover": "transparent",
-            "button-background-hover": "transparent",
+            "button-background": "rgba(0,0,0,0)",
+            "button-text": "rgba(0,0,0,0)",
+            "button-text-hover": "rgba(0,0,0,0)",
+            "button-background-hover": "rgba(0,0,0,0)",
             "show_qty_selector": true
           }
         },
@@ -440,6 +440,7 @@
         "separator_tY7jUE",
         "share_buttons_Y9UVz3"
       ],
+      "disabled": true,
       "name": "t:sections.featured-product.presets.name",
       "settings": {
         "advanced_heading": false,
@@ -466,6 +467,102 @@
       "disabled": true,
       "settings": {
         "heading": "Merch & Gifts",
+        "subheading": "",
+        "collection": "pod",
+        "products_to_show": 4,
+        "columns": 4,
+        "mobile_slider": true,
+        "show_subtitle": true,
+        "show_rating": true,
+        "show_save": true,
+        "hover_swap": true,
+        "cta_label": "Shop All",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ptg_press": {
+      "type": "ptg-press-logos",
+      "disabled": true,
+      "settings": {
+        "heading": "As seen in",
+        "monochrome": true,
+        "logo_height": 28,
+        "bg_color": "",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "ptg_social_proof": {
+      "type": "ptg-social-proof-marquee",
+      "blocks": {
+        "image_gtmc3F": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-367542_a1ed9743-771a-4d68-9c18-4b7e1eaa2996.jpg"
+          }
+        },
+        "image_XGgfjD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/SuperPortrait_PopYourPup.png"
+          }
+        },
+        "image_HPnWLU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PartysHereFleeceBlanket_PopYourPup.png"
+          }
+        },
+        "image_zTUrqX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/custom-pet-art-fleece-blanket-PopYourPup.jpg"
+          }
+        },
+        "image_QxMbRb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/fleece-blanket-pop-art--15-PopYourPup.jpg"
+          }
+        },
+        "image_DTpY7w": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-539170_130d503e-163d-4575-9d01-3af7962b9c1c.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_gtmc3F",
+        "image_XGgfjD",
+        "image_HPnWLU",
+        "image_zTUrqX",
+        "image_QxMbRb",
+        "image_DTpY7w"
+      ],
+      "settings": {
+        "number": "",
+        "number_label": "happy gift-givers",
+        "heading": "Real photos, turned into gifts people keep for years",
+        "bullet_1": "Made from your own photo",
+        "bullet_2": "Digital preview before we print",
+        "bullet_3": "Printed and shipped to your door",
+        "cta_label": "Create yours now",
+        "cta_link": "",
+        "speed": 50,
+        "bg_color": "#eef0fa",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "ptg_new_season": {
+      "type": "ptg-product-grid",
+      "disabled": true,
+      "settings": {
+        "heading": "New This Season",
         "subheading": "",
         "collection": "pod",
         "products_to_show": 4,
@@ -606,102 +703,6 @@
         "subheading": "",
         "layout": "grid",
         "columns": 4,
-        "bg_color": "",
-        "padding_top": 56,
-        "padding_bottom": 56
-      }
-    },
-    "ptg_press": {
-      "type": "ptg-press-logos",
-      "disabled": true,
-      "settings": {
-        "heading": "As seen in",
-        "monochrome": true,
-        "logo_height": 28,
-        "bg_color": "",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
-    "ptg_social_proof": {
-      "type": "ptg-social-proof-marquee",
-      "blocks": {
-        "image_gtmc3F": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-367542_a1ed9743-771a-4d68-9c18-4b7e1eaa2996.jpg"
-          }
-        },
-        "image_XGgfjD": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/SuperPortrait_PopYourPup.png"
-          }
-        },
-        "image_HPnWLU": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/PartysHereFleeceBlanket_PopYourPup.png"
-          }
-        },
-        "image_zTUrqX": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/custom-pet-art-fleece-blanket-PopYourPup.jpg"
-          }
-        },
-        "image_QxMbRb": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/fleece-blanket-pop-art--15-PopYourPup.jpg"
-          }
-        },
-        "image_DTpY7w": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-539170_130d503e-163d-4575-9d01-3af7962b9c1c.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "image_gtmc3F",
-        "image_XGgfjD",
-        "image_HPnWLU",
-        "image_zTUrqX",
-        "image_QxMbRb",
-        "image_DTpY7w"
-      ],
-      "settings": {
-        "number": "",
-        "number_label": "happy gift-givers",
-        "heading": "Real photos, turned into gifts people keep for years",
-        "bullet_1": "Made from your own photo",
-        "bullet_2": "Digital preview before we print",
-        "bullet_3": "Printed and shipped to your door",
-        "cta_label": "Create yours now",
-        "cta_link": "",
-        "speed": 50,
-        "bg_color": "#eef0fa",
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
-    },
-    "ptg_new_season": {
-      "type": "ptg-product-grid",
-      "disabled": true,
-      "settings": {
-        "heading": "New This Season",
-        "subheading": "",
-        "collection": "pod",
-        "products_to_show": 4,
-        "columns": 4,
-        "mobile_slider": true,
-        "show_subtitle": true,
-        "show_rating": true,
-        "show_save": true,
-        "hover_swap": true,
-        "cta_label": "Shop All",
-        "cta_link": "",
         "bg_color": "",
         "padding_top": 56,
         "padding_bottom": 56
