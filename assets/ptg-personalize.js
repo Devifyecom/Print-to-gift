@@ -1,16 +1,21 @@
 /*
- * Print to Gift: photo personalisation inside Wonder's Main product section
- * (Default product template). Markup: snippets/ptg-personalize.liquid.
+ * Print to Gift: product personalisation inside Wonder's Main product section
+ * (Default product template). Markup: snippets/ptg-personalize.liquid and
+ * snippets/ptg-card-note.liquid.
  *
- * Reuses the ptg-custom code: upload handling, quality checks, provider
- * uploads and send-later come from PTG.Customizer.prototype (ptg-customizer.js);
- * the photo editor, desktop camera and Google Drive from ptg-photo-studio.js.
+ * Reuses the ptg-custom code: variant matching, option-card prices, price
+ * summary, upload handling, quality checks, provider uploads and send-later
+ * come from PTG.Customizer.prototype (ptg-customizer.js); the photo editor,
+ * desktop camera and Google Drive from ptg-photo-studio.js.
  *
- * Nothing in Wonder is replaced. When its Add to cart form is submitted, this
- * script (listening first, on window) checks the photos, finishes uploads,
- * writes the photos, crops and names into the form as line item properties,
- * then submits the form again so Wonder's product-form.js (or the PTG cart
- * drawer) adds it to the cart exactly as before.
+ * Nothing in Wonder is replaced:
+ * - Option cards tick the matching radio in Wonder's own (hidden) variant
+ *   picker, so the theme still updates price, gallery, stock and the URL.
+ * - When Wonder's Add to cart form is submitted, this script (listening first,
+ *   on window) checks the photos, finishes uploads, adds the personal card,
+ *   writes photos, crops, names and card into the form as line item
+ *   properties, then submits the form again so Wonder's product-form.js (or
+ *   the PTG cart drawer) adds it to the cart exactly as before.
  */
 (function () {
   "use strict";
@@ -24,6 +29,8 @@
       return map[k] !== undefined ? map[k] : m;
     });
   }
+
+  var PICKER = "variant-options, variant-selects, variant-radios";
 
   /* The Add to cart form of the same Shopify section as the block. Wonder's
      price block has its own installment form (also /cart/add), so the
@@ -41,6 +48,163 @@
     return null;
   }
 
+  /* Dialogs live under <body>: a transformed or sticky product column would
+     otherwise trap position: fixed. In the theme editor the section
+     re-renders: drop dialogs moved out by the previous render first. */
+  function portal(root, ids) {
+    ids.forEach(function (id) {
+      var all = document.querySelectorAll('[id="' + id + '"]');
+      var own = null;
+      all.forEach(function (d) {
+        if (root.contains(d)) own = d;
+      });
+      if (!own) return;
+      all.forEach(function (d) {
+        if (d !== own && d.parentNode === document.body) d.remove();
+      });
+      document.body.appendChild(own);
+    });
+  }
+
+  /* ==================================================================== */
+  /* Personal card ("Write something personal")                             */
+  /* ==================================================================== */
+  function CardNote(pz, el) {
+    this.pz = pz;
+    this.el = el;
+    this.cfg = pz.cfg.card || {};
+    this.variantId = Number(el.getAttribute("data-variant-id")) || 0;
+    this.price = Number(el.getAttribute("data-price")) || 0;
+    this.compare = Number(el.getAttribute("data-compare")) || 0;
+    this.data = null;
+    this.dialogEl = document.getElementById("PtgCard-" + pz.uid);
+    if (!this.dialogEl) return;
+    this.dialog = PTG.dialog(this.dialogEl);
+    this.form = this.dialogEl.querySelector("[data-ptg-card-form]");
+    this.confirm = this.dialogEl.querySelector("[data-ptg-card-confirm]");
+    this.fields = {};
+    var self = this;
+    this.dialogEl.querySelectorAll("[data-ptg-card-field]").forEach(function (f) {
+      self.fields[f.getAttribute("data-ptg-card-field")] = f;
+    });
+    this.bind();
+  }
+
+  CardNote.prototype.isPaid = function () {
+    return !!(this.cfg.paid && this.variantId);
+  };
+
+  CardNote.prototype.values = function () {
+    var f = this.fields;
+    return {
+      to: f.to ? f.to.value.trim() : "",
+      message: f.message ? f.message.value.trim() : "",
+      from: f.from ? f.from.value.trim() : "",
+    };
+  };
+
+  CardNote.prototype.updateDialog = function () {
+    var self = this;
+    Object.keys(this.fields).forEach(function (k) {
+      var f = self.fields[k];
+      var count = self.dialogEl.querySelector('[data-ptg-card-count="' + k + '"]');
+      if (count) count.textContent = f.value.length + " / " + (Number(f.getAttribute("maxlength")) || 0);
+    });
+    if (this.confirm) this.confirm.disabled = !this.values().message;
+  };
+
+  CardNote.prototype.open = function (opener) {
+    var d = this.data || { to: "", message: "", from: "" };
+    var f = this.fields;
+    if (f.to) f.to.value = d.to;
+    if (f.message) f.message.value = d.message;
+    if (f.from) f.from.value = d.from;
+    if (this.confirm) {
+      this.confirm.textContent = this.confirm.getAttribute(this.data ? "data-label-save" : "data-label-add");
+    }
+    this.updateDialog();
+    this.dialog.open(opener);
+  };
+
+  CardNote.prototype.render = function () {
+    var d = this.data;
+    var q = function (el, sel) {
+      return el.querySelector(sel);
+    };
+    var summary = q(this.el, "[data-ptg-card-summary]");
+    var add = q(this.el, "[data-ptg-card-add]");
+    this.el.classList.toggle("is-added", !!d);
+    summary.hidden = !d;
+    add.hidden = !!d;
+    if (d) {
+      var s = this.pz.s;
+      var to = q(this.el, "[data-ptg-card-summary-to]");
+      var from = q(this.el, "[data-ptg-card-summary-from]");
+      to.textContent = d.to ? fill(s.cardTo, { name: d.to }) : "";
+      to.hidden = !d.to;
+      q(this.el, "[data-ptg-card-summary-message]").textContent = d.message;
+      from.textContent = d.from ? fill(s.cardFrom, { name: d.from }) : "";
+      from.hidden = !d.from;
+    }
+    this.pz.updateBreakdown();
+  };
+
+  CardNote.prototype.bind = function () {
+    var self = this;
+    this.el.addEventListener("click", function (e) {
+      var open = e.target.closest("[data-ptg-card-open]");
+      if (open) {
+        self.open(open);
+        return;
+      }
+      if (e.target.closest("[data-ptg-card-remove]")) {
+        self.data = null;
+        self.render();
+        var add = self.el.querySelector("[data-ptg-card-add]");
+        if (add) add.focus();
+      }
+    });
+    this.dialogEl.addEventListener("input", function () {
+      self.updateDialog();
+    });
+    this.form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = self.values();
+      if (!v.message) {
+        if (self.fields.message) self.fields.message.focus();
+        return;
+      }
+      self.data = v;
+      self.dialog.close({ restoreFocus: false });
+      self.render();
+      var edit = self.el.querySelector("[data-ptg-card-summary] [data-ptg-card-open]");
+      if (edit) edit.focus({ preventScroll: true });
+    });
+  };
+
+  /* Paid card: its own cart line, linked to the personalised item */
+  CardNote.prototype.addToCart = function (bundleId) {
+    var d = this.data;
+    var c = this.cfg;
+    var props = { _bundle_id: bundleId, _parent: this.pz.cfg.productTitle };
+    if (d.to) props[c.toProperty || "To"] = d.to;
+    props[c.messageProperty || "Message"] = d.message;
+    if (d.from) props[c.fromProperty || "From"] = d.from;
+    var items = [{ id: this.variantId, quantity: 1, properties: props }];
+    var req = PTG.cart && PTG.cart.addItems
+      ? PTG.cart.addItems(items, { render: false })
+      : PTG.fetchJSON((PTG.config.routes.cartAdd || "/cart/add") + ".js", { method: "POST", body: { items: items } });
+    return req.catch(function (err) {
+      var e = new Error("card");
+      e.ptgCard = true;
+      e.cause = err;
+      throw e;
+    });
+  };
+
+  /* ==================================================================== */
+  /* Personalisation                                                        */
+  /* ==================================================================== */
   function Personalize(root) {
     var cfgEl = root.querySelector("[data-ptg-config]");
     if (!cfgEl) return;
@@ -56,49 +220,58 @@
       return;
     }
     var cfg = this.cfg;
+    cfg.values = cfg.values || {};
     this.uid = cfg.sectionId;
     this.s = cfg.strings;
     this.variants = cfg.variants || [];
     this.pos = cfg.positions || {};
     this.files = {};
     this.busy = false;
+    this.cartTotal = 0;
+    this.section = root.closest(".shopify-section") || document;
     this.el = {
       uploads: root.querySelectorAll("[data-ptg-upload]"),
       names: root.querySelectorAll("[data-ptg-name]"),
       laterInput: root.querySelector("[data-ptg-send-later]"),
       atcError: root.querySelector("[data-ptg-atc-error]"),
+      bd: root.querySelector("[data-ptg-breakdown]"),
+      extras: [],
     };
 
-    // Dialogs live under <body>: a transformed or sticky product column
-    // would otherwise trap position: fixed.
-    // In the theme editor the section re-renders: drop dialogs moved out by
-    // the previous render before moving this render's own.
     var uid = this.uid;
-    ["PtgStudio-", "PtgCamera-", "PtgPhotoGuide-", "PtgNoPhoto-"].forEach(function (prefix) {
-      var all = document.querySelectorAll('[id="' + prefix + uid + '"]');
-      var own = null;
-      all.forEach(function (d) {
-        if (root.contains(d)) own = d;
-      });
-      if (!own) return;
-      all.forEach(function (d) {
-        if (d !== own && d.parentNode === document.body) d.remove();
-      });
-      document.body.appendChild(own);
-    });
+    portal(root, ["PtgStudio-", "PtgCamera-", "PtgPhotoGuide-", "PtgNoPhoto-", "PtgCard-"].map(function (p) {
+      return p + uid;
+    }));
+    if (cfg.options) this.hidePicker();
 
     this.syncVariant(true);
     if (cfg.studio && cfg.studio.enabled && PTG.PhotoStudio) this.studio = new PTG.PhotoStudio(this);
     if (PTG.PhotoCamera) this.camera = new PTG.PhotoCamera(this);
     if (cfg.drive && PTG.PhotoDrive) this.drive = new PTG.PhotoDrive(this);
+    var cardEl = root.querySelector("[data-ptg-card-note]");
+    if (cardEl && cfg.card) this.card = new CardNote(this, cardEl);
     this.bind();
-    this.updateSubjects();
-    this.updateChoices();
+    this.render();
+    if (this.el.bd && !PTG.config.freeShippingAll && PTG.freeShippingThresholdCents() > 0) this.fetchCartTotal();
   }
 
   // Shared with the ptg-custom customizer
   [
     "idx",
+    "findVariant",
+    "valuesFor",
+    "matchValue",
+    "variantWith",
+    "applyFrameRules",
+    "nearest",
+    "isDigital",
+    "isNoneFrame",
+    "noneFrameValue",
+    "isDigitalSelected",
+    "updateOptionCards",
+    "syncRadios",
+    "updateBreakdown",
+    "fetchCartTotal",
     "subjectsCount",
     "sendLater",
     "setSendLater",
@@ -125,6 +298,67 @@
     if (this.studio) this.studio.sync();
   };
 
+  /* ---------- the theme's variant picker ---------- */
+  Personalize.prototype.picker = function () {
+    return this.section.querySelector(PICKER);
+  };
+
+  /* Hidden, not removed: it keeps updating price, gallery, stock and URL */
+  Personalize.prototype.hidePicker = function () {
+    var vo = this.picker();
+    if (!vo) return;
+    var wrap = vo.closest("[data-block-id]") || vo;
+    if (!wrap.contains(this.root)) wrap.hidden = true;
+  };
+
+  Personalize.prototype.onOption = function (position, value) {
+    var idx = position - 1;
+    var sel = this.selection.slice();
+    sel[idx] = value;
+    if (!this.findVariant(sel)) sel = this.nearest(sel, idx);
+    var v = this.findVariant(sel);
+    if (!v) {
+      this.syncRadios();
+      return;
+    }
+    this.selectVariant(v);
+  };
+
+  /* Tick the theme's radios (or selects) so it runs its own variant change,
+     then make sure the form's id follows even without a picker */
+  Personalize.prototype.selectVariant = function (v) {
+    var picker = this.picker();
+    if (picker) {
+      var last = null;
+      var selects = picker.querySelectorAll("select");
+      v.options.forEach(function (val, i) {
+        var radios = picker.querySelectorAll('input[type="radio"][data-position="' + (i + 1) + '"]');
+        if (!radios.length) {
+          var fieldsets = picker.querySelectorAll("fieldset");
+          if (fieldsets[i]) radios = fieldsets[i].querySelectorAll('input[type="radio"]');
+        }
+        Array.prototype.forEach.call(radios, function (r) {
+          if (r.value === val && !r.checked) {
+            r.checked = true;
+            last = r;
+          }
+        });
+        var select = selects[i];
+        if (!radios.length && select && select.value !== val) {
+          select.value = val;
+          last = select;
+        }
+      });
+      if (last) last.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    var input = this.form.querySelector('[name="id"]');
+    if (input && String(input.value) !== String(v.id)) {
+      input.value = v.id;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    this.syncVariant();
+  };
+
   /* ---------- variant (read from Wonder's form) ---------- */
   Personalize.prototype.syncVariant = function (initial) {
     var input = this.form.querySelector('[name="id"]');
@@ -132,7 +366,7 @@
     var v =
       this.variants.filter(function (x) {
         return x.id === id;
-      })[0] || this.variants[0];
+      })[0] || this.variant || this.variants[0];
     if (!v) return;
     var changed = !this.variant || this.variant.id !== v.id;
     this.variant = v;
@@ -140,8 +374,18 @@
     if (changed && !initial) {
       this.updateSubjects();
       if (this.studio) this.studio.refresh();
-      this.updateChoices();
+      this.render();
     }
+  };
+
+  Personalize.prototype.render = function () {
+    if (this.cfg.options) {
+      this.syncRadios();
+      this.updateOptionCards();
+    }
+    this.updateSubjects();
+    this.updateChoices();
+    this.updateBreakdown();
   };
 
   Personalize.prototype.updateSubjects = function () {
@@ -161,12 +405,39 @@
       var el = self.root.querySelector('[data-ptg-step="' + step + '"] [data-ptg-step-choice]');
       if (el) el.textContent = text ? "· " + text : "";
     };
+    this.root.querySelectorAll('[data-ptg-step="generic"]').forEach(function (step) {
+      var p = Number(step.getAttribute("data-option-position"));
+      var el = step.querySelector("[data-ptg-step-choice]");
+      if (el && self.selection) el.textContent = "· " + self.selection[p - 1];
+    });
     if (this.sendLater()) set("upload", this.s.sendLaterChoice);
     else {
       var added = 0;
       for (var i = 1; i <= count; i++) if (this.files[i]) added++;
       set("upload", added && count > 1 ? fill(this.s.photosChoice, { count: added, total: count }) : "");
     }
+  };
+
+  /* ---------- price summary ---------- */
+  Personalize.prototype.quantity = function () {
+    var q = this.form.elements.namedItem("quantity");
+    if (q && !q.value && q.length) q = q[0];
+    var n = q ? parseInt(q.value, 10) : 1;
+    return n > 0 ? n : 1;
+  };
+
+  Personalize.prototype.totals = function () {
+    var v = this.variant;
+    if (!v) return null;
+    var qty = this.quantity();
+    var price = v.price * qty;
+    var was = (v.compare > v.price ? v.compare : v.price) * qty;
+    var card = this.card;
+    if (card && card.data && card.isPaid()) {
+      price += card.price;
+      was += card.compare > card.price ? card.compare : card.price;
+    }
+    return { price: price, was: was, save: Math.max(0, was - price) };
   };
 
   Personalize.prototype.showError = function (msg) {
@@ -212,11 +483,18 @@
         }
       }
     }
+    var card = this.card && this.card.data && this.card.isPaid() ? this.card : null;
+    this.bundleId = card ? "ptg-" + PTG.uid() : null;
     this.busy = true;
     if (submitter) submitter.classList.add("loading", "ptg-is-loading");
     Promise.all(pending)
       .then(function () {
         return self.preparePreview(useNative);
+      })
+      .then(function () {
+        // The card goes in first: the theme may leave the page right after
+        // adding the main item
+        if (card) return card.addToCart(self.bundleId);
       })
       .then(function () {
         self.writeFields(useNative);
@@ -231,7 +509,8 @@
         });
       })
       .catch(function (err) {
-        self.showError(err && /upload|network|config/.test(err.message) ? self.s.photoUploadError : self.s.error);
+        if (err && err.ptgCard) self.showError(self.s.cardError);
+        else self.showError(err && /upload|network|config/.test(err.message) ? self.s.photoUploadError : self.s.error);
       })
       .finally(function () {
         self.busy = false;
@@ -301,6 +580,19 @@
         }
       });
     }
+    var card = this.card;
+    if (card && card.data) {
+      var c = cfg.card || {};
+      if (card.isPaid()) {
+        if (this.bundleId) add("_bundle_id", this.bundleId);
+      } else {
+        // Free card: the words travel on the item itself
+        if (card.data.to) add(c.freeToProperty || "Card to", card.data.to);
+        add(c.freeMessageProperty || "Card message", card.data.message);
+        if (card.data.from) add(c.freeFromProperty || "Card from", card.data.from);
+      }
+      any = true;
+    }
     if (any) add("_ptg", "1");
   };
 
@@ -340,13 +632,19 @@
     form.addEventListener("change", function (e) {
       if (e.target && e.target.name === "id") self.syncVariant();
     });
-    document.addEventListener("change", function () {
-      setTimeout(function () { self.syncVariant(); }, 0);
-    });
+    // Quantity (the theme's input may sit outside the form, linked by form=)
+    var onQty = function (e) {
+      var t = e.target;
+      if (t && t.name === "quantity" && (t.form === form || form.contains(t))) self.updateBreakdown();
+    };
+    this.section.addEventListener("change", onQty);
+    this.section.addEventListener("input", onQty);
 
     root.addEventListener("change", function (e) {
       var t = e.target;
-      if (t.matches("[data-ptg-file]")) {
+      if (t.matches("[data-ptg-option]")) {
+        self.onOption(Number(t.getAttribute("data-ptg-option")), t.value);
+      } else if (t.matches("[data-ptg-file]")) {
         self.handleFile(t.closest("[data-ptg-upload]"), t.files && t.files[0]);
       } else if (t.matches("[data-ptg-send-later]")) {
         self.applySendLater();
@@ -461,4 +759,5 @@
   });
 
   PTG.Personalize = Personalize;
+  PTG.CardNote = CardNote;
 })();

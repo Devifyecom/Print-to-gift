@@ -331,6 +331,108 @@
         "max": 40,
         "step": 1,
         "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Product options"
+      },
+      {
+        "type": "checkbox",
+        "id": "ptg_pz_options",
+        "label": "Show options as cards with prices",
+        "default": true,
+        "info": "Shows each product option (for example Color, Style, Size) as numbered steps with prices, like the ptg-custom template. The theme's own variant picker is then hidden on the page but keeps working in the background, so price, photos and stock still update."
+      },
+      {
+        "type": "checkbox",
+        "id": "ptg_pz_step_numbers",
+        "label": "Number the steps",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "ptg_pz_summary",
+        "label": "Show price summary (Price, Shipping, You pay)",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Personal card"
+      },
+      {
+        "type": "checkbox",
+        "id": "ptg_pz_card",
+        "label": "Offer a \"Write something personal\" card",
+        "default": true
+      },
+      {
+        "type": "product",
+        "id": "ptg_pz_card_product",
+        "label": "Card product",
+        "info": "Create a product for the card (for example \"Personal card\") and pick it here: its price is shown and it's added to the cart with the order, linked to it. Leave empty to offer the card for free: the message is then saved on the order line."
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_title",
+        "label": "Title",
+        "default": "Write something personal"
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_text",
+        "label": "Subtitle",
+        "default": "Your words, sealed in an envelope"
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_to_label",
+        "label": "\"To\" label",
+        "default": "To"
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_to_placeholder",
+        "label": "\"To\" placeholder",
+        "default": "Sarah"
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_message_label",
+        "label": "Message label",
+        "default": "Your message"
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_message_placeholder",
+        "label": "Message placeholder",
+        "default": "Write it the way you would say it out loud."
+      },
+      {
+        "type": "range",
+        "id": "ptg_pz_card_message_max",
+        "label": "Message max characters",
+        "min": 50,
+        "max": 500,
+        "step": 10,
+        "default": 200
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_hint",
+        "label": "Note under the message",
+        "default": "Printed exactly as you type it, spelling and all."
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_from_label",
+        "label": "\"From\" label",
+        "default": "From"
+      },
+      {
+        "type": "text",
+        "id": "ptg_pz_card_from_placeholder",
+        "label": "\"From\" placeholder",
+        "default": "James"
       }
     ]
   },

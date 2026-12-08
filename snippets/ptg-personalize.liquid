@@ -5,8 +5,10 @@
     {% render 'ptg-personalize', product: product %}
   Settings: Theme settings → PTG personalisation.
   Logic: assets/ptg-personalize.js (reuses ptg-customizer.js and
-  ptg-photo-studio.js). Photos, crops and names are added to Wonder's own
-  product form when Add to cart is pressed; nothing else on the page changes.
+  ptg-photo-studio.js). Photos, crops, names and the personal card are added
+  to Wonder's own product form when Add to cart is pressed.
+  Option cards drive Wonder's variant picker (hidden, still working), so the
+  theme keeps updating price, photos, stock and the URL.
 
   Per-product overrides (optional):
     custom.max_subjects (integer 1–4)   custom.mockup (image, product or variant)
@@ -67,13 +69,82 @@
       assign modal_list = 'photo,nophoto'
     endif
     assign name_max = settings.ptg_pz_name_max | default: 20
+    assign current = product.selected_or_first_available_variant
+
+    assign show_options = false
+    if settings.ptg_pz_options
+      unless product.has_only_default_variant
+        assign show_options = true
+      endunless
+    endif
+    assign numbered = settings.ptg_pz_step_numbers
+    assign step = 0
+
+    assign card_on = settings.ptg_pz_card
+    assign card_paid = false
+    assign card_variant = nil
+    if card_on and settings.ptg_pz_card_product != blank
+      assign card_variant = settings.ptg_pz_card_product.selected_or_first_available_variant
+      if card_variant.available
+        assign card_paid = true
+      else
+        assign card_on = false
+      endif
+    endif
   -%}
 
   {{ 'ptg-customizer.css' | asset_url | stylesheet_tag }}
 
-  <div class="ptg-scope ptg-pz" id="PtgPersonalize-{{ uid }}" data-ptg-personalize data-ptg-section-id="{{ uid }}">
+  <div class="ptg-scope ptg-pz{% if show_options %} ptg-pz--options{% endif %}" id="PtgPersonalize-{{ uid }}" data-ptg-personalize data-ptg-section-id="{{ uid }}">
+    {%- if show_options -%}
+      {%- comment -%} Hide the theme's variant picker before it paints; it keeps working in the background {%- endcomment -%}
+      <script>
+        (function (s) {
+          var sec = s && s.closest('.shopify-section');
+          var vo = sec && sec.querySelector('variant-options, variant-selects, variant-radios');
+          var wrap = vo && (vo.closest('[data-block-id]') || vo);
+          if (wrap && !wrap.contains(s)) wrap.hidden = true;
+        })(document.currentScript);
+      </script>
+      {%- for option in product.options_with_values -%}
+        {%- assign step = step | plus: 1 -%}
+        {%- assign opt_idx = option.position | minus: 1 -%}
+        <fieldset class="ptg-step ptg-pz__step" data-ptg-step="generic" data-option-position="{{ option.position }}">
+          <legend class="ptg-step__legend">
+            {%- if numbered -%}<span class="ptg-step__num">{{ step }}.</span>{%- endif -%}
+            <span class="ptg-step__title">{{ option.name | escape }}</span>
+            <span class="ptg-step__choice" data-ptg-step-choice>· {{ current.options[opt_idx] | escape }}</span>
+          </legend>
+          <div class="ptg-step__body">
+            <div class="ptg-options ptg-options--pills">
+              {%- for value in option.values -%}
+                {%- assign input_id = 'PtgOpt-' | append: uid | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                <div class="ptg-option">
+                  <input
+                    type="radio"
+                    class="ptg-option__input"
+                    id="{{ input_id }}"
+                    name="ptg-opt-{{ uid }}-{{ option.position }}"
+                    value="{{ value | escape }}"
+                    data-ptg-option="{{ option.position }}"
+                    {% if current.options[opt_idx] == value %}checked{% endif %}
+                  >
+                  <label for="{{ input_id }}" class="ptg-option__card ptg-option__card--pill">
+                    <span class="ptg-option__label">{{ value | escape }}</span>
+                    <span class="ptg-option__price" data-ptg-option-price></span>
+                  </label>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- assign step = step | plus: 1 -%}
     <fieldset class="ptg-step ptg-pz__step" data-ptg-step="upload">
       <legend class="ptg-step__legend">
+        {%- if numbered and show_options -%}<span class="ptg-step__num">{{ step }}.</span>{%- endif -%}
         <span class="ptg-step__title">{{ settings.ptg_pz_title | default: 'Upload your photo' | escape }}</span>
         <span class="ptg-step__choice" data-ptg-step-choice></span>
       </legend>
@@ -112,8 +183,10 @@
     </fieldset>
 
     {%- if settings.ptg_pz_names -%}
+      {%- assign step = step | plus: 1 -%}
       <fieldset class="ptg-step ptg-pz__step" data-ptg-step="names">
         <legend class="ptg-step__legend">
+          {%- if numbered and show_options -%}<span class="ptg-step__num">{{ step }}.</span>{%- endif -%}
           <span class="ptg-step__title">{{ settings.ptg_pz_names_title | escape }}</span>
           <span class="ptg-step__choice" data-ptg-step-choice></span>
         </legend>
@@ -145,6 +218,14 @@
       </fieldset>
     {%- endif -%}
 
+    {%- if card_on -%}
+      {%- render 'ptg-card-note', uid: uid, variant: card_variant, paid: card_paid -%}
+    {%- endif -%}
+
+    {%- if settings.ptg_pz_summary -%}
+      {%- render 'ptg-price-breakdown', variant: current, promo_text: '' -%}
+    {%- endif -%}
+
     <p class="ptg-pz__error" data-ptg-atc-error role="alert" hidden></p>
 
     {%- render 'ptg-photo-dialogs', uid: uid, studio_on: studio_on, camera_on: true -%}
@@ -153,6 +234,9 @@
     <script type="application/json" data-ptg-config>
       {
         "sectionId": {{ uid | json }},
+        "productTitle": {{ product.title | json }},
+        "options": {{ show_options | json }},
+        "values": {},
         "productId": {{ product.id | json }},
         "positions": {
           "subjects": {% if opt_subjects %}{{ opt_subjects.position }}{% else %}null{% endif %},
@@ -167,6 +251,9 @@
             {
               "id": {{ v.id }},
               "options": {{ v.options | json }},
+              "price": {{ v.price | json }},
+              "compare": {{ v.compare_at_price | default: 0 | json }},
+              "available": {{ v.available | json }},
               "mockup": {% if v_mock != blank %}{{ v_mock | image_url: width: 1600 | json }}{% else %}null{% endif %},
               "area": {{ v_area | json }}
             }{% unless forloop.last %},{% endunless %}
@@ -206,7 +293,25 @@
           "clientId": {{ settings.ptg_pz_gdrive_client_id | strip | json }},
           "appId": {{ settings.ptg_pz_gdrive_app_id | strip | json }}
         }{% else %}null{% endif %},
+        "card": {% if card_on %}{
+          "paid": {{ card_paid | json }},
+          "toProperty": "To",
+          "messageProperty": "Message",
+          "fromProperty": "From",
+          "freeToProperty": "Card to",
+          "freeMessageProperty": "Card message",
+          "freeFromProperty": "Card from"
+        }{% else %}null{% endif %},
         "strings": {
+          "soldOut": {{ 'ptg.product.sold_out' | t | json }},
+          "unavailable": {{ 'ptg.product.unavailable' | t | json }},
+          "included": {{ 'ptg.product.included' | t | json }},
+          "youSavePct": {{ 'ptg.product.you_save_pct' | t: amount: '[amount]', percent: '[percent]' | json }},
+          "free": {{ 'ptg.product.free' | t | json }},
+          "addForFree": {{ 'ptg.product.add_for_free_shipping' | t: amount: '[amount]' | json }},
+          "cardTo": {{ 'ptg.product.card_to' | t: name: '[name]' | json }},
+          "cardFrom": {{ 'ptg.product.card_from' | t: name: '[name]' | json }},
+          "cardError": {{ 'ptg.product.card_error' | t | json }},
           "adding": {{ 'ptg.product.adding' | t | json }},
           "uploading": {{ 'ptg.product.uploading' | t: percent: '[percent]' | json }},
           "photoGreat": {{ 'ptg.product.photo_great' | t | json }},

@@ -185,7 +185,21 @@
       "sort_recent": "Most recent",
       "sort_photos": "With photos",
       "sort_highest": "Highest",
-      "reviews_summary": "{{ rating }} out of 5 · {{ count }} reviews"
+      "reviews_summary": "{{ rating }} out of 5 · {{ count }} reviews",
+      "optional": "optional",
+      "cancel": "Cancel",
+      "card_add": "Add a card for {{ price }}",
+      "card_add_free": "Add a card",
+      "card_confirm": "Add card for {{ price }}",
+      "card_confirm_free": "Add card",
+      "card_save": "Save card",
+      "card_added": "Card added",
+      "card_to": "To {{ name }}",
+      "card_from": "From {{ name }}",
+      "card_edit": "Edit card",
+      "card_remove": "Remove card",
+      "card_line": "Personal card",
+      "card_error": "We couldn't add your card. Please try again."
     },
     "home": {
       "save_percent": "Save {{ percent }}%",

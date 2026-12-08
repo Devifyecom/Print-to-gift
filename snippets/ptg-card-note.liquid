@@ -1,0 +1,126 @@
+{%- comment -%}
+  Print to Gift: "Write something personal" card offer + its dialog.
+  Rendered by snippets/ptg-personalize.liquid. Logic: assets/ptg-personalize.js.
+  Params: uid, paid (true when a card product is set), variant (its variant)
+  Settings: Theme settings → PTG personalisation → Personal card.
+  The price always comes from the card product's variant: never typed in.
+{%- endcomment -%}
+{%- liquid
+  assign card_id = 'PtgCard-' | append: uid
+  assign to_max = 30
+  assign from_max = 30
+  assign msg_max = settings.ptg_pz_card_message_max | default: 200
+  assign card_title = settings.ptg_pz_card_title | default: 'Write something personal'
+  if paid
+    assign card_price = variant.price | money
+    assign add_label = 'ptg.product.card_add' | t: price: card_price
+    assign confirm_label = 'ptg.product.card_confirm' | t: price: card_price
+  else
+    assign add_label = 'ptg.product.card_add_free' | t
+    assign confirm_label = 'ptg.product.card_confirm_free' | t
+  endif
+-%}
+<div
+  class="ptg-card-note"
+  data-ptg-card-note
+  data-variant-id="{{ variant.id }}"
+  data-price="{% if paid %}{{ variant.price }}{% else %}0{% endif %}"
+  data-compare="{% if paid %}{{ variant.compare_at_price | default: 0 }}{% else %}0{% endif %}"
+>
+  <div class="ptg-card-note__head">
+    <span class="ptg-card-note__icon" aria-hidden="true">
+      <svg width="52" height="40" viewBox="0 0 52 40" fill="none">
+        <rect x="1" y="4" width="50" height="35" rx="5" fill="var(--ptg-accent-coral)"/>
+        <path d="M1 9c0-2.8 2.2-5 5-5h40c2.8 0 5 2.2 5 5L28.6 24.6a4.5 4.5 0 0 1-5.2 0L1 9Z" fill="var(--ptg-accent-coral-hover)"/>
+        <path d="M26 30.5s-6.5-3.9-6.5-8.3a3.6 3.6 0 0 1 6.5-2.1 3.6 3.6 0 0 1 6.5 2.1c0 4.4-6.5 8.3-6.5 8.3Z" fill="#fff"/>
+      </svg>
+    </span>
+    <span class="ptg-card-note__text">
+      <span class="ptg-card-note__title">{{ card_title | escape }}</span>
+      {%- if settings.ptg_pz_card_text != blank -%}
+        <span class="ptg-card-note__desc">{{ settings.ptg_pz_card_text | escape }}</span>
+      {%- endif -%}
+    </span>
+    <span class="ptg-card-note__price">
+      {%- if paid -%}
+        {{ card_price }}
+        {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
+      {%- else -%}
+        {{ 'ptg.product.free' | t }}
+      {%- endif -%}
+    </span>
+  </div>
+
+  <div class="ptg-card-note__added" data-ptg-card-summary hidden>
+    <p class="ptg-card-note__badge">{%- render 'ptg-icon', icon: 'check', size: 14 -%}{{ 'ptg.product.card_added' | t }}</p>
+    <p class="ptg-card-note__to" data-ptg-card-summary-to hidden></p>
+    <p class="ptg-card-note__quote" data-ptg-card-summary-message></p>
+    <p class="ptg-card-note__from" data-ptg-card-summary-from hidden></p>
+    <div class="ptg-card-note__actions">
+      <button type="button" class="ptg-btn ptg-btn--outline ptg-btn--pill ptg-btn--sm" data-ptg-card-open aria-haspopup="dialog">{{ 'ptg.product.card_edit' | t }}</button>
+      <button type="button" class="ptg-card-note__remove" data-ptg-card-remove>{{ 'ptg.product.card_remove' | t }}</button>
+    </div>
+  </div>
+
+  <button type="button" class="ptg-btn ptg-btn--coral ptg-btn--pill ptg-btn--block ptg-btn--lg ptg-card-note__add" data-ptg-card-open data-ptg-card-add aria-haspopup="dialog">
+    {{- add_label -}}
+  </button>
+</div>
+
+<div id="{{ card_id }}" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--card" data-ptg-dialog hidden>
+  <div class="ptg-dialog__overlay" data-ptg-close></div>
+  <div class="ptg-dialog__panel ptg-modal ptg-cardnote" role="dialog" aria-modal="true" aria-labelledby="{{ card_id }}-title" tabindex="-1">
+    <div class="ptg-cardnote__head">
+      <h2 id="{{ card_id }}-title" class="ptg-cardnote__title">{{ card_title | escape }}</h2>
+      {%- if settings.ptg_pz_card_text != blank -%}
+        <p class="ptg-cardnote__sub">{{ settings.ptg_pz_card_text | escape }}</p>
+      {%- endif -%}
+      <button type="button" class="ptg-icon-btn ptg-cardnote__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+    </div>
+
+    <form id="{{ card_id }}-form" class="ptg-cardnote__body" data-ptg-card-form novalidate>
+      <div class="ptg-cardnote__field">
+        <div class="ptg-cardnote__label-row">
+          <label for="{{ card_id }}-to" class="ptg-cardnote__label">{{ settings.ptg_pz_card_to_label | default: 'To' | escape }} <span>{{ 'ptg.product.optional' | t }}</span></label>
+          <span class="ptg-cardnote__count" data-ptg-card-count="to" aria-hidden="true">0 / {{ to_max }}</span>
+        </div>
+        <input type="text" id="{{ card_id }}-to" class="ptg-input" maxlength="{{ to_max }}" autocomplete="off" placeholder="{{ settings.ptg_pz_card_to_placeholder | escape }}" data-ptg-card-field="to" data-ptg-autofocus>
+      </div>
+
+      <div class="ptg-cardnote__field">
+        <div class="ptg-cardnote__label-row">
+          <label for="{{ card_id }}-message" class="ptg-cardnote__label">{{ settings.ptg_pz_card_message_label | default: 'Your message' | escape }}</label>
+          <span class="ptg-cardnote__count" data-ptg-card-count="message" aria-hidden="true">0 / {{ msg_max }}</span>
+        </div>
+        <textarea
+          id="{{ card_id }}-message"
+          class="ptg-textarea ptg-cardnote__textarea"
+          rows="5"
+          maxlength="{{ msg_max }}"
+          placeholder="{{ settings.ptg_pz_card_message_placeholder | escape }}"
+          {% if settings.ptg_pz_card_hint != blank %}aria-describedby="{{ card_id }}-hint"{% endif %}
+          required
+          data-ptg-card-field="message"
+        ></textarea>
+        {%- if settings.ptg_pz_card_hint != blank -%}
+          <p id="{{ card_id }}-hint" class="ptg-cardnote__hint">{{ settings.ptg_pz_card_hint | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="ptg-cardnote__field">
+        <div class="ptg-cardnote__label-row">
+          <label for="{{ card_id }}-from" class="ptg-cardnote__label">{{ settings.ptg_pz_card_from_label | default: 'From' | escape }} <span>{{ 'ptg.product.optional' | t }}</span></label>
+          <span class="ptg-cardnote__count" data-ptg-card-count="from" aria-hidden="true">0 / {{ from_max }}</span>
+        </div>
+        <input type="text" id="{{ card_id }}-from" class="ptg-input" maxlength="{{ from_max }}" autocomplete="off" placeholder="{{ settings.ptg_pz_card_from_placeholder | escape }}" data-ptg-card-field="from">
+      </div>
+    </form>
+
+    <div class="ptg-cardnote__foot">
+      <button type="button" class="ptg-cardnote__cancel" data-ptg-close>{{ 'ptg.product.cancel' | t }}</button>
+      <button type="submit" form="{{ card_id }}-form" class="ptg-btn ptg-btn--coral ptg-btn--pill ptg-btn--lg ptg-cardnote__confirm" data-ptg-card-confirm data-label-add="{{ confirm_label | escape }}" data-label-save="{{ 'ptg.product.card_save' | t | escape }}" disabled>
+        {{- confirm_label -}}
+      </button>
+    </div>
+  </div>
+</div>
