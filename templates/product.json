@@ -299,7 +299,7 @@
         "enable_sticky_buy_button": true,
         "full-width-enabled": false,
         "desktop-media-size": "normal",
-        "desktop-layout": "carousel-vertical",
+        "desktop-layout": "carousel-horizontal",
         "desktop-image-ratio": "square",
         "enable_video_looping": false,
         "video_controls": false,
