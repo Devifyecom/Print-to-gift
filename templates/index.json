@@ -38,7 +38,7 @@
       ],
       "name": "PTG Hero",
       "settings": {
-        "image": "shopify://shop_images/CrownandPawheaderdesktop_upscaled2.webp",
+        "image": "shopify://shop_images/Gemini_Generated_Image_t6h3g0t6h3g0t6h3.jpg",
         "image_mobile": "shopify://shop_images/CrownandPawheaderdesktop_upscaled2.webp",
         "focal_desktop": "center",
         "focal_mobile": "center",
@@ -642,7 +642,7 @@
       ],
       "settings": {
         "color-body-text": "#151515",
-        "background_color": "#EEF0FA",
+        "background_color": "#eef0fa",
         "margin-top": 100,
         "margin-bottom": 100
       }
