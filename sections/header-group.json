@@ -79,7 +79,7 @@
         ".wt-header__logo {opacity: 1;}"
       ],
       "settings": {
-        "layout": "option_1",
+        "layout": "option_5",
         "sticky_header": true,
         "sticky_header_always": false,
         "header_bg_opacity": 100,
@@ -93,7 +93,7 @@
         "mobile_footer_menu": "footer",
         "teaser_menu": "main-menu",
         "teaser_menu_limit": 3,
-        "transparent_header_color": "#EEF0FA",
+        "transparent_header_color": "#000000",
         "show_country_selector": true,
         "show_country_selector_label": false,
         "show_country_selector_flag": true,
