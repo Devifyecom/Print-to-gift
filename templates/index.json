@@ -309,7 +309,6 @@
         "how_step_2",
         "how_step_3"
       ],
-      "disabled": true,
       "settings": {
         "heading": "How it works",
         "subheading": "",
@@ -465,7 +464,6 @@
     },
     "ptg_merch": {
       "type": "ptg-product-grid",
-      "disabled": true,
       "settings": {
         "heading": "Merch & Gifts",
         "subheading": "",
@@ -586,7 +584,7 @@
         "moments_card_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/GSDBlackMarble_PopYourPup.png",
+            "image": "shopify://shop_images/fb003628-bd23-46bc-8152-c2ad2bfc80b4.jpg",
             "badge": "",
             "title": "Birthdays",
             "text": "",
@@ -599,7 +597,7 @@
         "moments_card_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/MaggiePop_PopYourPup.png",
+            "image": "shopify://shop_images/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg",
             "badge": "",
             "title": "Anniversaries",
             "text": "",
@@ -665,7 +663,7 @@
         "moments_card_7": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/original-pet-pop-art-fleece-blanket-539170_130d503e-163d-4575-9d01-3af7962b9c1c.jpg",
+            "image": "shopify://shop_images/16ebfd0f-afd1-4e47-98b1-8321a70d0dd0.jpg",
             "badge": "",
             "title": "Christmas",
             "text": "",
@@ -678,7 +676,7 @@
         "moments_card_8": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/pop-your-pup-original-pet-pop-art-poster-159722.jpg",
+            "image": "shopify://shop_images/1724409119109.jpg",
             "badge": "",
             "title": "Just Because",
             "text": "",
