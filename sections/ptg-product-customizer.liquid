@@ -85,6 +85,16 @@
   assign form_id = 'PtgProductForm-' | append: uid
   assign photo_tips = section.blocks | where: 'type', 'photo_tip'
   assign subject_plural = subject_label | append: 's'
+
+  assign studio_on = false
+  if s.show_upload and s.preview_enabled
+    assign studio_on = true
+  endif
+  assign drive_on = false
+  if s.show_upload and s.gdrive_api_key != blank and s.gdrive_client_id != blank and s.gdrive_app_id != blank
+    assign drive_on = true
+  endif
+  assign photo_accept = 'image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,image/gif,image/bmp,image/tiff,.jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.gif,.bmp,.tif,.tiff'
 -%}
 
 {{ 'ptg-customizer.css' | asset_url | stylesheet_tag }}
@@ -160,6 +170,19 @@
             {%- endfor -%}
           </ul>
 
+          {%- if studio_on -%}
+            <div class="ptg-design" data-ptg-design hidden>
+              <canvas class="ptg-design__canvas" data-ptg-design-canvas role="img" aria-label="{{ 'ptg.product.preview_alt' | t }}"></canvas>
+              <span class="ptg-badge ptg-design__badge">{%- render 'ptg-icon', icon: 'sparkle', size: 14 -%}{{ 'ptg.product.live_preview' | t }}</span>
+              <div class="ptg-design__actions">
+                <button type="button" class="ptg-design__btn ptg-design__btn--primary" data-ptg-design-edit>{%- render 'ptg-icon', icon: 'crop', size: 16 -%}{{ 'ptg.product.adjust_photo' | t }}</button>
+                {%- if product.media.size > 0 -%}
+                  <button type="button" class="ptg-design__btn" data-ptg-design-hide>{{ 'ptg.product.product_photos' | t }}</button>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
           {%- if product.media.size > 1 -%}
             <button type="button" class="ptg-icon-btn ptg-gallery__arrow ptg-gallery__arrow--prev" data-ptg-gallery-prev aria-label="{{ 'ptg.general.previous' | t }}">
               {%- render 'ptg-icon', icon: 'chevron-left', size: 20 -%}
@@ -169,10 +192,17 @@
             </button>
           {%- endif -%}
 
-          <div class="ptg-gallery__yourphoto" data-ptg-yourphoto hidden>
-            <img alt="" width="72" height="72" data-ptg-yourphoto-img>
-            <span>{{ 'ptg.product.your_photo' | t }}</span>
-          </div>
+          {%- if studio_on -%}
+            <button type="button" class="ptg-gallery__yourphoto" data-ptg-yourphoto data-ptg-design-show hidden>
+              <img alt="" width="72" height="72" data-ptg-yourphoto-img>
+              <span>{{ 'ptg.product.your_design' | t }}</span>
+            </button>
+          {%- else -%}
+            <div class="ptg-gallery__yourphoto" data-ptg-yourphoto hidden>
+              <img alt="" width="72" height="72" data-ptg-yourphoto-img>
+              <span>{{ 'ptg.product.your_photo' | t }}</span>
+            </div>
+          {%- endif -%}
 
           {%- if s.media_badge != blank -%}
             <span class="ptg-badge ptg-badge--coral ptg-gallery__badge">{{ s.media_badge | escape }}</span>
@@ -501,34 +531,48 @@
                   <div class="ptg-upload" data-ptg-upload="{{ i }}" {% if i > 1 %}hidden{% endif %}>
                     <p class="ptg-upload__label" id="{{ file_id }}-label">{{ up_label | escape }}</p>
                     <div class="ptg-upload__drop" data-ptg-drop>
-                      <input
-                        type="file"
-                        id="{{ file_id }}"
-                        class="ptg-upload__input"
-                        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
-                        aria-labelledby="{{ file_id }}-label {{ file_id }}-cta"
-                        aria-describedby="{{ file_id }}-msg"
-                        data-ptg-file
-                      >
-                      <label for="{{ file_id }}" class="ptg-upload__cta" id="{{ file_id }}-cta">
-                        <span class="ptg-upload__icon">{%- render 'ptg-icon', icon: 'upload', size: 22 -%}</span>
-                        <span class="ptg-upload__cta-text">
-                          <strong>{{ 'ptg.product.choose_image' | t }}</strong>
-                          <span class="ptg-upload__hint">{{ 'ptg.product.drop_here' | t }}</span>
-                        </span>
-                      </label>
-                      <input
-                        type="file"
-                        id="{{ file_id }}-camera"
-                        class="ptg-upload__input"
-                        accept="image/*"
-                        capture="environment"
-                        tabindex="-1"
-                        data-ptg-file
-                      >
-                      <label for="{{ file_id }}-camera" class="ptg-upload__camera">
-                        {%- render 'ptg-icon', icon: 'camera', size: 16 -%}{{ 'ptg.product.take_photo' | t }}
-                      </label>
+                      <div class="ptg-upload__choices">
+                        <input
+                          type="file"
+                          id="{{ file_id }}"
+                          class="ptg-upload__input"
+                          accept="{{ photo_accept }}"
+                          aria-labelledby="{{ file_id }}-label {{ file_id }}-cta"
+                          aria-describedby="{{ file_id }}-types {{ file_id }}-msg"
+                          data-ptg-file
+                        >
+                        <label for="{{ file_id }}" class="ptg-upload__choice ptg-upload__choice--primary" id="{{ file_id }}-cta">
+                          <span class="ptg-upload__icon">{%- render 'ptg-icon', icon: 'image', size: 22 -%}</span>
+                          <span class="ptg-upload__cta-text">
+                            <strong>{{ 'ptg.product.choose_files' | t }}</strong>
+                            <span class="ptg-upload__hint" id="{{ file_id }}-types">{{ 'ptg.product.file_types' | t: size: s.max_file_mb }}</span>
+                          </span>
+                        </label>
+                        <input
+                          type="file"
+                          id="{{ file_id }}-camera"
+                          class="ptg-upload__input"
+                          accept="image/*"
+                          capture="environment"
+                          tabindex="-1"
+                          aria-hidden="true"
+                          data-ptg-file
+                          data-ptg-camera-input
+                        >
+                        <button type="button" class="ptg-upload__choice" data-ptg-camera>
+                          <span class="ptg-upload__icon ptg-upload__icon--light">{%- render 'ptg-icon', icon: 'camera', size: 22 -%}</span>
+                          <span class="ptg-upload__cta-text">
+                            <strong>{{ 'ptg.product.take_photo' | t }}</strong>
+                            <span class="ptg-upload__hint">{{ 'ptg.product.take_photo_hint' | t }}</span>
+                          </span>
+                        </button>
+                      </div>
+                      {%- if drive_on -%}
+                        <button type="button" class="ptg-upload__drive" data-ptg-drive>
+                          {%- render 'ptg-icon', icon: 'cloud', size: 18 -%}{{ 'ptg.product.google_drive' | t }}
+                        </button>
+                      {%- endif -%}
+                      <p class="ptg-upload__dnd">{{ 'ptg.product.drop_here' | t }}</p>
                     </div>
                     <div class="ptg-upload__preview" data-ptg-preview hidden>
                       <span class="ptg-upload__thumb" data-ptg-thumb-wrap></span>
@@ -538,6 +582,9 @@
                         <span class="ptg-upload__progress" data-ptg-progress hidden><span data-ptg-progress-bar></span></span>
                       </span>
                       <span class="ptg-upload__actions">
+                        {%- if studio_on -%}
+                          <button type="button" class="ptg-upload__action ptg-upload__action--edit" data-ptg-file-edit hidden>{%- render 'ptg-icon', icon: 'crop', size: 16 -%}{{ 'ptg.product.adjust' | t }}</button>
+                        {%- endif -%}
                         <button type="button" class="ptg-upload__action" data-ptg-file-change>{{ 'ptg.product.change' | t }}</button>
                         <button type="button" class="ptg-upload__action ptg-upload__action--remove" data-ptg-file-remove>{{ 'ptg.product.remove' | t }}</button>
                       </span>
@@ -816,6 +863,84 @@
     tips: photo_tips
   -%}
 
+  {%- comment -%} ---------- Photo editor (live mockup) and desktop camera ---------- {%- endcomment -%}
+  {%- if studio_on -%}
+    <div id="PtgStudio-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--studio" data-ptg-dialog data-ptg-studio hidden>
+      <div class="ptg-dialog__overlay" data-ptg-close></div>
+      <div class="ptg-dialog__panel ptg-modal ptg-studio" role="dialog" aria-modal="true" aria-labelledby="PtgStudioTitle-{{ uid }}" tabindex="-1">
+        <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+        <h2 id="PtgStudioTitle-{{ uid }}" class="ptg-modal__title ptg-studio__title">{{ 'ptg.product.edit_title' | t }}</h2>
+        <div class="ptg-studio__tabs" role="group" aria-label="{{ 'ptg.product.choose_photo_to_adjust' | t }}" data-ptg-studio-tabs hidden></div>
+        <div class="ptg-studio__body">
+          <div class="ptg-studio__stage-wrap">
+            <div class="ptg-studio__stage" data-ptg-studio-stage>
+              <canvas
+                class="ptg-studio__canvas"
+                data-ptg-studio-canvas
+                tabindex="0"
+                role="img"
+                aria-label="{{ 'ptg.product.preview_alt' | t }}"
+                aria-describedby="PtgStudioHint-{{ uid }}"
+              ></canvas>
+            </div>
+          </div>
+          <div class="ptg-studio__side">
+            <p class="ptg-studio__hint" id="PtgStudioHint-{{ uid }}">{%- render 'ptg-icon', icon: 'move', size: 16 -%}<span>{{ 'ptg.product.edit_hint' | t }}</span></p>
+            <p class="ptg-upload__msg" data-ptg-studio-msg aria-live="polite" hidden></p>
+            <div class="ptg-studio__control">
+              <label for="PtgStudioZoom-{{ uid }}" class="ptg-studio__label">{{ 'ptg.product.zoom_label' | t }}</label>
+              <div class="ptg-studio__range">
+                <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-zoom="-1" aria-label="{{ 'ptg.product.zoom_out' | t }}">{%- render 'ptg-icon', icon: 'minus', size: 18 -%}</button>
+                <input type="range" id="PtgStudioZoom-{{ uid }}" class="ptg-studio__slider" min="25" max="500" step="1" value="100" data-ptg-studio-zoom-range>
+                <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-zoom="1" aria-label="{{ 'ptg.product.zoom_in' | t }}">{%- render 'ptg-icon', icon: 'plus', size: 18 -%}</button>
+              </div>
+            </div>
+            <div class="ptg-studio__control">
+              <label for="PtgStudioRotate-{{ uid }}" class="ptg-studio__label">{{ 'ptg.product.rotate_label' | t }}</label>
+              <div class="ptg-studio__range">
+                <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-rotate="-90" aria-label="{{ 'ptg.product.rotate_left' | t }}">{%- render 'ptg-icon', icon: 'rotate-ccw', size: 18 -%}</button>
+                <input type="range" id="PtgStudioRotate-{{ uid }}" class="ptg-studio__slider" min="-45" max="45" step="1" value="0" data-ptg-studio-rotate-range>
+                <button type="button" class="ptg-icon-btn ptg-studio__step" data-ptg-studio-rotate="90" aria-label="{{ 'ptg.product.rotate_right' | t }}">{%- render 'ptg-icon', icon: 'rotate-cw', size: 18 -%}</button>
+              </div>
+            </div>
+            <div class="ptg-studio__tools">
+              <button type="button" class="ptg-studio__tool" data-ptg-studio-fit>{{ 'ptg.product.fit' | t }}</button>
+              <button type="button" class="ptg-studio__tool" data-ptg-studio-fill>{{ 'ptg.product.fill' | t }}</button>
+              <button type="button" class="ptg-studio__tool" data-ptg-studio-reset>{%- render 'ptg-icon', icon: 'refresh', size: 14 -%}{{ 'ptg.product.reset' | t }}</button>
+            </div>
+            <div class="ptg-studio__tools ptg-studio__tools--file">
+              <button type="button" class="ptg-studio__tool" data-ptg-studio-replace>{%- render 'ptg-icon', icon: 'image', size: 14 -%}{{ 'ptg.product.change' | t }}</button>
+              <button type="button" class="ptg-studio__tool ptg-studio__tool--remove" data-ptg-studio-remove>{%- render 'ptg-icon', icon: 'trash', size: 14 -%}{{ 'ptg.product.remove' | t }}</button>
+            </div>
+            <button type="button" class="ptg-btn ptg-btn--green ptg-btn--block ptg-studio__done" data-ptg-close>{{ 'ptg.product.done' | t }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if s.show_upload -%}
+    <div id="PtgCamera-{{ uid }}" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--camera" data-ptg-dialog data-ptg-camera-dialog hidden>
+      <div class="ptg-dialog__overlay" data-ptg-close></div>
+      <div class="ptg-dialog__panel ptg-modal ptg-camera" role="dialog" aria-modal="true" aria-labelledby="PtgCameraTitle-{{ uid }}" tabindex="-1">
+        <button type="button" class="ptg-icon-btn ptg-modal__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+        <h2 id="PtgCameraTitle-{{ uid }}" class="ptg-modal__title">{{ 'ptg.product.take_photo' | t }}</h2>
+        <div class="ptg-camera__stage">
+          <video class="ptg-camera__video" data-ptg-camera-video playsinline muted autoplay></video>
+          <canvas class="ptg-camera__still" data-ptg-camera-still hidden></canvas>
+          <p class="ptg-camera__status" data-ptg-camera-status role="status" hidden></p>
+        </div>
+        <div class="ptg-camera__actions">
+          <button type="button" class="ptg-btn ptg-btn--outline" data-ptg-camera-switch hidden>{%- render 'ptg-icon', icon: 'refresh', size: 16 -%}{{ 'ptg.product.camera_switch' | t }}</button>
+          <button type="button" class="ptg-btn ptg-btn--green" data-ptg-camera-shoot disabled>{%- render 'ptg-icon', icon: 'camera', size: 18 -%}{{ 'ptg.product.camera_capture' | t }}</button>
+          <button type="button" class="ptg-btn ptg-btn--outline" data-ptg-camera-retake hidden>{{ 'ptg.product.camera_retake' | t }}</button>
+          <button type="button" class="ptg-btn ptg-btn--green" data-ptg-camera-use hidden>{%- render 'ptg-icon', icon: 'check', size: 18 -%}{{ 'ptg.product.camera_use' | t }}</button>
+          <button type="button" class="ptg-btn ptg-btn--outline" data-ptg-camera-files hidden>{%- render 'ptg-icon', icon: 'image', size: 16 -%}{{ 'ptg.product.choose_files' | t }}</button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
   {%- comment -%} ---------- Config for ptg-customizer.js ---------- {%- endcomment -%}
   <script type="application/json" data-ptg-config>
     {
@@ -846,6 +971,14 @@
             "available": {{ v.available | json }},
             "media": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %},
             "image": {% if v.featured_media %}{{ v.featured_media | image_url: width: 120, height: 120, crop: 'center' | json }}{% else %}null{% endif %}
+            {%- if studio_on -%}
+              {%- liquid
+                assign v_mock = v.metafields.custom.mockup.value | default: mf.mockup.value | default: s.mockup_image | default: v.featured_media.preview_image | default: product.featured_media.preview_image
+                assign v_area = v.metafields.custom.print_area.value | default: mf.print_area.value
+              -%},
+              "mockup": {% if v_mock != blank %}{{ v_mock | image_url: width: 1600 | json }}{% else %}null{% endif %},
+              "area": {{ v_area | json }}
+            {%- endif %}
           }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ],
@@ -863,6 +996,22 @@
         "sendLaterValue": {{ s.send_later_value | default: 'Sending later' | json }},
         "photoProperty": {{ s.photo_property | default: 'Photo' | json }}
       },
+      "studio": {
+        "enabled": {{ studio_on | json }},
+        "area": [{{ s.area_x | json }}, {{ s.area_y | json }}, {{ s.area_w | json }}, {{ s.area_h | json }}],
+        "followSize": {{ s.area_follow_size | json }},
+        "mode": {{ s.mockup_mode | json }},
+        "blend": {{ s.mockup_blend | json }},
+        "layout": {{ s.multi_layout | json }},
+        "autoOpen": {{ s.editor_auto_open | json }},
+        "previewProperty": {{ s.preview_property | default: 'Preview' | json }},
+        "designMode": {{ request.design_mode | json }}
+      },
+      "drive": {% if drive_on %}{
+        "apiKey": {{ s.gdrive_api_key | strip | json }},
+        "clientId": {{ s.gdrive_client_id | strip | json }},
+        "appId": {{ s.gdrive_app_id | strip | json }}
+      }{% else %}null{% endif %},
       "names": {
         "enabled": {{ s.names_enabled | json }},
         "max": {{ s.name_max | json }},
@@ -900,6 +1049,14 @@
         "photoSize": {{ 'ptg.product.photo_size_error' | t: size: '[size]' | json }},
         "photoUploadError": {{ 'ptg.product.photo_upload_error' | t | json }},
         "photoUploading": {{ 'ptg.product.photo_uploading' | t: percent: '[percent]' | json }},
+        "photoZoomLow": {{ 'ptg.product.photo_zoom_low' | t | json }},
+        "photoN": {{ 'ptg.product.photo_n' | t: n: '[n]' | json }},
+        "cameraStarting": {{ 'ptg.product.camera_starting' | t | json }},
+        "cameraError": {{ 'ptg.product.camera_error' | t | json }},
+        "driveLoading": {{ 'ptg.product.drive_loading' | t | json }},
+        "driveError": {{ 'ptg.product.drive_error' | t | json }},
+        "previewAlt": {{ 'ptg.product.preview_alt' | t | json }},
+        "sampleArea": {{ 'ptg.product.print_area' | t | json }},
         "charsLeft": {{ 'ptg.product.characters_left' | t: count: '[count]' | json }},
         "previewBy": {{ 'ptg.product.preview_by' | t: date: '[date]' | json }},
         "previewWithin": {{ 'ptg.product.preview_within' | t: hours: '[hours]' | json }},
@@ -994,6 +1151,54 @@
     { "type": "textarea", "id": "nophoto_text", "label": "No-photo popup text", "default": "That's fine. Order now and we'll email you a link to upload it whenever you're ready, or add it right now." },
     { "type": "text", "id": "nophoto_upload_label", "label": "Upload button", "default": "Upload now" },
     { "type": "text", "id": "nophoto_later_label", "label": "Send later button", "default": "Send it later" },
+
+    { "type": "header", "content": "Live preview and photo editor" },
+    { "type": "paragraph", "content": "Customers see their photo placed on the product image and can move, zoom, rotate and crop it. The mockup comes from, in order: variant metafield custom.mockup, product metafield custom.mockup, the image below, then the variant's own image. A custom.print_area metafield (\"left,top,width,height\" in %) overrides the print area. In the theme editor the print area is shown in blue so you can line it up." },
+    { "type": "checkbox", "id": "preview_enabled", "label": "Show live preview and photo editor", "default": true },
+    { "type": "image_picker", "id": "mockup_image", "label": "Mockup image (optional)", "info": "Leave empty to use each variant's image." },
+    { "type": "range", "id": "area_x", "label": "Print area: left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 20 },
+    { "type": "range", "id": "area_y", "label": "Print area: top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 15 },
+    { "type": "range", "id": "area_w", "label": "Print area: width", "min": 1, "max": 100, "step": 1, "unit": "%", "default": 60 },
+    { "type": "range", "id": "area_h", "label": "Print area: height", "min": 1, "max": 100, "step": 1, "unit": "%", "default": 70 },
+    { "type": "checkbox", "id": "area_follow_size", "label": "Match the print area to the selected size's proportions", "default": true, "info": "For sizes like 12\"×18\", the area keeps a 2:3 shape inside the box above." },
+    {
+      "type": "select",
+      "id": "mockup_mode",
+      "label": "Photo placement",
+      "options": [
+        { "value": "over", "label": "On top of the mockup" },
+        { "value": "under", "label": "Behind the mockup (PNG with a transparent window)" }
+      ],
+      "default": "over"
+    },
+    {
+      "type": "select",
+      "id": "mockup_blend",
+      "label": "Photo blending",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "multiply", "label": "Multiply (fabric or texture shows through)" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "multi_layout",
+      "label": "Several photos",
+      "options": [
+        { "value": "split", "label": "Side by side in the print area" },
+        { "value": "first", "label": "Show the first photo only" }
+      ],
+      "default": "split"
+    },
+    { "type": "checkbox", "id": "editor_auto_open", "label": "Open the editor after a photo is added", "default": true },
+    { "type": "text", "id": "preview_property", "label": "Preview property name", "default": "Preview", "info": "The finished preview image is saved on the order line under this name." },
+
+    { "type": "header", "content": "Google Drive import" },
+    { "type": "paragraph", "content": "Optional. Fill all three to show \"Import from Google Drive\". In Google Cloud, enable the Google Picker API and Google Drive API, create an API key and an OAuth web client, and add your store's domains as authorised JavaScript origins." },
+    { "type": "text", "id": "gdrive_api_key", "label": "Google API key" },
+    { "type": "text", "id": "gdrive_client_id", "label": "OAuth client ID" },
+    { "type": "text", "id": "gdrive_app_id", "label": "Google Cloud project number" },
 
     { "type": "header", "content": "Names" },
     { "type": "checkbox", "id": "names_enabled", "label": "Show name step", "default": true },

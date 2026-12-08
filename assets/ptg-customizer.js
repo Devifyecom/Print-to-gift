@@ -14,8 +14,7 @@
   var PTG = window.PTG;
   if (!PTG || !PTG.formatMoney) return;
 
-  var ALLOWED_EXT = ["jpg", "jpeg", "png", "webp", "heic", "heif"];
-  var HEIC_EXT = ["heic", "heif"];
+  var ALLOWED_EXT = ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif", "gif", "bmp", "tif", "tiff"];
 
   function lower(v) {
     return String(v == null ? "" : v).trim().toLowerCase();
@@ -78,6 +77,11 @@
       sticky: root.querySelector("[data-ptg-sticky]"),
       delivery: root.querySelector("[data-ptg-delivery]"),
     };
+
+    // Live mockup + photo editor, desktop camera, Google Drive (ptg-photo-studio.js)
+    if (cfg.studio && cfg.studio.enabled && PTG.PhotoStudio) this.studio = new PTG.PhotoStudio(this);
+    if (PTG.PhotoCamera) this.camera = new PTG.PhotoCamera(this);
+    if (cfg.drive && PTG.PhotoDrive) this.drive = new PTG.PhotoDrive(this);
 
     this.bind();
     this.restore();
@@ -273,6 +277,7 @@
       if (l && !btn.classList.contains("is-loading")) l.textContent = label;
     });
 
+    if (this.studio) this.studio.refresh();
     if (v && v.media && !opts.initial) this.goToMedia(v.media);
     if (!opts.initial) this.save();
   };
@@ -652,10 +657,13 @@
     var on = this.sendLater();
     this.el.uploads.forEach(function (box) {
       box.classList.toggle("is-disabled", on);
-      box.querySelectorAll("[data-ptg-file], [data-ptg-file-change], [data-ptg-file-remove]").forEach(function (el) {
-        el.disabled = on;
-      });
+      box
+        .querySelectorAll("[data-ptg-file], [data-ptg-file-change], [data-ptg-file-remove], [data-ptg-file-edit], [data-ptg-camera], [data-ptg-drive]")
+        .forEach(function (el) {
+          el.disabled = on;
+        });
     });
+    if (this.studio) this.studio.sync();
     this.updateChoices();
     this.save();
   };
@@ -677,8 +685,7 @@
 
     var ext = (file.name.split(".").pop() || "").toLowerCase();
     var type = (file.type || "").toLowerCase();
-    var isHeic = HEIC_EXT.indexOf(ext) > -1 || type === "image/heic" || type === "image/heif";
-    var typeOk = ALLOWED_EXT.indexOf(ext) > -1 || /^image\/(jpe?g|png|webp|heic|heif)$/.test(type);
+    var typeOk = ALLOWED_EXT.indexOf(ext) > -1 || /^image\/(jpe?g|png|webp|heic|heif|avif|gif|bmp|tiff)$/.test(type);
 
     if (!typeOk) {
       this.boxMsg(box, "error", this.s.photoType);
@@ -694,7 +701,7 @@
     this.clearFile(box, true);
     if (this.sendLater()) this.setSendLater(false);
 
-    var state = { file: file, heic: isHeic, url: null, status: "ready", objectUrl: null };
+    var state = { file: file, url: null, status: "ready", objectUrl: null };
     this.files[index] = state;
 
     var preview = box.querySelector("[data-ptg-preview]");
@@ -707,41 +714,33 @@
     preview.hidden = false;
     box.classList.add("has-file");
 
-    var genericPreview = function () {
+    // Every browser decodes JPG/PNG/WEBP/GIF; Safari also HEIC. Anything it
+    // can't decode still uploads with the order, just without a preview.
+    var url = URL.createObjectURL(file);
+    state.objectUrl = url;
+    var img = new Image();
+    img.onload = function () {
+      if (self.files[index] !== state) return;
+      state.w = img.naturalWidth;
+      state.h = img.naturalHeight;
+      img.alt = "";
+      img.className = "ptg-upload__img";
+      thumb.innerHTML = "";
+      thumb.appendChild(img);
+      res.textContent = state.w + "×" + state.h;
+      res.hidden = false;
+      self.photoMsg(box, false);
+      if (self.studio) self.studio.setPhoto(index, img, box);
+      self.updateYourPhoto();
+    };
+    img.onerror = function () {
+      if (self.files[index] !== state) return;
+      state.noPreview = true;
       thumb.innerHTML =
         '<span class="ptg-upload__generic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span>';
-      self.boxMsg(box, "info", self.s.photoHeic);
+      self.photoMsg(box, false);
     };
-
-    if (isHeic) {
-      genericPreview();
-    } else {
-      var url = URL.createObjectURL(file);
-      state.objectUrl = url;
-      var img = new Image();
-      img.onload = function () {
-        if (self.files[index] !== state) return;
-        state.w = img.naturalWidth;
-        state.h = img.naturalHeight;
-        img.alt = "";
-        img.className = "ptg-upload__img";
-        thumb.innerHTML = "";
-        thumb.appendChild(img);
-        res.textContent = state.w + "×" + state.h;
-        res.hidden = false;
-        var min = Number(up.minPx) || 500;
-        if (state.w < min || state.h < min) {
-          box.classList.add("is-small");
-          self.boxMsg(box, "warning", self.s.photoSmall);
-        } else {
-          box.classList.remove("is-small");
-          self.boxMsg(box, "success", self.s.photoGreat);
-        }
-        self.updateYourPhoto();
-      };
-      img.onerror = genericPreview;
-      img.src = url;
-    }
+    img.src = url;
 
     if (up.provider === "cloudinary" || up.provider === "uploadcare") {
       state.status = "uploading";
@@ -753,6 +752,22 @@
     this.save();
     var err = this.el.atcError;
     if (err) err.hidden = true;
+  };
+
+  /* Quality message for a box: original size first, then the editor's zoom */
+  Customizer.prototype.photoMsg = function (box, zoomLow) {
+    var st = this.files[Number(box.getAttribute("data-ptg-upload"))];
+    if (!st) return;
+    if (!st.w) {
+      if (st.noPreview) this.boxMsg(box, "info", this.s.photoHeic);
+      return;
+    }
+    var min = Number(this.cfg.upload.minPx) || 500;
+    var small = st.w < min || st.h < min;
+    box.classList.toggle("is-small", small || !!zoomLow);
+    if (small) this.boxMsg(box, "warning", this.s.photoSmall);
+    else if (zoomLow) this.boxMsg(box, "warning", this.s.photoZoomLow);
+    else this.boxMsg(box, "success", this.s.photoGreat);
   };
 
   Customizer.prototype.resetInputs = function (box) {
@@ -776,11 +791,16 @@
     var bar = box.querySelector("[data-ptg-progress]");
     if (bar) bar.hidden = true;
     if (!keepMsg) this.boxMsg(box, "", "");
+    if (this.studio) this.studio.removePhoto(index);
     this.updateChoices();
     this.updateYourPhoto();
   };
 
   Customizer.prototype.updateYourPhoto = function () {
+    if (this.studio) {
+      this.studio.sync();
+      return;
+    }
     var wrap = this.el.yourPhoto;
     if (!wrap) return;
     var first = this.files[1];
@@ -793,22 +813,16 @@
     }
   };
 
-  /* Browser → Cloudinary / Uploadcare, with progress. Resolves with URL. */
-  Customizer.prototype.uploadToProvider = function (box, state) {
-    var self = this;
+  /* Browser → Cloudinary / Uploadcare. Resolves with the file's URL. */
+  Customizer.prototype.sendToProvider = function (file, onProgress, state) {
     var up = this.cfg.upload;
-    var bar = box.querySelector("[data-ptg-progress]");
-    var fillEl = box.querySelector("[data-ptg-progress-bar]");
-    box.classList.add("is-uploading");
-    if (bar) bar.hidden = false;
-
     return new Promise(function (resolve, reject) {
       var fd = new FormData();
       var endpoint;
       if (up.provider === "cloudinary") {
         if (!up.cloudinaryCloud || !up.cloudinaryPreset) return reject(new Error("config"));
         endpoint = "https://api.cloudinary.com/v1_1/" + encodeURIComponent(up.cloudinaryCloud) + "/image/upload";
-        fd.append("file", state.file);
+        fd.append("file", file);
         fd.append("upload_preset", up.cloudinaryPreset);
         fd.append("tags", "print-to-gift");
       } else {
@@ -816,16 +830,13 @@
         endpoint = "https://upload.uploadcare.com/base/";
         fd.append("UPLOADCARE_PUB_KEY", up.uploadcareKey);
         fd.append("UPLOADCARE_STORE", "auto");
-        fd.append("file", state.file, state.file.name);
+        fd.append("file", file, file.name);
       }
       var xhr = new XMLHttpRequest();
-      state.xhr = xhr;
+      if (state) state.xhr = xhr;
       xhr.open("POST", endpoint);
       xhr.upload.onprogress = function (e) {
-        if (!e.lengthComputable) return;
-        var pct = Math.round((e.loaded / e.total) * 100);
-        if (fillEl) fillEl.style.width = pct + "%";
-        self.boxMsg(box, "info", fill(self.s.photoUploading, { percent: pct }));
+        if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
       };
       xhr.onload = function () {
         var data = {};
@@ -850,20 +861,34 @@
         reject(new Error("abort"));
       };
       xhr.send(fd);
-    }).then(
+    });
+  };
+
+  /* Photo upload to the provider, with progress in the box */
+  Customizer.prototype.uploadToProvider = function (box, state) {
+    var self = this;
+    var index = Number(box.getAttribute("data-ptg-upload"));
+    var bar = box.querySelector("[data-ptg-progress]");
+    var fillEl = box.querySelector("[data-ptg-progress-bar]");
+    box.classList.add("is-uploading");
+    if (bar) bar.hidden = false;
+
+    return this.sendToProvider(
+      state.file,
+      function (pct) {
+        if (fillEl) fillEl.style.width = pct + "%";
+        self.boxMsg(box, "info", fill(self.s.photoUploading, { percent: pct }));
+      },
+      state
+    ).then(
       function (url) {
         state.url = url;
         state.status = "ready";
         state.xhr = null;
         box.classList.remove("is-uploading");
         if (bar) bar.hidden = true;
-        // restore the quality message
-        if (state.heic) self.boxMsg(box, "info", self.s.photoHeic);
-        else if (state.w) {
-          var min = Number(up.minPx) || 500;
-          if (state.w < min || state.h < min) self.boxMsg(box, "warning", self.s.photoSmall);
-          else self.boxMsg(box, "success", self.s.photoGreat);
-        } else self.boxMsg(box, "", "");
+        if (state.w || state.noPreview) self.photoMsg(box, self.studio ? self.studio.isLow(index) : false);
+        else self.boxMsg(box, "", "");
         return url;
       },
       function (err) {
@@ -876,6 +901,29 @@
         throw err;
       }
     );
+  };
+
+  /* Rendered preview (mockup + photos) for the order line. Never blocks the
+     add to cart: without it the order still has every original photo. */
+  Customizer.prototype.preparePreview = function (useNative) {
+    var self = this;
+    this.preview = null;
+    if (!this.studio || this.sendLater() || !this.cfg.upload.enabled) return Promise.resolve();
+    return this.studio
+      .exportPreview()
+      .then(function (file) {
+        if (!file) return;
+        if (useNative) {
+          self.preview = { file: file };
+          return;
+        }
+        return self.sendToProvider(file).then(function (url) {
+          self.preview = { url: url };
+        });
+      })
+      .catch(function () {
+        self.preview = null;
+      });
   };
 
   /* ================================================================== */
@@ -948,6 +996,9 @@
 
     Promise.all(pending)
       .then(function () {
+        return self.preparePreview(useNative);
+      })
+      .then(function () {
         return self.submit(useNative);
       })
       .catch(function (err) {
@@ -992,6 +1043,16 @@
           var name = "properties[" + photoProp + " " + i + "]";
           if (useNative) fd.append(name, st.file, st.file.name);
           else fd.append(name, st.url);
+        }
+        if (this.studio) {
+          // How each photo sits in the print area, in the original's pixels
+          this.studio.cropProperties(photoProp).forEach(function (kv) {
+            fd.append("properties[" + kv[0] + "]", kv[1]);
+          });
+          var pv = this.preview;
+          var previewName = "properties[" + (cfg.studio.previewProperty || "Preview") + "]";
+          if (pv && pv.url) fd.append(previewName, pv.url);
+          else if (pv && pv.file && useNative) fd.append(previewName, pv.file, pv.file.name);
         }
       }
     }
@@ -1318,6 +1379,21 @@
         self.onAddToCart(atc);
         return;
       }
+      var camera = t.closest("[data-ptg-camera]");
+      if (camera) {
+        var camBox = camera.closest("[data-ptg-upload]");
+        if (self.camera) self.camera.open(camBox, camera);
+        else {
+          var camInput = camBox.querySelector("[data-ptg-camera-input]");
+          if (camInput) camInput.click();
+        }
+        return;
+      }
+      var drive = t.closest("[data-ptg-drive]");
+      if (drive) {
+        if (self.drive) self.drive.pick(drive.closest("[data-ptg-upload]"));
+        return;
+      }
       var change = t.closest("[data-ptg-file-change]");
       if (change) {
         var input = change.closest("[data-ptg-upload]").querySelector("[data-ptg-file]");
@@ -1343,6 +1419,16 @@
         nameInput.focus();
       }
     });
+
+    // Load Google's scripts before the click, so the sign-in popup isn't blocked
+    if (this.drive) {
+      var warmDrive = function (e) {
+        if (e.target.closest && e.target.closest("[data-ptg-drive]")) self.drive.preload().catch(function () {});
+      };
+      root.addEventListener("pointerover", warmDrive);
+      root.addEventListener("focusin", warmDrive);
+      root.addEventListener("touchstart", warmDrive, { passive: true });
+    }
 
     // Enter in the product form = add to cart (never a plain submit)
     if (this.el.form) {

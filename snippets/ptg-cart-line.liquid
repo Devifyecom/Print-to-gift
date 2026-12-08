@@ -5,14 +5,20 @@
     child   true when this is an add-on rendered under its parent
     bundle  the line's _bundle_id (may be blank)
   Properties starting with "_" are never shown. URL values show as "View photo".
+  The line image is the "Preview" property (photo on the mockup), else the first photo.
 {%- endcomment -%}
 {%- liquid
   assign photo_url = blank
+  assign preview_url = blank
   assign photo_later = false
   for p in item.properties
     assign p_name = p.first | append: ''
     assign p_value = p.last | append: ''
     assign p_prefix = p_name | slice: 0, 5
+    assign p_prefix_long = p_name | slice: 0, 7
+    if p_prefix_long == 'Preview' and preview_url == blank and p_value contains '://'
+      assign preview_url = p_value
+    endif
     if p_prefix == 'Photo'
       if photo_url == blank and p_value contains '://'
         assign photo_url = p_value
@@ -40,6 +46,9 @@
   {% if child %}data-child-of="{{ bundle | escape }}"{% endif %}
 >
   <a href="{{ item.url }}" class="ptg-line__media" tabindex="-1" aria-hidden="true">
+    {%- if preview_url != blank -%}
+      {%- assign photo_url = preview_url -%}
+    {%- endif -%}
     {%- if photo_url != blank -%}
       <img src="{{ photo_url | escape }}" alt="" width="96" height="96" loading="lazy" class="ptg-line__img">
     {%- elsif item.image -%}
