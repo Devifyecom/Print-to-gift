@@ -125,7 +125,7 @@
         "name_property": "Name",
         "extras_title": "Make it extra special",
         "extras_all_label": "Add all extras",
-        "extras_bundle_text": "",
+        "extras_bundle_text": "Add all and save [percent]%: [amount] off, [applied]",
         "fast_hours": "24",
         "gift_label": "Your gift message",
         "gift_placeholder": "Happy birthday! Love, Sam",
