@@ -1050,7 +1050,9 @@
             fd.append("properties[" + kv[0] + "]", kv[1]);
           });
           var pv = this.preview;
-          var previewName = "properties[" + (cfg.studio.previewProperty || "Preview") + "]";
+          // Private ("_") so it stays on the order but out of the cart
+          var previewKey = String(cfg.studio.previewProperty || "Preview").replace(/^_+/, "");
+          var previewName = "properties[_" + previewKey + "]";
           if (pv && pv.url) fd.append(previewName, pv.url);
           else if (pv && pv.file && useNative) fd.append(previewName, pv.file, pv.file.name);
         }

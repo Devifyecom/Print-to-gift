@@ -166,7 +166,6 @@
     this.mockupPromise = null;
     this.designVisible = false;
     this.editorOpen = false;
-    this.ghostUntil = 0;
     this.pointers = {};
     this.lowShown = null;
 
@@ -263,7 +262,6 @@
             function (img) {
               if (self.mockupSrc === src) {
                 self.mockupImg = img;
-                self.sizeStage();
                 self.sync();
               }
               return img;
@@ -392,10 +390,7 @@
 
   Studio.prototype.renderAll = function () {
     if (this.el.design && !this.el.design.hidden) this.renderInto(this.el.designCanvas, {});
-    if (this.editorOpen && this.el.canvas) {
-      this.renderInto(this.el.canvas, { editor: true, ghost: Date.now() < this.ghostUntil });
-      if (Date.now() < this.ghostUntil) this.queue();
-    }
+    if (this.editorOpen && this.el.canvas) this.renderEditor();
     for (var i = 1; i <= 4; i++) {
       var p = this.photos[i];
       if (p && p.thumb) this.renderThumb(i, p);
@@ -441,38 +436,12 @@
         if (multiply) ctx.globalCompositeOperation = "multiply";
         drawPhoto(ctx, p, slot, true);
         ctx.restore();
-      } else if (opts.sample || opts.editor || slots.length > 1) {
+      } else if (opts.sample || slots.length > 1) {
         self.paintEmpty(ctx, slot, n + 1, opts.sample, dpr);
       }
     });
     if (under) ctx.drawImage(img, X, Y, W, H);
 
-    if (opts.editor) {
-      var active = slots[this.active - 1];
-      var ap = this.photos[this.active];
-      if (active && ap && opts.ghost) {
-        // The part of the photo outside the print area, faded, while moving
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, ctx.canvas.width, ctx.canvas.height);
-        ctx.rect(active.x, active.y, active.w, active.h);
-        ctx.clip("evenodd");
-        ctx.globalAlpha = 0.35;
-        drawPhoto(ctx, ap, active, false);
-        ctx.restore();
-      }
-      slots.forEach(function (slot, n) {
-        var isActive = n + 1 === self.active;
-        ctx.save();
-        ctx.lineWidth = (isActive ? 2 : 1) * dpr;
-        ctx.strokeStyle = "rgba(255,255,255,0.95)";
-        ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
-        ctx.setLineDash([6 * dpr, 4 * dpr]);
-        ctx.strokeStyle = isActive ? "rgba(15,17,21,0.9)" : "rgba(15,17,21,0.35)";
-        ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
-        ctx.restore();
-      });
-    }
     return slots;
   };
 
@@ -507,10 +476,55 @@
     drawPhoto(ctx, p, r, true);
   };
 
-  Studio.prototype.sizeStage = function () {
-    if (!this.el.stage) return;
-    var m = this.mockupSize();
-    this.el.stage.style.setProperty("--ptg-studio-ratio", String(m.w / m.h));
+  /* Crop frame for the active photo in a (w, h) editor stage: the print
+     area's own shape, centred with room around it to see the rest */
+  Studio.prototype.editorFrame = function (w, h) {
+    var ns = this.naturalSlot(this.active);
+    var ratio = ns ? ns.w / ns.h : 1;
+    var pad = Math.min(w, h) * 0.1;
+    var r = contain(w - pad * 2, h - pad * 2, ratio);
+    return { x: r.x + pad, y: r.y + pad, w: r.w, h: r.h };
+  };
+
+  /* Editor: only the customer's photo. Inside the frame is exactly what is
+     printed; the rest of the photo shows dimmed so it can be moved in. */
+  Studio.prototype.renderEditor = function () {
+    var canvas = this.el.canvas;
+    var p = this.photos[this.active];
+    var size = sizeCanvas(canvas);
+    var ctx = canvas.getContext("2d");
+    var dpr = size.dpr;
+    ctx.clearRect(0, 0, size.w, size.h);
+    ctx.fillStyle = "#2a2d36";
+    ctx.fillRect(0, 0, size.w, size.h);
+    if (!p) return;
+    var f = this.editorFrame(size.w, size.h);
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(f.x, f.y, f.w, f.h);
+    drawPhoto(ctx, p, f, false);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, size.w, size.h);
+    ctx.rect(f.x, f.y, f.w, f.h);
+    ctx.fillStyle = "rgba(20,22,28,0.62)";
+    ctx.fill("evenodd");
+    ctx.restore();
+    ctx.save();
+    ctx.lineWidth = 2 * dpr;
+    ctx.strokeStyle = "#ffffff";
+    ctx.strokeRect(f.x, f.y, f.w, f.h);
+    // rule-of-thirds guides
+    ctx.lineWidth = 1 * dpr;
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.beginPath();
+    for (var i = 1; i < 3; i++) {
+      ctx.moveTo(f.x + (f.w * i) / 3, f.y);
+      ctx.lineTo(f.x + (f.w * i) / 3, f.y + f.h);
+      ctx.moveTo(f.x, f.y + (f.h * i) / 3);
+      ctx.lineTo(f.x + f.w, f.y + (f.h * i) / 3);
+    }
+    ctx.stroke();
+    ctx.restore();
   };
 
   /* ---------- editor ---------- */
@@ -520,7 +534,6 @@
     if (!i) return;
     this.active = i;
     this.lowShown = null;
-    this.sizeStage();
     this.buildTabs();
     this.syncControls();
     this.editorOpen = true;
@@ -593,15 +606,13 @@
 
   /* Slot of the active photo in the editor canvas' CSS pixels */
   Studio.prototype.cssSlots = function () {
-    var c = this.el.canvas;
-    var rect = c.getBoundingClientRect();
-    var m = this.mockupSize();
-    var r = contain(rect.width, rect.height, m.w / m.h);
-    return { rect: rect, slots: this.slots(r.x, r.y, r.w, r.h) };
+    var rect = this.el.canvas.getBoundingClientRect();
+    var slots = [];
+    slots[this.active - 1] = this.editorFrame(rect.width, rect.height);
+    return { rect: rect, slots: slots };
   };
 
-  Studio.prototype.changed = function (ghost) {
-    if (ghost) this.ghostUntil = Date.now() + 600;
+  Studio.prototype.changed = function () {
     this.syncControls();
     this.queue();
   };
@@ -673,17 +684,7 @@
 
     c.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      var g = self.cssSlots();
-      var p = pt(e, g.rect);
-      if (Object.keys(self.pointers).length === 0) {
-        // Tap a different photo's area to switch to it
-        g.slots.forEach(function (s, n) {
-          if (p.x >= s.x && p.x <= s.x + s.w && p.y >= s.y && p.y <= s.y + s.h && n + 1 !== self.active && self.photos[n + 1]) {
-            self.setActive(n + 1);
-          }
-        });
-      }
-      self.pointers[e.pointerId] = p;
+      self.pointers[e.pointerId] = pt(e, c.getBoundingClientRect());
       last = JSON.parse(JSON.stringify(self.pointers));
       try {
         c.setPointerCapture(e.pointerId);

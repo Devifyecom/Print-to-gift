@@ -879,7 +879,7 @@
                 data-ptg-studio-canvas
                 tabindex="0"
                 role="img"
-                aria-label="{{ 'ptg.product.preview_alt' | t }}"
+                aria-label="{{ 'ptg.product.edit_title' | t }}"
                 aria-describedby="PtgStudioHint-{{ uid }}"
               ></canvas>
             </div>
@@ -1192,7 +1192,7 @@
       "default": "split"
     },
     { "type": "checkbox", "id": "editor_auto_open", "label": "Open the editor after a photo is added", "default": true },
-    { "type": "text", "id": "preview_property", "label": "Preview property name", "default": "Preview", "info": "The finished preview image is saved on the order line under this name." },
+    { "type": "text", "id": "preview_property", "label": "Preview property name", "default": "Preview", "info": "The finished preview image is saved privately on the order line as _[name]: visible to you on the order, hidden from the cart." },
 
     { "type": "header", "content": "Google Drive import" },
     { "type": "paragraph", "content": "Optional. Fill all three to show \"Import from Google Drive\". In Google Cloud, enable the Google Picker API and Google Drive API, create an API key and an OAuth web client, and add your store's domains as authorised JavaScript origins." },
