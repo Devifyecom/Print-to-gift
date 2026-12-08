@@ -83,6 +83,14 @@
             "enable-striped-rows": true
           }
         },
+        "custom_option_rRiyCb": {
+          "type": "custom_option",
+          "settings": {
+            "heading": "Custom option",
+            "custom_option_type": "checkbox",
+            "options": "Option 1\nOption 2\nOption 3"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -267,6 +275,7 @@
         "separator_Qt7zAY",
         "price",
         "variant_picker",
+        "custom_option_rRiyCb",
         "buy_buttons",
         "promo_67ttgj",
         "payments_badge_EFynmG",
