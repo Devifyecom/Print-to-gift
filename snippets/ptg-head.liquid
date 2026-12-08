@@ -68,6 +68,7 @@
     templateSuffix: {{ template.suffix | json }},
     cartDrawer: {{ settings.ptg_cart_drawer_enabled | json }},
     freeShippingBaseCents: {{ ptg_threshold_cents | json }},
+    freeShippingAll: {{ settings.ptg_free_shipping_all | json }},
     promoText: {{ settings.ptg_promo_text | json }},
     designMode: {{ request.design_mode | json }}
   };
@@ -78,6 +79,7 @@
     loading: {{ 'ptg.general.loading' | t | json }},
     freeShippingAway: {{ 'ptg.cart.free_shipping_away' | t: amount: '[amount]' | json }},
     freeShippingUnlocked: {{ 'ptg.cart.free_shipping_unlocked' | t | json }},
+    freeShippingAll: {{ 'ptg.cart.free_shipping_all' | t | json }},
     cartUpdating: {{ 'ptg.cart.updating' | t | json }},
     cartUpdated: {{ 'ptg.cart.updated' | t | json }},
     added: {{ 'ptg.cart.added' | t | json }},

@@ -123,6 +123,10 @@
     if (!drawer) return;
     var box = drawer.querySelector("[data-ptg-fs]");
     if (!box) return;
+    if (PTG.config.freeShippingAll) {
+      box.classList.add("is-unlocked");
+      return;
+    }
     var threshold = PTG.freeShippingThresholdCents();
     if (!threshold) {
       box.hidden = true;

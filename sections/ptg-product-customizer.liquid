@@ -90,6 +90,10 @@
   if s.show_upload and s.preview_enabled
     assign studio_on = true
   endif
+  assign gallery_preview = false
+  if studio_on and s.gallery_preview
+    assign gallery_preview = true
+  endif
   assign drive_on = false
   if s.show_upload and s.gdrive_api_key != blank and s.gdrive_client_id != blank and s.gdrive_app_id != blank
     assign drive_on = true
@@ -170,7 +174,7 @@
             {%- endfor -%}
           </ul>
 
-          {%- if studio_on -%}
+          {%- if gallery_preview -%}
             <div class="ptg-design" data-ptg-design hidden>
               <canvas class="ptg-design__canvas" data-ptg-design-canvas role="img" aria-label="{{ 'ptg.product.preview_alt' | t }}"></canvas>
               <span class="ptg-badge ptg-design__badge">{%- render 'ptg-icon', icon: 'sparkle', size: 14 -%}{{ 'ptg.product.live_preview' | t }}</span>
@@ -192,12 +196,12 @@
             </button>
           {%- endif -%}
 
-          {%- if studio_on -%}
+          {%- if gallery_preview -%}
             <button type="button" class="ptg-gallery__yourphoto" data-ptg-yourphoto data-ptg-design-show hidden>
               <img alt="" width="72" height="72" data-ptg-yourphoto-img>
               <span>{{ 'ptg.product.your_design' | t }}</span>
             </button>
-          {%- else -%}
+          {%- elsif studio_on == false -%}
             <div class="ptg-gallery__yourphoto" data-ptg-yourphoto hidden>
               <img alt="" width="72" height="72" data-ptg-yourphoto-img>
               <span>{{ 'ptg.product.your_photo' | t }}</span>
@@ -770,7 +774,12 @@
               <span>{{ s.edits_text | escape }}</span>
             </li>
           {%- endif -%}
-          {%- if settings.ptg_free_shipping_threshold > 0 -%}
+          {%- if settings.ptg_free_shipping_all -%}
+            <li class="ptg-delivery__item ptg-delivery__item--ship" data-ptg-delivery-free>
+              <span class="ptg-delivery__icon">{%- render 'ptg-icon', icon: 'check-circle', size: 20 -%}</span>
+              <span>{{ 'ptg.product.free_shipping_all' | t }}</span>
+            </li>
+          {%- elsif settings.ptg_free_shipping_threshold > 0 -%}
             <li class="ptg-delivery__item ptg-delivery__item--ship" data-ptg-delivery-free hidden>
               <span class="ptg-delivery__icon">{%- render 'ptg-icon', icon: 'check-circle', size: 20 -%}</span>
               <span>{{ 'ptg.product.free_shipping_unlocked' | t }}</span>
@@ -1154,7 +1163,8 @@
 
     { "type": "header", "content": "Live preview and photo editor" },
     { "type": "paragraph", "content": "Customers see their photo placed on the product image and can move, zoom, rotate and crop it. The mockup comes from, in order: variant metafield custom.mockup, product metafield custom.mockup, the image below, then the variant's own image. A custom.print_area metafield (\"left,top,width,height\" in %) overrides the print area. In the theme editor the print area is shown in blue so you can line it up." },
-    { "type": "checkbox", "id": "preview_enabled", "label": "Show live preview and photo editor", "default": true },
+    { "type": "checkbox", "id": "preview_enabled", "label": "Show photo editor (crop, zoom, rotate)", "default": true },
+    { "type": "checkbox", "id": "gallery_preview", "label": "Show live preview on the product image", "default": false, "info": "Places the customer's photo on the product image in the gallery. Needs the print area below to be lined up with your mockup." },
     { "type": "image_picker", "id": "mockup_image", "label": "Mockup image (optional)", "info": "Leave empty to use each variant's image." },
     { "type": "range", "id": "area_x", "label": "Print area: left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 20 },
     { "type": "range", "id": "area_y", "label": "Print area: top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 15 },

@@ -37,6 +37,13 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "ptg_free_shipping_all",
+        "label": "Free shipping on every order",
+        "info": "Shows FREE shipping everywhere and hides the threshold messages. Also set a free rate for all orders in Settings → Shipping and delivery, so checkout charges nothing.",
+        "default": true
+      },
+      {
         "type": "number",
         "id": "ptg_free_shipping_threshold",
         "label": "Free-shipping threshold",

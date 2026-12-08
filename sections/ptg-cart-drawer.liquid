@@ -75,7 +75,14 @@
         </button>
       </div>
 
-      {%- if threshold_cents > 0 and section.settings.show_free_shipping and cart.item_count > 0 -%}
+      {%- if settings.ptg_free_shipping_all and section.settings.show_free_shipping and cart.item_count > 0 -%}
+        <div class="ptg-fs is-unlocked" data-ptg-fs>
+          <p class="ptg-fs__text">
+            {%- render 'ptg-icon', icon: 'truck', size: 16 -%}
+            {{ 'ptg.cart.free_shipping_all' | t }}
+          </p>
+        </div>
+      {%- elsif threshold_cents > 0 and section.settings.show_free_shipping and cart.item_count > 0 -%}
         <div
           class="ptg-fs{% if fs_remaining <= 0 %} is-unlocked{% endif %}"
           data-ptg-fs

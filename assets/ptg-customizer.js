@@ -474,7 +474,11 @@
     var threshold = PTG.freeShippingThresholdCents();
     var shipRow = q("[data-ptg-bd-ship-row]");
     var freeItem = this.root.querySelector("[data-ptg-delivery-free]");
-    if (threshold > 0 && shipRow) {
+    if (PTG.config.freeShippingAll && shipRow) {
+      shipRow.hidden = false;
+      q("[data-ptg-bd-ship]").innerHTML = '<span class="ptg-badge ptg-badge--green">' + PTG.escapeHTML(this.s.free) + "</span>";
+      if (freeItem) freeItem.hidden = false;
+    } else if (threshold > 0 && shipRow) {
       var total = this.cartTotal + t.price;
       var ship = q("[data-ptg-bd-ship]");
       shipRow.hidden = false;
