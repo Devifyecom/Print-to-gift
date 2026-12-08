@@ -11,6 +11,7 @@
   "sections": {
     "breadcrumbs": {
       "type": "main-breadcrumbs",
+      "disabled": true,
       "settings": {
         "full-width-enabled": true,
         "text_color": "rgba(0,0,0,0)",
