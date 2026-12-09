@@ -1,0 +1,107 @@
+{%- comment -%}
+  Print to Gift: what every personalisation block shares, rendered once with
+  the first PTG block in Main product (see snippets/ptg-personalize.liquid).
+  Params: product, uid, opt_subjects, opt_size, max_subjects
+  Per-block choices (photo needed, editor, card...) are read by
+  assets/ptg-personalize.js from each block's own markup.
+{%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.custom
+  assign drive_on = false
+  if settings.ptg_pz_gdrive_api_key != blank and settings.ptg_pz_gdrive_client_id != blank and settings.ptg_pz_gdrive_app_id != blank
+    assign drive_on = true
+  endif
+-%}
+{{ 'ptg-customizer.css' | asset_url | stylesheet_tag }}
+<script type="application/json" data-ptg-pz-config>
+  {
+    "sectionId": {{ uid | json }},
+    "productTitle": {{ product.title | json }},
+    "values": {},
+    "productId": {{ product.id | json }},
+    "positions": {
+      "subjects": {% if opt_subjects %}{{ opt_subjects.position }}{% else %}null{% endif %},
+      "size": {% if opt_size %}{{ opt_size.position }}{% else %}null{% endif %}
+    },
+    "variants": [
+      {%- for v in product.variants -%}
+        {%- liquid
+          assign v_mock = v.metafields.custom.mockup.value | default: mf.mockup.value | default: v.featured_media.preview_image | default: product.featured_media.preview_image
+          assign v_area = v.metafields.custom.print_area.value | default: mf.print_area.value
+        -%}
+        {
+          "id": {{ v.id }},
+          "options": {{ v.options | json }},
+          "price": {{ v.price | json }},
+          "compare": {{ v.compare_at_price | default: 0 | json }},
+          "available": {{ v.available | json }},
+          "mockup": {% if v_mock != blank %}{{ v_mock | image_url: width: 1600 | json }}{% else %}null{% endif %},
+          "area": {{ v_area | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    "maxSubjects": {{ max_subjects | json }},
+    "upload": {
+      "enabled": false,
+      "maxMB": {{ settings.ptg_pz_max_file_mb | json }},
+      "minPx": {{ settings.ptg_pz_min_px | json }},
+      "provider": {{ settings.ptg_pz_provider | default: 'native' | json }},
+      "cloudinaryCloud": {{ settings.ptg_pz_cloudinary_cloud | json }},
+      "cloudinaryPreset": {{ settings.ptg_pz_cloudinary_preset | json }},
+      "uploadcareKey": {{ settings.ptg_pz_uploadcare_key | json }},
+      "uploadcareCdn": "https://ucarecdn.com",
+      "sendLaterValue": "Sending later",
+      "photoProperty": "Photo"
+    },
+    "names": { "enabled": false, "property": "Name" },
+    "studio": {
+      "enabled": false,
+      "area": [0, 0, 100, 100],
+      "followSize": true,
+      "mode": "over",
+      "blend": "normal",
+      "layout": "split",
+      "autoOpen": false,
+      "previewProperty": "Preview",
+      "designMode": false
+    },
+    "drive": {% if drive_on %}{
+      "apiKey": {{ settings.ptg_pz_gdrive_api_key | strip | json }},
+      "clientId": {{ settings.ptg_pz_gdrive_client_id | strip | json }},
+      "appId": {{ settings.ptg_pz_gdrive_app_id | strip | json }}
+    }{% else %}null{% endif %},
+    "card": null,
+    "strings": {
+      "soldOut": {{ 'ptg.product.sold_out' | t | json }},
+      "unavailable": {{ 'ptg.product.unavailable' | t | json }},
+      "included": {{ 'ptg.product.included' | t | json }},
+      "youSavePct": {{ 'ptg.product.you_save_pct' | t: amount: '[amount]', percent: '[percent]' | json }},
+      "free": {{ 'ptg.product.free' | t | json }},
+      "addForFree": {{ 'ptg.product.add_for_free_shipping' | t: amount: '[amount]' | json }},
+      "cardTo": {{ 'ptg.product.card_to' | t: name: '[name]' | json }},
+      "cardFrom": {{ 'ptg.product.card_from' | t: name: '[name]' | json }},
+      "cardError": {{ 'ptg.product.card_error' | t | json }},
+      "adding": {{ 'ptg.product.adding' | t | json }},
+      "uploading": {{ 'ptg.product.uploading' | t: percent: '[percent]' | json }},
+      "photoGreat": {{ 'ptg.product.photo_great' | t | json }},
+      "photoSmall": {{ 'ptg.product.photo_small' | t | json }},
+      "photoHeic": {{ 'ptg.product.photo_heic' | t | json }},
+      "photoType": {{ 'ptg.product.photo_type_error' | t | json }},
+      "photoSize": {{ 'ptg.product.photo_size_error' | t: size: '[size]' | json }},
+      "photoUploadError": {{ 'ptg.product.photo_upload_error' | t | json }},
+      "photoUploading": {{ 'ptg.product.photo_uploading' | t: percent: '[percent]' | json }},
+      "photoZoomLow": {{ 'ptg.product.photo_zoom_low' | t | json }},
+      "photoN": {{ 'ptg.product.photo_n' | t: n: '[n]' | json }},
+      "cameraStarting": {{ 'ptg.product.camera_starting' | t | json }},
+      "cameraError": {{ 'ptg.product.camera_error' | t | json }},
+      "driveLoading": {{ 'ptg.product.drive_loading' | t | json }},
+      "driveError": {{ 'ptg.product.drive_error' | t | json }},
+      "previewAlt": {{ 'ptg.product.preview_alt' | t | json }},
+      "sampleArea": {{ 'ptg.product.print_area' | t | json }},
+      "charsLeft": {{ 'ptg.product.characters_left' | t: count: '[count]' | json }},
+      "error": {{ 'ptg.product.error_generic' | t | json }},
+      "sendLaterChoice": "",
+      "photosChoice": {{ 'ptg.product.photos_added' | t: count: '[count]', total: '[total]' | json }}
+    }
+  }
+</script>

@@ -114,7 +114,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Adds the Print to Gift photo personalisation (upload from files, gallery, camera or Google Drive, photo editor, names) to the Default product template, just above the Add to cart button. It appears through the \"PTG personalisation\" Custom Liquid block in Main product, which you can move or remove in the theme editor."
+        "content": "Print to Gift personalisation for the Default product template. In the theme editor, open Default product > Main product > Add block to add the PTG blocks: Option cards, Photo upload, Names, Personal card and Price summary. Each can be hidden, moved or removed like any other block and has its own settings. The settings below apply to all of them."
       },
       {
         "type": "checkbox",
@@ -146,20 +146,7 @@
       },
       {
         "type": "header",
-        "content": "Photo upload"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_title",
-        "label": "Heading",
-        "default": "Upload your photo"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_upload_label",
-        "label": "Upload box label",
-        "default": "Photo [n]",
-        "info": "[n] is the photo number."
+        "content": "Photo upload (all products)"
       },
       {
         "type": "text",
@@ -194,48 +181,6 @@
         "step": 50,
         "unit": "px",
         "default": 500
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_required",
-        "label": "Ask for the photo before adding to cart",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_photo_guide",
-        "label": "Show photo guide link",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_send_later",
-        "label": "Offer \"send your photo later\"",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_send_later_title",
-        "label": "Send later title",
-        "default": "Order now, send your photo later"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_send_later_text",
-        "label": "Send later text",
-        "default": "We'll email you an upload link. Today's price is locked in."
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_editor",
-        "label": "Photo editor (crop, zoom, rotate)",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_auto_open",
-        "label": "Open the editor after a photo is added",
-        "default": true
       },
       {
         "type": "select",
@@ -294,145 +239,6 @@
         "type": "text",
         "id": "ptg_pz_gdrive_app_id",
         "label": "Google Cloud project number"
-      },
-      {
-        "type": "header",
-        "content": "Names"
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_names",
-        "label": "Show name fields",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_names_title",
-        "label": "Heading",
-        "default": "Name (optional)"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_name_label",
-        "label": "Field label",
-        "default": "Name [n]"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_name_placeholder",
-        "label": "Placeholder",
-        "default": "e.g. Biscuit"
-      },
-      {
-        "type": "range",
-        "id": "ptg_pz_name_max",
-        "label": "Max characters",
-        "min": 5,
-        "max": 40,
-        "step": 1,
-        "default": 20
-      },
-      {
-        "type": "header",
-        "content": "Product options"
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_options",
-        "label": "Show options as cards with prices",
-        "default": true,
-        "info": "Shows each product option (for example Color, Style, Size) as numbered steps with prices, like the ptg-custom template. The theme's own variant picker is then hidden on the page but keeps working in the background, so price, photos and stock still update."
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_step_numbers",
-        "label": "Number the steps",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_summary",
-        "label": "Show price summary (Price, Shipping, You pay)",
-        "default": true
-      },
-      {
-        "type": "header",
-        "content": "Personal card"
-      },
-      {
-        "type": "checkbox",
-        "id": "ptg_pz_card",
-        "label": "Offer a \"Write something personal\" card",
-        "default": true
-      },
-      {
-        "type": "product",
-        "id": "ptg_pz_card_product",
-        "label": "Card product",
-        "info": "Create a product for the card (for example \"Personal card\") and pick it here: its price is shown and it's added to the cart with the order, linked to it. Leave empty to offer the card for free: the message is then saved on the order line."
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_title",
-        "label": "Title",
-        "default": "Write something personal"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_text",
-        "label": "Subtitle",
-        "default": "Your words, sealed in an envelope"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_to_label",
-        "label": "\"To\" label",
-        "default": "To"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_to_placeholder",
-        "label": "\"To\" placeholder",
-        "default": "Sarah"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_message_label",
-        "label": "Message label",
-        "default": "Your message"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_message_placeholder",
-        "label": "Message placeholder",
-        "default": "Write it the way you would say it out loud."
-      },
-      {
-        "type": "range",
-        "id": "ptg_pz_card_message_max",
-        "label": "Message max characters",
-        "min": 50,
-        "max": 500,
-        "step": 10,
-        "default": 200
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_hint",
-        "label": "Note under the message",
-        "default": "Printed exactly as you type it, spelling and all."
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_from_label",
-        "label": "\"From\" label",
-        "default": "From"
-      },
-      {
-        "type": "text",
-        "id": "ptg_pz_card_from_placeholder",
-        "label": "\"From\" placeholder",
-        "default": "James"
       }
     ]
   },

@@ -996,6 +996,9 @@
     <section class="wt-product__main rte">
       <div class="wt-product__info product__info-container">
         {%- assign product_form_id = 'product-form-' | append: section.id -%}
+        {%- comment -%} ptg: step counter and shared-data flag for the PTG blocks {%- endcomment -%}
+        {%- assign ptg_step = 0 -%}
+        {%- assign ptg_pz_shared = false -%}
 
         {%- for block in section.blocks -%}
           {%- case block.type -%}
@@ -1003,6 +1006,21 @@
               {% render block %}
             {%- when 'custom_liquid' -%}
               {{ block.settings.custom_liquid }}
+            {%- comment -%} ptg:start Print to Gift personalisation blocks (snippets/ptg-personalize.liquid) {%- endcomment -%}
+            {%- when 'ptg_options', 'ptg_upload', 'ptg_names', 'ptg_card', 'ptg_summary' -%}
+              {%- liquid
+                assign ptg_step_from = ptg_step | plus: 1
+                if block.type == 'ptg_options'
+                  unless product.has_only_default_variant
+                    assign ptg_step = ptg_step | plus: product.options.size
+                  endunless
+                elsif block.type == 'ptg_upload' or block.type == 'ptg_names'
+                  assign ptg_step = ptg_step | plus: 1
+                endif
+              -%}
+              {%- render 'ptg-personalize', product: product, block: block, step: ptg_step_from, shared_done: ptg_pz_shared -%}
+              {%- assign ptg_pz_shared = true -%}
+            {%- comment -%} ptg:end {%- endcomment -%}
             {%- when 'title' -%}
               <div
                 data-block-id="{{ block.id }}"
@@ -5247,6 +5265,231 @@
           "id": "metafield3",
           "label": "t:sections.main-product.blocks.collapsible_files_row.settings.file_metafield_3.label",
           "info": "Example: custom.single_file3"
+        }
+      ]
+    },
+    {
+      "type": "ptg_options",
+      "name": "PTG: Option cards",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows every product option (Color, Style, Size...) as numbered steps with price cards. Upload and file settings: Theme settings > PTG personalisation."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_numbers",
+          "label": "Number the steps",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_picker",
+          "label": "Hide the theme's Variant picker block",
+          "default": true,
+          "info": "Keep the Variant picker block in place: it stays on the page invisibly and keeps updating price, photos and stock. Untick to show both."
+        }
+      ]
+    },
+    {
+      "type": "ptg_upload",
+      "name": "PTG: Photo upload",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Upload your photo"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_number",
+          "label": "Show step number",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "upload_label",
+          "label": "Photo label",
+          "default": "Photo [n]",
+          "info": "[n] becomes the photo number."
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Photo needed to add to cart",
+          "default": true,
+          "info": "Customers without a photo are asked to upload one or send it later."
+        },
+        {
+          "type": "checkbox",
+          "id": "photo_guide",
+          "label": "Show photo guide link",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "editor",
+          "label": "Photo editor (move, zoom, rotate, crop)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "auto_open",
+          "label": "Open the editor after upload",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Send photo later"
+        },
+        {
+          "type": "checkbox",
+          "id": "send_later",
+          "label": "Offer \"send your photo later\"",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "send_later_title",
+          "label": "Title",
+          "default": "Order now, send your photo later"
+        },
+        {
+          "type": "text",
+          "id": "send_later_text",
+          "label": "Text",
+          "default": "We'll email you an upload link. Today's price is locked in."
+        }
+      ]
+    },
+    {
+      "type": "ptg_names",
+      "name": "PTG: Names",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Name (optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_number",
+          "label": "Show step number",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Field label",
+          "default": "Name [n]",
+          "info": "[n] becomes the number."
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder",
+          "default": "e.g. Biscuit"
+        },
+        {
+          "type": "range",
+          "id": "max",
+          "label": "Max characters",
+          "min": 5,
+          "max": 40,
+          "step": 1,
+          "default": 20
+        }
+      ]
+    },
+    {
+      "type": "ptg_card",
+      "name": "PTG: Personal card",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Card product",
+          "info": "Its price is shown and it's added to the cart with the order, linked to it. Leave empty to offer the card free: the words are then saved on the order line."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Write something personal"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Subtitle",
+          "default": "Your words, sealed in an envelope"
+        },
+        {
+          "type": "text",
+          "id": "to_label",
+          "label": "\"To\" label",
+          "default": "To"
+        },
+        {
+          "type": "text",
+          "id": "to_placeholder",
+          "label": "\"To\" placeholder",
+          "default": "Sarah"
+        },
+        {
+          "type": "text",
+          "id": "message_label",
+          "label": "Message label",
+          "default": "Your message"
+        },
+        {
+          "type": "text",
+          "id": "message_placeholder",
+          "label": "Message placeholder",
+          "default": "Write it the way you would say it out loud."
+        },
+        {
+          "type": "range",
+          "id": "message_max",
+          "label": "Message max characters",
+          "min": 50,
+          "max": 500,
+          "step": 10,
+          "default": 200
+        },
+        {
+          "type": "text",
+          "id": "hint",
+          "label": "Note under the message",
+          "default": "Printed exactly as you type it, spelling and all."
+        },
+        {
+          "type": "text",
+          "id": "from_label",
+          "label": "\"From\" label",
+          "default": "From"
+        },
+        {
+          "type": "text",
+          "id": "from_placeholder",
+          "label": "\"From\" placeholder",
+          "default": "James"
+        }
+      ]
+    },
+    {
+      "type": "ptg_summary",
+      "name": "PTG: Price summary",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Price, shipping and \"You pay\", updated with the chosen options, quantity and personal card. Place it just above Buy buttons."
         }
       ]
     }

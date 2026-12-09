@@ -1,0 +1,54 @@
+{%- comment -%}
+  Print to Gift: "PTG: Option cards" block. Every product option as a
+  numbered step of price cards (prices filled in by assets/ptg-personalize.js).
+  The cards tick Wonder's own variant picker, so the theme keeps updating
+  price, gallery, stock and the URL.
+  Params: product, uid, current (selected variant), step (first number),
+          numbered (bool), hide_picker (bool), block (optional)
+{%- endcomment -%}
+<div class="ptg-scope ptg-pz ptg-pz--options" data-ptg-pz-part="options" {% if hide_picker %}data-hide-picker{% endif %} {{ block.shopify_attributes }}>
+  {%- if hide_picker -%}
+    {%- comment -%} Hide the theme's variant picker before it paints; it keeps working in the background {%- endcomment -%}
+    <script>
+      (function (s) {
+        var sec = s && s.closest('.shopify-section');
+        var vo = sec && sec.querySelector('variant-options, variant-selects, variant-radios');
+        var wrap = vo && (vo.closest('[data-block-id]') || vo);
+        if (wrap && !wrap.contains(s)) wrap.hidden = true;
+      })(document.currentScript);
+    </script>
+  {%- endif -%}
+  {%- for option in product.options_with_values -%}
+    {%- assign opt_idx = option.position | minus: 1 -%}
+    {%- assign opt_step = step | plus: opt_idx -%}
+    <fieldset class="ptg-step ptg-pz__step" data-ptg-step="generic" data-option-position="{{ option.position }}">
+      <legend class="ptg-step__legend">
+        {%- if numbered -%}<span class="ptg-step__num">{{ opt_step }}.</span>{%- endif -%}
+        <span class="ptg-step__title">{{ option.name | escape }}</span>
+        <span class="ptg-step__choice" data-ptg-step-choice>· {{ current.options[opt_idx] | escape }}</span>
+      </legend>
+      <div class="ptg-step__body">
+        <div class="ptg-options ptg-options--pills">
+          {%- for value in option.values -%}
+            {%- assign input_id = 'PtgOpt-' | append: uid | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+            <div class="ptg-option">
+              <input
+                type="radio"
+                class="ptg-option__input"
+                id="{{ input_id }}"
+                name="ptg-opt-{{ uid }}-{{ option.position }}"
+                value="{{ value | escape }}"
+                data-ptg-option="{{ option.position }}"
+                {% if current.options[opt_idx] == value %}checked{% endif %}
+              >
+              <label for="{{ input_id }}" class="ptg-option__card ptg-option__card--pill">
+                <span class="ptg-option__label">{{ value | escape }}</span>
+                <span class="ptg-option__price" data-ptg-option-price></span>
+              </label>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </fieldset>
+  {%- endfor -%}
+</div>

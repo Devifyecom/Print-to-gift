@@ -1,0 +1,44 @@
+{%- comment -%}
+  Print to Gift: "PTG: Names" block. One name field per subject (the extra
+  fields show when the Subjects option asks for more).
+  Params: uid, max_subjects, step, numbered (bool), bs (block.settings), block
+{%- endcomment -%}
+{%- liquid
+  assign nm_title = bs.title | default: 'Name (optional)'
+  assign nm_label_tpl = bs.label | default: 'Name [n]'
+  assign nm_max = bs.max | default: 20
+-%}
+<div class="ptg-scope ptg-pz ptg-pz--names" data-ptg-pz-part="names" {{ block.shopify_attributes }}>
+  <fieldset class="ptg-step ptg-pz__step" data-ptg-step="names">
+    <legend class="ptg-step__legend">
+      {%- if numbered -%}<span class="ptg-step__num">{{ step }}.</span>{%- endif -%}
+      <span class="ptg-step__title">{{ nm_title | escape }}</span>
+      <span class="ptg-step__choice" data-ptg-step-choice></span>
+    </legend>
+    <div class="ptg-step__body">
+      <div class="ptg-names">
+        {%- for i in (1..max_subjects) -%}
+          {%- assign name_id = 'PtgName-' | append: uid | append: '-' | append: i -%}
+          {%- assign nm_label = nm_label_tpl | replace: '[n]', i -%}
+          <div class="ptg-name" data-ptg-name-wrap="{{ i }}" {% if i > 1 %}hidden{% endif %}>
+            <label for="{{ name_id }}" class="ptg-name__label">{{ nm_label | escape }}</label>
+            <div class="ptg-name__field">
+              <input
+                type="text"
+                id="{{ name_id }}"
+                class="ptg-input"
+                maxlength="{{ nm_max }}"
+                autocomplete="off"
+                placeholder="{{ bs.placeholder | escape }}"
+                aria-describedby="{{ name_id }}-count"
+                data-ptg-name="{{ i }}"
+              >
+              <button type="button" class="ptg-name__clear" data-ptg-name-clear hidden aria-label="{{ 'ptg.product.clear' | t }}">{%- render 'ptg-icon', icon: 'close', size: 14 -%}</button>
+            </div>
+            <span class="ptg-name__count" id="{{ name_id }}-count" data-ptg-name-count aria-live="polite">{{ 'ptg.product.characters_left' | t: count: nm_max }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </fieldset>
+</div>

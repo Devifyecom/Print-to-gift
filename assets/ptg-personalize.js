@@ -1,7 +1,10 @@
 /*
  * Print to Gift: product personalisation inside Wonder's Main product section
- * (Default product template). Markup: snippets/ptg-personalize.liquid and
- * snippets/ptg-card-note.liquid.
+ * (Default product template). Each part is its own block in the theme editor
+ * (PTG: Option cards, Photo upload, Names, Personal card, Price summary) and
+ * may be hidden, moved or removed: this controller works on the whole
+ * section and uses whichever parts are there. Markup:
+ * snippets/ptg-personalize.liquid (+ ptg-pz-*.liquid, ptg-card-note.liquid).
  *
  * Reuses the ptg-custom code: variant matching, option-card prices, price
  * summary, upload handling, quality checks, provider uploads and send-later
@@ -205,22 +208,26 @@
   /* ==================================================================== */
   /* Personalisation                                                        */
   /* ==================================================================== */
-  function Personalize(root) {
-    var cfgEl = root.querySelector("[data-ptg-config]");
-    if (!cfgEl) return;
+  /* root: the element holding the PTG blocks and Wonder's form (the
+     section's top-level child) */
+  function Personalize(root, cfgEl) {
     try {
       this.cfg = JSON.parse(cfgEl.textContent);
     } catch (e) {
       return;
     }
     this.root = root;
-    this.form = findForm(root);
+    var parts = root.querySelectorAll("[data-ptg-pz-part]");
+    this.form = findForm(cfgEl);
     if (!this.form) {
-      root.hidden = true;
+      parts.forEach(function (p) {
+        p.hidden = true;
+      });
       return;
     }
     var cfg = this.cfg;
     cfg.values = cfg.values || {};
+    this.readParts();
     this.uid = cfg.sectionId;
     this.s = cfg.strings;
     this.variants = cfg.variants || [];
@@ -233,7 +240,7 @@
       uploads: root.querySelectorAll("[data-ptg-upload]"),
       names: root.querySelectorAll("[data-ptg-name]"),
       laterInput: root.querySelector("[data-ptg-send-later]"),
-      atcError: root.querySelector("[data-ptg-atc-error]"),
+      atcError: this.errorEl(),
       bd: root.querySelector("[data-ptg-breakdown]"),
       extras: [],
     };
@@ -242,14 +249,14 @@
     portal(root, ["PtgStudio-", "PtgCamera-", "PtgPhotoGuide-", "PtgNoPhoto-", "PtgCard-"].map(function (p) {
       return p + uid;
     }));
-    if (cfg.options) this.hidePicker();
+    if (cfg.hidePicker) this.hidePicker();
 
     this.syncVariant(true);
     if (cfg.studio && cfg.studio.enabled && PTG.PhotoStudio) this.studio = new PTG.PhotoStudio(this);
     if (PTG.PhotoCamera) this.camera = new PTG.PhotoCamera(this);
     if (cfg.drive && PTG.PhotoDrive) this.drive = new PTG.PhotoDrive(this);
     var cardEl = root.querySelector("[data-ptg-card-note]");
-    if (cardEl && cfg.card) this.card = new CardNote(this, cardEl);
+    if (cardEl) this.card = new CardNote(this, cardEl);
     this.bind();
     this.render();
     if (this.el.bd && !PTG.config.freeShippingAll && PTG.freeShippingThresholdCents() > 0) this.fetchCartTotal();
@@ -293,6 +300,40 @@
   });
 
   Personalize.prototype.save = function () {};
+
+  /* Each block's own choices, from its markup */
+  Personalize.prototype.readParts = function () {
+    var cfg = this.cfg;
+    var part = function (name) {
+      return this.root.querySelector('[data-ptg-pz-part="' + name + '"]');
+    }.bind(this);
+    var up = part("upload");
+    cfg.upload.enabled = !!up;
+    cfg.required = !!(up && up.hasAttribute("data-required"));
+    cfg.studio.enabled = !!(up && up.hasAttribute("data-editor"));
+    cfg.studio.autoOpen = !!(up && up.hasAttribute("data-auto-open"));
+    cfg.strings.sendLaterChoice = (up && up.getAttribute("data-send-later-choice")) || "";
+    cfg.names.enabled = !!part("names");
+    var opts = part("options");
+    cfg.options = !!opts;
+    cfg.hidePicker = !!(opts && opts.hasAttribute("data-hide-picker"));
+    var card = this.root.querySelector("[data-ptg-card-note]");
+    cfg.card = card ? { paid: Number(card.getAttribute("data-variant-id")) > 0 } : null;
+  };
+
+  /* One error line, just above the theme's Add to cart button */
+  Personalize.prototype.errorEl = function () {
+    var el = this.root.querySelector("[data-ptg-atc-error]");
+    if (el) return el;
+    el = document.createElement("p");
+    el.className = "ptg-scope ptg-pz__error";
+    el.setAttribute("data-ptg-atc-error", "");
+    el.setAttribute("role", "alert");
+    el.hidden = true;
+    var anchor = this.form.closest("product-form") || this.form;
+    anchor.parentNode.insertBefore(el, anchor);
+    return el;
+  };
 
   Personalize.prototype.updateYourPhoto = function () {
     if (this.studio) this.studio.sync();
@@ -744,9 +785,16 @@
   };
 
   function boot(scope) {
-    (scope || document).querySelectorAll("[data-ptg-personalize]").forEach(function (root) {
-      if (root.__ptgPz) return;
-      root.__ptgPz = new Personalize(root);
+    (scope || document).querySelectorAll("[data-ptg-pz-config]").forEach(function (cfgEl) {
+      // Marked on the config, which is new after every theme editor re-render
+      if (cfgEl.__ptgPz) return;
+      // Root: the section's top-level child, replaced on every re-render, so
+      // a previous instance's listeners go with the old markup
+      var section = cfgEl.closest(".shopify-section");
+      var root = cfgEl;
+      while (root.parentElement && root.parentElement !== section) root = root.parentElement;
+      if (!section) root = cfgEl.parentNode;
+      cfgEl.__ptgPz = root.__ptgPz = new Personalize(root, cfgEl);
     });
   }
   if (document.readyState === "loading") {

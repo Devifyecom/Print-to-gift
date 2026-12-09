@@ -1,0 +1,91 @@
+{%- comment -%}
+  Print to Gift: "PTG: Photo upload" block. Upload boxes (files, gallery,
+  drag and drop, camera, Google Drive), send-photo-later, photo guide, and
+  the photo editor and camera dialogs.
+  Params: uid, max_subjects, step, numbered (bool), block (optional),
+          bs (block.settings) or defaults: true (every setting at its default)
+  The block's choices reach assets/ptg-personalize.js as data attributes.
+{%- endcomment -%}
+{%- liquid
+  if defaults
+    assign up_required = true
+    assign up_guide = true
+    assign up_editor = true
+    assign up_auto = true
+    assign up_later = true
+  else
+    assign up_required = bs.required
+    assign up_guide = bs.photo_guide
+    assign up_editor = bs.editor
+    assign up_auto = bs.auto_open
+    assign up_later = bs.send_later
+  endif
+  assign up_title = bs.title | default: 'Upload your photo'
+  assign up_label_tpl = bs.upload_label | default: 'Photo [n]'
+  assign later_title = bs.send_later_title | default: "Order now, send your photo later"
+  assign later_text = bs.send_later_text
+  if defaults
+    assign later_text = "We'll email you an upload link. Today's price is locked in."
+  endif
+
+  assign drive_on = false
+  if settings.ptg_pz_gdrive_api_key != blank and settings.ptg_pz_gdrive_client_id != blank and settings.ptg_pz_gdrive_app_id != blank
+    assign drive_on = true
+  endif
+  assign modal_list = 'photo'
+  if up_later
+    assign modal_list = 'photo,nophoto'
+  endif
+-%}
+<div
+  class="ptg-scope ptg-pz ptg-pz--upload"
+  data-ptg-pz-part="upload"
+  {% if up_required %}data-required{% endif %}
+  {% if up_editor %}data-editor{% endif %}
+  {% if up_auto %}data-auto-open{% endif %}
+  data-send-later-choice="{{ later_title | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <fieldset class="ptg-step ptg-pz__step" data-ptg-step="upload">
+    <legend class="ptg-step__legend">
+      {%- if numbered -%}<span class="ptg-step__num">{{ step }}.</span>{%- endif -%}
+      <span class="ptg-step__title">{{ up_title | escape }}</span>
+      <span class="ptg-step__choice" data-ptg-step-choice></span>
+    </legend>
+    {%- if up_guide -%}
+      <button type="button" class="ptg-step__link" data-ptg-open="PtgPhotoGuide-{{ uid }}">{%- render 'ptg-icon', icon: 'camera', size: 16 -%}{{ 'ptg.product.photo_guide' | t }}</button>
+    {%- endif -%}
+    <div class="ptg-step__body">
+      <div class="ptg-uploads" data-ptg-uploads>
+        {%- for i in (1..max_subjects) -%}
+          {%- liquid
+            assign up_label = up_label_tpl | replace: '[n]', i
+            assign box_hidden = false
+            if i > 1
+              assign box_hidden = true
+            endif
+          -%}
+          {%- render 'ptg-upload-box', uid: uid, i: i, label: up_label, max_file_mb: settings.ptg_pz_max_file_mb, drive_on: drive_on, studio_on: up_editor, hidden: box_hidden -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if up_later -%}
+        <div class="ptg-or" aria-hidden="true"><span>{{ 'ptg.product.or' | t }}</span></div>
+        <div class="ptg-later">
+          <input type="checkbox" id="PtgLater-{{ uid }}" class="ptg-later__input" data-ptg-send-later>
+          <label for="PtgLater-{{ uid }}" class="ptg-later__card">
+            <span class="ptg-later__check" aria-hidden="true">{%- render 'ptg-icon', icon: 'check', size: 14 -%}</span>
+            <span class="ptg-later__text">
+              <strong>{{ later_title | escape }}</strong>
+              {%- if later_text != blank -%}<span>{{ later_text | escape }}</span>{%- endif -%}
+            </span>
+            <span class="ptg-later__icon" aria-hidden="true">{%- render 'ptg-icon', icon: 'clock', size: 22 -%}</span>
+          </label>
+        </div>
+      {%- endif -%}
+    </div>
+  </fieldset>
+
+  {%- render 'ptg-photo-dialogs', uid: uid, studio_on: up_editor, camera_on: true -%}
+  {%- render 'ptg-modals', modals: modal_list, uid: uid -%}
+</div>

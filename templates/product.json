@@ -84,11 +84,29 @@
             "enable-striped-rows": true
           }
         },
-        "ptg_personalize": {
-          "type": "custom_liquid",
+        "ptg_options": {
+          "type": "ptg_options",
           "settings": {
-            "custom_liquid": "{% render 'ptg-personalize', product: product %}"
+            "show_numbers": true,
+            "hide_picker": true
           }
+        },
+        "ptg_upload": {
+          "type": "ptg_upload",
+          "settings": {}
+        },
+        "ptg_names": {
+          "type": "ptg_names",
+          "disabled": true,
+          "settings": {}
+        },
+        "ptg_card": {
+          "type": "ptg_card",
+          "settings": {}
+        },
+        "ptg_summary": {
+          "type": "ptg_summary",
+          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -274,7 +292,11 @@
         "separator_Qt7zAY",
         "price",
         "variant_picker",
-        "ptg_personalize",
+        "ptg_options",
+        "ptg_upload",
+        "ptg_names",
+        "ptg_card",
+        "ptg_summary",
         "buy_buttons",
         "promo_67ttgj",
         "payments_badge_EFynmG",
