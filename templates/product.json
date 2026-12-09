@@ -93,16 +93,44 @@
         },
         "ptg_upload": {
           "type": "ptg_upload",
-          "settings": {}
+          "settings": {
+            "title": "Upload your photo",
+            "show_number": true,
+            "upload_label": "Photo [n]",
+            "required": true,
+            "photo_guide": true,
+            "editor": true,
+            "auto_open": true,
+            "send_later": true,
+            "send_later_title": "Order now, send your photo later",
+            "send_later_text": "We'll email you an upload link. Today's price is locked in."
+          }
         },
         "ptg_names": {
           "type": "ptg_names",
-          "disabled": true,
-          "settings": {}
+          "settings": {
+            "title": "Name",
+            "show_number": true,
+            "label": "Name [n]",
+            "placeholder": "e.g. Biscuit",
+            "max": 20
+          }
         },
         "ptg_card": {
           "type": "ptg_card",
-          "settings": {}
+          "settings": {
+            "product": "",
+            "title": "Write something personal",
+            "text": "Your words, sealed in an envelope",
+            "to_label": "To",
+            "to_placeholder": "Sarah",
+            "message_label": "Your message",
+            "message_placeholder": "Write it the way you would say it out loud.",
+            "message_max": 200,
+            "hint": "Printed exactly as you type it, spelling and all.",
+            "from_label": "From",
+            "from_placeholder": "James"
+          }
         },
         "ptg_summary": {
           "type": "ptg_summary",
