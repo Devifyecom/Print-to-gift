@@ -58,7 +58,7 @@
         "price": {
           "type": "price",
           "settings": {
-            "show_tax_included": true,
+            "show_tax_included": false,
             "show_shipping_policy": true,
             "size_text": 120,
             "size_text_mobile": 140
@@ -119,7 +119,7 @@
         "ptg_card": {
           "type": "ptg_card",
           "settings": {
-            "product": "",
+            "product": "write-something-personal",
             "show_currency": true,
             "title": "Write something personal",
             "text": "Your words, sealed in an envelope",
