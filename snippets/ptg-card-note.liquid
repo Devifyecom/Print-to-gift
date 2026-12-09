@@ -37,8 +37,19 @@
     endif
   endif
 
+  assign show_currency = true
+  if bs.show_currency == false
+    assign show_currency = false
+  endif
+
   if paid
-    assign card_price = variant.price | money
+    if show_currency
+      assign card_price = variant.price | money_with_currency
+      assign card_compare = variant.compare_at_price | money_with_currency
+    else
+      assign card_price = variant.price | money
+      assign card_compare = variant.compare_at_price | money
+    endif
     assign add_label = 'ptg.product.card_add' | t: price: card_price
     assign confirm_label = 'ptg.product.card_confirm' | t: price: card_price
   else
@@ -55,6 +66,9 @@
   data-price="{% if paid %}{{ variant.price }}{% else %}0{% endif %}"
   data-compare="{% if paid %}{{ variant.compare_at_price | default: 0 }}{% else %}0{% endif %}"
 >
+  {%- if request.design_mode and paid == false and defaults != true -%}
+    <p class="ptg-card-note__setup">{{ 'ptg.product.card_setup' | t }}</p>
+  {%- endif -%}
   <div class="ptg-card-note__head">
     <span class="ptg-card-note__icon" aria-hidden="true">
       <svg width="52" height="40" viewBox="0 0 52 40" fill="none">
@@ -72,7 +86,7 @@
     <span class="ptg-card-note__price">
       {%- if paid -%}
         {{ card_price }}
-        {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
+        {%- if variant.compare_at_price > variant.price -%}<s>{{ card_compare }}</s>{%- endif -%}
       {%- else -%}
         {{ 'ptg.product.free' | t }}
       {%- endif -%}
