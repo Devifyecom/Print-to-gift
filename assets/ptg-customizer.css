@@ -2155,15 +2155,6 @@
 .ptg-card-note__add {
   font-family: var(--ptg-font-heading);
 }
-.ptg-card-note__setup {
-  margin: 0 0 12px;
-  padding: 8px 12px;
-  border: 1px dashed var(--ptg-accent-coral);
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--ptg-ink-primary);
-}
 .ptg-card-note__added {
   display: grid;
   gap: 6px;

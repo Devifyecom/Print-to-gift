@@ -199,8 +199,7 @@
       "card_edit": "Edit card",
       "card_remove": "Remove card",
       "card_line": "Personal card",
-      "card_error": "We couldn't add your card. Please try again.",
-      "card_setup": "Only you see this in the theme editor: the card is free until you pick a Card product in this block's settings. Its price is what customers pay."
+      "card_error": "We couldn't add your card. Please try again."
     },
     "home": {
       "save_percent": "Save {{ percent }}%",
