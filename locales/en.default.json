@@ -200,8 +200,7 @@
       "card_remove": "Remove card",
       "card_line": "Personal card",
       "card_error": "We couldn't add your card. Please try again.",
-      "card_setup": "Only you see this in the theme editor: the card is free. To charge for it, create an active product with the handle personal-card (e.g. priced 7.99), or pick a Card product in this block's settings. Its price is what customers pay.",
-      "card_sold_out": "Only you see this in the theme editor: the card product is sold out, so customers don't see this card. In the product, untick \"Track quantity\" (or add stock)."
+      "card_setup": "Only you see this in the theme editor: the card is free until you pick a Card product in this block's settings. Its price is what customers pay."
     },
     "home": {
       "save_percent": "Save {{ percent }}%",

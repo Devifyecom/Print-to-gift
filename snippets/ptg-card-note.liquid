@@ -2,8 +2,7 @@
   Print to Gift: "PTG: Personal card" block ("Write something personal")
   and its dialog. Logic: assets/ptg-personalize.js.
   Params: uid, block (optional), bs (block.settings) or defaults: true
-  With a card product picked in the block (or, when none is picked, the
-  product with the handle "personal-card") its price is charged and it's a
+  With a card product picked in the block its price is charged and it's a
   cart line of its own; without one the card is free. The price always
   comes from the product's variant: never typed in.
 {%- endcomment -%}
@@ -29,20 +28,12 @@
   assign paid = false
   assign variant = nil
   assign card_show = true
-  assign card_product = bs.product
-  if card_product == blank
-    assign card_product = all_products['personal-card']
-  endif
-  assign card_sold_out = false
-  if card_product.id != blank
-    assign variant = card_product.selected_or_first_available_variant
+  if bs.product != blank
+    assign variant = bs.product.selected_or_first_available_variant
     if variant.available
       assign paid = true
     else
-      assign card_sold_out = true
-      unless request.design_mode
-        assign card_show = false
-      endunless
+      assign card_show = false
     endif
   endif
 
@@ -75,10 +66,8 @@
   data-price="{% if paid %}{{ variant.price }}{% else %}0{% endif %}"
   data-compare="{% if paid %}{{ variant.compare_at_price | default: 0 }}{% else %}0{% endif %}"
 >
-  {%- if request.design_mode and paid == false -%}
-    <p class="ptg-card-note__setup">
-      {%- if card_sold_out -%}{{ 'ptg.product.card_sold_out' | t }}{%- else -%}{{ 'ptg.product.card_setup' | t }}{%- endif -%}
-    </p>
+  {%- if request.design_mode and paid == false and defaults != true -%}
+    <p class="ptg-card-note__setup">{{ 'ptg.product.card_setup' | t }}</p>
   {%- endif -%}
   <div class="ptg-card-note__head">
     <span class="ptg-card-note__icon" aria-hidden="true">
