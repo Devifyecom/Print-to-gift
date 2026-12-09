@@ -120,6 +120,7 @@
           "type": "ptg_card",
           "settings": {
             "product": "",
+            "show_currency": true,
             "title": "Write something personal",
             "text": "Your words, sealed in an envelope",
             "to_label": "To",
@@ -134,6 +135,7 @@
         },
         "ptg_summary": {
           "type": "ptg_summary",
+          "disabled": true,
           "settings": {}
         },
         "buy_buttons": {
