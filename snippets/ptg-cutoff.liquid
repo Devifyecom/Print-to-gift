@@ -3,7 +3,10 @@
   A highlighted box with a title and up to four "region: date" rows, e.g.
   the last day to order for Christmas delivery. Hidden from shoppers after
   the "Hide after" date (checked in their browser, so a cached page still
-  hides it on time). Logic: assets/ptg-product-extras.js. Params: block
+  hides it on time). With "Calculate" the rows are worked out in the
+  browser from the PTG: Delivery estimate block on the same page: for each
+  shipping method, the last order day that still arrives by "Arrive by".
+  Logic: assets/ptg-product-extras.js. Params: block
 {%- endcomment -%}
 {%- liquid
   assign bs = block.settings
@@ -15,12 +18,22 @@
     endif
   endfor
 -%}
-{%- if rows > 0 or bs.title != blank -%}
-<div class="ptg-scope ptg-cutoff" data-ptg-cutoff data-hide-after="{{ bs.hide_after | strip | escape }}" {{ block.shopify_attributes }}>
+{%- assign auto = false -%}
+{%- if bs.mode == 'auto' and bs.arrive_by != blank -%}{%- assign auto = true -%}{%- endif -%}
+{%- if rows > 0 or auto -%}
+<div
+  class="ptg-scope ptg-cutoff"
+  data-ptg-cutoff
+  data-hide-after="{{ bs.hide_after | strip | escape }}"
+  {% if auto %}data-arrive-by="{{ bs.arrive_by | strip | escape }}" data-order-by="{{ bs.order_by_label | default: 'order by' | escape }}"{% endif %}
+  {{ block.shopify_attributes }}
+>
   {%- if bs.title != blank -%}
     <p class="ptg-cutoff__title">{%- render 'ptg-icon', icon: 'clock', size: 14 -%}<span>{{ bs.title | escape }}</span></p>
   {%- endif -%}
-  {%- if rows > 0 -%}
+  {%- if auto -%}
+    <ul class="ptg-cutoff__list" data-ptg-cutoff-auto></ul>
+  {%- elsif rows > 0 -%}
     <ul class="ptg-cutoff__list">
       {%- for i in (1..4) -%}
         {%- liquid

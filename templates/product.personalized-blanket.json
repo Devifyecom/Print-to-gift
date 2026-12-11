@@ -313,6 +313,112 @@
             "image-ratio": "original",
             "button_select": "link"
           }
+        },
+        "ptg_delivery": {
+          "type": "ptg_delivery",
+          "settings": {
+            "heading": "Delivery to",
+            "arrives_label": "Arrives",
+            "production_days": 5,
+            "skip_weekends": true,
+            "m1_name": "Express shipping",
+            "m1_min": 1,
+            "m1_max": 3,
+            "m1_icon": "sparkle",
+            "m2_name": "Standard shipping",
+            "m2_min": 2,
+            "m2_max": 6,
+            "m2_icon": "truck",
+            "m3_name": "",
+            "m3_min": 7,
+            "m3_max": 12,
+            "m3_icon": "globe"
+          }
+        },
+        "ptg_cutoff": {
+          "type": "ptg_cutoff",
+          "settings": {
+            "title": "Christmas order cut-off dates",
+            "mode": "auto",
+            "arrive_by": "2026-12-24",
+            "order_by_label": "order by",
+            "hide_after": "",
+            "r1_flag": "",
+            "r1_label": "",
+            "r1_date": "",
+            "r2_flag": "",
+            "r2_label": "",
+            "r2_date": "",
+            "r3_flag": "",
+            "r3_label": "",
+            "r3_date": "",
+            "r4_flag": "",
+            "r4_label": "",
+            "r4_date": ""
+          }
+        },
+        "ptg_field_colour": {
+          "type": "ptg_field",
+          "settings": {
+            "type": "swatch",
+            "label": "Choose background colour",
+            "required": true,
+            "options": "Forest green: #3f5a3c\nBlush pink: #e8a3ad\nBurgundy: #7a1f35\nDusty blue: #5b7a99\nLavender: #8f7aa0",
+            "placeholder": "",
+            "max": 15,
+            "hint": "",
+            "preview": false,
+            "preview_x": 50,
+            "preview_y": 50,
+            "preview_size": 8,
+            "preview_color": "#1a1e3a",
+            "preview_font": "script"
+          }
+        },
+        "ptg_field_quote": {
+          "type": "ptg_field",
+          "settings": {
+            "type": "select",
+            "label": "Choose quote",
+            "required": true,
+            "options": "One more chapter\nLost in a good book\nHappiest between the pages\nSo many books, so little time",
+            "placeholder": "Choose an option",
+            "max": 15,
+            "hint": "",
+            "preview": false,
+            "preview_x": 50,
+            "preview_y": 50,
+            "preview_size": 8,
+            "preview_color": "#1a1e3a",
+            "preview_font": "script"
+          }
+        },
+        "ptg_field_name": {
+          "type": "ptg_field",
+          "settings": {
+            "type": "text",
+            "label": "Enter name",
+            "required": true,
+            "options": "",
+            "placeholder": "e.g. Sophia",
+            "max": 15,
+            "hint": "Press the space bar if you don't want a name on it.",
+            "preview": true,
+            "preview_x": 50,
+            "preview_y": 82,
+            "preview_size": 9,
+            "preview_color": "#ffffff",
+            "preview_font": "script"
+          }
+        },
+        "ptg_preview": {
+          "type": "ptg_preview",
+          "settings": {
+            "button_label": "Preview your personalisation",
+            "title": "Your personalisation",
+            "note": "A guide to your choices. Our designer lays out the final print and it may look slightly different.",
+            "done_label": "Looks good"
+          }
         }
       },
       "block_order": [
@@ -321,12 +427,18 @@
         "feature_tags_44iTGm",
         "separator_Qt7zAY",
         "price",
+        "ptg_delivery",
+        "ptg_cutoff",
         "variant_picker",
+        "ptg_field_colour",
+        "ptg_field_quote",
+        "ptg_field_name",
         "ptg_options",
         "ptg_upload",
         "ptg_names",
         "ptg_card",
         "ptg_summary",
+        "ptg_preview",
         "buy_buttons",
         "promo_67ttgj",
         "payments_badge_EFynmG",
@@ -567,11 +679,200 @@
         "margin-top": 100,
         "margin-bottom": 100
       }
+    },
+    "ptg_love": {
+      "type": "ptg-product-details",
+      "blocks": {
+        "love_1": {
+          "type": "item",
+          "settings": {
+            "image_number": 2,
+            "title": "Made for them",
+            "text": "<p>Their name, colours and words, on a design that's all about what they love.</p>"
+          }
+        },
+        "love_2": {
+          "type": "item",
+          "settings": {
+            "image_number": 3,
+            "title": "Everyday cosy",
+            "text": "<p>Soft enough for reading breaks, sofa nights and naps.</p>"
+          }
+        },
+        "love_3": {
+          "type": "item",
+          "settings": {
+            "image_number": 4,
+            "title": "A keepsake",
+            "text": "<p>A gift they'll use every day and keep for years.</p>"
+          }
+        }
+      },
+      "settings": {
+        "heading": "Why you'll love it",
+        "subheading": "",
+        "layout": "cards",
+        "columns": 3,
+        "image_number": 0,
+        "padding_top": 56,
+        "padding_bottom": 40
+      },
+      "block_order": [
+        "love_1",
+        "love_2",
+        "love_3"
+      ]
+    },
+    "ptg_details": {
+      "type": "ptg-product-details",
+      "blocks": {
+        "det_1": {
+          "type": "item",
+          "settings": {
+            "image_number": 3,
+            "title": "Printed front",
+            "text": "<p>Your personalised design is printed edge to edge on one side.</p>"
+          }
+        },
+        "det_2": {
+          "type": "item",
+          "settings": {
+            "image_number": 4,
+            "title": "Soft back",
+            "text": "<p>A plain, cosy reverse that feels good to wrap up in.</p>"
+          }
+        },
+        "det_3": {
+          "type": "item",
+          "settings": {
+            "image_number": 5,
+            "title": "Finished edges",
+            "text": "<p>Neatly sewn edges frame the printed design.</p>"
+          }
+        }
+      },
+      "settings": {
+        "heading": "Product details",
+        "subheading": "",
+        "layout": "split",
+        "columns": 3,
+        "image_number": 2,
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "block_order": [
+        "det_1",
+        "det_2",
+        "det_3"
+      ]
+    },
+    "ptg_occasions": {
+      "type": "ptg-why-choose-us",
+      "blocks": {
+        "occ_1": {
+          "type": "column",
+          "settings": {
+            "icon": "gift",
+            "title": "Birthdays",
+            "text": "<p>Celebrate them with a blanket made just for them.</p>"
+          }
+        },
+        "occ_2": {
+          "type": "column",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Christmas",
+            "text": "<p>A personal gift to curl up with all winter.</p>"
+          }
+        },
+        "occ_3": {
+          "type": "column",
+          "settings": {
+            "icon": "heart",
+            "title": "Just because",
+            "text": "<p>A little everyday comfort, simply because they matter.</p>"
+          }
+        },
+        "occ_4": {
+          "type": "column",
+          "settings": {
+            "icon": "camera",
+            "title": "In remembrance",
+            "text": "<p>Keep a loved one or pet close with their name and favourite things.</p>"
+          }
+        }
+      },
+      "settings": {
+        "heading": "A gift for every moment",
+        "subheading": "",
+        "columns": 4,
+        "cta_label": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "block_order": [
+        "occ_1",
+        "occ_2",
+        "occ_3",
+        "occ_4"
+      ]
+    },
+    "ptg_good": {
+      "type": "ptg-product-details",
+      "blocks": {
+        "good_1": {
+          "type": "item",
+          "settings": {
+            "image_number": 1,
+            "title": "Pick your size",
+            "text": "<p>Choose the size that suits them before you add to cart.</p>"
+          }
+        },
+        "good_2": {
+          "type": "item",
+          "settings": {
+            "image_number": 2,
+            "title": "Printed design",
+            "text": "<p>The design is printed, not embroidered, so it stays smooth and soft.</p>"
+          }
+        },
+        "good_3": {
+          "type": "item",
+          "settings": {
+            "image_number": 3,
+            "title": "Gentle care",
+            "text": "<p>Wash cold on its own, tumble dry low; no ironing or dry cleaning.</p>"
+          }
+        }
+      },
+      "settings": {
+        "heading": "Good to know",
+        "subheading": "",
+        "layout": "checklist",
+        "columns": 3,
+        "image_number": 0,
+        "padding_top": 40,
+        "padding_bottom": 56
+      },
+      "block_order": [
+        "good_1",
+        "good_2",
+        "good_3"
+      ]
+    },
+    "ptg_related": {
+      "type": "product-recommendations",
+      "settings": {}
     }
   },
   "order": [
     "breadcrumbs",
     "main",
+    "ptg_love",
+    "ptg_details",
+    "ptg_occasions",
+    "ptg_good",
+    "ptg_related",
     "ptg_product_customizer_gMbVTh",
     "image_with_text_WxXpEB",
     "newsletter_dznx9H"

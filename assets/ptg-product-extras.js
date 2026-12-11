@@ -217,10 +217,61 @@
 
   /* ---------------- Cut-off box ---------------- */
 
+  function parseDay(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0) : null;
+  }
+
+  /* Latest order day whose slowest arrival (production + max transit) is on or before target */
+  function lastOrderDay(target, production, max, skip) {
+    var d = new Date(target.getTime());
+    for (var i = 0; i < 200; i++) {
+      if (addDays(addDays(d, production, skip), max, skip) <= target) return d;
+      d.setDate(d.getDate() - 1);
+    }
+    return null;
+  }
+
+  function fillCutoff(el) {
+    var list = el.querySelector("[data-ptg-cutoff-auto]");
+    var target = parseDay(el.dataset.arriveBy);
+    var section = el.closest(".shopify-section") || document;
+    var delivery = section.querySelector("[data-ptg-delivery]") || document.querySelector("[data-ptg-delivery]");
+    list.textContent = "";
+    if (!target || !delivery) return 0;
+    var skip = delivery.dataset.skipWeekends === "true";
+    var production = parseInt(delivery.dataset.production, 10) || 0;
+    var today = new Date();
+    today.setHours(12, 0, 0, 0);
+    var fmt = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { month: "short", day: "numeric" });
+    delivery.querySelectorAll("[data-min]").forEach(function (item) {
+      var max = Math.max(parseInt(item.dataset.max, 10) || 0, parseInt(item.dataset.min, 10) || 0);
+      var day = lastOrderDay(target, production, max, skip);
+      if (!day || day < today) return;
+      var name = item.querySelector(".ptg-delivery__name");
+      var li = document.createElement("li");
+      li.className = "ptg-cutoff__row";
+      var label = document.createElement("span");
+      label.textContent = (name ? name.textContent.replace(/,\s*$/, "") : "") + ", " + el.dataset.orderBy + ":";
+      var when = document.createElement("strong");
+      when.textContent = fmt.format(day);
+      li.appendChild(label);
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(when);
+      list.appendChild(li);
+    });
+    return list.children.length;
+  }
+
   function initCutoff(el) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.dataset.hideAfter || "");
-    if (!m || (window.Shopify && window.Shopify.designMode)) return;
-    var end = new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59);
+    var design = window.Shopify && window.Shopify.designMode;
+    if (el.querySelector("[data-ptg-cutoff-auto]") && !fillCutoff(el) && !design) {
+      el.hidden = true;
+      return;
+    }
+    var end = parseDay(el.dataset.hideAfter);
+    if (!end || design) return;
+    end.setHours(23, 59, 59);
     if (new Date() > end) el.hidden = true;
   }
 
@@ -231,7 +282,8 @@
     root.querySelectorAll("[data-ptg-field]").forEach(initField);
     root.querySelectorAll("[data-ptg-preview]").forEach(initPreview);
     root.querySelectorAll("[data-ptg-delivery]").forEach(initDelivery);
-    root.querySelectorAll("[data-ptg-cutoff]").forEach(initCutoff);
+    // After the delivery estimate: calculated cut-offs read its methods
+    document.querySelectorAll("[data-ptg-cutoff]").forEach(initCutoff);
   }
 
   // Capture on window: runs before Wonder's product-form, the PTG cart

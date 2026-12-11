@@ -5918,6 +5918,30 @@
           "default": "Christmas order cut-off dates"
         },
         {
+          "type": "select",
+          "id": "mode",
+          "label": "Dates",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Calculate from PTG: Delivery estimate" },
+            { "value": "manual", "label": "Type them in the rows below" }
+          ],
+          "info": "Calculate: one row per shipping method in the Delivery estimate block (which must be on), with the last day to order so it arrives by the date below. Rows whose date has passed disappear."
+        },
+        {
+          "type": "text",
+          "id": "arrive_by",
+          "label": "Arrive by (YYYY-MM-DD)",
+          "default": "2026-12-24",
+          "info": "For calculated dates, e.g. Christmas Eve."
+        },
+        {
+          "type": "text",
+          "id": "order_by_label",
+          "label": "\"Order by\" label",
+          "default": "order by"
+        },
+        {
           "type": "text",
           "id": "hide_after",
           "label": "Hide after (YYYY-MM-DD)",
