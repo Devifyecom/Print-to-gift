@@ -112,8 +112,8 @@
           "settings": {
             "title": "Name",
             "show_number": true,
-            "label": "Name [n]",
-            "placeholder": "e.g. Biscuit",
+            "label": "",
+            "placeholder": "e.g. Love",
             "max": 20
           }
         },
