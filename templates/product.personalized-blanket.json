@@ -346,7 +346,6 @@
         "separator_M9U6NC",
         "upsell_Fzh866"
       ],
-      "disabled": true,
       "custom_css": [],
       "settings": {
         "enable_sticky_buy_button": true,
@@ -370,6 +369,7 @@
     },
     "ptg_product_customizer_gMbVTh": {
       "type": "ptg-product-customizer",
+      "disabled": true,
       "name": "PTG Product customizer",
       "settings": {
         "padding_top": 24,
