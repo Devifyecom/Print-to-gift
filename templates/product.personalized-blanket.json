@@ -102,7 +102,7 @@
             "photo_guide": true,
             "editor": true,
             "auto_open": true,
-            "send_later": true,
+            "send_later": false,
             "send_later_title": "Order now, send your photo later",
             "send_later_text": "We'll email you an upload link. Today's price is locked in."
           }
