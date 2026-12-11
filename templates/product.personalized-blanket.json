@@ -506,7 +506,7 @@
       ],
       "name": "PTG Product details",
       "settings": {
-        "heading": "Product details",
+        "heading": "",
         "subheading": "",
         "layout": "split",
         "columns": 3,
