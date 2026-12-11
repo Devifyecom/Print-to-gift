@@ -67,12 +67,12 @@
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "dropdown",
+            "picker_type": "button",
             "color_swatch_names": "",
             "variant_picture_swatch_names": "",
             "thumb_size": 60,
-            "radius": "default",
-            "border_radius": 0,
+            "radius": "custom",
+            "border_radius": 10,
             "dropdown_swatch_names": "",
             "margin-top": 8,
             "margin-bottom": 8,
