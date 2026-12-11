@@ -199,7 +199,8 @@
       "card_edit": "Edit card",
       "card_remove": "Remove card",
       "card_line": "Personal card",
-      "card_error": "We couldn't add your card. Please try again."
+      "card_error": "We couldn't add your card. Please try again.",
+      "field_required": "Please complete \"{{ field }}\"."
     },
     "home": {
       "save_percent": "Save {{ percent }}%",

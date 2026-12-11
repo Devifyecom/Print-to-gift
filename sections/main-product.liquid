@@ -1021,6 +1021,16 @@
               {%- render 'ptg-personalize', product: product, block: block, step: ptg_step_from, shared_done: ptg_pz_shared -%}
               {%- assign ptg_pz_shared = true -%}
             {%- comment -%} ptg:end {%- endcomment -%}
+            {%- comment -%} ptg:start Print to Gift product extras (snippets/ptg-field, ptg-preview, ptg-delivery, ptg-cutoff) {%- endcomment -%}
+            {%- when 'ptg_field' -%}
+              {%- render 'ptg-field', block: block, form_id: product_form_id -%}
+            {%- when 'ptg_preview' -%}
+              {%- render 'ptg-preview', block: block, product: product -%}
+            {%- when 'ptg_delivery' -%}
+              {%- render 'ptg-delivery', block: block -%}
+            {%- when 'ptg_cutoff' -%}
+              {%- render 'ptg-cutoff', block: block -%}
+            {%- comment -%} ptg:end {%- endcomment -%}
             {%- when 'title' -%}
               <div
                 data-block-id="{{ block.id }}"
@@ -5490,6 +5500,512 @@
         {
           "type": "paragraph",
           "content": "Price, shipping and \"You pay\", updated with the chosen options, quantity and personal card. Place it just above Buy buttons."
+        }
+      ]
+    },
+    {
+      "type": "ptg_field",
+      "name": "PTG: Personalisation field",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "One field per block. Add a block for each field; blocks placed next to each other share one panel. The answer is saved on the order line under the label."
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Field type",
+          "default": "text",
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "select",
+              "label": "Dropdown"
+            },
+            {
+              "value": "swatch",
+              "label": "Colour swatches"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Enter name"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "options",
+          "label": "Choices",
+          "info": "Dropdown: one choice per line. Colour swatches: one per line as Name: #hex, e.g. Forest green: #3f5a3c"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder",
+          "info": "Text: shown in the empty box. Dropdown: the first, empty choice (default \"Choose an option\")."
+        },
+        {
+          "type": "range",
+          "id": "max",
+          "label": "Text: maximum characters",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "default": 15
+        },
+        {
+          "type": "text",
+          "id": "hint",
+          "label": "Help text"
+        },
+        {
+          "type": "header",
+          "content": "Preview"
+        },
+        {
+          "type": "checkbox",
+          "id": "preview",
+          "label": "Show on preview",
+          "default": false,
+          "info": "Text: drawn on the image in \"PTG: Personalisation preview\". Colour swatches: the chosen colour tints the image."
+        },
+        {
+          "type": "range",
+          "id": "preview_x",
+          "label": "Text: across (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "preview_y",
+          "label": "Text: down (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "preview_size",
+          "label": "Text: size (% of image width)",
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "color",
+          "id": "preview_color",
+          "label": "Text: colour",
+          "default": "#1a1e3a"
+        },
+        {
+          "type": "select",
+          "id": "preview_font",
+          "label": "Text: font",
+          "default": "script",
+          "options": [
+            {
+              "value": "script",
+              "label": "Script"
+            },
+            {
+              "value": "heading",
+              "label": "Heading"
+            },
+            {
+              "value": "body",
+              "label": "Body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ptg_preview",
+      "name": "PTG: Personalisation preview",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "A button that shows the product image with the shopper's text and colour drawn on it, using each field block's Preview settings. Place it above Buy buttons."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Preview your personalisation"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Popup title",
+          "default": "Your personalisation"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note",
+          "default": "A guide to your choices. Our designer lays out the final print and it may look slightly different."
+        },
+        {
+          "type": "text",
+          "id": "done_label",
+          "label": "Close button label",
+          "default": "Looks good"
+        }
+      ]
+    },
+    {
+      "type": "ptg_delivery",
+      "name": "PTG: Delivery estimate",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Arrival dates are counted from today in the shopper's browser: production days, then each method's transit days. Use your real production and carrier times."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Delivery to",
+          "info": "Followed by the shopper's country."
+        },
+        {
+          "type": "text",
+          "id": "arrives_label",
+          "label": "\"Arrives\" label",
+          "default": "Arrives"
+        },
+        {
+          "type": "range",
+          "id": "production_days",
+          "label": "Production days",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_weekends",
+          "label": "Count working days only (skip weekends)",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Method 1"
+        },
+        {
+          "type": "text",
+          "id": "m1_name",
+          "label": "Name",
+          "default": "Express shipping"
+        },
+        {
+          "type": "range",
+          "id": "m1_min",
+          "label": "Transit days: from",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "m1_max",
+          "label": "Transit days: to",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "select",
+          "id": "m1_icon",
+          "label": "Icon",
+          "default": "sparkle",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "package",
+              "label": "Package"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Method 2"
+        },
+        {
+          "type": "text",
+          "id": "m2_name",
+          "label": "Name",
+          "info": "Leave empty to hide.",
+          "default": "Standard shipping"
+        },
+        {
+          "type": "range",
+          "id": "m2_min",
+          "label": "Transit days: from",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "m2_max",
+          "label": "Transit days: to",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "select",
+          "id": "m2_icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "package",
+              "label": "Package"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Method 3"
+        },
+        {
+          "type": "text",
+          "id": "m3_name",
+          "label": "Name",
+          "info": "Leave empty to hide."
+        },
+        {
+          "type": "range",
+          "id": "m3_min",
+          "label": "Transit days: from",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 7
+        },
+        {
+          "type": "range",
+          "id": "m3_max",
+          "label": "Transit days: to",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "m3_icon",
+          "label": "Icon",
+          "default": "globe",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "package",
+              "label": "Package"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ptg_cutoff",
+      "name": "PTG: Order cut-off dates",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "A highlighted box with the last order dates, e.g. for Christmas delivery. Only show dates your carriers can meet."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Christmas order cut-off dates"
+        },
+        {
+          "type": "text",
+          "id": "hide_after",
+          "label": "Hide after (YYYY-MM-DD)",
+          "info": "Shoppers stop seeing the box after this date. Leave empty to always show it."
+        },
+        {
+          "type": "header",
+          "content": "Row 1"
+        },
+        {
+          "type": "text",
+          "id": "r1_flag",
+          "label": "Flag or emoji (optional)"
+        },
+        {
+          "type": "text",
+          "id": "r1_label",
+          "label": "Region",
+          "info": "Leave empty to hide the row."
+        },
+        {
+          "type": "text",
+          "id": "r1_date",
+          "label": "Last order date",
+          "info": "e.g. Dec 15"
+        },
+        {
+          "type": "header",
+          "content": "Row 2"
+        },
+        {
+          "type": "text",
+          "id": "r2_flag",
+          "label": "Flag or emoji (optional)"
+        },
+        {
+          "type": "text",
+          "id": "r2_label",
+          "label": "Region",
+          "info": "Leave empty to hide the row."
+        },
+        {
+          "type": "text",
+          "id": "r2_date",
+          "label": "Last order date",
+          "info": "e.g. Dec 15"
+        },
+        {
+          "type": "header",
+          "content": "Row 3"
+        },
+        {
+          "type": "text",
+          "id": "r3_flag",
+          "label": "Flag or emoji (optional)"
+        },
+        {
+          "type": "text",
+          "id": "r3_label",
+          "label": "Region",
+          "info": "Leave empty to hide the row."
+        },
+        {
+          "type": "text",
+          "id": "r3_date",
+          "label": "Last order date",
+          "info": "e.g. Dec 15"
+        },
+        {
+          "type": "header",
+          "content": "Row 4"
+        },
+        {
+          "type": "text",
+          "id": "r4_flag",
+          "label": "Flag or emoji (optional)"
+        },
+        {
+          "type": "text",
+          "id": "r4_label",
+          "label": "Region",
+          "info": "Leave empty to hide the row."
+        },
+        {
+          "type": "text",
+          "id": "r4_date",
+          "label": "Last order date",
+          "info": "e.g. Dec 15"
         }
       ]
     }

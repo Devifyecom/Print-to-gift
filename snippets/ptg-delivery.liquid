@@ -1,0 +1,47 @@
+{%- comment -%}
+  Print to Gift: "PTG: Delivery estimate" block (main-product).
+  "Delivery to <shopper's country>" and up to three shipping methods with
+  an arrival date range. Dates are counted in the shopper's browser from
+  today: the block's production days, then the method's min/max transit
+  days, skipping weekends when set. Enter days that match your real
+  production and carrier times. Logic: assets/ptg-product-extras.js.
+  Params: block
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign country = localization.country
+-%}
+<div
+  class="ptg-scope ptg-delivery"
+  data-ptg-delivery
+  data-production="{{ bs.production_days }}"
+  data-skip-weekends="{{ bs.skip_weekends }}"
+  {{ block.shopify_attributes }}
+>
+  {%- if bs.heading != blank -%}
+    <p class="ptg-delivery__to">
+      {{- bs.heading | escape }}
+      {% if country -%}
+        <span class="ptg-delivery__country" data-iso="{{ country.iso_code }}">{{ country.name }}</span>
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+  <ul class="ptg-delivery__list">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign k_name = 'm' | append: i | append: '_name'
+        assign k_min = 'm' | append: i | append: '_min'
+        assign k_max = 'm' | append: i | append: '_max'
+        assign k_icon = 'm' | append: i | append: '_icon'
+        assign m_name = bs[k_name]
+      -%}
+      {%- if m_name != blank -%}
+        <li class="ptg-delivery__item" data-min="{{ bs[k_min] }}" data-max="{{ bs[k_max] }}">
+          <span class="ptg-delivery__icon" aria-hidden="true">{%- render 'ptg-icon', icon: bs[k_icon], size: 16 -%}</span>
+          <span class="ptg-delivery__name">{{ m_name | escape }},</span>
+          <span class="ptg-delivery__when">{{ bs.arrives_label | default: 'Arrives' | escape }} <strong data-ptg-delivery-dates></strong></span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>

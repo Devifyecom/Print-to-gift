@@ -1,0 +1,56 @@
+{%- comment -%}
+  Print to Gift: "PTG: Personalisation preview" block (main-product).
+  A button that opens the product image (the chosen variant's, else the
+  product's first) with the shopper's text fields drawn on it, placed by
+  each field block's preview settings, and a swatch field's colour as a
+  tint when that field has "Show on preview" on. It's a guide to their
+  choices, not the print file: the note says so.
+  Logic: assets/ptg-product-extras.js. Params: block, product
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign pid = 'PtgPreview-' | append: block.id
+  assign fallback = product.featured_media.preview_image
+-%}
+<div class="ptg-scope ptg-preview" data-ptg-preview {{ block.shopify_attributes }}>
+  <button type="button" class="ptg-preview__open" data-ptg-preview-open aria-haspopup="dialog" aria-controls="{{ pid }}">
+    {%- render 'ptg-icon', icon: 'image', size: 18 -%}
+    <span>{{ bs.button_label | default: 'Preview your personalisation' | escape }}</span>
+  </button>
+  <script type="application/json" data-ptg-preview-images>
+    {
+      "fallback": {% if fallback != blank %}{{ fallback | image_url: width: 1200 | json }}{% else %}null{% endif %},
+      "variants": {
+        {%- for v in product.variants -%}
+          {%- assign img = v.featured_media.preview_image | default: fallback -%}
+          "{{ v.id }}": {% if img != blank %}{{ img | image_url: width: 1200 | json }}{% else %}null{% endif %}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    }
+  </script>
+
+  <div id="{{ pid }}" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-dialog--preview" data-ptg-preview-dialog hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel ptg-preview__panel" role="dialog" aria-modal="true" aria-labelledby="{{ pid }}-title" tabindex="-1">
+      <div class="ptg-preview__head">
+        <h2 id="{{ pid }}-title" class="ptg-preview__title">{{ bs.title | default: 'Your personalisation' | escape }}</h2>
+        <button type="button" class="ptg-icon-btn ptg-preview__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">
+          {%- render 'ptg-icon', icon: 'close', size: 20 -%}
+        </button>
+      </div>
+      <div class="ptg-preview__stage" data-ptg-preview-stage>
+        <img class="ptg-preview__img" data-ptg-preview-img alt="{{ product.title | escape }}" width="1200" height="1200">
+        <span class="ptg-preview__tint" data-ptg-preview-tint hidden></span>
+      </div>
+      <ul class="ptg-preview__list" data-ptg-preview-list></ul>
+      {%- if bs.note != blank -%}
+        <p class="ptg-preview__note">{{ bs.note | escape }}</p>
+      {%- endif -%}
+      <div class="ptg-preview__foot">
+        <button type="button" class="ptg-btn ptg-btn--coral ptg-btn--pill ptg-btn--block ptg-btn--lg" data-ptg-close>
+          {{- bs.done_label | default: 'Looks good' | escape -}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,121 @@
+{%- comment -%}
+  Print to Gift: "PTG: Personalisation field" block (main-product).
+  One field per block: colour swatches, a dropdown, or a text line.
+  Consecutive field blocks share one panel. The value is sent with the
+  order as a line item property named after the label. Required fields
+  are checked before add to cart (assets/ptg-product-extras.js), and text
+  fields can be drawn on the "Preview your personalisation" image.
+  Params: block, form_id
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign fid = 'PtgField-' | append: block.id
+  assign label = bs.label | strip
+  if label == blank
+    assign label = 'Personalisation'
+  endif
+  assign prop = 'properties[' | append: label | append: ']'
+  assign lines = bs.options | newline_to_br | split: '<br />'
+  assign max = bs.max | default: 20
+-%}
+<div
+  class="ptg-scope ptg-field ptg-field--{{ bs.type }}"
+  data-ptg-field
+  data-type="{{ bs.type }}"
+  data-label="{{ label | escape }}"
+  {% if bs.required %}data-required{% endif %}
+  {% if bs.type == 'text' and bs.preview %}
+    data-preview="text"
+    data-x="{{ bs.preview_x }}" data-y="{{ bs.preview_y }}" data-size="{{ bs.preview_size }}"
+    data-color="{{ bs.preview_color }}" data-font="{{ bs.preview_font }}"
+  {% elsif bs.type == 'swatch' and bs.preview %}
+    data-preview="tint"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {%- if bs.type == 'swatch' -%}
+    <fieldset class="ptg-field__set">
+      <legend class="ptg-field__label">
+        {{- label | escape -}}{%- if bs.required -%}<span class="ptg-field__req" aria-hidden="true">*</span>{%- endif -%}
+        <span class="ptg-field__chosen" data-ptg-field-chosen></span>
+      </legend>
+      <div class="ptg-field__swatches">
+        {%- for line in lines -%}
+          {%- liquid
+            assign choice = line | strip
+            if choice == blank
+              continue
+            endif
+            assign parts = choice | split: ':'
+            assign name = parts.first | strip
+            assign hex = parts.last | strip
+            if parts.size < 2
+              assign hex = name
+            endif
+          -%}
+          <label class="ptg-field__swatch" title="{{ name | escape }}">
+            <input
+              type="radio"
+              class="ptg-field__swatch-input"
+              form="{{ form_id }}"
+              name="{{ prop | escape }}"
+              value="{{ name | escape }}"
+              data-color="{{ hex | escape }}"
+              {% if bs.required %}aria-required="true"{% endif %}
+            >
+            <span class="ptg-field__swatch-dot" style="--ptg-swatch: {{ hex | escape }};"></span>
+            <span class="ptg-visually-hidden">{{ name | escape }}</span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- elsif bs.type == 'select' -%}
+    <label for="{{ fid }}" class="ptg-field__label">
+      {{- label | escape -}}{%- if bs.required -%}<span class="ptg-field__req" aria-hidden="true">*</span>{%- endif -%}
+    </label>
+    <div class="ptg-field__select-wrap">
+      <select
+        id="{{ fid }}"
+        class="ptg-field__control ptg-field__select"
+        form="{{ form_id }}"
+        name="{{ prop | escape }}"
+        {% if bs.required %}aria-required="true"{% endif %}
+        {% if bs.hint != blank %}aria-describedby="{{ fid }}-hint"{% endif %}
+      >
+        <option value="">{{ bs.placeholder | default: 'Choose an option' | escape }}</option>
+        {%- for line in lines -%}
+          {%- assign choice = line | strip -%}
+          {%- if choice != blank -%}
+            <option value="{{ choice | escape }}">{{ choice | escape }}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+      {%- render 'ptg-icon', icon: 'chevron-down', size: 16 -%}
+    </div>
+  {%- else -%}
+    <div class="ptg-field__label-row">
+      <label for="{{ fid }}" class="ptg-field__label">
+        {{- label | escape -}}{%- if bs.required -%}<span class="ptg-field__req" aria-hidden="true">*</span>{%- endif -%}
+      </label>
+    </div>
+    <div class="ptg-field__input-wrap">
+      <input
+        type="text"
+        id="{{ fid }}"
+        class="ptg-field__control"
+        form="{{ form_id }}"
+        name="{{ prop | escape }}"
+        maxlength="{{ max }}"
+        autocomplete="off"
+        placeholder="{{ bs.placeholder | escape }}"
+        {% if bs.required %}aria-required="true"{% endif %}
+        {% if bs.hint != blank %}aria-describedby="{{ fid }}-hint"{% endif %}
+      >
+      <span class="ptg-field__count" data-ptg-field-count aria-hidden="true">0/{{ max }}</span>
+    </div>
+  {%- endif -%}
+  {%- if bs.hint != blank -%}
+    <p id="{{ fid }}-hint" class="ptg-field__hint">{{ bs.hint | escape }}</p>
+  {%- endif -%}
+  <p class="ptg-field__error" data-ptg-field-error role="alert" hidden>{{ 'ptg.product.field_required' | t: field: label }}</p>
+</div>

@@ -1,0 +1,42 @@
+{%- comment -%}
+  Print to Gift: "PTG: Order cut-off dates" block (main-product).
+  A highlighted box with a title and up to four "region: date" rows, e.g.
+  the last day to order for Christmas delivery. Hidden from shoppers after
+  the "Hide after" date (checked in their browser, so a cached page still
+  hides it on time). Logic: assets/ptg-product-extras.js. Params: block
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign rows = 0
+  for i in (1..4)
+    assign k = 'r' | append: i | append: '_label'
+    if bs[k] != blank
+      assign rows = rows | plus: 1
+    endif
+  endfor
+-%}
+{%- if rows > 0 or bs.title != blank -%}
+<div class="ptg-scope ptg-cutoff" data-ptg-cutoff data-hide-after="{{ bs.hide_after | strip | escape }}" {{ block.shopify_attributes }}>
+  {%- if bs.title != blank -%}
+    <p class="ptg-cutoff__title">{%- render 'ptg-icon', icon: 'clock', size: 14 -%}<span>{{ bs.title | escape }}</span></p>
+  {%- endif -%}
+  {%- if rows > 0 -%}
+    <ul class="ptg-cutoff__list">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign k_label = 'r' | append: i | append: '_label'
+          assign k_date = 'r' | append: i | append: '_date'
+          assign k_flag = 'r' | append: i | append: '_flag'
+        -%}
+        {%- if bs[k_label] != blank -%}
+          <li class="ptg-cutoff__row">
+            {%- if bs[k_flag] != blank -%}<span class="ptg-cutoff__flag" aria-hidden="true">{{ bs[k_flag] | escape }}</span>{%- endif -%}
+            <span>{{ bs[k_label] | escape }}:</span>
+            <strong>{{ bs[k_date] | escape }}</strong>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+{%- endif -%}

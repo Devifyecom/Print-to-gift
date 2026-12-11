@@ -94,6 +94,11 @@
 <script src="{{ 'ptg-header.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-sections.js' | asset_url }}" defer="defer"></script>
+{%- if template.name == 'product' -%}
+  {%- comment -%} Personalisation fields, preview, delivery estimate, cut-off dates; before ptg-personalize.js {%- endcomment -%}
+  {{ 'ptg-product-extras.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'ptg-product-extras.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 {%- if template.name == 'product' and template.suffix == 'ptg-custom' -%}
   <link rel="preload" href="{{ 'ptg-customizer.css' | asset_url }}" as="style">
   <script src="{{ 'ptg-photo-studio.js' | asset_url }}" defer="defer"></script>
