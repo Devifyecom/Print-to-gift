@@ -86,6 +86,7 @@
         },
         "ptg_options": {
           "type": "ptg_options",
+          "disabled": true,
           "settings": {
             "show_numbers": true,
             "hide_picker": true
