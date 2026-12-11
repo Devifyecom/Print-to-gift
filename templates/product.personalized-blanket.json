@@ -367,51 +367,6 @@
         "margin-bottom": 28
       }
     },
-    "ptg_why_choose_us_RwpAC3": {
-      "type": "ptg-why-choose-us",
-      "blocks": {
-        "column_pTyY3A": {
-          "type": "column",
-          "settings": {
-            "icon": "camera",
-            "title": "Made from your photo",
-            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.</p>"
-          }
-        },
-        "column_hY3X4N": {
-          "type": "column",
-          "settings": {
-            "icon": "check-circle",
-            "title": "Preview before we print",
-            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.</p>"
-          }
-        },
-        "column_pdx4Ch": {
-          "type": "column",
-          "settings": {
-            "icon": "gift",
-            "title": "Ready to give",
-            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "column_pTyY3A",
-        "column_hY3X4N",
-        "column_pdx4Ch"
-      ],
-      "name": "PTG Why choose us",
-      "settings": {
-        "heading": "Why choose Print to Gift",
-        "subheading": "",
-        "columns": 3,
-        "cta_label": "",
-        "cta_link": "",
-        "bg_color": "",
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
-    },
     "ptg_style_feature_cards_cWQiTm": {
       "type": "ptg-style-feature-cards",
       "blocks": {
@@ -515,6 +470,51 @@
         "bg_color": "",
         "padding_top": 56,
         "padding_bottom": 56
+      }
+    },
+    "ptg_why_choose_us_RwpAC3": {
+      "type": "ptg-why-choose-us",
+      "blocks": {
+        "column_pTyY3A": {
+          "type": "column",
+          "settings": {
+            "icon": "camera",
+            "title": "Made from your photo",
+            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.</p>"
+          }
+        },
+        "column_hY3X4N": {
+          "type": "column",
+          "settings": {
+            "icon": "check-circle",
+            "title": "Preview before we print",
+            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.</p>"
+          }
+        },
+        "column_pdx4Ch": {
+          "type": "column",
+          "settings": {
+            "icon": "gift",
+            "title": "Ready to give",
+            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_pTyY3A",
+        "column_hY3X4N",
+        "column_pdx4Ch"
+      ],
+      "name": "PTG Why choose us",
+      "settings": {
+        "heading": "Why choose Print to Gift",
+        "subheading": "",
+        "columns": 3,
+        "cta_label": "",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "ptg_product_customizer_gMbVTh": {
@@ -722,9 +722,9 @@
   "order": [
     "breadcrumbs",
     "main",
-    "ptg_why_choose_us_RwpAC3",
     "ptg_style_feature_cards_cWQiTm",
     "ptg_product_details_NXib6t",
+    "ptg_why_choose_us_RwpAC3",
     "ptg_product_customizer_gMbVTh",
     "image_with_text_WxXpEB",
     "newsletter_dznx9H"
