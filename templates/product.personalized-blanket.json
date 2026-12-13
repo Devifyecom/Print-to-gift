@@ -114,7 +114,7 @@
             "show_number": true,
             "label": "",
             "placeholder": "e.g. Love",
-            "max": 20
+            "max": 40
           }
         },
         "ptg_card": {
