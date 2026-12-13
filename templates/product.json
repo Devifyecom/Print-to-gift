@@ -64,6 +64,14 @@
             "size_text_mobile": 140
           }
         },
+        "text_WXcLnR": {
+          "type": "text",
+          "settings": {
+            "heading": "Sample Heading",
+            "content": "<p>Sample Content</p>",
+            "page": ""
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -93,6 +101,7 @@
         },
         "ptg_upload": {
           "type": "ptg_upload",
+          "disabled": true,
           "settings": {
             "title": "Upload your photo",
             "show_number": true,
@@ -108,6 +117,7 @@
         },
         "ptg_names": {
           "type": "ptg_names",
+          "disabled": true,
           "settings": {
             "title": "Name",
             "show_number": true,
@@ -118,6 +128,7 @@
         },
         "ptg_card": {
           "type": "ptg_card",
+          "disabled": true,
           "settings": {
             "product": "write-something-personal",
             "title": "Write something personal",
@@ -320,6 +331,7 @@
         "feature_tags_44iTGm",
         "separator_Qt7zAY",
         "price",
+        "text_WXcLnR",
         "variant_picker",
         "ptg_options",
         "ptg_upload",
