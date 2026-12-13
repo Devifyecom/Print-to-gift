@@ -200,6 +200,8 @@
       "card_remove": "Remove card",
       "card_line": "Personal card",
       "card_error": "We couldn't add your card. Please try again.",
+      "choose_photos": "Choose photos",
+      "photos_extra": "Some photos weren't added: there are {{ count }} photo spaces. Remove a photo to swap it for another.",
       "field_required": "Please complete \"{{ field }}\"."
     },
     "home": {

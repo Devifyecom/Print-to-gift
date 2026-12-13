@@ -104,7 +104,11 @@
             "auto_open": true,
             "send_later": false,
             "send_later_title": "Order now, send your photo later",
-            "send_later_text": "We'll email you an upload link. Today's price is locked in."
+            "send_later_text": "We'll email you an upload link. Today's price is locked in.",
+            "photo_count": 3,
+            "all_required": false,
+            "multi_select": true,
+            "camera": false
           }
         },
         "ptg_names": {
@@ -114,7 +118,8 @@
             "show_number": true,
             "label": "",
             "placeholder": "e.g. Love",
-            "max": 40
+            "max": 40,
+            "name_count": 3
           }
         },
         "ptg_card": {

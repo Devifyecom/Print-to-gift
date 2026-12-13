@@ -5327,6 +5327,37 @@
           "info": "[n] becomes the photo number."
         },
         {
+          "type": "range",
+          "id": "photo_count",
+          "label": "Number of photos",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "How many photo boxes to show. If the product has a Subjects option, its value sets the number instead."
+        },
+        {
+          "type": "checkbox",
+          "id": "all_required",
+          "label": "Every photo is required",
+          "default": true,
+          "info": "Off: one photo is enough to add to cart (with \"Photo required\" on)."
+        },
+        {
+          "type": "checkbox",
+          "id": "multi_select",
+          "label": "Let shoppers pick several photos at once",
+          "default": true,
+          "info": "They fill the boxes in order. Needs 2 or more photos."
+        },
+        {
+          "type": "checkbox",
+          "id": "camera",
+          "label": "Show \"Take a photo\"",
+          "default": true,
+          "info": "Off: shoppers upload from files / gallery only."
+        },
+        {
           "type": "checkbox",
           "id": "required",
           "label": "Photo needed to add to cart",
@@ -5413,6 +5444,16 @@
           "max": 40,
           "step": 1,
           "default": 20
+        },
+        {
+          "type": "range",
+          "id": "name_count",
+          "label": "Number of names",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "How many name boxes to show. If the product has a Subjects option, its value sets the number instead."
         }
       ]
     },

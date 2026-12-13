@@ -11,6 +11,8 @@
     drive_on     true to show "Import from Google Drive"
     studio_on    true to show the Adjust button (photo editor)
     hidden       true to render the box hidden (extra subjects)
+    camera_off   true to leave out "Take photo" (files / gallery only)
+    multiple     true to let shoppers pick several photos at once
 {%- endcomment -%}
 {%- liquid
   assign file_id = 'PtgFile-' | append: uid | append: '-' | append: i
@@ -19,7 +21,7 @@
 <div class="ptg-upload" data-ptg-upload="{{ i }}" {% if hidden %}hidden{% endif %}>
   <p class="ptg-upload__label" id="{{ file_id }}-label">{{ label | escape }}</p>
   <div class="ptg-upload__drop" data-ptg-drop>
-    <div class="ptg-upload__choices">
+    <div class="ptg-upload__choices{% if camera_off %} ptg-upload__choices--single{% endif %}">
       <input
         type="file"
         id="{{ file_id }}"
@@ -27,15 +29,17 @@
         accept="{{ photo_accept }}"
         aria-labelledby="{{ file_id }}-label {{ file_id }}-cta"
         aria-describedby="{{ file_id }}-types {{ file_id }}-msg"
+        {% if multiple %}multiple{% endif %}
         data-ptg-file
       >
       <label for="{{ file_id }}" class="ptg-upload__choice ptg-upload__choice--primary" id="{{ file_id }}-cta">
         <span class="ptg-upload__icon">{%- render 'ptg-icon', icon: 'image', size: 22 -%}</span>
         <span class="ptg-upload__cta-text">
-          <strong>{{ 'ptg.product.choose_files' | t }}</strong>
+          <strong>{% if multiple %}{{ 'ptg.product.choose_photos' | t }}{% else %}{{ 'ptg.product.choose_files' | t }}{% endif %}</strong>
           <span class="ptg-upload__hint" id="{{ file_id }}-types">{{ 'ptg.product.file_types' | t: size: max_file_mb }}</span>
         </span>
       </label>
+      {%- unless camera_off -%}
       <input
         type="file"
         id="{{ file_id }}-camera"
@@ -54,6 +58,7 @@
           <span class="ptg-upload__hint">{{ 'ptg.product.take_photo_hint' | t }}</span>
         </span>
       </button>
+      {%- endunless -%}
     </div>
     {%- if drive_on -%}
       <button type="button" class="ptg-upload__drive" data-ptg-drive>

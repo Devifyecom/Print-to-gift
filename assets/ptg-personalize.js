@@ -252,7 +252,19 @@
     if (cfg.hidePicker) this.hidePicker();
 
     this.syncVariant(true);
-    if (cfg.studio && cfg.studio.enabled && PTG.PhotoStudio) this.studio = new PTG.PhotoStudio(this);
+    if (cfg.studio && cfg.studio.enabled && PTG.PhotoStudio) {
+      this.studio = new PTG.PhotoStudio(this);
+      var studio = this.studio;
+      var setPhoto = studio.setPhoto;
+      var pz = this;
+      studio.setPhoto = function (index, img, box, opts) {
+        if (pz.quiet && pz.quiet[index]) {
+          delete pz.quiet[index];
+          opts = Object.assign({}, opts, { silent: true });
+        }
+        return setPhoto.call(studio, index, img, box, opts);
+      };
+    }
     if (PTG.PhotoCamera) this.camera = new PTG.PhotoCamera(this);
     if (cfg.drive && PTG.PhotoDrive) this.drive = new PTG.PhotoDrive(this);
     var cardEl = root.querySelector("[data-ptg-card-note]");
@@ -300,6 +312,59 @@
   });
 
   Personalize.prototype.save = function () {};
+
+  /* Photos: the Subjects option sets how many when the product has one;
+     otherwise the PTG: Upload block's "Number of photos". */
+  Personalize.prototype.subjectsCount = function () {
+    var up = this.root.querySelector('[data-ptg-pz-part="upload"][data-fixed-count]');
+    if (!up || this.idx("subjects") >= 0) return C.subjectsCount.call(this);
+    return Number(up.getAttribute("data-count")) || 1;
+  };
+
+  /* Names: the same, from the PTG: Names block's "Number of names" */
+  Personalize.prototype.namesCount = function () {
+    var nm = this.root.querySelector('[data-ptg-pz-part="names"][data-fixed-count]');
+    if (!nm || this.idx("subjects") >= 0) return C.subjectsCount.call(this);
+    return Number(nm.getAttribute("data-count")) || 1;
+  };
+
+  /* "Every photo is required" off: one photo is enough */
+  Personalize.prototype.missingPhotoBoxes = function () {
+    var missing = C.missingPhotoBoxes.call(this);
+    var up = this.root.querySelector('[data-ptg-pz-part="upload"]');
+    if (!missing.length || !up || !up.hasAttribute("data-one-required")) return missing;
+    var count = this.subjectsCount();
+    for (var i = 1; i <= count; i++) if (this.files[i]) return [];
+    return missing.slice(0, 1);
+  };
+
+  /* Several photos picked or dropped at once: the first goes in this box,
+     the rest fill the next empty boxes in order. Only the first opens the
+     photo editor; the others are in its tabs. */
+  Personalize.prototype.handleFiles = function (box, list) {
+    var files = Array.prototype.slice.call(list || []);
+    if (files.length < 2) return this.handleFile(box, files[0]);
+    var count = this.subjectsCount();
+    var start = Number(box.getAttribute("data-ptg-upload"));
+    var targets = [box];
+    for (var step = 1; step < count && targets.length < files.length; step++) {
+      var i = ((start - 1 + step) % count) + 1;
+      if (!this.files[i]) targets.push(this.root.querySelector('[data-ptg-upload="' + i + '"]'));
+    }
+    var self = this;
+    this.quiet = this.quiet || {};
+    targets.forEach(function (target, n) {
+      if (!target) return;
+      if (n > 0) self.quiet[Number(target.getAttribute("data-ptg-upload"))] = true;
+      self.handleFile(target, files[n]);
+    });
+    var up = this.root.querySelector('[data-ptg-pz-part="upload"]');
+    var note = up && up.querySelector("[data-ptg-extra-msg]");
+    if (note) {
+      note.textContent = files.length > targets.length ? up.getAttribute("data-extra-msg") || "" : "";
+      note.hidden = !note.textContent;
+    }
+  };
 
   /* Each block's own choices, from its markup */
   Personalize.prototype.readParts = function () {
@@ -434,8 +499,9 @@
     this.el.uploads.forEach(function (box) {
       box.hidden = Number(box.getAttribute("data-ptg-upload")) > count;
     });
+    var names = this.namesCount();
     this.root.querySelectorAll("[data-ptg-name-wrap]").forEach(function (wrap) {
-      wrap.hidden = Number(wrap.getAttribute("data-ptg-name-wrap")) > count;
+      wrap.hidden = Number(wrap.getAttribute("data-ptg-name-wrap")) > names;
     });
   };
 
@@ -612,10 +678,11 @@
     }
     if (cfg.names && cfg.names.enabled) {
       var nameProp = cfg.names.property || "Name";
+      var nameCount = this.namesCount();
       this.el.names.forEach(function (input) {
         var n = Number(input.getAttribute("data-ptg-name"));
         var val = input.value.trim();
-        if (n <= count && val) {
+        if (n <= nameCount && val) {
           add(nameProp + " " + n, val);
           any = true;
         }
@@ -686,7 +753,7 @@
       if (t.matches("[data-ptg-option]")) {
         self.onOption(Number(t.getAttribute("data-ptg-option")), t.value);
       } else if (t.matches("[data-ptg-file]")) {
-        self.handleFile(t.closest("[data-ptg-upload]"), t.files && t.files[0]);
+        self.handleFiles(t.closest("[data-ptg-upload]"), t.files);
       } else if (t.matches("[data-ptg-send-later]")) {
         self.applySendLater();
         if (t.checked) self.showError("");
@@ -764,8 +831,8 @@
       drop.addEventListener("drop", function (e) {
         if (box.classList.contains("is-disabled")) return;
         e.preventDefault();
-        var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) self.handleFile(box, file);
+        var dropped = e.dataTransfer && e.dataTransfer.files;
+        if (dropped && dropped.length) self.handleFiles(box, box.querySelector("[data-ptg-file][multiple]") ? dropped : [dropped[0]]);
       });
     });
 
