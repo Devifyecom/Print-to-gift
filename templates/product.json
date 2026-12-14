@@ -437,6 +437,27 @@
         "margin-bottom": 60
       }
     },
+    "ptg_product_grid_LpCL6Q": {
+      "type": "ptg-product-grid",
+      "name": "PTG Best Sellers",
+      "settings": {
+        "heading": "Best Sellers",
+        "subheading": "",
+        "collection": "",
+        "products_to_show": 8,
+        "columns": 4,
+        "mobile_slider": false,
+        "show_subtitle": true,
+        "show_rating": true,
+        "show_save": true,
+        "hover_swap": true,
+        "cta_label": "Shop All",
+        "cta_link": "",
+        "bg_color": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
     "newsletter_dznx9H": {
       "type": "newsletter",
       "blocks": {
@@ -481,6 +502,7 @@
     "breadcrumbs",
     "main",
     "image_with_text_WxXpEB",
+    "ptg_product_grid_LpCL6Q",
     "newsletter_dznx9H"
   ]
 }
