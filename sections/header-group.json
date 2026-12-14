@@ -11,29 +11,6 @@
   "type": "header",
   "name": "Header Group",
   "sections": {
-    "er_announcement": {
-      "type": "er-announcement",
-      "blocks": {
-        "message_1": {
-          "type": "message",
-          "settings": {
-            "show_icon": true,
-            "phrase": "Free shipping <em>over $50</em>",
-            "text": "Returns are always on us",
-            "cta": "Shop gifts",
-            "link": "shopify://collections/all"
-          }
-        }
-      },
-      "block_order": [
-        "message_1"
-      ],
-      "settings": {
-        "show_stripes": true,
-        "show_snow": true,
-        "interval": 5
-      }
-    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -56,30 +33,12 @@
         "announcement_pHd987",
         "announcement_YnK6g6"
       ],
-      "disabled": true,
       "settings": {
         "marquee": true,
         "animation_speed": "150",
         "checkbox_close_announcement": true,
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "#eef0fa"
-      }
-    },
-    "er_header": {
-      "type": "er-header",
-      "disabled": true,
-      "settings": {
-        "logo": "shopify://shop_images/Gemini_Generated_Image_d9sfs8d9sfs8d9sf.png",
-        "logo_text": "",
-        "logo_width": 180,
-        "logo_width_mobile": 130,
-        "menu": "main-menu",
-        "menu_images": true,
-        "show_country": true,
-        "show_search": true,
-        "search_placeholder": "Search gifts",
-        "show_account": true,
-        "sticky": true
       }
     },
     "header": {
@@ -209,9 +168,7 @@
     }
   },
   "order": [
-    "er_announcement",
     "announcement-bar",
-    "er_header",
     "header",
     "page_header_logo_banner_DJLpfi",
     "notification_popup_LER4nx"

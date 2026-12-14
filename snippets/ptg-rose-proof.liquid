@@ -32,8 +32,7 @@
       {%- endif -%}
       {%- if bs.reviewer != blank -%}
         <span class="ptg-rb-proof__reviewer">
-          {%- assign names = bs.reviewer | split: '|' -%}
-          <span class="ptg-rb-proof__names"{% if names.size > 1 %} data-ptg-rb-rotate="{% for n in names %}{{ n | strip | escape }}{% unless forloop.last %}|{% endunless %}{% endfor %}"{% endif %}>{{ names.first | strip | escape }}</span>
+          {{- bs.reviewer | escape -}}
           {%- if bs.verified_text != blank -%}
             <span class="ptg-rb-proof__verified">{%- render 'ptg-icon', icon: 'check-circle', size: 14 -%}{{ bs.verified_text | escape }}</span>
           {%- endif -%}

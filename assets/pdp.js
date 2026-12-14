@@ -117,7 +117,6 @@ if (!customElements.get("gallery-fashion")) {
       observeHeader() {
         const header = document.querySelector(".wt-header");
         const activeTransparentClass = "wt-header--fashion-transparent";
-        if (!header) return;
 
         const observer = new IntersectionObserver(
           (entries) => {
@@ -158,7 +157,6 @@ if (!customElements.get("gallery-fashion")) {
       isTransparentHeaderEnabled() {
         const header = document.querySelector(".wt-header");
         return (
-          header &&
           header.dataset.transparent &&
           header.classList.contains("wt-header--v3")
         );

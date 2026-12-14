@@ -369,20 +369,6 @@
         "margin-bottom": 28
       }
     },
-    "er_featured_grid_V7NUHN": {
-      "type": "er-featured-grid",
-      "name": "ER Featured grid",
-      "settings": {
-        "eyebrow": "Popular right now",
-        "heading": "Made from <em>your photos.</em>",
-        "italic": "white",
-        "subheading": "Choose a piece, add your picture, and we'll print it.",
-        "collection": "",
-        "limit": 8,
-        "cta_label": "Shop all gifts",
-        "cta_link": ""
-      }
-    },
     "image_with_text_WxXpEB": {
       "type": "image-with-text",
       "blocks": {
@@ -506,7 +492,6 @@
   "order": [
     "breadcrumbs",
     "main",
-    "er_featured_grid_V7NUHN",
     "image_with_text_WxXpEB",
     "ptg_product_grid_LpCL6Q",
     "newsletter_dznx9H"

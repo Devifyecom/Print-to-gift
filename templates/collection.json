@@ -56,8 +56,7 @@
         "background_color": "#e6efe8",
         "margin-top": 24,
         "margin-bottom": 32
-      },
-      "disabled": true
+      }
     },
     "product-grid": {
       "type": "main-collection-product-grid",
@@ -84,8 +83,7 @@
         "open_first_filter": false,
         "margin-top": 16,
         "margin-bottom": 0
-      },
-      "disabled": true
+      }
     },
     "separator_qkXpB7": {
       "type": "separator",
@@ -328,8 +326,7 @@
         "background_color": "rgba(0,0,0,0)",
         "margin-top": 60,
         "margin-bottom": 60
-      },
-      "disabled": true
+      }
     },
     "newsletter_KQitJE": {
       "type": "newsletter",
@@ -368,21 +365,10 @@
         "background_color": "#EEF0FA",
         "margin-top": 100,
         "margin-bottom": 100
-      },
-      "disabled": true
-    },
-    "er_collection": {
-      "type": "er-collection",
-      "settings": {}
-    },
-    "er_reviews": {
-      "type": "er-review-cards",
-      "settings": {}
+      }
     }
   },
   "order": [
-    "er_collection",
-    "er_reviews",
     "breadcrumbs",
     "banner",
     "title",

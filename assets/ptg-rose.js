@@ -186,16 +186,6 @@
       if (check.checked) text.focus();
       else err.hidden = true;
     });
-    var button = el.querySelector("[data-ptg-rb-addon-button]");
-    if (button) {
-      button.addEventListener("click", function () {
-        if (!check.checked) check.click();
-        else text.focus();
-      });
-      check.addEventListener("change", function () {
-        button.hidden = check.checked;
-      });
-    }
     text.addEventListener("input", function () {
       count.textContent = text.value.length + "/" + text.maxLength;
       if (text.value.trim()) err.hidden = true;
@@ -206,18 +196,6 @@
     var section = form.closest(".shopify-section") || document;
     var el = section.querySelector("[data-ptg-rb-addon]");
     return el && el.querySelector("[data-ptg-rb-addon-check]").checked ? el : null;
-  }
-
-  /* The product form (including form="…" fields such as engraving) as one cart line */
-  function lineFromForm(form, bundle) {
-    var line = { id: 0, quantity: 1, properties: { _bundle_id: bundle } };
-    new FormData(form).forEach(function (value, key) {
-      var prop = key.match(/^properties\[(.+)\]$/);
-      if (prop && value !== "") line.properties[prop[1]] = value;
-      else if (key === "id" || key === "quantity") line[key] = Number(value);
-      else if (key === "selling_plan" && value) line.selling_plan = value;
-    });
-    return line;
   }
 
   var passThrough = false;
@@ -251,30 +229,10 @@
       var bundle = "ptg-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       var props = { _bundle_id: bundle, _parent: addon.getAttribute("data-parent") };
       props[addon.getAttribute("data-property") || "Message"] = text.value.trim();
-      var card = { id: Number(addon.getAttribute("data-variant-id")), quantity: 1, properties: props };
-      if (PTG.cart && PTG.cart.addItems && PTG.config && PTG.config.cartDrawer) {
-        PTG.cart
-          .addItems([card, lineFromForm(form, bundle)])
-          .then(function (res) {
-            var check = addon.querySelector("[data-ptg-rb-addon-check]");
-            check.click();
-            if (res && res.ptgRendered) PTG.cart.open(submitter);
-            else window.location.assign((window.routes && window.routes.cart_url) || "/cart");
-          })
-          .catch(function (error) {
-            err.textContent = (error && error.description) || err.getAttribute("data-fail") || err.textContent;
-            err.hidden = false;
-          })
-          .then(function () {
-            addon.__ptgRbBusy = false;
-            if (submitter) submitter.removeAttribute("aria-busy");
-          });
-        return;
-      }
       fetch((window.routes && window.routes.cart_add_url ? window.routes.cart_add_url.replace(/\.js$/, "") : "/cart/add") + ".js", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ items: [card] }),
+        body: JSON.stringify({ items: [{ id: Number(addon.getAttribute("data-variant-id")), quantity: 1, properties: props }] }),
       })
         .then(function (r) {
           if (!r.ok) throw new Error("add-on");
@@ -326,19 +284,6 @@
       .catch(function () {});
   }
 
-  /* Reward levels from Theme settings (same as the cart), in the visitor's currency. */
-  function cartLevels() {
-    var node = document.getElementById("ErCartConfig");
-    var rate = parseFloat((window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1) || 1;
-    try {
-      return JSON.parse(node.textContent).map(function (l) {
-        return { threshold: Math.round(l.threshold * rate), label: l.label };
-      });
-    } catch (e) {
-      return [];
-    }
-  }
-
   function renderGift(el) {
     var form = document.getElementById(el.getAttribute("data-form"));
     var prices = {};
@@ -353,16 +298,8 @@
     var item = (prices[id && id.value] || 0) * qty;
     var threshold = Number(el.getAttribute("data-threshold")) || 0;
     var have = (cartTotal || 0) + item;
-    var gift = el.getAttribute("data-gift") || "";
-    var levels = cartLevels();
-    if (levels.length) {
-      var next = levels.filter(function (l) {
-        return l.threshold > have;
-      })[0] || levels[levels.length - 1];
-      threshold = next.threshold;
-      gift = next.label || gift;
-    }
     var left = threshold - have;
+    var gift = el.getAttribute("data-gift") || "";
     var textEl = el.querySelector("[data-ptg-rb-gift-text]");
     var tpl = left > 0 ? el.getAttribute("data-text") : el.getAttribute("data-reached");
     var parts = (tpl || "").split(/(\[amount\]|\[gift\])/);
@@ -443,92 +380,32 @@
     var dialog = portal(dlgEl);
     if (!dialog) return;
     var stage = dlgEl.querySelector("[data-ptg-rb-story-stage]");
-    var bars = dlgEl.querySelector("[data-ptg-rb-story-bars]");
-    var stories = Array.prototype.slice.call(el.querySelectorAll("[data-ptg-rb-story]"));
-    var current = 0;
-    var frame = 0;
     var clear = function () {
-      cancelAnimationFrame(frame);
       var v = stage.querySelector("video");
       if (v) v.pause();
       stage.textContent = "";
     };
-    var show = function (index) {
+    dlgEl.addEventListener("click", function (e) {
+      if (e.target.closest("[data-ptg-close]")) clear();
+    });
+    dlgEl.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") clear();
+    });
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ptg-rb-story]");
+      if (!b) return;
+      var tpl = el.querySelector('[data-ptg-rb-story-video="' + b.getAttribute("data-ptg-rb-story") + '"]');
+      if (!tpl) return;
       clear();
-      if (index < 0) index = 0;
-      if (index >= stories.length) {
-        dialog.close();
-        return;
-      }
-      current = index;
-      var tpl = el.querySelector('[data-ptg-rb-story-video="' + stories[index].getAttribute("data-ptg-rb-story") + '"]');
       stage.appendChild(tpl.content.cloneNode(true));
-      var fills = stories.map(function (_, i) {
-        var bar = document.createElement("span");
-        var fill = document.createElement("i");
-        fill.style.transform = "scaleX(" + (i < index ? 1 : 0) + ")";
-        bar.appendChild(fill);
-        return bar;
-      });
-      bars.replaceChildren.apply(bars, fills);
-      var fill = fills[index].firstChild;
+      dialog.open(b);
       var v = stage.querySelector("video");
       if (v) {
         v.muted = false;
         var p = v.play();
-        if (p && p.catch) {
-          p.catch(function () {
-            v.muted = true;
-            v.play().catch(function () {});
-          });
-        }
+        if (p && p.catch) p.catch(function () {});
       }
-      // Videos run for their own length, photos for five seconds
-      var start = performance.now();
-      var tick = function (now) {
-        var done = v ? (v.duration ? v.currentTime / v.duration : 0) : (now - start) / 5000;
-        if ((v && v.ended) || done >= 1) {
-          show(current + 1);
-          return;
-        }
-        fill.style.transform = "scaleX(" + done + ")";
-        frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    };
-    dlgEl.addEventListener("click", function (e) {
-      if (e.target.closest("[data-ptg-close]")) return clear();
-      var step = e.target.closest("[data-ptg-rb-story-step]");
-      if (step) show(current + Number(step.getAttribute("data-ptg-rb-story-step")));
     });
-    dlgEl.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") clear();
-      if (e.key === "ArrowRight") show(current + 1);
-      if (e.key === "ArrowLeft") show(current - 1);
-    });
-    dlgEl.addEventListener("ptg:close", clear);
-    el.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-ptg-rb-story]");
-      if (!b) return;
-      dialog = dlgEl.__ptgDialog || dialog;
-      dialog.open(b);
-      show(stories.indexOf(b));
-    });
-  }
-
-  /* ---------------- Rotating reviewer name ---------------- */
-  function initRotate(el) {
-    if (!once(el, "Rot") || reduceMotion) return;
-    var names = el.getAttribute("data-ptg-rb-rotate").split("|");
-    var i = 0;
-    setInterval(function () {
-      el.classList.add("is-out");
-      setTimeout(function () {
-        i = (i + 1) % names.length;
-        el.textContent = names[i];
-        el.classList.remove("is-out");
-      }, 250);
-    }, 3000);
   }
 
   /* ---------------- One-open accordions ---------------- */
@@ -707,7 +584,6 @@
     root.querySelectorAll("[data-ptg-rb-gift]").forEach(initGift);
     root.querySelectorAll("[data-ptg-rb-arrival]").forEach(initArrival);
     root.querySelectorAll("[data-ptg-rb-stories]").forEach(initStories);
-    root.querySelectorAll("[data-ptg-rb-rotate]").forEach(initRotate);
     root.querySelectorAll("[data-ptg-rb-accordion]").forEach(initAccordion);
     root.querySelectorAll("[data-ptg-rb-ugc]").forEach(initUgc);
     root.querySelectorAll("[data-ptg-rb-reviews]").forEach(initReviews);

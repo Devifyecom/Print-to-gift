@@ -70,17 +70,10 @@
     });
   }
 
-  /* Delivery protection is not counted as an item */
-  function itemCount(cart) {
-    return (cart.items || []).reduce(function (n, item) {
-      return item.properties && item.properties._ptg_protection ? n - item.quantity : n;
-    }, cart.item_count);
-  }
-
   function syncCountFromServer() {
     return PTG.fetchJSON(url.cart)
       .then(function (cart) {
-        updateCount(itemCount(cart));
+        updateCount(cart.item_count);
         return cart;
       })
       .catch(function () {});
@@ -189,7 +182,6 @@
     updateCount(fresh.getAttribute("data-count"));
     updateFreeShipping();
     PTG.initScrollers(fresh);
-    PTG.emit("ptg:cart:rendered", { root: fresh });
     return true;
   }
 

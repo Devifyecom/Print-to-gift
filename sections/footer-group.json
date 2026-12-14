@@ -1,65 +1,7 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "footer",
   "name": "Footer Group",
   "sections": {
-    "er_footer": {
-      "type": "er-footer",
-      "blocks": {
-        "menu_ptg1": {
-          "type": "menu",
-          "settings": {
-            "heading": "Discover",
-            "menu": "footer"
-          }
-        },
-        "menu_ptg2": {
-          "type": "menu",
-          "settings": {
-            "heading": "Help",
-            "menu": ""
-          }
-        },
-        "menu_ptg3": {
-          "type": "menu",
-          "settings": {
-            "heading": "Info",
-            "menu": ""
-          }
-        }
-      },
-      "block_order": [
-        "menu_ptg1",
-        "menu_ptg2",
-        "menu_ptg3"
-      ],
-      "disabled": true,
-      "settings": {
-        "show_petals": true,
-        "logo_width": 220,
-        "brand_name": "Print to Gift",
-        "tagline": "Your photos, made into gifts.",
-        "rating": "",
-        "rating_text": "",
-        "news_heading": "Get 20% off your first order",
-        "email": "",
-        "phone": "",
-        "address": "",
-        "show_country": true,
-        "show_payment": true,
-        "copyright_extra": "",
-        "chat_label": "Message us",
-        "chat_link": "shopify://pages/contact"
-      }
-    },
     "ptg_footer": {
       "type": "ptg-footer",
       "blocks": {
@@ -74,14 +16,14 @@
           "type": "menu",
           "settings": {
             "heading": "Help",
-            "menu": ""
+            "menu": "customer-service"
           }
         },
         "menu_ptg3": {
           "type": "menu",
           "settings": {
             "heading": "Info",
-            "menu": ""
+            "menu": "information"
           }
         }
       },
@@ -90,10 +32,9 @@
         "menu_ptg2",
         "menu_ptg3"
       ],
-      "disabled": true,
       "settings": {
-        "bg_color": "#0f1115",
-        "text_color": "#ffffff",
+        "bg_color": "#0F1115",
+        "text_color": "#FFFFFF",
         "show_newsletter": true,
         "newsletter_heading": "Get new styles and gift ideas first",
         "newsletter_text": "One friendly email when we launch something new. Unsubscribe any time.",
@@ -107,26 +48,27 @@
     },
     "footer": {
       "type": "page-footer",
+      "disabled": true,
       "blocks": {
         "menu_TyWCqJ": {
           "type": "menu",
           "settings": {
             "heading_links": "Categories",
-            "links": ""
+            "links": "categories"
           }
         },
         "menu_DzCNd6": {
           "type": "menu",
           "settings": {
             "heading_links": "Customer Service",
-            "links": ""
+            "links": "customer-service"
           }
         },
         "menu_9YUhCX": {
           "type": "menu",
           "settings": {
             "heading_links": "Information",
-            "links": ""
+            "links": "information"
           }
         },
         "text_DY7pny": {
@@ -154,6 +96,7 @@
         "show-payments-icons": true,
         "show-copyright": false,
         "text": "© 2026 Wonder Fashion Demo.  Powered by Shopify.",
+        "big-logo": "",
         "big-logo-width": 100,
         "margin-top": 56,
         "margin-bottom": 8
@@ -161,7 +104,6 @@
     }
   },
   "order": [
-    "er_footer",
     "ptg_footer",
     "footer"
   ]

@@ -116,9 +116,7 @@
     {%- endfor -%}
 
     <div class="ptg-line__controls">
-      {%- if item.properties['_er_gift'] -%}
-        <span class="er-giftflag">{%- render 'ptg-icon', icon: 'gift', size: 14 -%}{{ 'er.cart.free_gift' | t }}</span>
-      {%- elsif child != true -%}
+      {%- unless child -%}
         <div class="ptg-qty" role="group" aria-label="{{ 'ptg.cart.quantity' | t }}">
           <button
             type="button"
@@ -153,7 +151,7 @@
         </div>
       {%- else -%}
         <span class="ptg-line__qty-static">× {{ item.quantity }}</span>
-      {%- endif -%}
+      {%- endunless -%}
       <button
         type="button"
         class="ptg-line__remove"
