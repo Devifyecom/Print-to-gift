@@ -94,7 +94,7 @@
             "required_message": "Please add both engravings.",
             "ideas_label": "Need an idea?",
             "ideas": "Forever | Always\nYou | Me\nMine | Yours\nLove | Always",
-            "symbols": "♥ & ∞ ★ ☾",
+            "symbols": "\u2665 & \u221e \u2605 \u263e",
             "symbols_label": "Insert symbol",
             "zoom_label": "Tap the necklace to zoom",
             "font": "script",
@@ -173,7 +173,7 @@
         "ptg_heading": {
           "type": "ptg_heading",
           "settings": {
-            "heading": "🌹 A rose that lasts, a necklace that stays",
+            "heading": "\ud83c\udf39 A rose that lasts, a necklace that stays",
             "text": "<p>A preserved rose in a keepsake box, with an engraved necklace hidden underneath.</p>",
             "align": "left"
           }
