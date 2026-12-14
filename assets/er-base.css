@@ -94,7 +94,7 @@
   display: block;
   width: var(--er-star-size, 16px);
   height: var(--er-star-size, 16px);
-  background: linear-gradient(90deg, var(--c-star) var(--fill), var(--er-line-strong) var(--fill));
+  background: linear-gradient(90deg, var(--c-star, #00b67a) var(--fill), var(--er-line-strong, #3a3032) var(--fill));
 }
 .er-stars i::after {
   content: "";

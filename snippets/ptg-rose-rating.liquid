@@ -30,9 +30,8 @@
     data-ptg-rb-scroll
     {{ block.shopify_attributes }}
   >
-    <span class="ptg-rb-stars" style="--ptg-rb-pct: {{ pct }}%;" aria-hidden="true">
-      <span class="ptg-rb-stars__bg">★★★★★</span><span class="ptg-rb-stars__fg">★★★★★</span>
-    </span>
+    {%- assign five = pct | divided_by: 20.0 -%}
+    <span aria-hidden="true">{%- render 'er-stars', rating: five, size: 17 -%}</span>
     <span class="ptg-rb-rating__text">{{ label | escape }}</span>
     <span class="ptg-visually-hidden">{{ rating_text }} / {{ scale }}</span>
   </a>

@@ -40,7 +40,8 @@
           {%- if rating != blank and rating > 0 -%}
             {%- assign pct = rating | times: 100.0 | divided_by: scale | round: 1 -%}
             <p class="ptg-rb-rev__rating">
-              <span class="ptg-rb-stars" style="--ptg-rb-pct: {{ pct }}%;" aria-hidden="true"><span class="ptg-rb-stars__bg">★★★★★</span><span class="ptg-rb-stars__fg">★★★★★</span></span>
+              {%- assign five = pct | divided_by: 20.0 -%}
+              {%- render 'er-stars', rating: five, size: 18 -%}
               <strong>{{ rating | round: 1 }}</strong>
               {%- if count > 0 -%}<span>{{ s.count_label | replace: '[count]', count | escape }}</span>{%- endif -%}
             </p>
@@ -88,9 +89,8 @@
               {%- endif -%}
               <div class="ptg-rb-rev__body">
                 <p class="ptg-rb-rev__author">{{ b.author | escape }}{% if b.verified %}<span class="ptg-rb-rev__verified" title="{{ s.verified_label | escape }}">{%- render 'ptg-icon', icon: 'check-circle', size: 14 -%}<span class="ptg-visually-hidden">{{ s.verified_label | escape }}</span></span>{% endif %}</p>
-                {%- assign r_pct = b.rating | times: 20 -%}
                 <p class="ptg-rb-rev__meta">
-                  <span class="ptg-rb-stars ptg-rb-stars--sm" style="--ptg-rb-pct: {{ r_pct }}%;" aria-label="{{ b.rating }} / 5"><span class="ptg-rb-stars__bg" aria-hidden="true">★★★★★</span><span class="ptg-rb-stars__fg" aria-hidden="true">★★★★★</span></span>
+                  {%- render 'er-stars', rating: b.rating, size: 14 -%}
                   {%- if b.date != blank -%}<span>{{ b.date | escape }}</span>{%- endif -%}
                 </p>
                 {%- if b.text != blank -%}<div class="ptg-rb-rev__text">{{ b.text }}</div>{%- endif -%}

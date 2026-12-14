@@ -42,17 +42,19 @@
           endif
         -%}
         <li>
-          <button type="button" class="ptg-rb-stories__bubble" {% if vid != blank %}data-ptg-rb-story="{{ i }}" aria-haspopup="dialog"{% else %}disabled{% endif %} aria-label="{{ bs[k_lbl] | default: bs.heading | escape }}">
+          <button type="button" class="ptg-rb-stories__bubble" data-ptg-rb-story="{{ i }}" aria-haspopup="dialog" aria-label="{{ bs[k_lbl] | default: bs.heading | escape }}">
             <span class="ptg-rb-stories__ring">
               {%- if img != blank -%}{{ img | image_url: width: 180 | image_tag: loading: 'lazy', class: 'ptg-rb-stories__img', alt: '', width: 72, height: 72 }}{%- endif -%}
             </span>
             {%- if bs[k_lbl] != blank -%}<span class="ptg-rb-stories__label">{{ bs[k_lbl] | escape }}</span>{%- endif -%}
           </button>
-          {%- if vid != blank -%}
-            <template data-ptg-rb-story-video="{{ i }}">
-              {{ vid | video_tag: playsinline: true, loop: true, muted: false, controls: true, preload: 'metadata', class: 'ptg-rb-sdlg__video' }}
-            </template>
-          {%- endif -%}
+          <template data-ptg-rb-story-video="{{ i }}">
+            {%- if vid != blank -%}
+              {{ vid | video_tag: playsinline: true, muted: false, controls: false, preload: 'metadata', class: 'ptg-rb-sdlg__video' }}
+            {%- else -%}
+              {{ img | image_url: width: 900 | image_tag: class: 'ptg-rb-sdlg__image', alt: bs[k_lbl], widths: '450, 700, 900', sizes: '420px' }}
+            {%- endif -%}
+          </template>
         </li>
       {%- endfor -%}
     </ul>
@@ -60,7 +62,10 @@
       <div class="ptg-dialog__overlay" data-ptg-close></div>
       <div class="ptg-dialog__panel ptg-rb-sdlg__panel" role="dialog" aria-modal="true" aria-label="{{ bs.heading | escape }}" tabindex="-1">
         <button type="button" class="ptg-icon-btn ptg-rb-sdlg__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+        <div class="ptg-rb-sdlg__bars" data-ptg-rb-story-bars aria-hidden="true"></div>
         <div class="ptg-rb-sdlg__stage" data-ptg-rb-story-stage></div>
+        <button type="button" class="ptg-rb-sdlg__nav ptg-rb-sdlg__nav--prev" data-ptg-rb-story-step="-1" aria-label="{{ 'ptg.general.previous' | t }}"></button>
+        <button type="button" class="ptg-rb-sdlg__nav ptg-rb-sdlg__nav--next" data-ptg-rb-story-step="1" aria-label="{{ 'ptg.general.next' | t }}"></button>
       </div>
     </div>
   </div>

@@ -50,8 +50,9 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
 2. **Done:** `er-hero-polaroids`, `er-stats-strip`, `er-moments`, `er-featured-grid`,
    `er-video-reactions` (+ `er-video-card`), `er-review-cards`, `er-ugc-marquee`,
    `templates/index.json`
-3. Product page: restyle the existing `ptg-rose-*` blocks and sections to this design
-   and fill the gaps (sticky ATC, review header/masonry); no parallel product section
+3. **Done:** product page. Existing `ptg-rose-*` blocks and sections restyled and
+   extended (no parallel product section); `er-product-tools` section adds
+   `er-product.css/js` and the mobile buy bar
 4. Cart drawer: extend `ptg-cart-drawer` (reward tiers, stocking card, message card),
    restyle `main-cart`
 5. Collection: restyle `ptg-collection-grid`, moment pills, load more
@@ -60,3 +61,13 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
 ## Home page content
 Videos and reviews are empty on purpose and stay hidden on the live store until
 filled with real ones. The previous home sections are disabled, not deleted.
+
+## Product page notes
+- The theme-editor save on `main` (47e7896) had overwritten
+  `product.eternal-rose-box.json` with a copy of the default product template. The
+  rose template was restored on `redesign` only.
+- Empty until real content exists: videos, stories, reviews (no review app block in
+  the template), social proof, gift progress threshold, note under Add to cart.
+- One cart request for add-on + product needs the theme's cart drawer enabled;
+  otherwise it falls back to two requests.
+- Checked with a local render and sample data only, not in a live Shopify theme.

@@ -1,0 +1,47 @@
+{%- comment -%}
+  Redesign: gives this product template the dark design and adds what the theme
+  product section lacks (price on the button, note under it, mobile sticky bar).
+  Add it once, directly below the product section.
+{%- endcomment -%}
+{%- if product -%}
+  {{ 'er-product.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'er-product.js' | asset_url }}" defer="defer"></script>
+  {%- assign s = section.settings -%}
+  <er-product-tools class="er-scope">
+    <script type="application/json" data-er-variants>
+      {
+        {%- for v in product.variants -%}
+          {%- assign price = v.price | money | strip_html -%}
+          "{{ v.id }}": { "price": {{ price | json }}, "available": {{ v.available }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    </script>
+    {%- if s.note != blank -%}
+      <template data-er-note><p class="er-note">{%- render 'ptg-icon', icon: 'shield', size: 14 -%}<span>{{ s.note | escape }}</span></p></template>
+    {%- endif -%}
+    {%- if s.sticky -%}
+      <div class="er-buybar" data-er-buybar hidden>
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+        <span class="er-buybar__text">
+          <span class="er-buybar__title">{{ product.title | escape }}</span>
+          <span class="er-buybar__price" data-er-price></span>
+        </span>
+        <button type="button" class="er-btn er-btn--primary" data-er-buy>{{ 'ptg.product.add_to_cart' | t }}</button>
+      </div>
+    {%- endif -%}
+  </er-product-tools>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ER Product tools",
+  "tag": "div",
+  "class": "er-section-tools",
+  "settings": [
+    { "type": "text", "id": "note", "label": "Note under Add to cart", "info": "Only promise what your policy covers, e.g. Free replacement if damaged. Empty hides it." },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky Add to cart bar on mobile", "info": "Turn off the theme's own sticky button in the product section to avoid two bars.", "default": true }
+  ],
+  "presets": [{ "name": "ER Product tools" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

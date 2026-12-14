@@ -1,0 +1,151 @@
+/* Dark product page. Loaded only by sections/er-product-tools.liquid, so these
+   #root rules apply to templates that include that section and no others. */
+
+#root {
+  --font-headline: "New York", "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", Times, serif;
+  --color-background: #000000;
+  --color-background-rgb: 0, 0, 0;
+  --color-foreground: #ffffff;
+  --color-text: #ece7e8;
+  --color-text-rgb: 236, 231, 232;
+  --color-text-light: #9d9698;
+  --color-body-text: #ece7e8;
+  --color-body-text-light: #9d9698;
+  --color-headings-text: #ffffff;
+  --color-links: #ffffff;
+  --color-links-active: #e55358;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-hr: rgba(255, 255, 255, 0.12);
+  --color-price: #ffffff;
+  --color-sale-price: #ffffff;
+  --color-placeholder-bg: #111111;
+  --color-input-bg: #111111;
+  --color-input-background: #111111;
+  --color-input-text: #ffffff;
+  --color-input-border: rgba(255, 255, 255, 0.2);
+  --color-input-placeholder: #9d9698;
+  --color-button-primary-background: #c0282e;
+  --color-button-primary-border: #c0282e;
+  --color-button-primary-background-hover: #a92026;
+  --color-button-primary-text: #ffffff;
+  --color-button-primary-text-hover: #ffffff;
+  --color-button-secondary-background: #c0282e;
+  --color-button-secondary-border: #c0282e;
+  --color-button-secondary-background-hover: #a92026;
+  --color-button-secondary-text: #ffffff;
+  --color-button-secondary-text-hover: #ffffff;
+  display: block;
+  background: #000;
+  color: var(--color-text);
+}
+
+/* Tokens of the ptg blocks and their dialogs (which are moved to <body>) */
+#root .ptg-scope, .ptg-scope.ptg-rb-zoom, .ptg-scope.ptg-rb-sdlg {
+  --ptg-bg-white: #111111;
+  --ptg-bg-soft: #161616;
+  --ptg-ink-primary: #ffffff;
+  --ptg-ink-body: #ece7e8;
+  --ptg-ink-muted: #9d9698;
+  --ptg-border: rgba(255, 255, 255, 0.14);
+  --ptg-accent-coral: #c0282e;
+  --ptg-accent-coral-hover: #a92026;
+  --ptg-accent-coral-tint: #2a0d0d;
+  --ptg-cta-green: #00b67a;
+  --ptg-cta-green-tint: #0c2b1f;
+  --ptg-error: #ff8b8f;
+  --ptg-focus: #ffffff;
+}
+
+/* ---------------- Layout ---------------- */
+#root .wt-product__name { font-family: var(--font-headline); font-size: 28px; font-weight: 400; line-height: 1.15; }
+#root .wt-product__price { font-weight: 700; font-size: 22px; }
+#root .wt-product__gallery img { border-radius: 14px; }
+@media (min-width: 990px) {
+  #root .wt-product__name { font-size: 34px; }
+  #root .wt-product__gallery { position: sticky; top: 110px; align-self: flex-start; }
+}
+
+/* ---------------- Product column ---------------- */
+#root .ptg-scope.ptg-rb-badge { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+#root .ptg-scope.ptg-rb-badge--soft { background: #c0282e; color: #fff; }
+#root .ptg-scope.ptg-rb-badge--filled { color: #fff; }
+#root .ptg-scope.ptg-rb-badge--outline, #root .ptg-scope .ptg-rb-stories__handle { color: #e55358; }
+
+#root .ptg-scope .ptg-rb-sw__chip { border-radius: 10px; }
+#root .ptg-scope.ptg-rb-sw--round .ptg-rb-sw__chip { border-radius: 50%; }
+#root .ptg-scope .ptg-rb-sw__input:checked + .ptg-rb-sw__chip { border-color: #c0282e; box-shadow: 0 0 0 2px #000, 0 0 0 4px #c0282e; }
+/* Metallic sheen over the flat metal colour */
+#root .ptg-scope.ptg-rb-sw--color .ptg-rb-sw__chip { background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.65), transparent 45%, rgba(0, 0, 0, 0.3)); }
+
+#root .ptg-scope.ptg-rb-eng { padding: 0; border: 0; background: none; }
+#root .ptg-scope .ptg-rb-eng__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+#root .ptg-scope .ptg-rb-eng__chip { flex: none; }
+
+#root .product-form__submit { border-radius: 999px; min-height: 52px; font-weight: 700; letter-spacing: 0.01em; text-transform: none; }
+#root .product-form__submit > span[data-er-price]::after { content: " \2022 " attr(data-er-price); }
+#root .wt-product__add-to-cart, #root .wt-product__add-to-cart_form { width: 100%; }
+.er-scope.er-note, .er-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; font-size: 12px; color: #9d9698; }
+
+#root .ptg-scope .ptg-rb-addon__button { display: block; width: calc(100% - 32px); min-height: 42px; margin: 0 16px 14px; border: 0; border-radius: 999px; background: #c0282e; color: #fff; font: inherit; font-weight: 700; text-align: center; justify-content: center; cursor: pointer; }
+#root .ptg-scope .ptg-rb-addon__button[hidden] { display: none; }
+#root .ptg-scope.ptg-rb-gift, #root .ptg-scope.ptg-rb-gift.is-reached { background: linear-gradient(180deg, #0c2b1f, #061810); }
+#root .ptg-scope .ptg-rb-gift__track { background: rgba(255, 255, 255, 0.18); height: 4px; }
+#root .ptg-scope.ptg-rb-arrive, #root .ptg-scope.ptg-rb-proof { padding: 12px 14px; border: 1px solid var(--ptg-border); border-radius: 12px; }
+#root .ptg-scope.ptg-rb-proof { background: linear-gradient(90deg, #2a0d0d, #111); }
+#root .ptg-scope .ptg-rb-proof__names { transition: opacity 0.25s; }
+#root .ptg-scope .ptg-rb-proof__names.is-out { opacity: 0; }
+#root .ptg-scope .ptg-rb-stories__ring { background: conic-gradient(#c0282e, #e8c27a, #c0282e); }
+#root .ptg-scope .ptg-rb-stories__img { border-color: #000; }
+#root .ptg-scope .ptg-rb-stories__list { justify-content: space-around; }
+#root .ptg-scope.ptg-rb-head { text-align: center; }
+#root .ptg-scope .ptg-rb-head__title { font-size: 23px; }
+@media (min-width: 750px) { #root .ptg-scope.ptg-rb-trust { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } }
+#root .ptg-scope .ptg-rb-trust__item { background: none; }
+#root .ptg-scope .ptg-rb-trust__icon { color: #fff; }
+#root .wt-product__info .wt-collapse { border-color: var(--color-border); }
+
+/* Story viewer */
+.ptg-scope .ptg-rb-sdlg__panel { position: relative; background: #000; }
+.ptg-scope .ptg-rb-sdlg__bars { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 3; display: flex; gap: 4px; }
+.ptg-scope .ptg-rb-sdlg__bars span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, 0.35); }
+.ptg-scope .ptg-rb-sdlg__bars i { display: block; height: 100%; background: #fff; transform-origin: left; }
+.ptg-scope .ptg-rb-sdlg__close { top: 16px; z-index: 4; color: #fff; }
+.ptg-scope .ptg-rb-sdlg__image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ptg-scope .ptg-rb-sdlg__nav { position: absolute; top: 60px; bottom: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.ptg-scope .ptg-rb-sdlg__nav--prev { left: 0; width: 35%; }
+.ptg-scope .ptg-rb-sdlg__nav--next { right: 0; width: 65%; }
+
+/* ---------------- Sections below ---------------- */
+#root .ptg-scope .ptg-rb-story__row { text-align: center; }
+#root .ptg-scope .ptg-rb-story__media { aspect-ratio: 1; border-radius: 16px; }
+#root .ptg-scope .ptg-rb-story__title { font-size: clamp(26px, 3vw, 32px); }
+#root .ptg-scope .ptg-rb-story__text { color: var(--ptg-ink-muted); }
+
+#root .ptg-scope .ptg-rb-faq__card { max-width: 1000px; border: 0; border-radius: 24px; background: #c0282e; }
+#root .ptg-scope .ptg-rb-faq__title, #root .ptg-scope .ptg-rb-faq__q, #root .ptg-scope .ptg-rb-faq__a, #root .ptg-scope .ptg-rb-faq__chev, #root .ptg-scope .ptg-rb-faq__a a { color: #fff; }
+#root .ptg-scope .ptg-rb-faq__item + .ptg-rb-faq__item { border-color: rgba(255, 255, 255, 0.28); }
+#root .ptg-scope .ptg-rb-faq__icon { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+#root .ptg-scope .ptg-rb-rev__write { border-color: #c0282e; background: #c0282e; color: #fff; }
+#root .ptg-scope .ptg-rb-rev__more { border-color: #c0282e; }
+#root .ptg-scope .ptg-rb-rev__more:hover, #root .ptg-scope .ptg-rb-rev__write:hover { background: #a92026; color: #fff; }
+#root .ptg-scope .ptg-rb-rev__summary { background: #161616; }
+#root .ptg-scope .ptg-rb-rev__summary-title { color: #fff; }
+#root .ptg-scope .ptg-rb-rev__grid { columns: 5 200px; column-gap: 12px; }
+@media (max-width: 749px) { #root .ptg-scope .ptg-rb-rev__grid { columns: 2 150px; column-gap: 10px; } }
+
+#root .ptg-scope .ptg-rb-xsell__media { background: #fff; }
+#root .ptg-scope .ptg-rb-xsell__add { border-color: rgba(255, 255, 255, 0.3); background: transparent; color: #fff; }
+#root .ptg-scope .ptg-rb-xsell__add:hover { border-color: #c0282e; background: #c0282e; }
+#root .ptg-scope .ptg-rb-eyebrow { font-size: 11px; letter-spacing: 0.2em; }
+
+/* ---------------- Mobile buy bar ---------------- */
+.er-scope .er-buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #241d1f; background: #000; color: #fff; }
+.er-scope .er-buybar[hidden] { display: none; }
+.er-scope .er-buybar img { width: 46px; height: 46px; flex: none; border-radius: 8px; object-fit: cover; }
+.er-buybar__text { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
+.er-buybar__title { overflow: hidden; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.er-buybar__price { font-weight: 700; }
+.er-scope .er-buybar .er-btn { flex: none; padding-inline: 18px; font-size: 15px; text-transform: none; letter-spacing: normal; }
+@media (min-width: 750px) { .er-scope .er-buybar { display: none; } }
+@media (max-width: 749px) { body.er-buybar-on .er-scope .er-chat { bottom: 84px; } }
