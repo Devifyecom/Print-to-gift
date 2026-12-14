@@ -28,7 +28,10 @@
                 </h2>
               </div>
 
-              {% if settings.enable_free_shipping_bar %}
+              {%- capture er_rewards -%}{%- render 'er-rewards', total: cart.total_price -%}{%- endcapture -%}
+              {% if er_rewards != blank %}
+                {{ er_rewards }}
+              {% elsif settings.enable_free_shipping_bar %}
                 {% render 'cart-free-shipping-bar' %}
               {% endif %}
 

@@ -182,6 +182,7 @@
     updateCount(fresh.getAttribute("data-count"));
     updateFreeShipping();
     PTG.initScrollers(fresh);
+    PTG.emit("ptg:cart:rendered", { root: fresh });
     return true;
   }
 

@@ -326,6 +326,19 @@
       .catch(function () {});
   }
 
+  /* Reward levels from Theme settings (same as the cart), in the visitor's currency. */
+  function cartLevels() {
+    var node = document.getElementById("ErCartConfig");
+    var rate = parseFloat((window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1) || 1;
+    try {
+      return JSON.parse(node.textContent).map(function (l) {
+        return { threshold: Math.round(l.threshold * rate), label: l.label };
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
   function renderGift(el) {
     var form = document.getElementById(el.getAttribute("data-form"));
     var prices = {};
@@ -340,8 +353,16 @@
     var item = (prices[id && id.value] || 0) * qty;
     var threshold = Number(el.getAttribute("data-threshold")) || 0;
     var have = (cartTotal || 0) + item;
-    var left = threshold - have;
     var gift = el.getAttribute("data-gift") || "";
+    var levels = cartLevels();
+    if (levels.length) {
+      var next = levels.filter(function (l) {
+        return l.threshold > have;
+      })[0] || levels[levels.length - 1];
+      threshold = next.threshold;
+      gift = next.label || gift;
+    }
+    var left = threshold - have;
     var textEl = el.querySelector("[data-ptg-rb-gift-text]");
     var tpl = left > 0 ? el.getAttribute("data-text") : el.getAttribute("data-reached");
     var parts = (tpl || "").split(/(\[amount\]|\[gift\])/);

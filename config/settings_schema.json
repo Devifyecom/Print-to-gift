@@ -1774,6 +1774,222 @@
         "label": "Falling snow effect",
         "info": "Always off for visitors who prefer reduced motion.",
         "default": true
+      },
+      {
+        "type": "header",
+        "content": "Cart rewards"
+      },
+      {
+        "type": "paragraph",
+        "content": "Spend levels shown in the cart drawer, cart page and product page. Enter them from lowest to highest, in your store currency. Only add a reward you really give: create the matching automatic discount in Shopify admin."
+      },
+      {
+        "type": "number",
+        "id": "er_reward_1_threshold",
+        "label": "Level 1: spend needed",
+        "info": "Empty hides this level."
+      },
+      {
+        "type": "text",
+        "id": "er_reward_1_label",
+        "label": "Level 1: reward"
+      },
+      {
+        "type": "select",
+        "id": "er_reward_1_icon",
+        "label": "Level 1: icon",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "truck",
+            "label": "Delivery"
+          },
+          {
+            "value": "sparkle",
+            "label": "Sparkle"
+          },
+          {
+            "value": "heart",
+            "label": "Heart"
+          },
+          {
+            "value": "package",
+            "label": "Parcel"
+          },
+          {
+            "value": "mail",
+            "label": "Card"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "text",
+        "id": "er_reward_1_variant",
+        "label": "Level 1: free gift variant ID (optional)",
+        "info": "Added and removed automatically. Needs an automatic discount that makes it free."
+      },
+      {
+        "type": "number",
+        "id": "er_reward_2_threshold",
+        "label": "Level 2: spend needed",
+        "info": "Empty hides this level."
+      },
+      {
+        "type": "text",
+        "id": "er_reward_2_label",
+        "label": "Level 2: reward"
+      },
+      {
+        "type": "select",
+        "id": "er_reward_2_icon",
+        "label": "Level 2: icon",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "truck",
+            "label": "Delivery"
+          },
+          {
+            "value": "sparkle",
+            "label": "Sparkle"
+          },
+          {
+            "value": "heart",
+            "label": "Heart"
+          },
+          {
+            "value": "package",
+            "label": "Parcel"
+          },
+          {
+            "value": "mail",
+            "label": "Card"
+          }
+        ],
+        "default": "truck"
+      },
+      {
+        "type": "text",
+        "id": "er_reward_2_variant",
+        "label": "Level 2: free gift variant ID (optional)",
+        "info": "Added and removed automatically. Needs an automatic discount that makes it free."
+      },
+      {
+        "type": "number",
+        "id": "er_reward_3_threshold",
+        "label": "Level 3: spend needed",
+        "info": "Empty hides this level."
+      },
+      {
+        "type": "text",
+        "id": "er_reward_3_label",
+        "label": "Level 3: reward"
+      },
+      {
+        "type": "select",
+        "id": "er_reward_3_icon",
+        "label": "Level 3: icon",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "truck",
+            "label": "Delivery"
+          },
+          {
+            "value": "sparkle",
+            "label": "Sparkle"
+          },
+          {
+            "value": "heart",
+            "label": "Heart"
+          },
+          {
+            "value": "package",
+            "label": "Parcel"
+          },
+          {
+            "value": "mail",
+            "label": "Card"
+          }
+        ],
+        "default": "sparkle"
+      },
+      {
+        "type": "text",
+        "id": "er_reward_3_variant",
+        "label": "Level 3: free gift variant ID (optional)",
+        "info": "Added and removed automatically. Needs an automatic discount that makes it free."
+      },
+      {
+        "type": "number",
+        "id": "er_reward_4_threshold",
+        "label": "Level 4: spend needed",
+        "info": "Empty hides this level."
+      },
+      {
+        "type": "text",
+        "id": "er_reward_4_label",
+        "label": "Level 4: reward"
+      },
+      {
+        "type": "select",
+        "id": "er_reward_4_icon",
+        "label": "Level 4: icon",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "truck",
+            "label": "Delivery"
+          },
+          {
+            "value": "sparkle",
+            "label": "Sparkle"
+          },
+          {
+            "value": "heart",
+            "label": "Heart"
+          },
+          {
+            "value": "package",
+            "label": "Parcel"
+          },
+          {
+            "value": "mail",
+            "label": "Card"
+          }
+        ],
+        "default": "heart"
+      },
+      {
+        "type": "text",
+        "id": "er_reward_4_variant",
+        "label": "Level 4: free gift variant ID (optional)",
+        "info": "Added and removed automatically. Needs an automatic discount that makes it free."
+      },
+      {
+        "type": "text",
+        "id": "er_reward_text",
+        "label": "Text before a level",
+        "default": "You're [amount] away from [reward]"
+      },
+      {
+        "type": "text",
+        "id": "er_reward_done_text",
+        "label": "Text once every level is reached",
+        "default": "You've unlocked every reward"
       }
     ]
   }

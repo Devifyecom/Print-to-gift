@@ -1,5 +1,9 @@
 {
   "er": {
+    "cart": {
+      "rewards_info": "Reward levels",
+      "free_gift": "Free gift"
+    },
     "card": {
       "from": "From {{ price }}",
       "sale_price": "Sale price",

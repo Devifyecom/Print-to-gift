@@ -53,8 +53,8 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
 3. **Done:** product page. Existing `ptg-rose-*` blocks and sections restyled and
    extended (no parallel product section); `er-product-tools` section adds
    `er-product.css/js` and the mobile buy bar
-4. Cart drawer: extend `ptg-cart-drawer` (reward tiers, stocking card, message card),
-   restyle `main-cart`
+4. **Done:** cart drawer and cart page. `ptg-cart-drawer` extended (reward levels,
+   upsell, name and message cards), `er-cart.css/js`, `er-rewards`, `er-cart-card`
 5. Collection: restyle `ptg-collection-grid`, moment pills, load more
 6. QA: theme check, live preview, theme editor, add to cart to checkout, Lighthouse
 
@@ -71,3 +71,11 @@ filled with real ones. The previous home sections are disabled, not deleted.
 - One cart request for add-on + product needs the theme's cart drawer enabled;
   otherwise it falls back to two requests.
 - Checked with a local render and sample data only, not in a live Shopify theme.
+
+## Cart notes
+- Reward levels live in Theme settings -> Redesign -> Cart rewards (not section
+  blocks) so the product page gift bar can read the same values.
+- A free gift needs its variant ID in the level AND an automatic discount that makes
+  it free. An undiscounted gift is removed again by `er-cart.js`.
+- Quantity changes use `/cart/update.js` so add-ons move with their parent line.
+- Checked against a local mock of the cart endpoints, not a live store.

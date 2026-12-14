@@ -41,6 +41,13 @@
     assign fs_total = fs_total | minus: protection_line.final_line_price
     assign shown_count = shown_count | minus: protection_line.quantity
   endif
+  assign reward_levels = 0
+  for i in (1..4)
+    assign k_t = 'er_reward_' | append: i | append: '_threshold'
+    if settings[k_t] > 0
+      assign reward_levels = reward_levels | plus: 1
+    endif
+  endfor
   assign fs_remaining = threshold_cents | minus: fs_total
   if threshold_cents > 0
     assign fs_pct = fs_total | times: 100 | divided_by: threshold_cents | at_most: 100 | at_least: 0
@@ -68,14 +75,16 @@
       <div class="ptg-drawer__header ptg-cart__header">
         <h2 id="PtgCartTitle" class="ptg-drawer__title">
           {%- if section.settings.heading != blank -%}{{ section.settings.heading | escape }}{%- else -%}{{ 'ptg.cart.title' | t }}{%- endif -%}
-          {%- if shown_count > 0 %} <span class="ptg-cart__count">({{ shown_count }})</span>{% endif -%}
+          {%- if shown_count > 0 %} <span class="ptg-cart__count">• {{ shown_count }}</span>{% endif -%}
         </h2>
         <button type="button" class="ptg-icon-btn ptg-drawer__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">
           {%- render 'ptg-icon', icon: 'close', size: 22 -%}
         </button>
       </div>
 
-      {%- if settings.ptg_free_shipping_all and section.settings.show_free_shipping and cart.item_count > 0 -%}
+      {%- if reward_levels > 0 -%}
+        {%- if cart.item_count > 0 -%}{%- render 'er-rewards', total: fs_total -%}{%- endif -%}
+      {%- elsif settings.ptg_free_shipping_all and section.settings.show_free_shipping and cart.item_count > 0 -%}
         <div class="ptg-fs is-unlocked" data-ptg-fs>
           <p class="ptg-fs__text">
             {%- render 'ptg-icon', icon: 'truck', size: 16 -%}
@@ -156,6 +165,14 @@
         </div>
       {%- else -%}
         <div class="ptg-cart__body">
+          {%- assign up = section.settings.upsell_product -%}
+          {%- assign up_token = '|' | append: up.id | append: '|' -%}
+          {%- if up != blank and up.available -%}
+            {%- unless in_cart_ids contains up_token -%}
+              {%- render 'er-cart-card', type: 'upsell', product: up, heading: section.settings.upsell_heading, text: section.settings.upsell_text, unlock_text: section.settings.upsell_unlock_text, button: section.settings.upsell_button -%}
+            {%- endunless -%}
+          {%- endif -%}
+
           <form action="{{ routes.cart_url }}" method="post" id="PtgCartForm" class="ptg-cart__form" novalidate>
             <ul class="ptg-cart__items" role="list">
               {%- for item in cart.items -%}
@@ -187,6 +204,21 @@
               {%- endfor -%}
             </ul>
           </form>
+
+          {%- assign np = section.settings.name_product -%}
+          {%- assign np_token = '|' | append: np.id | append: '|' -%}
+          {%- if np != blank and np.available -%}
+            {%- unless in_cart_ids contains np_token -%}
+              {%- render 'er-cart-card', type: 'name', product: np, heading: section.settings.name_heading, text: section.settings.name_text, placeholder: section.settings.name_placeholder, button: section.settings.name_button, property: section.settings.name_property, max: section.settings.name_max -%}
+            {%- endunless -%}
+          {%- endif -%}
+          {%- assign mp = section.settings.message_product -%}
+          {%- assign mp_token = '|' | append: mp.id | append: '|' -%}
+          {%- if mp != blank and mp.available -%}
+            {%- unless in_cart_ids contains mp_token -%}
+              {%- render 'er-cart-card', type: 'message', product: mp, heading: section.settings.message_heading, text: section.settings.message_text, placeholder: section.settings.message_placeholder, button: section.settings.message_button, property: section.settings.message_property, max: section.settings.message_max -%}
+            {%- endunless -%}
+          {%- endif -%}
 
           {%- liquid
             assign xsell = section.settings.cross_sell_products
@@ -327,7 +359,11 @@
           <button type="submit" name="checkout" form="PtgCartForm" class="ptg-btn ptg-btn--green ptg-btn--block ptg-btn--lg ptg-cart__checkout">
             {%- render 'ptg-icon', icon: 'lock', size: 18 -%}
             {%- if section.settings.checkout_label != blank -%}{{ section.settings.checkout_label | escape }}{%- else -%}{{ 'ptg.cart.checkout' | t }}{%- endif -%}
+            <span aria-hidden="true">•</span> {{ cart.total_price | money }}
           </button>
+          {%- if section.settings.show_express and additional_checkout_buttons -%}
+            <div class="er-express additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
         </div>
       {%- endif -%}
 
@@ -370,7 +406,7 @@
       "type": "text",
       "id": "checkout_label",
       "label": "Checkout button",
-      "default": "Checkout"
+      "default": "Secure Checkout"
     },
     {
       "type": "header",
@@ -419,13 +455,154 @@
       "type": "text",
       "id": "protection_title",
       "label": "Title",
-      "default": "Shipping protection"
+      "default": "Delivery Protection"
     },
     {
       "type": "text",
       "id": "protection_text",
       "label": "Text",
       "default": "Covers loss, theft or damage in transit."
+    },
+        {
+      "type": "header",
+      "content": "Upsell card (top)"
+    },
+    {
+      "type": "product",
+      "id": "upsell_product",
+      "label": "Product",
+      "info": "Empty hides the card."
+    },
+    {
+      "type": "text",
+      "id": "upsell_heading",
+      "label": "Heading",
+      "default": "Add a little extra"
+    },
+    {
+      "type": "text",
+      "id": "upsell_text",
+      "label": "Text while a reward is still ahead",
+      "default": "[amount] to go for [reward]",
+      "info": "Shown only when cart reward levels are set."
+    },
+    {
+      "type": "text",
+      "id": "upsell_unlock_text",
+      "label": "Text when adding it reaches a reward",
+      "default": "Add it and unlock [reward]"
+    },
+    {
+      "type": "text",
+      "id": "upsell_button",
+      "label": "Button",
+      "default": "Add"
+    },
+    {
+      "type": "header",
+      "content": "Name card (e.g. a personalised stocking)"
+    },
+    {
+      "type": "product",
+      "id": "name_product",
+      "label": "Product",
+      "info": "Empty hides the card."
+    },
+    {
+      "type": "text",
+      "id": "name_heading",
+      "label": "Heading",
+      "default": "Add a personalised extra"
+    },
+    {
+      "type": "text",
+      "id": "name_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Field placeholder",
+      "default": "Enter a name"
+    },
+    {
+      "type": "range",
+      "id": "name_max",
+      "label": "Character limit",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "text",
+      "id": "name_property",
+      "label": "Name shown on the order",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "name_button",
+      "label": "Button",
+      "default": "Add"
+    },
+    {
+      "type": "header",
+      "content": "Message card"
+    },
+    {
+      "type": "product",
+      "id": "message_product",
+      "label": "Product",
+      "info": "Empty hides the card."
+    },
+    {
+      "type": "text",
+      "id": "message_heading",
+      "label": "Heading",
+      "default": "Write something personal"
+    },
+    {
+      "type": "text",
+      "id": "message_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Field placeholder",
+      "default": "Your message"
+    },
+    {
+      "type": "range",
+      "id": "message_max",
+      "label": "Character limit",
+      "min": 50,
+      "max": 500,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "text",
+      "id": "message_property",
+      "label": "Name shown on the order",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message_button",
+      "label": "Button",
+      "default": "Write"
+    },
+    {
+      "type": "header",
+      "content": "Express checkout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_express",
+      "label": "Show PayPal, Google Pay and other express buttons",
+      "default": true
     },
     {
       "type": "header",

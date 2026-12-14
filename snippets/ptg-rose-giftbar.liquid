@@ -3,7 +3,8 @@
   then $14.99 more for your gift card" with a bar, counted from the cart
   total plus this item. Only switch it on for a real offer you've set up
   (e.g. a Shopify automatic discount) at the same amount.
-  Hidden while the threshold is 0.
+  Cart reward levels (Theme settings → Redesign) take priority over the
+  block's own threshold and gift. Hidden while neither is set.
   Theme colours used: --ptg-accent-coral, --ptg-accent-coral-tint,
   --ptg-cta-green, --ptg-cta-green-tint, --ptg-ink-primary.
   Params: block, product, form_id
@@ -11,6 +12,12 @@
 {%- liquid
   assign bs = block.settings
   assign threshold = bs.threshold | times: 100 | round
+  for i in (1..4)
+    assign k_t = 'er_reward_' | append: i | append: '_threshold'
+    if threshold == 0 and settings[k_t] > 0
+      assign threshold = settings[k_t] | times: 100 | round
+    endif
+  endfor
 -%}
 {%- if threshold > 0 -%}
   <div

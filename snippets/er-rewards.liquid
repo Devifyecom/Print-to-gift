@@ -1,0 +1,61 @@
+{%- comment -%}
+  Cart reward levels from Theme settings → Redesign → Cart rewards.
+  Outputs nothing while no level has a spend amount.
+  Params: total (cents that count towards the rewards)
+  er-cart.js repaints it, converting amounts to the visitor's currency.
+{%- endcomment -%}
+{%- liquid
+  assign levels = 0
+  for i in (1..4)
+    assign k_t = 'er_reward_' | append: i | append: '_threshold'
+    assign cents = settings[k_t] | default: 0 | times: 100 | round
+    if cents > 0
+      assign levels = levels | plus: 1
+    endif
+  endfor
+-%}
+{%- if levels > 0 -%}
+  <div
+    class="er-rewards"
+    data-er-rewards
+    data-total="{{ total | default: 0 }}"
+    data-text="{{ settings.er_reward_text | escape }}"
+    data-done="{{ settings.er_reward_done_text | escape }}"
+  >
+    <div class="er-rewards__top">
+      <p class="er-rewards__text" data-er-rewards-text aria-live="polite"></p>
+      <details class="er-rewards__info">
+        <summary aria-label="{{ 'er.cart.rewards_info' | t }}">{%- render 'ptg-icon', icon: 'info', size: 16 -%}</summary>
+        <ul>
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign k_t = 'er_reward_' | append: i | append: '_threshold'
+              assign k_l = 'er_reward_' | append: i | append: '_label'
+              assign cents = settings[k_t] | default: 0 | times: 100 | round
+            -%}
+            {%- if cents > 0 -%}
+              <li><span data-er-money="{{ cents }}">{{ cents | money }}</span> {{ settings[k_l] | escape }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </details>
+    </div>
+    <div class="er-rewards__track" aria-hidden="true"><span data-er-rewards-bar></span></div>
+    <ol class="er-rewards__steps" style="--steps: {{ levels }};">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign k_t = 'er_reward_' | append: i | append: '_threshold'
+          assign k_l = 'er_reward_' | append: i | append: '_label'
+          assign k_i = 'er_reward_' | append: i | append: '_icon'
+          assign cents = settings[k_t] | default: 0 | times: 100 | round
+        -%}
+        {%- if cents > 0 -%}
+          <li data-er-step="{{ cents }}" data-label="{{ settings[k_l] | escape }}"{% if total >= cents %} class="is-reached"{% endif %}>
+            <span class="er-rewards__icon">{%- render 'ptg-icon', icon: settings[k_i], size: 16 -%}</span>
+            <span class="er-rewards__pill" data-er-money="{{ cents }}">{{ cents | money }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+  </div>
+{%- endif -%}
