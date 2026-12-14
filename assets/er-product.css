@@ -149,3 +149,9 @@
 .er-scope .er-buybar .er-btn { flex: none; padding-inline: 18px; font-size: 15px; text-transform: none; letter-spacing: normal; }
 @media (min-width: 750px) { .er-scope .er-buybar { display: none; } }
 @media (max-width: 749px) { body.er-buybar-on .er-scope .er-chat { bottom: 84px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #root .ptg-scope .ptg-rb-proof__names { transition-duration: 0.01ms; }
+}
+
+#root .ptg-scope .ptg-rb-eyebrow { color: color-mix(in srgb, var(--c-accent, #c0282e) 65%, #fff); }

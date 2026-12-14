@@ -70,10 +70,17 @@
     });
   }
 
+  /* Delivery protection is not counted as an item */
+  function itemCount(cart) {
+    return (cart.items || []).reduce(function (n, item) {
+      return item.properties && item.properties._ptg_protection ? n - item.quantity : n;
+    }, cart.item_count);
+  }
+
   function syncCountFromServer() {
     return PTG.fetchJSON(url.cart)
       .then(function (cart) {
-        updateCount(cart.item_count);
+        updateCount(itemCount(cart));
         return cart;
       })
       .catch(function () {});

@@ -71,7 +71,7 @@
     aria-labelledby="PtgCartTitle"
     tabindex="-1"
   >
-    <div class="ptg-cart__inner" data-ptg-cart-inner data-count="{{ cart.item_count }}">
+    <div class="ptg-cart__inner" data-ptg-cart-inner data-count="{{ shown_count }}">
       <div class="ptg-drawer__header ptg-cart__header">
         <h2 id="PtgCartTitle" class="ptg-drawer__title">
           {%- if section.settings.heading != blank -%}{{ section.settings.heading | escape }}{%- else -%}{{ 'ptg.cart.title' | t }}{%- endif -%}

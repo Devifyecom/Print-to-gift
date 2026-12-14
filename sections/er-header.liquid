@@ -95,10 +95,18 @@
           <span class="ptg-visually-hidden">{% if customer %}{{ 'ptg.header.account' | t }}{% else %}{{ 'ptg.header.log_in' | t }}{% endif %}</span>
         </a>
       {%- endif -%}
+      {%- liquid
+        assign er_count = cart.item_count
+        for item in cart.items
+          if item.properties['_ptg_protection']
+            assign er_count = er_count | minus: item.quantity
+          endif
+        endfor
+      -%}
       <a href="{{ routes.cart_url }}" class="er-icon-btn er-header__cart{% unless settings.ptg_cart_drawer_enabled %} wt-cart__trigger{% endunless %}" data-ptg-cart-open {% if settings.ptg_cart_drawer_enabled %}aria-haspopup="dialog"{% endif %}>
         {%- render 'ptg-icon', icon: 'cart', size: 22 -%}
         <span class="ptg-visually-hidden">{{ 'ptg.header.cart' | t }}</span>
-        <span class="er-count" data-ptg-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+        <span class="er-count" data-ptg-cart-count {% if er_count == 0 %}hidden{% endif %}>{{ er_count }}</span>
       </a>
       {%- unless settings.ptg_cart_drawer_enabled -%}<span id="cart-icon-bubble" hidden></span>{%- endunless -%}
     </div>

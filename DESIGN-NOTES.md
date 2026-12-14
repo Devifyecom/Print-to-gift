@@ -58,7 +58,8 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
 5. **Done:** collection. `er-collection` (+ `er-quick-add`, `er-collection.css`) on
    `collection.json`, reusing `ptg-collection.js`; `ptg-collection-grid` and
    `collection.ptg.json` unchanged
-6. QA: theme check, live preview, theme editor, add to cart to checkout, Lighthouse
+6. **Done locally:** QA (theme check, schema check, browser tests, accessibility).
+   Live preview, theme editor, checkout and Lighthouse still to do: see SETUP.md
 
 ## Home page content
 Videos and reviews are empty on purpose and stay hidden on the live store until

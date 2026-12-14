@@ -176,3 +176,10 @@
   .er-snow { display: none; }
   .er-scope *, .er-scope *::before, .er-scope *::after { transition: none !important; animation: none !important; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .er-scope, .er-scope * { transition-duration: 0.01ms !important; }
+}
+
+/* Small accent labels need a lighter tint to stay readable on black and green */
+.er-scope .er-eyebrow { color: color-mix(in srgb, var(--c-accent) 65%, #fff); }
