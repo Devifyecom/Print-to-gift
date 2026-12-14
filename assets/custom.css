@@ -1,0 +1,10 @@
+/* Checkout buttons (cart drawer, cart page, add-to-cart pop-up): black */
+html [name="checkout"] {
+  background: #000 !important;
+  border-color: #000 !important;
+  color: #fff !important;
+}
+html [name="checkout"]:hover {
+  background: #333 !important;
+  border-color: #333 !important;
+}
