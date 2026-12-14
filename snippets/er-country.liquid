@@ -1,0 +1,22 @@
+{%- comment -%}
+  Flag + currency pill with a native select on top (accessible, no menu JS).
+  Params: id (unique suffix), show_name (also show the country name)
+  Submits on change via data-ptg-autosubmit (ptg-core.js).
+{%- endcomment -%}
+{%- if localization.available_countries.size > 1 -%}
+  {%- assign er_form_id = 'ErCountry-' | append: id -%}
+  {%- form 'localization', id: er_form_id, class: 'er-country' -%}
+    <label class="er-country__pill">
+      <span class="ptg-visually-hidden">{{ 'er.header.country' | t }}</span>
+      {%- assign er_code = localization.country.iso_code | downcase -%}
+      <img src="https://cdn.shopify.com/static/images/flags/{{ er_code }}.svg" alt="" width="24" height="18" loading="lazy">
+      <span aria-hidden="true">{% if show_name %}{{ localization.country.name }} · {% endif %}{{ localization.country.currency.iso_code }}</span>
+      {%- render 'ptg-icon', icon: 'chevron-down', size: 14 -%}
+      <select name="country_code" data-ptg-autosubmit>
+        {%- for country in localization.available_countries -%}
+          <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+        {%- endfor -%}
+      </select>
+    </label>
+  {%- endform -%}
+{%- endif -%}

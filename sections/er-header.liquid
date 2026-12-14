@@ -1,0 +1,190 @@
+{%- comment -%}
+  Redesign header: menu left (dropdowns / image tiles), centred logo,
+  country, search, account, cart. Mobile: drawer + centred logo.
+  Cart hooks: data-ptg-cart-open / data-ptg-cart-count (ptg-cart.js).
+{%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo = section.settings.seasonal_logo | default: section.settings.logo
+  assign drawer_id = 'ErDrawer-' | append: section.id
+  assign search_id = 'ErSearch-' | append: section.id
+-%}
+
+<er-header class="er-scope er-header" data-sticky="{{ section.settings.sticky }}" style="--er-logo-w: {{ section.settings.logo_width }}px; --er-logo-w-m: {{ section.settings.logo_width_mobile }}px;">
+  <header class="er-header__bar er-container">
+    <div class="er-header__left">
+      <button type="button" class="er-icon-btn er-header__burger" data-ptg-open="{{ drawer_id }}" aria-controls="{{ drawer_id }}" aria-expanded="false">
+        {%- render 'ptg-icon', icon: 'menu', size: 24 -%}
+        <span class="ptg-visually-hidden">{{ 'ptg.general.open_menu' | t }}</span>
+      </button>
+
+      {%- if menu.links.size > 0 -%}
+        <nav aria-label="{{ 'ptg.general.menu' | t }}" class="er-header__nav">
+          <ul class="er-nav">
+            {%- for link in menu.links -%}
+              {%- assign panel_id = 'ErPanel-' | append: section.id | append: '-' | append: forloop.index -%}
+              <li class="er-nav__item" {% if link.links.size > 0 %}data-er-dropdown{% endif %}>
+                <a href="{{ link.url }}" class="er-nav__link{% if link.active or link.child_active %} is-active{% endif %}" {% if link.current %}aria-current="page"{% endif %} {% if link.links.size > 0 %}aria-expanded="false" aria-controls="{{ panel_id }}"{% endif %}>
+                  {{- link.title | escape -}}
+                  {%- if link.links.size > 0 -%}{%- render 'ptg-icon', icon: 'chevron-down', size: 14 -%}{%- endif -%}
+                </a>
+                {%- if link.links.size > 0 -%}
+                  {%- liquid
+                    assign has_tiles = false
+                    if section.settings.menu_images
+                      for child in link.links
+                        if child.type == 'collection_link' or child.type == 'product_link'
+                          assign has_tiles = true
+                        endif
+                      endfor
+                    endif
+                  -%}
+                  <div class="er-nav__panel{% if has_tiles %} er-nav__panel--tiles{% endif %}" id="{{ panel_id }}">
+                    <ul class="er-nav__list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" class="er-nav__child" {% if child.current %}aria-current="page"{% endif %}>
+                            {%- if has_tiles -%}
+                              {%- liquid
+                                assign img = blank
+                                if child.type == 'collection_link'
+                                  assign img = child.object.image | default: child.object.products.first.featured_image
+                                elsif child.type == 'product_link'
+                                  assign img = child.object.featured_image
+                                endif
+                              -%}
+                              <span class="er-nav__img">
+                                {%- if img != blank -%}{{ img | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '200px', alt: '' }}{%- endif -%}
+                              </span>
+                            {%- endif -%}
+                            <span>{{ child.title | escape }}</span>
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ routes.root_url }}" class="er-header__logo">
+      {%- if logo != blank -%}
+        {{- logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '150, 250, 300, 500, 600', sizes: '(min-width: 990px) 250px, 150px', loading: 'eager', fetchpriority: 'high' -}}
+      {%- else -%}
+        <span class="er-header__word">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="er-header__right">
+      {%- if section.settings.show_country -%}
+        <div class="er-header__country">{%- render 'er-country', id: section.id -%}</div>
+      {%- endif -%}
+      {%- if section.settings.show_search -%}
+        <button type="button" class="er-icon-btn" data-ptg-open="{{ search_id }}" data-er-search-open aria-haspopup="dialog">
+          {%- render 'ptg-icon', icon: 'search', size: 22 -%}
+          <span class="ptg-visually-hidden">{{ 'er.header.search' | t }}</span>
+        </button>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+        <a class="er-icon-btn er-header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+          {%- render 'ptg-icon', icon: 'user', size: 22 -%}
+          <span class="ptg-visually-hidden">{% if customer %}{{ 'ptg.header.account' | t }}{% else %}{{ 'ptg.header.log_in' | t }}{% endif %}</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="er-icon-btn er-header__cart{% unless settings.ptg_cart_drawer_enabled %} wt-cart__trigger{% endunless %}" data-ptg-cart-open {% if settings.ptg_cart_drawer_enabled %}aria-haspopup="dialog"{% endif %}>
+        {%- render 'ptg-icon', icon: 'cart', size: 22 -%}
+        <span class="ptg-visually-hidden">{{ 'ptg.header.cart' | t }}</span>
+        <span class="er-count" data-ptg-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+      {%- unless settings.ptg_cart_drawer_enabled -%}<span id="cart-icon-bubble" hidden></span>{%- endunless -%}
+    </div>
+  </header>
+</er-header>
+
+<div id="{{ drawer_id }}" class="er-scope ptg-dialog ptg-dialog--left er-drawer" data-ptg-dialog hidden>
+  <div class="ptg-dialog__overlay" data-ptg-close></div>
+  <div class="ptg-dialog__panel" role="dialog" aria-modal="true" aria-label="{{ 'ptg.general.menu' | t }}" tabindex="-1">
+    <div class="er-drawer__head">
+      <span class="er-header__word">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+      <button type="button" class="er-icon-btn" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 22 -%}</button>
+    </div>
+    <nav class="er-drawer__body" aria-label="{{ 'ptg.general.menu' | t }}">
+      <ul>
+        {%- for link in menu.links -%}
+          <li class="er-drawer__item">
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary class="er-drawer__link">{{ link.title | escape }}{% render 'ptg-icon', icon: 'chevron-down', size: 18 %}</summary>
+                <ul class="er-drawer__sub">
+                  <li><a href="{{ link.url }}">{{ 'ptg.general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- for grandchild in child.links -%}
+                      <li class="er-drawer__deep"><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="er-drawer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="er-drawer__foot">
+        {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+          <a class="er-drawer__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+            {%- render 'ptg-icon', icon: 'user', size: 20 -%}
+            {% if customer %}{{ 'ptg.header.account' | t }}{% else %}{{ 'ptg.header.log_in' | t }}{% endif %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.show_country -%}
+          {%- assign drawer_country_id = section.id | append: '-drawer' -%}
+          {%- render 'er-country', id: drawer_country_id, show_name: true -%}
+        {%- endif -%}
+      </div>
+    </nav>
+  </div>
+</div>
+
+{%- if section.settings.show_search -%}
+  <div id="{{ search_id }}" class="er-scope ptg-dialog er-search" data-ptg-dialog hidden>
+    <div class="ptg-dialog__overlay" data-ptg-close></div>
+    <div class="ptg-dialog__panel" role="dialog" aria-modal="true" aria-label="{{ 'er.header.search' | t }}" tabindex="-1">
+      <div class="er-container er-search__row">
+        <div class="ptg-scope er-search__form">
+          {%- render 'ptg-search-form', id: section.id, placeholder: section.settings.search_placeholder -%}
+        </div>
+        <button type="button" class="er-icon-btn" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 22 -%}</button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ER Header",
+  "tag": "div",
+  "class": "er-section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Use a light version: the header is black." },
+    { "type": "image_picker", "id": "seasonal_logo", "label": "Seasonal logo (optional)", "info": "Replaces the logo while set." },
+    { "type": "text", "id": "logo_text", "label": "Text logo (when no image)" },
+    { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 80, "max": 280, "step": 10, "unit": "px", "default": 180 },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 200, "step": 10, "unit": "px", "default": 130 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "menu_images", "label": "Image tiles in dropdowns", "info": "For sub-links that point to a collection or product.", "default": true },
+    { "type": "checkbox", "id": "show_country", "label": "Country/currency selector", "info": "Only shown when you sell in more than one country.", "default": true },
+    { "type": "checkbox", "id": "show_search", "label": "Search", "default": true },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search gifts" },
+    { "type": "checkbox", "id": "show_account", "label": "Account icon", "default": true },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true }
+  ],
+  "presets": [{ "name": "ER Header" }],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

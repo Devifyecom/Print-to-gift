@@ -1,4 +1,18 @@
 {
+  "er": {
+    "card": {
+      "from": "From {{ price }}",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price"
+    },
+    "header": {
+      "country": "Country/region",
+      "search": "Search"
+    },
+    "stars": {
+      "label": "Rated {{ rating }} out of 5"
+    }
+  },
   "ptg": {
     "general": {
       "close": "Close",

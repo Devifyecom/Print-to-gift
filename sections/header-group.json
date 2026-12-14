@@ -39,7 +39,8 @@
         "checkbox_close_announcement": true,
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "#eef0fa"
-      }
+      },
+      "disabled": true
     },
     "header": {
       "type": "page-header",
@@ -87,7 +88,7 @@
         "header_always_blurred": false,
         "show_line_separator": true,
         "show_shadow": false,
-        "logo": "shopify://shop_images/Gemini_Generated_Image_d9sfs8d9sfs8d9sf.png",
+        "logo": "shopify:\/\/shop_images\/Gemini_Generated_Image_d9sfs8d9sfs8d9sf.png",
         "large_screen_logo_width": 150,
         "mobile_screen_logo_width": 120,
         "menu": "main-menu",
@@ -104,7 +105,8 @@
         "typing_search": "Find a product...",
         "suggestions_title": "Top Sellers",
         "suggestions_menu": "main-menu"
-      }
+      },
+      "disabled": true
     },
     "page_header_logo_banner_DJLpfi": {
       "type": "page-header-logo-banner",
@@ -136,7 +138,7 @@
         "paragraph_RW4bNP": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Be the first to know about new collections and exclusive offers.</p>",
+            "paragraph": "<p>Be the first to know about new collections and exclusive offers.<\/p>",
             "text_disable_on_mobile": false
           }
         },
@@ -165,10 +167,50 @@
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)"
       }
+    },
+    "er_announcement": {
+      "type": "er-announcement",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "show_icon": true,
+            "phrase": "Free shipping <em>over $50<\/em>",
+            "text": "Returns are always on us",
+            "cta": "Shop gifts",
+            "link": "shopify:\/\/collections\/all"
+          }
+        }
+      },
+      "block_order": [
+        "message_1"
+      ],
+      "settings": {
+        "show_stripes": true,
+        "show_snow": true,
+        "interval": 5
+      }
+    },
+    "er_header": {
+      "type": "er-header",
+      "settings": {
+        "logo": "shopify:\/\/shop_images\/Gemini_Generated_Image_d9sfs8d9sfs8d9sf.png",
+        "logo_width": 180,
+        "logo_width_mobile": 130,
+        "menu": "main-menu",
+        "menu_images": true,
+        "show_country": true,
+        "show_search": true,
+        "search_placeholder": "Search gifts",
+        "show_account": true,
+        "sticky": true
+      }
     }
   },
   "order": [
+    "er_announcement",
     "announcement-bar",
+    "er_header",
     "header",
     "page_header_logo_banner_DJLpfi",
     "notification_popup_LER4nx"

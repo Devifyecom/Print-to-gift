@@ -1,0 +1,11 @@
+{%- comment -%}
+  Eyebrow + serif heading (italic phrase via <em>) + muted subheading.
+  Params: eyebrow, heading (inline_richtext), subheading, align ('center' | 'left'),
+  italic ('accent' | 'white'), tag (default h2)
+{%- endcomment -%}
+{%- assign er_tag = tag | default: 'h2' -%}
+<div class="er-head er-head--{{ align | default: 'center' }} er-head--em-{{ italic | default: 'accent' }}">
+  {%- if eyebrow != blank -%}<p class="er-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
+  {%- if heading != blank -%}<{{ er_tag }} class="er-head__title">{{ heading }}</{{ er_tag }}>{%- endif -%}
+  {%- if subheading != blank -%}<p class="er-head__sub">{{ subheading | escape }}</p>{%- endif -%}
+</div>

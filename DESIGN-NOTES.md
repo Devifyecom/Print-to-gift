@@ -1,0 +1,50 @@
+# Redesign notes
+
+Reference: sparklyroses.com, measured from its HTML and CSS on 2026-12-14.
+Structure and styling only. No assets or copy are taken from it.
+
+## Measured values
+| Item | Value |
+|---|---|
+| Heading font | System serif stack: "New York", Iowan Old Style, Apple Garamond, Baskerville, Times… weight 400. No web font |
+| Body font | system-ui stack; weights 400 / 700 |
+| Page width | 1200px (footer 1180px), side padding 30px desktop, 16px mobile |
+| Breakpoints | 750, 990 (some 1199) |
+| Page background | #000000 |
+| Accent / hover | #C0282E / #A92026 |
+| Deep green | #0C2B1F → #061810 (vertical gradient) |
+| Muted text | #9D9698; body on black #ECE7E8 |
+| Hairlines | #241D1F, stronger #3A3032 |
+| Star boxes | #00B67A |
+| Button radius | pill (40px+) |
+| Announcement | padding 9px 14px 13px; serif 17px (15px mobile); small text 13px uppercase .6px; pill 12px/700, padding 6px 12px 6px 14px; 4px stripe at -45deg, 7px bands |
+| Header | padding 12px desktop; logo 250px wide; 3 columns |
+| Footer | grid 1.5fr 1fr 1fr 1.25fr, gap 34px; social 42px circles; column titles 12px/600, .16em, uppercase; submit 38px; copyright 11.5px |
+| Floating button | 46px high, 15px/700; 48px circle on mobile |
+
+Home, product, cart and collection measurements are added in their phases.
+
+## Existing theme
+Base theme: "Wonder". A `ptg-*` layer already provides a cart drawer, predictive
+search, dialogs, and product-page blocks (badge, swatches, engraving, add-ons,
+gift bar, arrival date, social proof, stories, trust icons) plus `ptg-rose-*`
+sections used by `product.eternal-rose-box`. `main-product.liquid` must stay under
+256 KB.
+
+## Plan
+`er-*` files hold the new design and reuse `ptg-core.js` / `ptg-header.js` /
+`ptg-cart.js` for behaviour.
+
+1. **Done:** tokens, settings, snippets, announcement, header, footer
+2. Home: `er-hero-polaroids`, `er-stats-strip`, `er-moments`, `er-featured-grid`,
+   `er-video-reactions` (+ `er-video-card`), `er-review-cards`, `er-ugc-marquee`,
+   `templates/index.json`
+3. Product page: restyle the existing `ptg-rose-*` blocks and sections to this design
+   and fill the gaps (sticky ATC, review header/masonry); no parallel product section
+4. Cart drawer: extend `ptg-cart-drawer` (reward tiers, stocking card, message card),
+   restyle `main-cart`
+5. Collection: restyle `ptg-collection-grid`, moment pills, load more
+6. QA: theme check, live preview, theme editor, add to cart to checkout, Lighthouse
+
+## Not built yet
+`er-video-card` comes with the video carousel in phase 2.

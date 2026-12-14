@@ -44,7 +44,8 @@
         "show_payment": true,
         "copyright_name": "Print to Gift",
         "copyright_extra": ""
-      }
+      },
+      "disabled": true
     },
     "footer": {
       "type": "page-footer",
@@ -75,7 +76,7 @@
           "type": "text",
           "settings": {
             "heading_text": "About Us",
-            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from.   <a href=\"/pages/about-us\" title=\"About us\">More Info</a></p>"
+            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from.   <a href=\"\/pages\/about-us\" title=\"About us\">More Info<\/a><\/p>"
           }
         }
       },
@@ -101,9 +102,52 @@
         "margin-top": 56,
         "margin-bottom": 8
       }
+    },
+    "er_footer": {
+      "type": "er-footer",
+      "blocks": {
+        "menu_ptg1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Discover",
+            "menu": "footer"
+          }
+        },
+        "menu_ptg2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "customer-service"
+          }
+        },
+        "menu_ptg3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Info",
+            "menu": "information"
+          }
+        }
+      },
+      "block_order": [
+        "menu_ptg1",
+        "menu_ptg2",
+        "menu_ptg3"
+      ],
+      "settings": {
+        "show_petals": true,
+        "logo_width": 220,
+        "brand_name": "Print to Gift",
+        "tagline": "Gifts that outlast the occasion.",
+        "news_heading": "Join our list",
+        "show_country": true,
+        "show_payment": true,
+        "chat_label": "Message us",
+        "chat_link": "shopify:\/\/pages\/contact"
+      }
     }
   },
   "order": [
+    "er_footer",
     "ptg_footer",
     "footer"
   ]

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Pill button.
+  Params: label, url (renders <a>; otherwise <button>), style ('primary' | 'outline'),
+  arrow (default true), type (button type), class
+{%- endcomment -%}
+{%- liquid
+  assign er_style = style | default: 'primary'
+  assign er_arrow = true
+  if arrow == false
+    assign er_arrow = false
+  endif
+-%}
+{%- if url != blank -%}
+  <a href="{{ url }}" class="er-btn er-btn--{{ er_style }} {{ class }}">
+    <span>{{ label | escape }}</span>
+    {%- if er_arrow -%}{%- render 'ptg-icon', icon: 'arrow-right', size: 16 -%}{%- endif -%}
+  </a>
+{%- else -%}
+  <button type="{{ type | default: 'button' }}" class="er-btn er-btn--{{ er_style }} {{ class }}">
+    <span>{{ label | escape }}</span>
+    {%- if er_arrow -%}{%- render 'ptg-icon', icon: 'arrow-right', size: 16 -%}{%- endif -%}
+  </button>
+{%- endif -%}

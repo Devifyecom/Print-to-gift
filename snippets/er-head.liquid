@@ -1,0 +1,30 @@
+{%- comment -%}
+  Redesign (er-) design system: CSS, scripts and colour tokens from
+  Theme settings → Redesign. Rendered once from layout/theme.liquid.
+  The er sections reuse ptg-core.js (dialogs, focus trap) and ptg-header.js
+  (predictive search), which snippets/ptg-head loads before this.
+{%- endcomment -%}
+{{ 'er-base.css' | asset_url | stylesheet_tag }}
+{{ 'er-chrome.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'er-chrome.js' | asset_url }}" defer="defer"></script>
+
+{% style %}
+  .er-scope {
+    --c-bg: {{ settings.er_color_bg | default: '#000000' }};
+    --c-surface: {{ settings.er_color_surface | default: '#111111' }};
+    --c-bg-green-top: {{ settings.er_color_green_top | default: '#0C2B1F' }};
+    --c-bg-green-bottom: {{ settings.er_color_green_bottom | default: '#061810' }};
+    --c-accent: {{ settings.er_color_accent | default: '#C0282E' }};
+    --c-accent-dark: {{ settings.er_color_accent_dark | default: '#A92026' }};
+    --c-accent-tint: {{ settings.er_color_accent_tint | default: '#2A0D0D' }};
+    --c-text: {{ settings.er_color_text | default: '#FFFFFF' }};
+    --c-muted: {{ settings.er_color_muted | default: '#9D9698' }};
+    --c-star: {{ settings.er_color_star | default: '#00B67A' }};
+    --c-verified: {{ settings.er_color_verified | default: '#1DA1F2' }};
+    {%- if settings.er_heading_font == 'theme' %}
+      --er-font-heading: var(--font-headline, Georgia, serif);
+    {%- else %}
+      --er-font-heading: "New York", "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", "Droid Serif", Times, "Source Serif Pro", serif;
+    {%- endif %}
+  }
+{% endstyle %}

@@ -1,0 +1,17 @@
+{%- comment -%}
+  Product badge pill. Params: product, text (optional override)
+  Source order: text → metafield custom.badge → first tag "badge:best-seller".
+{%- endcomment -%}
+{%- liquid
+  assign er_badge = text | default: product.metafields.custom.badge.value
+  if er_badge == blank and product
+    for tag in product.tags
+      assign er_prefix = tag | slice: 0, 6 | downcase
+      if er_prefix == 'badge:'
+        assign er_badge = tag | split: ':' | last | replace: '-', ' ' | strip
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if er_badge != blank -%}<span class="er-badge">{{ er_badge | escape }}</span>{%- endif -%}

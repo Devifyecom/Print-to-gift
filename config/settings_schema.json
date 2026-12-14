@@ -1678,5 +1678,103 @@
         "label": "t:settings_schema.animations.settings.disabled_animation_on_mobile.label"
       }
     ]
+  },
+  {
+    "name": "Redesign",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Colours, fonts and effects for the redesigned (er-) sections."
+      },
+      {
+        "type": "color",
+        "id": "er_color_bg",
+        "label": "Page background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "er_color_surface",
+        "label": "Card surface",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "er_color_green_top",
+        "label": "Deep green (top)",
+        "default": "#0C2B1F"
+      },
+      {
+        "type": "color",
+        "id": "er_color_green_bottom",
+        "label": "Deep green (bottom)",
+        "default": "#061810"
+      },
+      {
+        "type": "color",
+        "id": "er_color_accent",
+        "label": "Accent",
+        "default": "#C0282E"
+      },
+      {
+        "type": "color",
+        "id": "er_color_accent_dark",
+        "label": "Accent hover",
+        "default": "#A92026"
+      },
+      {
+        "type": "color",
+        "id": "er_color_accent_tint",
+        "label": "Accent tint background",
+        "default": "#2A0D0D"
+      },
+      {
+        "type": "color",
+        "id": "er_color_text",
+        "label": "Text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "er_color_muted",
+        "label": "Muted text",
+        "default": "#9D9698"
+      },
+      {
+        "type": "color",
+        "id": "er_color_star",
+        "label": "Star boxes",
+        "default": "#00B67A"
+      },
+      {
+        "type": "color",
+        "id": "er_color_verified",
+        "label": "Verified tick",
+        "default": "#1DA1F2"
+      },
+      {
+        "type": "select",
+        "id": "er_heading_font",
+        "label": "Heading font",
+        "options": [
+          {
+            "value": "serif",
+            "label": "System serif (New York)"
+          },
+          {
+            "value": "theme",
+            "label": "Theme heading font"
+          }
+        ],
+        "default": "serif"
+      },
+      {
+        "type": "checkbox",
+        "id": "er_snow",
+        "label": "Falling snow effect",
+        "info": "Always off for visitors who prefer reduced motion.",
+        "default": true
+      }
+    ]
   }
 ]
