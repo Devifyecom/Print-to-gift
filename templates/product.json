@@ -64,14 +64,6 @@
             "size_text_mobile": 140
           }
         },
-        "text_WXcLnR": {
-          "type": "text",
-          "settings": {
-            "heading": "Sample Heading",
-            "content": "<p>Sample Content</p>",
-            "page": ""
-          }
-        },
         "variant_picker": {
           "type": "variant_picker",
           "disabled": true,
@@ -333,7 +325,6 @@
         "feature_tags_44iTGm",
         "separator_Qt7zAY",
         "price",
-        "text_WXcLnR",
         "variant_picker",
         "ptg_options",
         "ptg_upload",
@@ -439,27 +430,6 @@
         "margin-bottom": 60
       }
     },
-    "ptg_product_grid_LpCL6Q": {
-      "type": "ptg-product-grid",
-      "name": "PTG Best Sellers",
-      "settings": {
-        "heading": "Best Sellers",
-        "subheading": "",
-        "collection": "",
-        "products_to_show": 8,
-        "columns": 4,
-        "mobile_slider": false,
-        "show_subtitle": true,
-        "show_rating": true,
-        "show_save": true,
-        "hover_swap": true,
-        "cta_label": "Shop All",
-        "cta_link": "",
-        "bg_color": "",
-        "padding_top": 56,
-        "padding_bottom": 56
-      }
-    },
     "newsletter_dznx9H": {
       "type": "newsletter",
       "blocks": {
@@ -504,7 +474,6 @@
     "breadcrumbs",
     "main",
     "image_with_text_WxXpEB",
-    "ptg_product_grid_LpCL6Q",
     "newsletter_dznx9H"
   ]
 }
