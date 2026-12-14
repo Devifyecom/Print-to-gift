@@ -1,9 +1,9 @@
 # Redesign: setup and go-live guide
 
-Branch: `redesign`. Nothing changes on your live store until this branch is merged
-into `main` (which syncs to the live theme).
+The redesign was pushed to `main` on 2026-12-14, so it is on the theme connected to
+`main`. The last commit before the redesign work reached `main` is `5a8be2b`.
 
-## 1. Fix before going live
+## 1. Fix first
 
 - **Free shipping says two different things.** Theme settings → Print to Gift →
   "Free shipping on every order" is on by default, while the announcement bar and
@@ -16,10 +16,10 @@ into `main` (which syncs to the live theme).
   first order" in the footer (the discount code must exist).
 - **Christmas:** check the delivery estimate settings and cut-off dates.
 
-## 2. Preview it
+## 2. Check it on your store
 
-Shopify admin → Online Store → Themes → Add theme → Connect from GitHub →
-`redesign`. Then on the preview:
+In Shopify admin → Online Store → Themes, open the theme connected to `main` and
+check:
 
 - [ ] Home, a collection, the rose product and the cart, on a phone and a computer
 - [ ] Add the rose box with both hearts engraved: the names show in the cart drawer,
