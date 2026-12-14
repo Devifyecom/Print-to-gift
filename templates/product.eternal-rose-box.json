@@ -23,36 +23,26 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "ptg_badge": {
+          "type": "ptg_badge",
+          "settings": {
+            "text": "Best-selling gift",
+            "style": "soft"
+          }
+        },
         "title": {
           "type": "title",
           "settings": {
-            "brand": "",
             "enable_vendor_link": false,
             "size_text": 180,
             "size_text_mobile": 160
           }
         },
-        "rating": {
-          "type": "rating",
-          "disabled": true,
-          "settings": {}
-        },
-        "feature_tags_44iTGm": {
-          "type": "feature_tags",
+        "ptg_rating": {
+          "type": "ptg_rating",
           "settings": {
-            "metafield": "custom.feature_tags",
-            "limit": 4,
-            "text_color": "#717171",
-            "border_color": "#ececec"
-          }
-        },
-        "separator_Qt7zAY": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": false,
-            "color-background": "#000000",
-            "margin-top": 8,
-            "margin-bottom": 8
+            "label": "[rating] ([count] reviews)",
+            "target": "ptg-reviews"
           }
         },
         "price": {
@@ -64,89 +54,67 @@
             "size_text_mobile": 140
           }
         },
-        "text_WXcLnR": {
-          "type": "text",
+        "ptg_swatches_rose": {
+          "type": "ptg_swatches",
           "settings": {
-            "heading": "Sample Heading",
-            "content": "<p>Sample Content</p>",
-            "page": ""
+            "option_name": "Rose",
+            "label": "Rose colour",
+            "style": "image",
+            "shape": "square",
+            "size": 56,
+            "colors": "Red: #b3122e\nPink: #f4a7b9\nWhite: #f5f1ea\nBlue: #2f5fa8"
+          }
+        },
+        "ptg_swatches_necklace": {
+          "type": "ptg_swatches",
+          "settings": {
+            "option_name": "Necklace",
+            "label": "Necklace",
+            "style": "color",
+            "shape": "round",
+            "size": 36,
+            "colors": "Gold: #d4af37\nSilver: #c0c0c0\nRose Gold: #b76e79"
           }
         },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
-            "color_swatch_names": "",
-            "variant_picture_swatch_names": "",
             "thumb_size": 60,
             "radius": "default",
             "border_radius": 0,
-            "dropdown_swatch_names": "",
             "margin-top": 8,
             "margin-bottom": 8,
             "size_icon": "check_mark",
-            "size_link": "",
-            "variant_name": "",
-            "size_content": "",
-            "metafield": "",
             "enable-striped-rows": true
           }
         },
-        "ptg_options": {
-          "type": "ptg_options",
+        "ptg_engraving": {
+          "type": "ptg_engraving",
           "settings": {
-            "show_numbers": true,
-            "hide_picker": true
+            "left_label": "Left heart",
+            "left_placeholder": "e.g. Emma",
+            "left_property": "Left Heart",
+            "right_label": "Right heart",
+            "right_placeholder": "e.g. Forever",
+            "right_property": "Right Heart",
+            "max": 10,
+            "required": false,
+            "required_message": "Please add both engravings.",
+            "ideas_label": "Need an idea?",
+            "ideas": "Forever | Always\nYou | Me\nMine | Yours\nLove | Always",
+            "symbols": "♥ & ∞ ★ ☾",
+            "symbols_label": "Insert symbol",
+            "zoom_label": "Tap the necklace to zoom",
+            "font": "script",
+            "text_size": 5,
+            "left_x": 35,
+            "left_y": 55,
+            "left_rotate": -12,
+            "right_x": 65,
+            "right_y": 58,
+            "right_rotate": 12
           }
-        },
-        "ptg_upload": {
-          "type": "ptg_upload",
-          "disabled": true,
-          "settings": {
-            "title": "Upload your photo",
-            "show_number": true,
-            "upload_label": "Photo [n]",
-            "required": true,
-            "photo_guide": true,
-            "editor": true,
-            "auto_open": true,
-            "send_later": true,
-            "send_later_title": "Order now, send your photo later",
-            "send_later_text": "We'll email you an upload link. Today's price is locked in."
-          }
-        },
-        "ptg_names": {
-          "type": "ptg_names",
-          "disabled": true,
-          "settings": {
-            "title": "Name",
-            "show_number": true,
-            "label": "Name [n]",
-            "placeholder": "e.g. Biscuit",
-            "max": 20
-          }
-        },
-        "ptg_card": {
-          "type": "ptg_card",
-          "disabled": true,
-          "settings": {
-            "product": "write-something-personal",
-            "title": "Write something personal",
-            "text": "Your words, sealed in an envelope",
-            "to_label": "To",
-            "to_placeholder": "Sarah",
-            "message_label": "Your message",
-            "message_placeholder": "Write it the way you would say it out loud.",
-            "message_max": 200,
-            "hint": "Printed exactly as you type it, spelling and all.",
-            "from_label": "From",
-            "from_placeholder": "James"
-          }
-        },
-        "ptg_summary": {
-          "type": "ptg_summary",
-          "disabled": true,
-          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -158,206 +126,125 @@
             "background_color": "rgba(0,0,0,0)"
           }
         },
-        "promo_67ttgj": {
-          "type": "promo",
+        "ptg_addon": {
+          "type": "ptg_addon",
           "settings": {
-            "content": "<p>🎟️ Use code \"Beauty\" for 10% OFF!</p>",
-            "text_alignment": "center",
-            "color-body-text": "#a04848",
-            "background_color": "#f6f2ea"
+            "title": "Write something personal",
+            "subtitle": "Your words, sealed in an envelope",
+            "message_label": "Your message",
+            "message_placeholder": "Write it the way you'd say it out loud.",
+            "message_max": 200,
+            "message_property": "Message",
+            "message_required": "Please write your message, or untick the card.",
+            "add_error": "We couldn't add your message card. Please try again.",
+            "editor_note": "Pick an add-on product that is in stock to show this block."
           }
         },
-        "payments_badge_EFynmG": {
-          "type": "payments_badge",
+        "ptg_gift_bar": {
+          "type": "ptg_gift_bar",
           "settings": {
-            "content": "",
-            "desktop_text_horizontal_position": "center",
-            "badge_type": "payment_icons",
-            "color-body-text": "rgba(0,0,0,0)",
-            "background_color": "rgba(0,0,0,0)"
+            "threshold": 0,
+            "gift": "free gift",
+            "text": "Add this, then [amount] more for your [gift]",
+            "reached_text": "This order gets your [gift]"
           }
         },
-        "separator_DwMham": {
-          "type": "separator",
+        "ptg_arrival": {
+          "type": "ptg_arrival",
           "settings": {
-            "show-separator-line": false,
-            "color-background": "#000000",
-            "margin-top": 8,
-            "margin-bottom": 8
+            "arrives_label": "Arrives",
+            "to_label": "to",
+            "production_days": 2,
+            "transit_min": 3,
+            "transit_max": 7,
+            "cutoff_hour": 14,
+            "skip_weekends": true,
+            "holidays": "2026-12-25\n2026-12-26\n2027-01-01"
           }
         },
-        "e23830b4-3ca6-452f-a7d1-cb245a3e9282": {
-          "type": "bulletpoints",
+        "ptg_proof": {
+          "type": "ptg_proof",
           "settings": {
-            "metafield": "custom.features",
-            "default_text": ""
+            "count_text": "Gifted by [count]+ happy customers",
+            "verified_text": "Verified buyer"
           }
         },
-        "00841757-ace4-48f5-8edb-08c8c579a24f": {
-          "type": "separator",
+        "ptg_stories": {
+          "type": "ptg_stories",
           "settings": {
-            "show-separator-line": true,
-            "color-background": "#e0dedb",
-            "margin-top": 0,
-            "margin-bottom": 0
+            "heading": "Seen on our Instagram",
+            "label_1": "The reveal",
+            "label_2": "Their names",
+            "label_3": "Wearing it",
+            "label_4": "Unboxing"
+          }
+        },
+        "ptg_heading": {
+          "type": "ptg_heading",
+          "settings": {
+            "heading": "🌹 A rose that lasts, a necklace that stays",
+            "text": "<p>A preserved rose in a keepsake box, with an engraved necklace hidden underneath.</p>",
+            "align": "left"
           }
         },
         "description": {
           "type": "description",
           "settings": {
-            "is_open": false,
-            "icon": "none"
+            "is_open": true,
+            "icon": "heart"
           }
         },
-        "a8e9c281-a34c-4fe4-94a1-ea9a3880dc33": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": true,
-            "color-background": "#e0dedb",
-            "margin-top": 0,
-            "margin-bottom": 0
-          }
-        },
-        "1c9b0bb2-fe62-4649-9439-76836162d773": {
+        "tab_included": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "How to use",
-            "content": "",
-            "metafield_variables": "",
-            "page": "",
-            "icon": "none"
+            "heading": "What's included",
+            "content": "<ul><li>Preserved rose in a gift box</li><li>Necklace with your engraving</li><li>Gift-ready packaging</li></ul>",
+            "icon": "box"
           }
         },
-        "2ce0b4b1-3440-40cd-92c2-15d46e61dfca": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": true,
-            "color-background": "#e0dedb",
-            "margin-top": 0,
-            "margin-bottom": 0
-          }
-        },
-        "5fed6e0f-fb7e-4874-8ba9-3321623fc828": {
+        "tab_shipping": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Ingredients ",
-            "content": "",
-            "metafield_variables": "",
-            "page": "",
-            "icon": "none"
+            "heading": "Shipping and returns",
+            "content": "<p>Made to order and shipped within 2 business days. Delivery times are shown above and at checkout.</p>",
+            "icon": "truck"
           }
         },
-        "separator_jY8GV3": {
-          "type": "separator",
+        "ptg_trust": {
+          "type": "ptg_trust",
           "settings": {
-            "show-separator-line": true,
-            "color-background": "#e0dedb",
-            "margin-top": 0,
-            "margin-bottom": 0
-          }
-        },
-        "video_reels_fUDDgA": {
-          "type": "video_reels",
-          "settings": {
-            "heading": "Complete your beauty ritual",
-            "show_play_pause": true,
-            "show_unmute": true,
-            "auto_advanced": false,
-            "enable_quick_add": true,
-            "hide_brand": false,
-            "video_reels_1_product": "",
-            "video_reels_2_product": "",
-            "video_reels_3_product": "",
-            "video_reels_4_product": "",
-            "video_reels_5_product": "",
-            "video_reels_6_product": ""
-          }
-        },
-        "separator_BNyJGF": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": false,
-            "color-background": "#e0dedb",
-            "margin-top": 16,
-            "margin-bottom": 8
-          }
-        },
-        "78809992-2318-4893-9402-6cfd49f50b6a": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": true,
-            "color-background": "#e0dedb",
-            "margin-top": 0,
-            "margin-bottom": 0
-          }
-        },
-        "d162f900-ee92-4311-b27d-d5f312fa73f2": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Delivery  and  return policy",
-            "content": "<p>Our team will ship your order within 5 business days. The time it takes to receive your order depends on the shipping method chosen at checkout. </p><p><br/></p><p>We hope you to love it, but if you need to make a return, breathe easy. Returns are always free and can be done in person or by mail. </p>",
-            "metafield_variables": "",
-            "page": "",
-            "icon": "none"
-          }
-        },
-        "separator_M9U6NC": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": true,
-            "color-background": "#e0dedb",
-            "margin-top": 0,
-            "margin-bottom": 0
-          }
-        },
-        "upsell_Fzh866": {
-          "type": "upsell",
-          "settings": {
-            "heading": "Frequently paired with",
-            "product_upsell": [
-              "bakuchiol-retinol-alternative-smoothing-serum",
-              "body-salt-scrub-cranberry-300-g",
-              "corrective-eye-cream-green-tea"
-            ],
-            "show_vendor": true,
-            "image-ratio": "original",
-            "button_select": "link"
+            "icon_1": "chat",
+            "label_1": "24/7 support",
+            "icon_2": "refresh",
+            "label_2": "30-day returns",
+            "icon_3": "lock",
+            "label_3": "Secure payment",
+            "icon_4": "truck",
+            "label_4": "Tracked shipping"
           }
         }
       },
       "block_order": [
+        "ptg_badge",
         "title",
-        "rating",
-        "feature_tags_44iTGm",
-        "separator_Qt7zAY",
+        "ptg_rating",
         "price",
-        "text_WXcLnR",
+        "ptg_swatches_rose",
+        "ptg_swatches_necklace",
         "variant_picker",
-        "ptg_options",
-        "ptg_upload",
-        "ptg_names",
-        "ptg_card",
-        "ptg_summary",
+        "ptg_engraving",
         "buy_buttons",
-        "promo_67ttgj",
-        "payments_badge_EFynmG",
-        "separator_DwMham",
-        "e23830b4-3ca6-452f-a7d1-cb245a3e9282",
-        "00841757-ace4-48f5-8edb-08c8c579a24f",
+        "ptg_addon",
+        "ptg_gift_bar",
+        "ptg_arrival",
+        "ptg_proof",
+        "ptg_stories",
+        "ptg_heading",
         "description",
-        "a8e9c281-a34c-4fe4-94a1-ea9a3880dc33",
-        "1c9b0bb2-fe62-4649-9439-76836162d773",
-        "2ce0b4b1-3440-40cd-92c2-15d46e61dfca",
-        "5fed6e0f-fb7e-4874-8ba9-3321623fc828",
-        "separator_jY8GV3",
-        "video_reels_fUDDgA",
-        "separator_BNyJGF",
-        "78809992-2318-4893-9402-6cfd49f50b6a",
-        "d162f900-ee92-4311-b27d-d5f312fa73f2",
-        "separator_M9U6NC",
-        "upsell_Fzh866"
+        "tab_included",
+        "tab_shipping",
+        "ptg_trust"
       ],
-      "custom_css": [],
       "settings": {
         "enable_sticky_buy_button": true,
         "full-width-enabled": false,
@@ -378,131 +265,181 @@
         "margin-bottom": 28
       }
     },
-    "image_with_text_WxXpEB": {
-      "type": "image-with-text",
+    "story": {
+      "type": "ptg-rose-story",
       "blocks": {
-        "heading_WcihaF": {
-          "type": "heading",
+        "row_1": {
+          "type": "row",
           "settings": {
-            "heading": "Your Daily Routine",
-            "disable_on_mobile": false,
-            "size_heading": 200,
-            "size_heading_mobile": 100
+            "image_number": 1,
+            "title": "A gift with a hidden surprise",
+            "text": "<p>Open the box, lift the rose and find the engraved necklace waiting underneath.</p>"
           }
         },
-        "text_gYtHLC": {
-          "type": "text",
+        "row_2": {
+          "type": "row",
           "settings": {
-            "text": "<p>Discover products for daily care.</p>",
-            "text_style": "body",
-            "disable_on_mobile": false
+            "image_number": 2,
+            "title": "Made to last",
+            "text": "<p>A real rose, preserved to keep its colour and soft petals. No water, no fuss.</p>"
           }
         },
-        "button_KUwMHB": {
-          "type": "button",
+        "row_3": {
+          "type": "row",
           "settings": {
-            "button_select": "primary",
-            "button_label": "Check now",
-            "button_link": "",
-            "disable_on_mobile": false
+            "image_number": 3,
+            "title": "A keepsake for years",
+            "text": "<p>A rose that stays beautiful, for someone who means the world.</p>"
           }
         }
       },
       "block_order": [
-        "heading_WcihaF",
-        "text_gYtHLC",
-        "button_KUwMHB"
+        "row_1",
+        "row_2",
+        "row_3"
       ],
-      "disabled": true,
       "settings": {
-        "advanced_heading": false,
-        "title": "",
-        "heading_richtext": "<h2>Your headline here</h2>",
-        "layout": "image_first",
-        "desktop-percentage-image-width": 50,
-        "full-width-enabled": true,
-        "slide_height": "adapt_to_first_image",
-        "desktop_fixed_height": 320,
-        "mobile_fixed_height": 460,
-        "section-color-body-text": "rgba(0,0,0,0)",
-        "section-color-overlay": "rgba(0,0,0,0)",
-        "section-color-overlay-opacity": 100,
-        "color-body-text": "rgba(0,0,0,0)",
-        "color-overlay": "#e5f8f8",
-        "color-overlay-opacity": 100,
-        "desktop_text_vertical_position": "center",
-        "desktop_text_horizontal_position": "center",
-        "mobile_text_horizontal_position": "center",
-        "margin-top": 0,
-        "margin-bottom": 60
-      }
-    },
-    "ptg_product_grid_LpCL6Q": {
-      "type": "ptg-product-grid",
-      "name": "PTG Best Sellers",
-      "settings": {
-        "heading": "Best Sellers",
-        "subheading": "",
-        "collection": "",
-        "products_to_show": 8,
-        "columns": 4,
-        "mobile_slider": false,
-        "show_subtitle": true,
-        "show_rating": true,
-        "show_save": true,
-        "hover_swap": true,
-        "cta_label": "Shop All",
-        "cta_link": "",
-        "bg_color": "",
+        "start": "left",
         "padding_top": 56,
         "padding_bottom": 56
       }
     },
-    "newsletter_dznx9H": {
-      "type": "newsletter",
+    "ugc": {
+      "type": "ptg-rose-ugc",
       "blocks": {
-        "heading_mnJyLx": {
-          "type": "heading",
+        "video_1": {
+          "type": "video",
           "settings": {
-            "heading": "Get 20% off your first order",
-            "heading_disable_on_mobile": false,
-            "size_heading": 200,
-            "size_heading_mobile": 100
+            "caption": "The reveal"
           }
         },
-        "paragraph_afW3hE": {
-          "type": "paragraph",
+        "video_2": {
+          "type": "video",
           "settings": {
-            "paragraph": "<p>Be the first to know about new collections and exclusive offers.</p>",
-            "text_disable_on_mobile": false
+            "caption": "Unboxing"
           }
         },
-        "email_form_gr8qVy": {
-          "type": "email_form",
+        "video_3": {
+          "type": "video",
           "settings": {
-            "button_select": "primary",
-            "button_label": ""
+            "caption": "Wearing it"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "caption": "Their reaction"
           }
         }
       },
       "block_order": [
-        "heading_mnJyLx",
-        "paragraph_afW3hE",
-        "email_form_gr8qVy"
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
       ],
       "settings": {
-        "color-body-text": "rgba(0,0,0,0)",
-        "background_color": "#edf5f4",
-        "margin-top": 100,
-        "margin-bottom": 100
+        "eyebrow": "Real moments",
+        "heading": "Turn the rose.",
+        "heading_accent": "Watch her find it.",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "ptg-rose-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "icon": "clock",
+            "question": "How long does the rose last?",
+            "answer": "<p>It's a real rose, preserved to keep its colour and soft petals. Keep it in its box, out of direct sunlight and away from damp, and it keeps its look for years.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "icon": "sparkle",
+            "question": "Does it need water or care?",
+            "answer": "<p>No water at all: it would spoil the petals. If it gets dusty, blow on it gently or use a soft, dry brush.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "icon": "heart",
+            "question": "Can the necklace be adjusted?",
+            "answer": "<p>Yes, the chain has an extender so it can be worn at the length they like.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "icon": "package",
+            "question": "Does it arrive ready to give?",
+            "answer": "<p>Yes. It arrives assembled in its gift box with the necklace inside, ready to hand over.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "icon": "chat",
+            "question": "How can I contact you?",
+            "answer": "<p>Send us a message from our contact page and we'll get back to you as soon as we can.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "icon": "lock",
+            "question": "How can I pay?",
+            "answer": "<p>With any of the payment options shown at checkout, including major cards and express wallets.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "first_open": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "reviews": {
+      "type": "ptg-rose-reviews",
+      "settings": {
+        "heading": "Customer reviews",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "complete": {
+      "type": "ptg-rose-complete",
+      "settings": {
+        "eyebrow": "You may also like",
+        "heading": "Complete",
+        "heading_accent": "the gift.",
+        "limit": 4,
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
     "breadcrumbs",
     "main",
-    "image_with_text_WxXpEB",
-    "ptg_product_grid_LpCL6Q",
-    "newsletter_dznx9H"
+    "story",
+    "ugc",
+    "faq",
+    "reviews",
+    "complete"
   ]
 }
