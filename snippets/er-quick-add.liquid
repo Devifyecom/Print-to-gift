@@ -1,0 +1,38 @@
+{%- comment -%}
+  Quick add under a product card. ptg-cart.js catches the /cart/add submit and
+  opens the drawer. Skipped for products that need a photo or engraving.
+  Params: product, label, uid
+{%- endcomment -%}
+{%- liquid
+  assign personalised = false
+  if product.template_suffix != blank
+    assign personalised = true
+  elsif settings.ptg_pz_enabled
+    assign pz_tag = settings.ptg_pz_tag | strip
+    if settings.ptg_pz_scope != 'tagged'
+      assign personalised = true
+    elsif pz_tag != blank and product.tags contains pz_tag
+      assign personalised = true
+    endif
+  endif
+-%}
+{%- if personalised == false and product.available -%}
+  {%- if product.has_only_default_variant -%}
+    <form class="er-quick" method="post" action="{{ routes.cart_add_url }}">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="er-quick__btn" aria-label="{{ label | escape }}: {{ product.title | escape }}">{{ label | escape }}</button>
+    </form>
+  {%- else -%}
+    <details class="er-quick">
+      <summary class="er-quick__btn" aria-label="{{ label | escape }}: {{ product.title | escape }}">{{ label | escape }}</summary>
+      <form class="er-quick__form" method="post" action="{{ routes.cart_add_url }}">
+        <select name="id" aria-label="{{ product.title | escape }}">
+          {%- for variant in product.variants -%}
+            {%- if variant.available -%}<option value="{{ variant.id }}">{{ variant.title | escape }} · {{ variant.price | money }}</option>{%- endif -%}
+          {%- endfor -%}
+        </select>
+        <button type="submit" class="er-quick__btn er-quick__btn--solid">{{ 'ptg.cart.add' | t }}</button>
+      </form>
+    </details>
+  {%- endif -%}
+{%- endif -%}

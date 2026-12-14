@@ -15,6 +15,11 @@
 
   var desktopQuery = window.matchMedia("(min-width: 990px)");
 
+  /* data-drawer="always": filters stay a drawer on wide screens too */
+  function isSidebar(root) {
+    return desktopQuery.matches && root.getAttribute("data-drawer") !== "always";
+  }
+
   function Collection(root) {
     this.root = root;
     this.sectionId = root.getAttribute("data-ptg-section-id");
@@ -60,7 +65,7 @@
       var link = e.target.closest("a[data-ptg-filter-link]");
       if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
         e.preventDefault();
-        var isPage = !!link.closest(".ptg-coll__pages");
+        var isPage = !!link.closest(".ptg-coll__pages, [data-ptg-coll-pages]");
         self.render(link.href, { scroll: isPage });
       }
     });
@@ -106,7 +111,7 @@
     });
 
     var onQuery = function () {
-      if (desktopQuery.matches && self.drawerOpen) self.closeDrawer({ restoreFocus: false });
+      if (isSidebar(self.root) && self.drawerOpen) self.closeDrawer({ restoreFocus: false });
     };
     if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", onQuery);
     else if (desktopQuery.addListener) desktopQuery.addListener(onQuery);
@@ -175,7 +180,7 @@
           window.history.pushState({ ptgCollection: true }, "", self.lastHref);
         }
         if (opts.scroll) {
-          var top = self.q(".ptg-coll__body");
+          var top = self.q("[data-ptg-coll-body], .ptg-coll__body");
           if (top) top.scrollIntoView({ behavior: PTG.reducedMotion() ? "auto" : "smooth", block: "start" });
         }
         PTG.emit("ptg:collection:updated", { url: url }, self.root);
@@ -266,7 +271,7 @@
           else wrap.remove();
         }
         if (firstNew) {
-          var link = firstNew.querySelector(".ptg-card__link");
+          var link = firstNew.querySelector(".ptg-card__link, .er-card");
           if (link) link.focus({ preventScroll: true });
         }
         PTG.emit("ptg:collection:updated", { url: btn.href, append: true }, self.root);
@@ -281,7 +286,7 @@
   /* Mobile filter drawer                                             */
   /* ---------------------------------------------------------------- */
   Collection.prototype.openDrawer = function (opener) {
-    if (this.drawerOpen || desktopQuery.matches) return;
+    if (this.drawerOpen || isSidebar(this.root)) return;
     var wrap = this.q("[data-ptg-filters]");
     var panel = this.q("[data-ptg-filters-panel]");
     if (!wrap || !panel) return;

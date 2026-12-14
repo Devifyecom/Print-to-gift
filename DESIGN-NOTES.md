@@ -55,7 +55,9 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
    `er-product.css/js` and the mobile buy bar
 4. **Done:** cart drawer and cart page. `ptg-cart-drawer` extended (reward levels,
    upsell, name and message cards), `er-cart.css/js`, `er-rewards`, `er-cart-card`
-5. Collection: restyle `ptg-collection-grid`, moment pills, load more
+5. **Done:** collection. `er-collection` (+ `er-quick-add`, `er-collection.css`) on
+   `collection.json`, reusing `ptg-collection.js`; `ptg-collection-grid` and
+   `collection.ptg.json` unchanged
 6. QA: theme check, live preview, theme editor, add to cart to checkout, Lighthouse
 
 ## Home page content
@@ -79,3 +81,8 @@ filled with real ones. The previous home sections are disabled, not deleted.
   it free. An undiscounted gift is removed again by `er-cart.js`.
 - Quantity changes use `/cart/update.js` so add-ons move with their parent line.
 - Checked against a local mock of the cart endpoints, not a live store.
+
+## Collection notes
+- Measured from `/collections/all` only: title 34/50px, accent line 19/23px, pills
+  36px, grid 2/4 columns with gaps 30x10 / 44x20, image radius 10px.
+- Quick add is off by default and skips products that need a photo or engraving.
