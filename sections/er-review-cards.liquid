@@ -1,0 +1,78 @@
+{%- comment -%}
+  Photo review cards. Only real reviews: a card with no quote is hidden on the
+  live store and shows as a placeholder in the theme editor.
+{%- endcomment -%}
+{{ 'er-home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign filled = 0
+  for block in section.blocks
+    if block.settings.quote != blank
+      assign filled = filled | plus: 1
+    endif
+  endfor
+-%}
+{%- if filled > 0 or request.design_mode -%}
+  <div class="er-scope er-section er-reviews">
+    <div class="er-container">
+      {%- render 'er-eyebrow-heading', eyebrow: s.eyebrow, heading: s.heading, align: 'left' -%}
+      <ul class="er-reviews__track">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.quote != blank or request.design_mode -%}
+            <li class="er-review" {{ block.shopify_attributes }}>
+              <span class="er-review__media">
+                {%- if b.photo -%}
+                  {{- b.photo | image_url: width: 700 | image_tag: widths: '300, 450, 700', sizes: '(min-width: 990px) 280px, 82vw', loading: 'lazy', alt: b.name -}}
+                {%- else -%}
+                  {{- 'lifestyle-2' | placeholder_svg_tag: 'er-ph' -}}
+                {%- endif -%}
+              </span>
+              {%- render 'er-stars', rating: b.stars, size: 18 -%}
+              <p class="er-review__name">
+                {{- b.name | default: 'Customer name' | escape -}}
+                {%- if b.verified -%}<svg class="er-verified" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endif -%}
+              </p>
+              {%- if b.verified -%}<p class="er-review__verified">{{ s.verified_label | escape }}</p>{%- endif -%}
+              <blockquote>{{ b.quote | default: 'Paste a real review from your review app here.' | escape }}</blockquote>
+              {%- if b.product -%}
+                <a class="er-review__link" href="{{ b.product.url }}">{{ s.link_prefix | escape }} {{ b.product.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ER Review cards",
+  "tag": "section",
+  "class": "er-section-reviews",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "paragraph", "content": "Only paste real reviews from your review app, with permission to use the photo. Empty cards are hidden on the live store." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From our customers" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "In their <br>own words." },
+    { "type": "text", "id": "verified_label", "label": "Verified label", "default": "Verified buyer" },
+    { "type": "text", "id": "link_prefix", "label": "Product link prefix", "default": "Shop" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Customer photo" },
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "info": "Only tick if your review app marks this review as verified.", "default": false },
+        { "type": "textarea", "id": "quote", "label": "Review text" },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "ER Review cards", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

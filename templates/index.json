@@ -38,8 +38,8 @@
       ],
       "name": "PTG Hero",
       "settings": {
-        "image": "shopify://shop_images/Gemini_Generated_Image_3g06hr3g06hr3g06.jpg",
-        "image_mobile": "shopify://shop_images/Gemini_Generated_Image_dm6za2dm6za2dm6z.jpg",
+        "image": "shopify:\/\/shop_images\/Gemini_Generated_Image_3g06hr3g06hr3g06.jpg",
+        "image_mobile": "shopify:\/\/shop_images\/Gemini_Generated_Image_dm6za2dm6za2dm6z.jpg",
         "focal_desktop": "center",
         "focal_mobile": "center",
         "height": "large",
@@ -51,9 +51,10 @@
         "heading": "Turn a favourite photo into a gift they'll treasure",
         "text": "",
         "cta_label": "Create yours now",
-        "cta_link": "shopify://collections/pod",
+        "cta_link": "shopify:\/\/collections\/pod",
         "trust": ""
-      }
+      },
+      "disabled": true
     },
     "ptg_best_sellers": {
       "type": "ptg-product-grid",
@@ -276,30 +277,30 @@
         "how_step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_nc8y2znc8y2znc8y.jpg",
+            "image": "shopify:\/\/shop_images\/Gemini_Generated_Image_nc8y2znc8y2znc8y.jpg",
             "icon": "paint",
             "title": "Choose your style",
-            "text": "<p>Pick a style, size and frame you love.</p>",
+            "text": "<p>Pick a style, size and frame you love.<\/p>",
             "show_guide_link": false
           }
         },
         "how_step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_hx91o7hx91o7hx91.jpg",
+            "image": "shopify:\/\/shop_images\/Gemini_Generated_Image_hx91o7hx91o7hx91.jpg",
             "icon": "upload",
             "title": "Upload your photo",
-            "text": "<p>Add a clear photo now, or send it later from the link we email you.</p>",
+            "text": "<p>Add a clear photo now, or send it later from the link we email you.<\/p>",
             "show_guide_link": true
           }
         },
         "how_step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_aukz71aukz71aukz.jpg",
+            "image": "shopify:\/\/shop_images\/Gemini_Generated_Image_aukz71aukz71aukz.jpg",
             "icon": "check-circle",
             "title": "Preview, approve & we print",
-            "text": "<p>We email a digital preview to approve before anything is printed.</p>",
+            "text": "<p>We email a digital preview to approve before anything is printed.<\/p>",
             "show_guide_link": false
           }
         }
@@ -318,7 +319,8 @@
         "bg_color": "#ffffff",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "featured_product_GyMra9": {
       "type": "featured-product",
@@ -445,7 +447,7 @@
       "settings": {
         "advanced_heading": false,
         "heading": "Featured product",
-        "heading_richtext": "<h2>Your headline here</h2>",
+        "heading_richtext": "<h2>Your headline here<\/h2>",
         "product": "custom-pet-art-fleece-blanket",
         "desktop-media-size": "normal",
         "desktop-layout": "carousel-vertical",
@@ -480,7 +482,8 @@
         "bg_color": "",
         "padding_top": 56,
         "padding_bottom": 56
-      }
+      },
+      "disabled": true
     },
     "ptg_press": {
       "type": "ptg-press-logos",
@@ -500,37 +503,37 @@
         "image_gtmc3F": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/78011e59-b263-4647-9605-71ab55f45d75.jpg"
+            "image": "shopify:\/\/shop_images\/78011e59-b263-4647-9605-71ab55f45d75.jpg"
           }
         },
         "image_XGgfjD": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg"
+            "image": "shopify:\/\/shop_images\/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg"
           }
         },
         "image_HPnWLU": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/cc8af139-7f45-4ef2-9ace-3744548caae3.jpg"
+            "image": "shopify:\/\/shop_images\/cc8af139-7f45-4ef2-9ace-3744548caae3.jpg"
           }
         },
         "image_zTUrqX": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/2036379877273.jpg"
+            "image": "shopify:\/\/shop_images\/2036379877273.jpg"
           }
         },
         "image_QxMbRb": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1724409119109.jpg"
+            "image": "shopify:\/\/shop_images\/1724409119109.jpg"
           }
         },
         "image_DTpY7w": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1744411332863.jpg"
+            "image": "shopify:\/\/shop_images\/1744411332863.jpg"
           }
         }
       },
@@ -555,7 +558,8 @@
         "bg_color": "#eef0fa",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "ptg_new_season": {
       "type": "ptg-product-grid",
@@ -584,7 +588,7 @@
         "moments_card_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/fb003628-bd23-46bc-8152-c2ad2bfc80b4.jpg",
+            "image": "shopify:\/\/shop_images\/fb003628-bd23-46bc-8152-c2ad2bfc80b4.jpg",
             "badge": "",
             "title": "Birthdays",
             "text": "",
@@ -597,7 +601,7 @@
         "moments_card_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg",
+            "image": "shopify:\/\/shop_images\/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg",
             "badge": "",
             "title": "Anniversaries",
             "text": "",
@@ -611,7 +615,7 @@
           "type": "card",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/samoyed.juno.jpg",
+            "image": "shopify:\/\/shop_images\/samoyed.juno.jpg",
             "badge": "",
             "title": "In Memory",
             "text": "",
@@ -663,7 +667,7 @@
         "moments_card_7": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/16ebfd0f-afd1-4e47-98b1-8321a70d0dd0.jpg",
+            "image": "shopify:\/\/shop_images\/16ebfd0f-afd1-4e47-98b1-8321a70d0dd0.jpg",
             "badge": "",
             "title": "Christmas",
             "text": "",
@@ -676,7 +680,7 @@
         "moments_card_8": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/1724409119109.jpg",
+            "image": "shopify:\/\/shop_images\/1724409119109.jpg",
             "badge": "",
             "title": "Just Because",
             "text": "",
@@ -705,7 +709,8 @@
         "bg_color": "",
         "padding_top": 56,
         "padding_bottom": 56
-      }
+      },
+      "disabled": true
     },
     "ptg_why": {
       "type": "ptg-why-choose-us",
@@ -715,7 +720,7 @@
           "settings": {
             "icon": "camera",
             "title": "Made from your photo",
-            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.</p>"
+            "text": "<p>Every piece starts with a photo you upload, so the gift is one of a kind.<\/p>"
           }
         },
         "why_column_2": {
@@ -723,7 +728,7 @@
           "settings": {
             "icon": "check-circle",
             "title": "Preview before we print",
-            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.</p>"
+            "text": "<p>You see a digital preview first. Nothing is printed until you approve it.<\/p>"
           }
         },
         "why_column_3": {
@@ -731,7 +736,7 @@
           "settings": {
             "icon": "gift",
             "title": "Ready to give",
-            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.</p>"
+            "text": "<p>Printed, packed and shipped to your door, or straight to theirs.<\/p>"
           }
         }
       },
@@ -749,7 +754,8 @@
         "bg_color": "",
         "padding_top": 64,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "1649160937e2665513": {
       "type": "newsletter",
@@ -766,7 +772,7 @@
         "164916093728eec38a-1": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Join our email list for exclusive offers and the latest news.</p>",
+            "paragraph": "<p>Join our email list for exclusive offers and the latest news.<\/p>",
             "text_disable_on_mobile": false
           }
         },
@@ -788,10 +794,304 @@
         "background_color": "#eef0fa",
         "margin-top": 100,
         "margin-bottom": 100
+      },
+      "disabled": true
+    },
+    "er_hero": {
+      "type": "er-hero-polaroids",
+      "settings": {
+        "show_bow": true,
+        "show_snow": true,
+        "eyebrow": "Personalised photo gifts",
+        "heading": "Turn a favourite photo into <em>a gift they'll treasure.<\/em>",
+        "collection": "pod",
+        "cta_label": "Create yours now",
+        "cta_link": "shopify:\/\/collections\/pod"
+      },
+      "blocks": {
+        "er_hero_1": {
+          "type": "polaroid",
+          "settings": {}
+        },
+        "er_hero_2": {
+          "type": "polaroid",
+          "settings": {}
+        },
+        "er_hero_3": {
+          "type": "polaroid",
+          "settings": {}
+        },
+        "er_hero_4": {
+          "type": "polaroid",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "er_hero_1",
+        "er_hero_2",
+        "er_hero_3",
+        "er_hero_4"
+      ]
+    },
+    "er_stats": {
+      "type": "er-stats-strip",
+      "settings": {},
+      "blocks": {
+        "er_stats_1": {
+          "type": "stat",
+          "settings": {
+            "icon": "camera",
+            "number": "Your photo",
+            "label": "On every piece"
+          }
+        },
+        "er_stats_2": {
+          "type": "stat",
+          "settings": {
+            "icon": "verified",
+            "number": "Preview",
+            "label": "Before we print"
+          }
+        },
+        "er_stats_3": {
+          "type": "stat",
+          "settings": {
+            "icon": "truck",
+            "number": "$50+",
+            "label": "Ships free"
+          }
+        },
+        "er_stats_4": {
+          "type": "stat",
+          "settings": {
+            "icon": "gift",
+            "number": "Returns",
+            "label": "Always on us"
+          }
+        }
+      },
+      "block_order": [
+        "er_stats_1",
+        "er_stats_2",
+        "er_stats_3",
+        "er_stats_4"
+      ]
+    },
+    "er_moments": {
+      "type": "er-moments",
+      "settings": {
+        "eyebrow": "Shop by occasion",
+        "heading": "What are we <em>celebrating?<\/em>",
+        "subheading": "Choose an occasion to see gifts for it.",
+        "cta_label": "Shop all gifts",
+        "cta_link": "shopify:\/\/collections\/all"
+      },
+      "blocks": {
+        "er_moments_1": {
+          "type": "moment",
+          "settings": {
+            "title": "Birthdays",
+            "image": "shopify:\/\/shop_images\/fb003628-bd23-46bc-8152-c2ad2bfc80b4.jpg",
+            "text": "Make their day one to remember.",
+            "link": "shopify:\/\/collections\/pod"
+          }
+        },
+        "er_moments_2": {
+          "type": "moment",
+          "settings": {
+            "title": "Anniversaries",
+            "image": "shopify:\/\/shop_images\/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg",
+            "text": "Another year, in a picture.",
+            "link": "shopify:\/\/collections\/pod"
+          }
+        },
+        "er_moments_3": {
+          "type": "moment",
+          "settings": {
+            "title": "Christmas",
+            "image": "shopify:\/\/shop_images\/16ebfd0f-afd1-4e47-98b1-8321a70d0dd0.jpg",
+            "text": "Something to unwrap and keep.",
+            "link": "shopify:\/\/collections\/pod"
+          }
+        },
+        "er_moments_4": {
+          "type": "moment",
+          "settings": {
+            "title": "Just Because",
+            "image": "shopify:\/\/shop_images\/1724409119109.jpg",
+            "text": "No occasion needed.",
+            "link": "shopify:\/\/collections\/pod"
+          }
+        }
+      },
+      "block_order": [
+        "er_moments_1",
+        "er_moments_2",
+        "er_moments_3",
+        "er_moments_4"
+      ]
+    },
+    "er_grid": {
+      "type": "er-featured-grid",
+      "settings": {
+        "eyebrow": "Popular right now",
+        "heading": "Made from <em>your photos.<\/em>",
+        "italic": "white",
+        "subheading": "Choose a piece, add your picture, and we'll print it.",
+        "collection": "pod",
+        "limit": 8,
+        "cta_label": "Shop all gifts"
       }
+    },
+    "er_videos": {
+      "type": "er-video-reactions",
+      "settings": {
+        "eyebrow": "On video",
+        "heading": "See the gifts <em>being opened.<\/em>",
+        "subheading": "Press play, then shop the gift you see."
+      },
+      "blocks": {
+        "er_videos_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "er_videos_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "er_videos_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "er_videos_4": {
+          "type": "video",
+          "settings": {}
+        },
+        "er_videos_5": {
+          "type": "video",
+          "settings": {}
+        },
+        "er_videos_6": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "er_videos_1",
+        "er_videos_2",
+        "er_videos_3",
+        "er_videos_4",
+        "er_videos_5",
+        "er_videos_6"
+      ]
+    },
+    "er_reviews": {
+      "type": "er-review-cards",
+      "settings": {
+        "eyebrow": "From our customers",
+        "heading": "In their <br>own words.",
+        "verified_label": "Verified buyer",
+        "link_prefix": "Shop"
+      },
+      "blocks": {
+        "er_reviews_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "verified": false
+          }
+        },
+        "er_reviews_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "verified": false
+          }
+        },
+        "er_reviews_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "verified": false
+          }
+        },
+        "er_reviews_4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "verified": false
+          }
+        }
+      },
+      "block_order": [
+        "er_reviews_1",
+        "er_reviews_2",
+        "er_reviews_3",
+        "er_reviews_4"
+      ]
+    },
+    "er_ugc": {
+      "type": "er-ugc-marquee",
+      "settings": {
+        "line": "Real photos, turned into gifts people keep for years",
+        "speed": 7
+      },
+      "blocks": {
+        "er_ugc_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/78011e59-b263-4647-9605-71ab55f45d75.jpg"
+          }
+        },
+        "er_ugc_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/478ad46c-755a-473a-aea4-58afd5ac30d1.jpg"
+          }
+        },
+        "er_ugc_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/cc8af139-7f45-4ef2-9ace-3744548caae3.jpg"
+          }
+        },
+        "er_ugc_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2036379877273.jpg"
+          }
+        },
+        "er_ugc_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1724409119109.jpg"
+          }
+        },
+        "er_ugc_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1744411332863.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "er_ugc_1",
+        "er_ugc_2",
+        "er_ugc_3",
+        "er_ugc_4",
+        "er_ugc_5",
+        "er_ugc_6"
+      ]
     }
   },
   "order": [
+    "er_hero",
+    "er_stats",
+    "er_moments",
+    "er_grid",
+    "er_videos",
+    "er_reviews",
+    "er_ugc",
     "ptg_hero_tTHkWE",
     "ptg_best_sellers",
     "ptg_gift_ideas",

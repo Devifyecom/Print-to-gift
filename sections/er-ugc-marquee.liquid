@@ -1,0 +1,67 @@
+{%- comment -%}
+  Two photo rows drifting in opposite directions (CSS only). Each row holds its
+  set twice so the -50% loop is seamless; the copy is hidden from assistive tech.
+{%- endcomment -%}
+{{ 'er-home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign photos = section.blocks
+  assign half = photos.size | plus: 1 | divided_by: 2
+-%}
+<div class="er-scope er-section er-ugc">
+  {%- if s.line != blank -%}<p class="er-ugc__line">{{ s.line | escape }}</p>{%- endif -%}
+  <div class="er-ugc__stage">
+    {%- for row in (1..2) -%}
+      {%- liquid
+        assign start = row | minus: 1 | times: half
+        assign count = half
+        if photos.size < 4
+          assign start = 0
+          assign count = photos.size
+        endif
+        # Repeat short sets so one copy is always wider than a large screen
+      assign repeats = 1
+      if count > 0
+        assign repeats = 12 | plus: count | minus: 1 | divided_by: count | at_least: 1
+      endif
+      assign dur = count | times: repeats | times: s.speed
+      -%}
+      <div class="er-ugc__row er-ugc__row--{{ row }}">
+        <div class="er-ugc__track" style="--dur: {{ dur }}s;">
+          {%- for copy in (1..2) -%}
+            <ul {% if copy == 2 %}aria-hidden="true"{% endif %}>
+              {%- for repeat in (1..repeats) -%}
+                {%- for block in photos limit: count offset: start -%}
+                  <li {% if copy == 1 and repeat == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                    {%- if block.settings.image -%}
+                      {{- block.settings.image | image_url: width: 400 | image_tag: widths: '150, 250, 400', sizes: '200px', loading: 'lazy', alt: '' -}}
+                    {%- else -%}
+                      {{- 'lifestyle-1' | placeholder_svg_tag: 'er-ph' -}}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ER Photo marquee",
+  "tag": "section",
+  "class": "er-section-ugc",
+  "max_blocks": 24,
+  "settings": [
+    { "type": "text", "id": "line", "label": "Line above", "default": "Real photos, turned into gifts people keep for years" },
+    { "type": "range", "id": "speed", "label": "Seconds per photo", "min": 3, "max": 15, "step": 1, "unit": "s", "default": 7 }
+  ],
+  "blocks": [
+    { "type": "photo", "name": "Photo", "settings": [{ "type": "image_picker", "id": "image", "label": "Image", "info": "4:5. Use photos you have permission to show." }] }
+  ],
+  "presets": [{ "name": "ER Photo marquee", "blocks": [{ "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }] }]
+}
+{% endschema %}

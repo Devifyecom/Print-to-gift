@@ -1,0 +1,55 @@
+{%- comment -%} Stats strip: 2 columns on mobile, one row on desktop. {%- endcomment -%}
+{{ 'er-home.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+  <div class="er-scope er-stats">
+    <ul class="er-container er-stats__grid" style="--er-cols: {{ section.blocks.size }};">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="er-stats__top">
+            {%- case b.icon -%}
+              {%- when 'stars' -%}{%- render 'er-stars', rating: b.number, size: 20 -%}
+              {%- when 'verified' -%}<svg class="er-verified" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {%- when 'none' -%}
+              {%- else -%}<span class="er-stats__icon er-stats__icon--{{ b.icon }}">{%- render 'ptg-icon', icon: b.icon, size: 19 -%}</span>
+            {%- endcase -%}
+            <span class="er-stats__num">{{ b.number | escape }}</span>
+          </span>
+          <span class="er-stats__label">{{ b.label | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ER Stats strip",
+  "tag": "section",
+  "class": "er-section-stats",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "paragraph", "content": "Only use figures that are true for your store." },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "gift", "options": [
+          { "value": "none", "label": "None" },
+          { "value": "stars", "label": "Stars (uses the number as rating)" },
+          { "value": "verified", "label": "Verified tick" },
+          { "value": "heart", "label": "Heart" },
+          { "value": "globe", "label": "Globe" },
+          { "value": "gift", "label": "Gift" },
+          { "value": "truck", "label": "Truck" },
+          { "value": "camera", "label": "Camera" },
+          { "value": "shield", "label": "Shield" }
+        ] },
+        { "type": "text", "id": "number", "label": "Big text", "default": "Free" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Gift-ready packaging" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "ER Stats strip", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
+}
+{% endschema %}

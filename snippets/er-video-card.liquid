@@ -1,0 +1,46 @@
+{%- comment -%}
+  9:16 video card with product chip. Video plays muted while in view; tap opens
+  the player (assets/er-home.js).
+  Params: video (Shopify video), video_url (mp4), poster, product, attrs
+{%- endcomment -%}
+{%- liquid
+  assign src = video_url
+  if video != blank
+    for source in video.sources
+      if source.format == 'mp4'
+        assign src = source.url
+        if source.height >= 720
+          break
+        endif
+      endif
+    endfor
+  endif
+  assign poster_img = poster | default: video.preview_image
+-%}
+<div class="er-vcard" {{ attrs }}>
+  <button type="button" class="er-vcard__play" data-er-video="{{ src | escape }}" {% if src == blank %}disabled{% endif %} aria-label="{{ 'ptg.product.play_video' | t }}{% if product %}: {{ product.title | escape }}{% endif %}">
+    {%- if poster_img -%}
+      {{- poster_img | image_url: width: 600 | image_tag: widths: '200, 300, 450, 600', sizes: '(min-width: 750px) 250px, 200px', loading: 'lazy', alt: '' -}}
+    {%- else -%}
+      {{- 'lifestyle-1' | placeholder_svg_tag: 'er-ph' -}}
+    {%- endif -%}
+    <span class="er-vcard__icon">{%- render 'ptg-icon', icon: 'play', size: 14 -%}</span>
+  </button>
+  {%- if product -%}
+    <a class="er-vcard__chip" href="{{ product.url }}">
+      {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+      <span>{{ product.title | escape }}</span>
+    </a>
+    <template data-er-video-buy>
+      <a class="er-btn er-btn--outline" href="{{ product.url }}">{{ product.title | escape }}</a>
+      {%- if product.available and product.has_only_default_variant -%}
+        <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="er-btn er-btn--primary">{{ 'ptg.product.add_to_cart' | t }}</button>
+        </form>
+      {%- else -%}
+        <a class="er-btn er-btn--primary" href="{{ product.url }}">{{ 'ptg.general.shop_now' | t }}</a>
+      {%- endif -%}
+    </template>
+  {%- endif -%}
+</div>

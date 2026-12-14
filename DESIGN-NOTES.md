@@ -22,7 +22,18 @@ Structure and styling only. No assets or copy are taken from it.
 | Footer | grid 1.5fr 1fr 1fr 1.25fr, gap 34px; social 42px circles; column titles 12px/600, .16em, uppercase; submit 38px; copyright 11.5px |
 | Floating button | 46px high, 15px/700; 48px circle on mobile |
 
-Home, product, cart and collection measurements are added in their phases.
+### Home (phase 2)
+| Item | Value |
+|---|---|
+| Hero | max 1240px, columns 1fr 1.05fr from ~900px; headline 40px, 64px desktop; button 52px high; polaroid #F4EFE8, 7px frame, 4:5 photo, sway 5.5s, bulbs twinkle 2.6s |
+| Stats | 2 columns, 4 from 750px; figure serif 23–27px; label 10.5px/600, .12em |
+| Occasion cards | radius 16–18px, 2/4 columns, gap 10/14px, gradient to 92% black, 34px arrow ring |
+| Product grid | 2/4 columns, gap 28x12 then 44x26px; title 14.5px; tagline serif italic 13px |
+| Videos | 200px cards, 250px from 750px, 9:16, radius 14px, gap 12px |
+| Reviews | 82vw swipe, 4 columns on desktop, even cards offset 14px; quote serif 16.5px |
+| Marquee | tiles 124x155 / 142x178, desktop 176x220 / 200x250, stage tilted -2.6deg |
+
+Product, cart and collection measurements are added in their phases.
 
 ## Existing theme
 Base theme: "Wonder". A `ptg-*` layer already provides a cart drawer, predictive
@@ -36,7 +47,7 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
 `ptg-cart.js` for behaviour.
 
 1. **Done:** tokens, settings, snippets, announcement, header, footer
-2. Home: `er-hero-polaroids`, `er-stats-strip`, `er-moments`, `er-featured-grid`,
+2. **Done:** `er-hero-polaroids`, `er-stats-strip`, `er-moments`, `er-featured-grid`,
    `er-video-reactions` (+ `er-video-card`), `er-review-cards`, `er-ugc-marquee`,
    `templates/index.json`
 3. Product page: restyle the existing `ptg-rose-*` blocks and sections to this design
@@ -46,5 +57,6 @@ sections used by `product.eternal-rose-box`. `main-product.liquid` must stay und
 5. Collection: restyle `ptg-collection-grid`, moment pills, load more
 6. QA: theme check, live preview, theme editor, add to cart to checkout, Lighthouse
 
-## Not built yet
-`er-video-card` comes with the video carousel in phase 2.
+## Home page content
+Videos and reviews are empty on purpose and stay hidden on the live store until
+filled with real ones. The previous home sections are disabled, not deleted.

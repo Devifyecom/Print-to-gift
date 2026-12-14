@@ -1,0 +1,42 @@
+{%- comment -%} Product grid from a collection: 4 columns desktop, 2 mobile. {%- endcomment -%}
+{{ 'er-home.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="er-scope er-section">
+  <div class="er-container">
+    {%- render 'er-eyebrow-heading', eyebrow: s.eyebrow, heading: s.heading, subheading: s.subheading, italic: s.italic -%}
+    <ul class="er-grid">
+      {%- if s.collection.products_count > 0 -%}
+        {%- for product in s.collection.products limit: s.limit -%}
+          <li>{%- render 'er-product-card', product: product -%}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li>{%- render 'er-product-card' -%}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    {%- if s.cta_label != blank -%}
+      {%- assign all_link = s.cta_link | default: s.collection.url | default: routes.all_products_collection_url -%}
+      <div class="er-center">{%- render 'er-button', label: s.cta_label, url: all_link -%}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ER Featured grid",
+  "tag": "section",
+  "class": "er-section-grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Popular right now" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Made from <em>your photos.</em>" },
+    { "type": "select", "id": "italic", "label": "Italic colour", "options": [{ "value": "white", "label": "White" }, { "value": "accent", "label": "Accent" }], "default": "white" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Choose a piece, add your picture, and we'll print it." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 16, "step": 2, "default": 8 },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop all gifts" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "ER Featured grid" }]
+}
+{% endschema %}
