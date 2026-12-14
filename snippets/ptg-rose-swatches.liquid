@@ -1,0 +1,92 @@
+{%- comment -%}
+  Print to Gift: "PTG: Option swatches" block (main-product). Shows one
+  product option (e.g. Rose or Necklace) as image or colour swatches with a
+  "Rose: Classic red" label. Choosing a swatch ticks the theme's own variant
+  picker, so variant, price, image and URL change exactly as before; the
+  theme's row for that option is hidden. Works with the variant picker set
+  to "Button".
+  Swatch look: the option value's Shopify swatch (image or colour) if set,
+  else the variant's image (image style), else the colour list below.
+  Theme colours used: --ptg-ink-primary, --ptg-ink-muted, --ptg-border, --ptg-focus.
+  Params: block, product, form_id
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign wanted = bs.option_name | downcase | strip
+  assign opt = nil
+  for o in product.options_with_values
+    assign oname = o.name | downcase | strip
+    if oname == wanted
+      assign opt = o
+    endif
+  endfor
+  assign colors = bs.colors | newline_to_br | split: '<br />'
+  assign opt_idx = 0
+  if opt
+    assign opt_idx = opt.position | minus: 1
+  endif
+-%}
+{%- if opt and product.has_only_default_variant == false -%}
+  <div
+    class="ptg-scope ptg-rb-sw ptg-rb-sw--{{ bs.style }} ptg-rb-sw--{{ bs.shape }}"
+    style="--ptg-rb-sw-size: {{ bs.size }}px;"
+    data-ptg-rb-swatches
+    data-option="{{ opt.name | escape }}"
+    data-position="{{ opt.position }}"
+    data-form="{{ form_id }}"
+    {{ block.shopify_attributes }}
+  >
+    <p class="ptg-rb-sw__label" id="PtgRbSw-{{ block.id }}">
+      {{- bs.label | default: opt.name | escape }}: <strong data-ptg-rb-sw-value>{{ opt.selected_value | escape }}</strong>
+    </p>
+    <div class="ptg-rb-sw__list" role="radiogroup" aria-labelledby="PtgRbSw-{{ block.id }}">
+      {%- for value in opt.values -%}
+        {%- liquid
+          assign img = nil
+          assign hex = nil
+          if value.swatch.image
+            assign img = value.swatch.image
+          elsif value.swatch.color
+            assign hex = value.swatch.color
+          endif
+          if bs.style == 'image' and img == nil
+            for v in product.variants
+              assign v_val = v.options[opt_idx]
+              if v_val == value and v.featured_media
+                assign img = v.featured_media.preview_image
+                break
+              endif
+            endfor
+          endif
+          if img == nil and hex == nil
+            assign vname = value | downcase | strip
+            for line in colors
+              assign pair = line | split: ':'
+              assign pname = pair.first | downcase | strip
+              if pname == vname and pair.size > 1
+                assign hex = pair.last | strip
+              endif
+            endfor
+          endif
+        -%}
+        <label class="ptg-rb-sw__item{% if value.available == false %} is-unavailable{% endif %}" title="{{ value | escape }}">
+          <input
+            type="radio"
+            class="ptg-rb-sw__input"
+            name="PtgRbSw-{{ block.id }}"
+            value="{{ value | escape }}"
+            {% if value == opt.selected_value %}checked{% endif %}
+          >
+          <span class="ptg-rb-sw__chip"{% if hex %} style="--ptg-rb-sw-color: {{ hex | escape }};"{% endif %}>
+            {%- if img -%}
+              {{ img | image_url: width: 160 | image_tag: loading: 'lazy', class: 'ptg-rb-sw__img', alt: value, width: 80, height: 80 }}
+            {%- elsif hex == nil -%}
+              <span class="ptg-rb-sw__text">{{ value | escape }}</span>
+            {%- endif -%}
+          </span>
+          <span class="ptg-visually-hidden">{{ value | escape }}</span>
+        </label>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

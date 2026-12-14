@@ -1,0 +1,436 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "main-breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "full-width-enabled": true,
+        "text_color": "rgba(0,0,0,0)",
+        "background_color": "rgba(0,0,0,0)",
+        "margin-top": 12,
+        "margin-bottom": 12
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "ptg_badge": {
+          "type": "ptg_badge",
+          "settings": {
+            "text": "Best-selling gift",
+            "style": "soft"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "enable_vendor_link": false,
+            "size_text": 180,
+            "size_text_mobile": 160
+          }
+        },
+        "ptg_rating": {
+          "type": "ptg_rating",
+          "settings": {
+            "label": "[rating] ([count] reviews)",
+            "target": "ptg-reviews"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_included": false,
+            "show_shipping_policy": true,
+            "size_text": 120,
+            "size_text_mobile": 140
+          }
+        },
+        "ptg_swatches_rose": {
+          "type": "ptg_swatches",
+          "settings": {
+            "option_name": "Rose",
+            "label": "Rose colour",
+            "style": "image",
+            "shape": "square",
+            "size": 56,
+            "colors": "Red: #b3122e\nPink: #f4a7b9\nWhite: #f5f1ea\nBlue: #2f5fa8"
+          }
+        },
+        "ptg_swatches_necklace": {
+          "type": "ptg_swatches",
+          "settings": {
+            "option_name": "Necklace",
+            "label": "Necklace",
+            "style": "color",
+            "shape": "round",
+            "size": 36,
+            "colors": "Gold: #d4af37\nSilver: #c0c0c0\nRose Gold: #b76e79"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "thumb_size": 60,
+            "radius": "default",
+            "border_radius": 0,
+            "margin-top": 8,
+            "margin-bottom": 8,
+            "size_icon": "check_mark",
+            "enable-striped-rows": true
+          }
+        },
+        "ptg_engraving": {
+          "type": "ptg_engraving",
+          "settings": {
+            "left_label": "Left heart",
+            "left_placeholder": "e.g. Emma",
+            "left_property": "Left Heart",
+            "right_label": "Right heart",
+            "right_placeholder": "e.g. Forever",
+            "right_property": "Right Heart",
+            "max": 10,
+            "required": false,
+            "required_message": "Please add both engravings.",
+            "ideas_label": "Need an idea?",
+            "ideas": "Forever | Always\nYou | Me\nMine | Yours\nLove | Always",
+            "symbols": "♥ & ∞ ★ ☾",
+            "symbols_label": "Insert symbol",
+            "zoom_label": "Tap the necklace to zoom",
+            "font": "script",
+            "text_size": 5,
+            "left_x": 35,
+            "left_y": 55,
+            "left_rotate": -12,
+            "right_x": 65,
+            "right_y": 58,
+            "right_rotate": 12
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "show_qty_selector": true,
+            "text_color": "rgba(0,0,0,0)",
+            "background_color": "rgba(0,0,0,0)"
+          }
+        },
+        "ptg_addon": {
+          "type": "ptg_addon",
+          "settings": {
+            "title": "Write something personal",
+            "subtitle": "Your words, sealed in an envelope",
+            "message_label": "Your message",
+            "message_placeholder": "Write it the way you'd say it out loud.",
+            "message_max": 200,
+            "message_property": "Message",
+            "message_required": "Please write your message, or untick the card.",
+            "add_error": "We couldn't add your message card. Please try again.",
+            "editor_note": "Pick an add-on product that is in stock to show this block."
+          }
+        },
+        "ptg_gift_bar": {
+          "type": "ptg_gift_bar",
+          "settings": {
+            "threshold": 0,
+            "gift": "free gift",
+            "text": "Add this, then [amount] more for your [gift]",
+            "reached_text": "This order gets your [gift]"
+          }
+        },
+        "ptg_arrival": {
+          "type": "ptg_arrival",
+          "settings": {
+            "arrives_label": "Arrives",
+            "to_label": "to",
+            "production_days": 2,
+            "transit_min": 3,
+            "transit_max": 7,
+            "cutoff_hour": 14,
+            "skip_weekends": true,
+            "holidays": "2026-12-25\n2026-12-26\n2027-01-01"
+          }
+        },
+        "ptg_proof": {
+          "type": "ptg_proof",
+          "settings": {
+            "count_text": "Gifted by [count]+ happy customers",
+            "verified_text": "Verified buyer"
+          }
+        },
+        "ptg_stories": {
+          "type": "ptg_stories",
+          "settings": {
+            "heading": "Seen on our Instagram",
+            "label_1": "The reveal",
+            "label_2": "Their names",
+            "label_3": "Wearing it",
+            "label_4": "Unboxing"
+          }
+        },
+        "ptg_heading": {
+          "type": "ptg_heading",
+          "settings": {
+            "heading": "🌹 A rose that lasts, a necklace that stays",
+            "text": "<p>A preserved rose in a keepsake box, with an engraved necklace hidden underneath.</p>",
+            "align": "left"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "is_open": true,
+            "icon": "heart"
+          }
+        },
+        "tab_included": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<ul><li>Preserved rose in a gift box</li><li>Necklace with your engraving</li><li>Gift-ready packaging</li></ul>",
+            "icon": "box"
+          }
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping and returns",
+            "content": "<p>Made to order and shipped within 2 business days. Delivery times are shown above and at checkout.</p>",
+            "icon": "truck"
+          }
+        },
+        "ptg_trust": {
+          "type": "ptg_trust",
+          "settings": {
+            "icon_1": "chat",
+            "label_1": "24/7 support",
+            "icon_2": "refresh",
+            "label_2": "30-day returns",
+            "icon_3": "lock",
+            "label_3": "Secure payment",
+            "icon_4": "truck",
+            "label_4": "Tracked shipping"
+          }
+        }
+      },
+      "block_order": [
+        "ptg_badge",
+        "title",
+        "ptg_rating",
+        "price",
+        "ptg_swatches_rose",
+        "ptg_swatches_necklace",
+        "variant_picker",
+        "ptg_engraving",
+        "buy_buttons",
+        "ptg_addon",
+        "ptg_gift_bar",
+        "ptg_arrival",
+        "ptg_proof",
+        "ptg_stories",
+        "ptg_heading",
+        "description",
+        "tab_included",
+        "tab_shipping",
+        "ptg_trust"
+      ],
+      "settings": {
+        "enable_sticky_buy_button": true,
+        "full-width-enabled": false,
+        "desktop-media-size": "normal",
+        "desktop-layout": "carousel-horizontal",
+        "desktop-image-ratio": "square",
+        "enable_video_looping": false,
+        "video_controls": false,
+        "video_custom_play_controls": false,
+        "video_custom_mute_controls": false,
+        "enable-preselected-variant": true,
+        "enable-image-zoom": true,
+        "mobile-image": "small",
+        "show-thumbnails-mobile": false,
+        "text_color": "rgba(0,0,0,0)",
+        "background_color": "rgba(0,0,0,0)",
+        "margin-top": 4,
+        "margin-bottom": 28
+      }
+    },
+    "story": {
+      "type": "ptg-rose-story",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "image_number": 1,
+            "title": "A gift with a hidden surprise",
+            "text": "<p>Open the box, lift the rose and find the engraved necklace waiting underneath.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "image_number": 2,
+            "title": "Made to last",
+            "text": "<p>A real rose, preserved to keep its colour and soft petals. No water, no fuss.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "image_number": 3,
+            "title": "A keepsake for years",
+            "text": "<p>A rose that stays beautiful, for someone who means the world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ],
+      "settings": {
+        "start": "left",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "ugc": {
+      "type": "ptg-rose-ugc",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "caption": "The reveal"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "caption": "Unboxing"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "caption": "Wearing it"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "caption": "Their reaction"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ],
+      "settings": {
+        "eyebrow": "Real moments",
+        "heading": "Turn the rose.",
+        "heading_accent": "Watch her find it.",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "ptg-rose-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "icon": "clock",
+            "question": "How long does the rose last?",
+            "answer": "<p>It's a real rose, preserved to keep its colour and soft petals. Keep it in its box, out of direct sunlight and away from damp, and it keeps its look for years.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "icon": "sparkle",
+            "question": "Does it need water or care?",
+            "answer": "<p>No water at all: it would spoil the petals. If it gets dusty, blow on it gently or use a soft, dry brush.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "icon": "heart",
+            "question": "Can the necklace be adjusted?",
+            "answer": "<p>Yes, the chain has an extender so it can be worn at the length they like.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "icon": "package",
+            "question": "Does it arrive ready to give?",
+            "answer": "<p>Yes. It arrives assembled in its gift box with the necklace inside, ready to hand over.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "icon": "chat",
+            "question": "How can I contact you?",
+            "answer": "<p>Send us a message from our contact page and we'll get back to you as soon as we can.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "icon": "lock",
+            "question": "How can I pay?",
+            "answer": "<p>With any of the payment options shown at checkout, including major cards and express wallets.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "first_open": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "reviews": {
+      "type": "ptg-rose-reviews",
+      "settings": {
+        "heading": "Customer reviews",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "complete": {
+      "type": "ptg-rose-complete",
+      "settings": {
+        "eyebrow": "You may also like",
+        "heading": "Complete",
+        "heading_accent": "the gift.",
+        "limit": 4,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "story",
+    "ugc",
+    "faq",
+    "reviews",
+    "complete"
+  ]
+}

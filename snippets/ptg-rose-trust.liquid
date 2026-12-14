@@ -1,0 +1,29 @@
+{%- comment -%}
+  Print to Gift: "PTG: Trust icons" block (main-product). Up to four icons
+  with a short label, e.g. 24/7 support / 30 days risk free / Secure
+  payment. Make every label match your real policies.
+  Theme colours used: --ptg-ink-primary, --ptg-ink-muted, --ptg-border.
+  Params: block
+{%- endcomment -%}
+{%- assign bs = block.settings -%}
+<ul class="ptg-scope ptg-rb-trust" role="list" {{ block.shopify_attributes }}>
+  {%- for i in (1..4) -%}
+    {%- liquid
+      assign k_lbl = 'label_' | append: i
+      assign k_icon = 'icon_' | append: i
+      assign k_img = 'image_' | append: i
+    -%}
+    {%- if bs[k_lbl] != blank -%}
+      <li class="ptg-rb-trust__item">
+        <span class="ptg-rb-trust__icon" aria-hidden="true">
+          {%- if bs[k_img] != blank -%}
+            {{ bs[k_img] | image_url: width: 64 | image_tag: loading: 'lazy', alt: '', width: 28, height: 28 }}
+          {%- else -%}
+            {%- render 'ptg-icon', icon: bs[k_icon], size: 24 -%}
+          {%- endif -%}
+        </span>
+        <span class="ptg-rb-trust__label">{{ bs[k_lbl] | escape }}</span>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

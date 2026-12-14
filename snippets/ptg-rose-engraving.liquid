@@ -1,0 +1,126 @@
+{%- comment -%}
+  Print to Gift: "PTG: Engraving" block (main-product). Two engraving lines
+  (e.g. Left heart / Right heart) with a live preview drawn on the necklace
+  image, "Need an idea?" chips that fill both lines, and a symbol bar that
+  inserts at the cursor. The inputs belong to the product form (form=…), so
+  the theme's own Add to cart button sends them as line item properties.
+  Theme colours used: --ptg-ink-primary, --ptg-ink-muted, --ptg-border,
+  --ptg-bg-soft, --ptg-accent-coral, --ptg-error.
+  Params: block, product, form_id
+{%- endcomment -%}
+{%- liquid
+  assign bs = block.settings
+  assign eid = 'PtgRbEng-' | append: block.id
+  assign max = bs.max | default: 10
+  assign ideas = bs.ideas | newline_to_br | split: '<br />'
+  assign symbols = bs.symbols | strip | split: ' '
+  assign preview_img = bs.preview_image
+  if preview_img == blank
+    assign preview_img = product.selected_or_first_available_variant.featured_media.preview_image | default: product.featured_media.preview_image
+  endif
+  assign left_prop = 'properties[' | append: bs.left_property | append: ']'
+  assign right_prop = 'properties[' | append: bs.right_property | append: ']'
+-%}
+<div
+  class="ptg-scope ptg-rb-eng"
+  data-ptg-rb-engraving
+  {% if bs.required %}data-required{% endif %}
+  style="--ptg-rb-eng-size: {{ bs.text_size }}; --ptg-rb-eng-color: {{ bs.text_color | default: 'var(--ptg-ink-primary)' }};"
+  {{ block.shopify_attributes }}
+>
+  {%- if bs.ideas_label != blank and ideas.size > 0 -%}
+    <div class="ptg-rb-eng__ideas">
+      <p class="ptg-rb-eng__ideas-label">{{ bs.ideas_label | escape }}</p>
+      <div class="ptg-rb-eng__chips">
+        {%- for idea in ideas -%}
+          {%- liquid
+            assign idea_s = idea | strip
+            if idea_s == blank
+              continue
+            endif
+            assign pair = idea_s | split: '|'
+            assign a = pair[0] | strip
+            assign b = pair[1] | strip
+          -%}
+          <button type="button" class="ptg-rb-eng__chip" data-left="{{ a | escape }}" data-right="{{ b | escape }}">
+            {{- a | escape }}{% if b != blank %} &amp; {{ b | escape }}{% endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if symbols.size > 0 -%}
+    <div class="ptg-rb-eng__symbols" role="group" aria-label="{{ bs.symbols_label | escape }}">
+      {%- for s in symbols -%}
+        {%- if s != blank -%}
+          <button type="button" class="ptg-rb-eng__symbol" data-symbol="{{ s | escape }}" aria-label="{{ bs.symbols_label | escape }}: {{ s | escape }}">{{ s | escape }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="ptg-rb-eng__grid">
+    <div class="ptg-rb-eng__preview">
+      {%- if preview_img != blank -%}
+        <button type="button" class="ptg-rb-eng__stage" data-ptg-rb-eng-zoom aria-haspopup="dialog" aria-controls="{{ eid }}-zoom" aria-label="{{ bs.zoom_label | escape }}">
+          {{ preview_img | image_url: width: 900 | image_tag: loading: 'lazy', class: 'ptg-rb-eng__img', alt: '' }}
+          <span class="ptg-rb-eng__text ptg-rb-eng__text--{{ bs.font }}" data-ptg-rb-eng-out="left" style="left: {{ bs.left_x }}%; top: {{ bs.left_y }}%; --ptg-rb-rot: {{ bs.left_rotate }}deg;"></span>
+          <span class="ptg-rb-eng__text ptg-rb-eng__text--{{ bs.font }}" data-ptg-rb-eng-out="right" style="left: {{ bs.right_x }}%; top: {{ bs.right_y }}%; --ptg-rb-rot: {{ bs.right_rotate }}deg;"></span>
+        </button>
+        {%- if bs.zoom_label != blank -%}<p class="ptg-rb-eng__hint">{{ bs.zoom_label | escape }}</p>{%- endif -%}
+      {%- endif -%}
+    </div>
+    <div class="ptg-rb-eng__fields">
+      {%- for side in (1..2) -%}
+        {%- liquid
+          if side == 1
+            assign key = 'left'
+            assign f_label = bs.left_label
+            assign f_ph = bs.left_placeholder
+            assign f_prop = left_prop
+          else
+            assign key = 'right'
+            assign f_label = bs.right_label
+            assign f_ph = bs.right_placeholder
+            assign f_prop = right_prop
+          endif
+          assign fid = eid | append: '-' | append: key
+        -%}
+        <div class="ptg-rb-eng__field" data-ptg-rb-eng-field="{{ key }}">
+          <div class="ptg-rb-eng__label-row">
+            <label for="{{ fid }}" class="ptg-rb-eng__label">{{ f_label | escape }}{% if bs.required %}<span aria-hidden="true">*</span>{% endif %}</label>
+            <span class="ptg-rb-eng__count" data-ptg-rb-eng-count aria-hidden="true">0/{{ max }}</span>
+          </div>
+          <input
+            type="text"
+            id="{{ fid }}"
+            class="ptg-rb-eng__input"
+            form="{{ form_id }}"
+            name="{{ f_prop | escape }}"
+            maxlength="{{ max }}"
+            autocomplete="off"
+            placeholder="{{ f_ph | escape }}"
+            data-ptg-rb-eng-input="{{ key }}"
+            {% if bs.required %}aria-required="true"{% endif %}
+          >
+        </div>
+      {%- endfor -%}
+      <p class="ptg-rb-eng__error" data-ptg-rb-eng-error role="alert" hidden>{{ bs.required_message | escape }}</p>
+    </div>
+  </div>
+
+  {%- if preview_img != blank -%}
+    <div id="{{ eid }}-zoom" class="ptg-scope ptg-dialog ptg-dialog--modal ptg-rb-zoom" data-ptg-rb-eng-dialog hidden>
+      <div class="ptg-dialog__overlay" data-ptg-close></div>
+      <div class="ptg-dialog__panel ptg-rb-zoom__panel" role="dialog" aria-modal="true" aria-label="{{ bs.zoom_label | escape }}" tabindex="-1">
+        <button type="button" class="ptg-icon-btn ptg-rb-zoom__close" data-ptg-close aria-label="{{ 'ptg.general.close' | t }}">{%- render 'ptg-icon', icon: 'close', size: 20 -%}</button>
+        <div class="ptg-rb-eng__stage ptg-rb-eng__stage--zoom" data-ptg-rb-eng-zoomstage>
+          {{ preview_img | image_url: width: 1600 | image_tag: loading: 'lazy', class: 'ptg-rb-eng__img', alt: '' }}
+          <span class="ptg-rb-eng__text ptg-rb-eng__text--{{ bs.font }}" data-ptg-rb-eng-out="left" style="left: {{ bs.left_x }}%; top: {{ bs.left_y }}%; --ptg-rb-rot: {{ bs.left_rotate }}deg;"></span>
+          <span class="ptg-rb-eng__text ptg-rb-eng__text--{{ bs.font }}" data-ptg-rb-eng-out="right" style="left: {{ bs.right_x }}%; top: {{ bs.right_y }}%; --ptg-rb-rot: {{ bs.right_rotate }}deg;"></span>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>

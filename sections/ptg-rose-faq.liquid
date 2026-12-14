@@ -1,0 +1,77 @@
+{%- comment -%}
+  Print to Gift: FAQ card. A full-width rounded card in the brand accent
+  colour with a serif "FAQs" heading and questions that open one at a time
+  (the first starts open). Write answers that match your real policies.
+  Theme colours used: --ptg-accent-coral, --ptg-accent-coral-hover, --ptg-bg-white.
+  Fonts: theme heading (serif) and body fonts.
+{%- endcomment -%}
+{{ 'ptg-rose.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ptg-rose.js' | asset_url }}" defer="defer"></script>
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+  <div class="ptg-scope ptg-rb-sec ptg-rb-faq" style="--ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;">
+    <div class="ptg-container">
+      <div class="ptg-rb-faq__card" data-ptg-rb-accordion>
+        {%- if s.heading != blank -%}<h2 class="ptg-rb-serif ptg-rb-faq__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- for block in section.blocks -%}
+          <details class="ptg-rb-faq__item" {% if forloop.first and s.first_open %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="ptg-rb-faq__q">
+              <span class="ptg-rb-faq__icon" aria-hidden="true">{%- render 'ptg-icon', icon: block.settings.icon, size: 18 -%}</span>
+              <span class="ptg-rb-faq__qtext">{{ block.settings.question | escape }}</span>
+              <span class="ptg-rb-faq__chev" aria-hidden="true">{%- render 'ptg-icon', icon: 'chevron-down', size: 16 -%}</span>
+            </summary>
+            <div class="ptg-rb-faq__a">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG FAQ card",
+  "tag": "section",
+  "class": "ptg-section ptg-section--rb-faq",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FAQs" },
+    { "type": "checkbox", "id": "first_open", "label": "First question open", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "heart",
+          "options": [
+            { "value": "heart", "label": "Heart" }, { "value": "clock", "label": "Clock" }, { "value": "sparkle", "label": "Sparkle" },
+            { "value": "gift", "label": "Gift" }, { "value": "package", "label": "Package" }, { "value": "truck", "label": "Truck" },
+            { "value": "chat", "label": "Chat" }, { "value": "lock", "label": "Lock" }, { "value": "refresh", "label": "Returns" },
+            { "value": "info", "label": "Info" }, { "value": "shield", "label": "Shield" }
+          ]
+        },
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer in a sentence or two.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG FAQ card",
+      "blocks": [
+        { "type": "question", "settings": { "icon": "clock", "question": "How long does the rose last?", "answer": "<p>It's a real rose, preserved to keep its colour and soft petals. Keep it in its box, out of direct sunlight and away from damp, and it keeps its look for years.</p>" } },
+        { "type": "question", "settings": { "icon": "sparkle", "question": "Does it need water or care?", "answer": "<p>No water at all: it would spoil the petals. If it gets dusty, blow on it gently or use a soft, dry brush.</p>" } },
+        { "type": "question", "settings": { "icon": "heart", "question": "Can the necklace be adjusted?", "answer": "<p>Yes, the chain has an extender so it can be worn at the length they like.</p>" } },
+        { "type": "question", "settings": { "icon": "package", "question": "Does it arrive ready to give?", "answer": "<p>Yes. It arrives assembled in its gift box with the necklace inside, ready to hand over.</p>" } },
+        { "type": "question", "settings": { "icon": "chat", "question": "How can I contact you?", "answer": "<p>Send us a message from our contact page and we'll get back to you as soon as we can.</p>" } },
+        { "type": "question", "settings": { "icon": "lock", "question": "How can I pay?", "answer": "<p>With any of the payment options shown at checkout, including major cards and express wallets.</p>" } }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

@@ -1,0 +1,156 @@
+{%- comment -%}
+  Print to Gift: reviews. Rating header with "Write a review", a strip of
+  review photos, a summary box with topic chips, masonry review cards and
+  "See more reviews". Add your reviews app's block here to show its widget
+  inside this layout; or add Review blocks with real reviews (copied with
+  the customer's permission). With neither, nothing is shown to shoppers.
+  The rating comes from the reviews app's product metafields, else the
+  manual values.
+  Theme colours used: --ptg-star-gold, --ptg-accent-coral, --ptg-accent-coral-tint,
+  --ptg-ink-primary, --ptg-ink-muted, --ptg-border, --ptg-bg-soft, --ptg-bg-white,
+  --ptg-cta-green. Fonts: theme heading (serif) and body fonts.
+{%- endcomment -%}
+{{ 'ptg-rose.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ptg-rose.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign apps = section.blocks | where: 'type', '@app'
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign scale = product.metafields.reviews.rating.value.scale_max | default: 5
+  assign count = product.metafields.reviews.rating_count.value
+  if rating == blank and s.manual_rating != blank
+    assign rating = s.manual_rating | plus: 0
+    assign scale = 5
+    assign count = s.manual_count | plus: 0
+  endif
+  assign photos = 0
+  for block in reviews
+    if block.settings.image != blank
+      assign photos = photos | plus: 1
+    endif
+  endfor
+-%}
+{%- if reviews.size > 0 or apps.size > 0 or request.design_mode -%}
+  <div id="ptg-reviews" class="ptg-scope ptg-rb-sec ptg-rb-rev" data-ptg-rb-reviews data-initial="{{ s.initial }}" style="--ptg-sec-bg: {{ s.bg_color }}; --ptg-sec-pt: {{ s.padding_top }}px; --ptg-sec-pb: {{ s.padding_bottom }}px;">
+    <div class="ptg-container">
+      <div class="ptg-rb-rev__head">
+        <div class="ptg-rb-rev__score">
+          {%- if s.heading != blank -%}<h2 class="ptg-rb-serif ptg-rb-rev__title">{{ s.heading | escape }}</h2>{%- endif -%}
+          {%- if rating != blank and rating > 0 -%}
+            {%- assign pct = rating | times: 100.0 | divided_by: scale | round: 1 -%}
+            <p class="ptg-rb-rev__rating">
+              <span class="ptg-rb-stars" style="--ptg-rb-pct: {{ pct }}%;" aria-hidden="true"><span class="ptg-rb-stars__bg">★★★★★</span><span class="ptg-rb-stars__fg">★★★★★</span></span>
+              <strong>{{ rating | round: 1 }}</strong>
+              {%- if count > 0 -%}<span>{{ s.count_label | replace: '[count]', count | escape }}</span>{%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+        {%- if s.write_url != blank -%}
+          <a class="ptg-rb-rev__write" href="{{ s.write_url }}">{{ s.write_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if photos > 0 -%}
+        <ul class="ptg-rb-rev__strip" role="list">
+          {%- for block in reviews -%}
+            {%- if block.settings.image != blank -%}
+              <li>{{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', class: 'ptg-rb-rev__strip-img', alt: block.settings.author, width: 96, height: 96 }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if s.summary_text != blank -%}
+        <div class="ptg-rb-rev__summary">
+          <p class="ptg-rb-rev__summary-title">{%- render 'ptg-icon', icon: 'sparkle', size: 16 -%}{{ s.summary_title | escape }}</p>
+          <p class="ptg-rb-rev__summary-text">{{ s.summary_text | escape }}</p>
+          {%- assign chips = s.summary_chips | split: ',' -%}
+          {%- if s.summary_chips != blank -%}
+            <ul class="ptg-rb-rev__chips" role="list">
+              {%- for c in chips -%}{%- assign c_s = c | strip -%}{%- if c_s != blank -%}<li>{%- render 'ptg-icon', icon: 'check', size: 12 -%}{{ c_s | escape }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- for block in apps -%}
+        <div class="ptg-rb-rev__app">{% render block %}</div>
+      {%- endfor -%}
+
+      {%- if reviews.size > 0 -%}
+        <ul class="ptg-rb-rev__grid" role="list" data-ptg-rb-rev-grid>
+          {%- for block in reviews -%}
+            {%- assign b = block.settings -%}
+            <li class="ptg-rb-rev__card" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}
+                {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600', class: 'ptg-rb-rev__img', alt: '' }}
+              {%- endif -%}
+              <div class="ptg-rb-rev__body">
+                <p class="ptg-rb-rev__author">{{ b.author | escape }}{% if b.verified %}<span class="ptg-rb-rev__verified" title="{{ s.verified_label | escape }}">{%- render 'ptg-icon', icon: 'check-circle', size: 14 -%}<span class="ptg-visually-hidden">{{ s.verified_label | escape }}</span></span>{% endif %}</p>
+                {%- assign r_pct = b.rating | times: 20 -%}
+                <p class="ptg-rb-rev__meta">
+                  <span class="ptg-rb-stars ptg-rb-stars--sm" style="--ptg-rb-pct: {{ r_pct }}%;" aria-label="{{ b.rating }} / 5"><span class="ptg-rb-stars__bg" aria-hidden="true">★★★★★</span><span class="ptg-rb-stars__fg" aria-hidden="true">★★★★★</span></span>
+                  {%- if b.date != blank -%}<span>{{ b.date | escape }}</span>{%- endif -%}
+                </p>
+                {%- if b.text != blank -%}<div class="ptg-rb-rev__text">{{ b.text }}</div>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <button type="button" class="ptg-rb-rev__more" data-ptg-rb-rev-more hidden>{{ s.more_label | escape }}</button>
+      {%- elsif apps.size == 0 and request.design_mode -%}
+        <p class="ptg-rb-editor-note">{{ s.editor_note | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PTG Reviews",
+  "tag": "section",
+  "class": "ptg-section ptg-section--rb-reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Add your reviews app's block (Add block → Apps) to show its widget here, or add Review blocks with real reviews used with the customer's permission." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer reviews" },
+    { "type": "text", "id": "count_label", "label": "Review count text", "default": "([count] reviews)" },
+    { "type": "url", "id": "write_url", "label": "\"Write a review\" link", "info": "e.g. your reviews app's form. Empty hides the button." },
+    { "type": "text", "id": "write_label", "label": "\"Write a review\" label", "default": "Write a review" },
+    { "type": "header", "content": "Manual rating (only without a reviews app)" },
+    { "type": "text", "id": "manual_rating", "label": "Rating, e.g. 4.9" },
+    { "type": "text", "id": "manual_count", "label": "Review count" },
+    { "type": "header", "content": "Summary box" },
+    { "type": "text", "id": "summary_title", "label": "Title", "default": "What customers say" },
+    { "type": "textarea", "id": "summary_text", "label": "Summary", "info": "A fair summary of your real reviews. Empty hides the box." },
+    { "type": "text", "id": "summary_chips", "label": "Topics", "info": "Separated by commas, e.g. Beautiful rose, Lovely engraving" },
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "initial", "label": "Reviews shown before \"See more\"", "min": 2, "max": 24, "step": 1, "default": 8 },
+    { "type": "text", "id": "more_label", "label": "\"See more\" label", "default": "See more reviews" },
+    { "type": "text", "id": "verified_label", "label": "Verified label", "default": "Verified buyer" },
+    { "type": "text", "id": "editor_note", "label": "Theme editor note", "default": "Add your reviews app's block or Review blocks. Shoppers see nothing until you do." },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "paragraph", "content": "Only real reviews, used with the customer's permission." },
+        { "type": "text", "id": "author", "label": "Name", "default": "Customer" },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "date", "label": "Date", "info": "e.g. 2 weeks ago" },
+        { "type": "richtext", "id": "text", "label": "Review" },
+        { "type": "image_picker", "id": "image", "label": "Photo" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "PTG Reviews" } ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}
