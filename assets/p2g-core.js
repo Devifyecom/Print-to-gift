@@ -30,6 +30,14 @@
       history.replaceState(null, '', href.slice(i));
     }
   });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-p2g-preset], [data-p2g-tier]');
+    if (!a || !document.querySelector('[data-p2g-studio]')) return;
+    e.preventDefault();
+    var preset = a.getAttribute('data-p2g-preset'), tier = a.getAttribute('data-p2g-tier');
+    if (preset) window.dispatchEvent(new CustomEvent('p2g:preset', { detail: { handle: preset, scroll: true } }));
+    if (tier) window.dispatchEvent(new CustomEvent('p2g:tier', { detail: { qty: +tier, scroll: true } }));
+  });
   function enhanceHeader() {
     var cfg = document.querySelector('[data-p2g-header-config]');
     var h = document.querySelector('.wt-header');

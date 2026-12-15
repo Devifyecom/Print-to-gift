@@ -1,0 +1,285 @@
+{{ 'p2g-sections.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<script src="{{ 'p2g-core.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+  assign ex = s.example_product
+  if ex == blank and product != blank
+    assign ex = product
+  endif
+  assign unit = ex.selected_or_first_available_variant.price
+-%}
+<section id="p2g-bundles-{{ section.id }}" class="p2g-sec" style="--s-bg:{{ s.bg }};--s-card:{{ s.card }};--s-ink:{{ s.ink }};--s-border:{{ s.border }};--s-accent:{{ s.accent }};--s-pt:{{ s.pt }}px;--s-pb:{{ s.pb }}px;">
+  <span id="{{ s.anchor }}" tabindex="-1"></span>
+  <div class="p2g-sec__wrap">
+    <header class="p2g-sec__head">
+      {%- if s.eyebrow != blank -%}<p class="p2g-sec__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="p2g-sec__title">{{ s.heading }}</h2>
+      {%- if s.sub != blank -%}<p class="p2g-sec__sub">{{ s.sub }}</p>{%- endif -%}
+    </header>
+    <div class="p2g-bun">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign q = block.settings.qty
+          assign pct = block.settings.pct
+          assign href = '#p2g-studio'
+          if s.studio_product != blank
+            assign href = s.studio_product.url | append: '?tier=' | append: q | append: '#p2g-studio'
+          endif
+          assign factor = 100 | minus: pct | divided_by: 100.0
+          assign each_now = unit | times: factor | round
+          assign pack_orig = unit | times: q
+          assign pack_now = pack_orig | times: factor | round
+        -%}
+        <article class="p2g-bun__card{% if block.settings.highlight %} p2g-bun__card--hl{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.badge != blank -%}<span class="p2g-bun__badge">{{ block.settings.badge }}</span>{%- endif -%}
+          <span class="p2g-bun__qty">{{ q }} pieces</span>
+          <p class="p2g-bun__pct">{{ pct }}% off</p>
+          <h3 class="p2g-bun__name">{{ block.settings.name }}</h3>
+          {%- if block.settings.tag != blank -%}<p style="margin:0;opacity:.7;font-size:.88rem">{{ block.settings.tag }}</p>{%- endif -%}
+          <ul class="p2g-bun__list">
+            {%- assign lines = block.settings.features | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}{%- assign line_t = line | strip -%}{%- if line_t != blank -%}<li>{{ line_t }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+          {%- if ex != blank and unit > 0 -%}
+            <div class="p2g-bun__price">
+              <span>{{ s.example_label }}</span>
+              <span><strong>{{ each_now | money }}</strong> <s>{{ unit | money }}</s></span>
+              <span>{{ s.total_label }}: {{ pack_now | money }} <s>{{ pack_orig | money }}</s></span>
+            </div>
+          {%- endif -%}
+          <a class="p2g-btn{% unless block.settings.highlight %} p2g-btn--ghost{% endunless %}" href="{{ href }}" data-p2g-tier="{{ q }}">{{ s.cta }}</a>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="p2g-bun__note">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G Bundles",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Bundle & save"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The more you gift, the more you save"
+    },
+    {
+      "type": "textarea",
+      "id": "sub",
+      "label": "Subheading",
+      "default": "Choose a pack, then design every piece in the studio."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button label",
+      "default": "Activate bundle"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "default": "p2g-bundles"
+    },
+    {
+      "type": "text",
+      "id": "example_label",
+      "label": "Example price label",
+      "default": "Example per piece"
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total label",
+      "default": "Pack total"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Footnote",
+      "default": "Discounts are applied automatically at checkout."
+    },
+    {
+      "type": "product",
+      "id": "example_product",
+      "label": "Example product",
+      "info": "Prices are read from this product. Leave empty on a product page to use that product."
+    },
+    {
+      "type": "product",
+      "id": "studio_product",
+      "label": "Studio product",
+      "info": "Used for links on pages without the studio."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "color",
+      "id": "card",
+      "label": "Cards",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Borders",
+      "default": "#E7E5E4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent / buttons",
+      "default": "#EA580C"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Bundle",
+      "settings": [
+        {
+          "type": "range",
+          "id": "qty",
+          "label": "Pieces",
+          "default": 3,
+          "min": 2,
+          "max": 20,
+          "step": 1
+        },
+        {
+          "type": "range",
+          "id": "pct",
+          "label": "Discount (%)",
+          "default": 15,
+          "min": 1,
+          "max": 60,
+          "step": 1
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Family & Couple Trio"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tagline",
+          "default": ""
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Feature list (one per line)",
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight this bundle",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "P2G Bundles",
+      "blocks": [
+        {
+          "type": "tier",
+          "settings": {
+            "qty": 3,
+            "pct": 15,
+            "name": "Family & Couple Trio",
+            "tag": "Matching tees for you and yours",
+            "features": "3 personalised pieces\nMix designs and sizes\nPerfect for couples and small families",
+            "highlight": false,
+            "badge": ""
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "qty": 6,
+            "pct": 25,
+            "name": "Best Value Party / Bridal Pack",
+            "tag": "The crowd favourite",
+            "features": "6 personalised pieces\nIdeal for hen parties and birthday crews\nBiggest savings per gift without the bulk order",
+            "highlight": true,
+            "badge": "Most Popular"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "qty": 10,
+            "pct": 35,
+            "name": "Family Reunion & Milestone Pack",
+            "tag": "Everyone gets one",
+            "features": "10 personalised pieces\nReunions, milestones and big celebrations\nLowest price per piece",
+            "highlight": false,
+            "badge": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

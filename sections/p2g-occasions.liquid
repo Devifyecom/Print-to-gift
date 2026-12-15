@@ -1,0 +1,274 @@
+{{ 'p2g-sections.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<script src="{{ 'p2g-core.js' | asset_url }}" defer="defer"></script>
+{%- assign s = section.settings -%}
+<section id="p2g-occasions-{{ section.id }}" class="p2g-sec" style="--s-bg:{{ s.bg }};--s-card:{{ s.card }};--s-ink:{{ s.ink }};--s-border:{{ s.border }};--s-accent:{{ s.accent }};--s-pt:{{ s.pt }}px;--s-pb:{{ s.pb }}px;">
+  <span id="{{ s.anchor }}" tabindex="-1"></span>
+  <div class="p2g-sec__wrap">
+    <header class="p2g-sec__head">
+      {%- if s.eyebrow != blank -%}<p class="p2g-sec__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="p2g-sec__title">{{ s.heading }}</h2>
+      {%- if s.sub != blank -%}<p class="p2g-sec__sub">{{ s.sub }}</p>{%- endif -%}
+    </header>
+    <ul class="p2g-occ" style="list-style:none;margin:0;padding:0">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign href = '#p2g-studio'
+          if s.studio_product != blank
+            assign href = s.studio_product.url | append: '?preset=' | append: block.settings.handle | append: '#p2g-studio'
+          endif
+        -%}
+        <li class="p2g-occ__card" {{ block.shopify_attributes }}>
+          <div class="p2g-occ__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: block.settings.alt, loading: 'lazy' }}
+            {%- elsif block.settings.image_url != blank -%}
+              <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt | escape }}" width="700" height="875" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="p2g-occ__body">
+            <h3 class="p2g-occ__name">{{ block.settings.name }}</h3>
+            <p class="p2g-occ__cap">{{ block.settings.caption }}</p>
+            <a class="p2g-occ__cta" href="{{ href }}" data-p2g-preset="{{ block.settings.handle }}">{{ s.cta }}</a>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G Occasions",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Gift occasions"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Every moment deserves to be worn"
+    },
+    {
+      "type": "textarea",
+      "id": "sub",
+      "label": "Subheading",
+      "default": "Pick a moment and we'll load a ready-made design into the studio. Swap in your own photos in seconds."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button label",
+      "default": "Customize This Theme →"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "default": "p2g-occasions"
+    },
+    {
+      "type": "product",
+      "id": "studio_product",
+      "label": "Studio product",
+      "info": "Used for links on pages without the studio. Pick a product using the p2g-studio template."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "color",
+      "id": "card",
+      "label": "Cards",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Borders",
+      "default": "#E7E5E4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent / buttons",
+      "default": "#EA580C"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Studio preset handle",
+          "default": "newborn",
+          "info": "Must match a preset's handle in the Product Studio section."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Newborn"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Caption",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Fallback image URL",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "P2G Occasions",
+      "blocks": [
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "newborn",
+            "name": "Newborn",
+            "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
+            "image_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "alt": "Newborn keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "kids-birthdays",
+            "name": "Kids' Birthdays",
+            "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
+            "image_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "alt": "Kids' Birthdays keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "grandparents",
+            "name": "Grandparents",
+            "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "alt": "Grandparents keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "anniversary",
+            "name": "Anniversaries",
+            "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
+            "image_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "alt": "Anniversaries keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "maternity",
+            "name": "Maternity Couples",
+            "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Maternity Couples keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "newlyweds",
+            "name": "Newlyweds",
+            "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "alt": "Newlyweds keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "friends-pets",
+            "name": "Friends' Birthdays",
+            "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
+            "image_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
+            "alt": "Friends' Birthdays keepsake example"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "friends-pets",
+            "name": "Pets & Passions",
+            "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
+            "image_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
+            "alt": "Pets & Passions keepsake example"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

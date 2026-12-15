@@ -1,0 +1,179 @@
+{{ 'p2g-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'p2g-cart.js' | asset_url }}" defer="defer"></script>
+{%- comment -%}
+  Config-only section. Place it in the header group. Settings are read by snippets/p2g-cart-extras.liquid
+  (rendered inside the theme's cart drawer). It outputs no visible markup.
+{%- endcomment -%}
+<span hidden data-p2g-cart-config style="--p2g-cart-accent:{{ section.settings.accent }};--p2g-cart-ink:{{ section.settings.ink }}"></span>
+{% schema %}
+{
+  "name": "P2G Cart Drawer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Free Express Shipping"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable PrintToGift cart extras",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Free shipping threshold (AUD)",
+      "default": 75,
+      "min": 10,
+      "max": 300,
+      "step": 5
+    },
+    {
+      "type": "text",
+      "id": "ship_text",
+      "label": "Progress text",
+      "default": "You're ||amount|| away from Free Express Shipping",
+      "info": "||amount|| is replaced by the remaining amount."
+    },
+    {
+      "type": "text",
+      "id": "ship_done",
+      "label": "Unlocked text",
+      "default": "🎉 You've unlocked Free Express Shipping"
+    },
+    {
+      "type": "header",
+      "content": "Bundle savings"
+    },
+    {
+      "type": "text",
+      "id": "savings_label",
+      "label": "Savings label",
+      "default": "Bundle savings"
+    },
+    {
+      "type": "text",
+      "id": "nudge",
+      "label": "Nudge text",
+      "default": "Add ||count|| more to save ||percent||%",
+      "info": "||count|| and ||percent|| are replaced automatically."
+    },
+    {
+      "type": "text",
+      "id": "nudge_done",
+      "label": "Top tier reached text",
+      "default": "You've unlocked our biggest bundle saving!"
+    },
+    {
+      "type": "range",
+      "id": "t1_qty",
+      "label": "Tier 1 quantity",
+      "default": 3,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "t1_pct",
+      "label": "Tier 1 discount (%)",
+      "default": 15,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "t2_qty",
+      "label": "Tier 2 quantity",
+      "default": 6,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "t2_pct",
+      "label": "Tier 2 discount (%)",
+      "default": 25,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "t3_qty",
+      "label": "Tier 3 quantity",
+      "default": 10,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "t3_pct",
+      "label": "Tier 3 discount (%)",
+      "default": 35,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Upsell"
+    },
+    {
+      "type": "product",
+      "id": "upsell_product",
+      "label": "Matching product",
+      "info": "e.g. Plush Sherpa Memory Blanket. Copies the current design onto it."
+    },
+    {
+      "type": "text",
+      "id": "upsell_title",
+      "label": "Upsell heading",
+      "default": "Add Matching Sherpa Blanket"
+    },
+    {
+      "type": "text",
+      "id": "upsell_sub",
+      "label": "Upsell sub text",
+      "default": "Same design, wrapped in softness."
+    },
+    {
+      "type": "text",
+      "id": "upsell_btn",
+      "label": "Button label",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "upsell_added",
+      "label": "Added message",
+      "default": "Added to your Gift Bag"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#EA580C"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    }
+  ],
+  "presets": [
+    {
+      "name": "P2G Cart Drawer"
+    }
+  ]
+}
+{% endschema %}

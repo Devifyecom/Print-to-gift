@@ -1,0 +1,115 @@
+{%- comment -%}
+  p2g-cart-extras: PrintToGift additions rendered inside the theme's cart drawer (snippets/cart-drawer.liquid).
+  Settings come from the p2g-cart-drawer section (header group); sensible defaults apply if it is missing.
+  Shows: free-shipping progress, bundle savings (read from real cart discounts), bundle nudge, matching-product upsell.
+{%- endcomment -%}
+{%- liquid
+  assign cfg = sections['p2g-cart-drawer'].settings
+  assign on = true
+  if cfg != blank and cfg.enabled == false
+    assign on = false
+  endif
+-%}
+{%- if on and cart != empty -%}
+  {%- liquid
+    assign threshold = cfg.threshold | default: 75
+    assign goal = threshold | times: 100
+    assign total = cart.total_price
+    assign remaining = goal | minus: total
+    assign pct = total | times: 100 | divided_by: goal
+    if remaining < 0
+      assign remaining = 0
+    endif
+    if pct > 100
+      assign pct = 100
+    endif
+    assign remaining_money = remaining | money
+    assign ship_text = cfg.ship_text | default: "You're ||amount|| away from Free Express Shipping"
+    assign ship_done = cfg.ship_done | default: "🎉 You've unlocked Free Express Shipping"
+    assign ship_text = ship_text | replace: '||amount||', remaining_money
+
+    comment
+      Discounts: collect unique titles from cart-level applications and line-level allocations.
+    endcomment
+    assign titles = ''
+    for d in cart.cart_level_discount_applications
+      unless titles contains d.title
+        assign titles = titles | append: d.title | append: '|'
+      endunless
+    endfor
+    assign has_design = false
+    assign design_product_ids = ','
+    for item in cart.items
+      for a in item.line_level_discount_allocations
+        unless titles contains a.discount_application.title
+          assign titles = titles | append: a.discount_application.title | append: '|'
+        endunless
+      endfor
+      if item.properties._Preview != blank or item.properties['Top Headline'] != blank
+        assign has_design = true
+      endif
+      assign design_product_ids = design_product_ids | append: item.product_id | append: ','
+    endfor
+    assign title_list = titles | split: '|'
+    assign savings = cart.total_discount
+
+    assign q1 = cfg.t1_qty | default: 3
+    assign p1 = cfg.t1_pct | default: 15
+    assign q2 = cfg.t2_qty | default: 6
+    assign p2 = cfg.t2_pct | default: 25
+    assign q3 = cfg.t3_qty | default: 10
+    assign p3 = cfg.t3_pct | default: 35
+    assign nudge_count = 0
+    assign nudge_pct = 0
+    if cart.item_count < q1
+      assign nudge_count = q1 | minus: cart.item_count
+      assign nudge_pct = p1
+    elsif cart.item_count < q2
+      assign nudge_count = q2 | minus: cart.item_count
+      assign nudge_pct = p2
+    elsif cart.item_count < q3
+      assign nudge_count = q3 | minus: cart.item_count
+      assign nudge_pct = p3
+    endif
+    assign nudge_text = cfg.nudge | default: 'Add ||count|| more to save ||percent||%'
+    assign nudge_count_s = nudge_count | append: ''
+    assign nudge_pct_s = nudge_pct | append: ''
+    assign nudge_text = nudge_text | replace: '||count||', nudge_count_s | replace: '||percent||', nudge_pct_s
+
+    assign up = cfg.upsell_product
+    assign up_var = up.selected_or_first_available_variant
+    assign up_in_cart = false
+    if up != blank
+      assign probe = ',' | append: up.id | append: ','
+      if design_product_ids contains probe
+        assign up_in_cart = true
+      endif
+    endif
+  -%}
+  <div class="p2g-cart" data-p2g-cart>
+    <div class="p2g-cart__ship">
+      <p class="p2g-cart__ship-text">{% if remaining > 0 %}{{ ship_text }}{% else %}{{ ship_done }}{% endif %}</p>
+      <div class="p2g-cart__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><span style="width:{{ pct }}%"></span></div>
+    </div>
+
+    {%- if savings > 0 -%}
+      <p class="p2g-cart__save"><span>{{ cfg.savings_label | default: 'Bundle savings' }}{%- if title_list.size > 0 -%}: {{ title_list | first }}{%- endif -%}</span> <strong>-{{ savings | money }}</strong></p>
+    {%- endif -%}
+    {%- if nudge_count > 0 -%}
+      <p class="p2g-cart__nudge">{{ nudge_text }}</p>
+    {%- elsif cart.item_count >= q3 -%}
+      <p class="p2g-cart__nudge p2g-cart__nudge--done">{{ cfg.nudge_done | default: "You've unlocked our biggest bundle saving!" }}</p>
+    {%- endif -%}
+
+    {%- if up != blank and up_var != blank and up_var.available and has_design and up_in_cart == false -%}
+      <div class="p2g-cart__upsell">
+        {%- if up.featured_image != blank -%}{{ up.featured_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '' }}{%- endif -%}
+        <div class="p2g-cart__upsell-body">
+          <strong>{{ cfg.upsell_title | default: 'Add Matching Sherpa Blanket' }}</strong>
+          <span>{{ cfg.upsell_sub | default: 'Same design, wrapped in softness.' }} {{ up_var.price | money }}</span>
+        </div>
+        <button type="button" class="p2g-cart__upsell-btn" data-p2g-upsell data-variant="{{ up_var.id }}" data-added="{{ cfg.upsell_added | default: 'Added to your Gift Bag' | escape }}">{{ cfg.upsell_btn | default: 'Add' }}</button>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -39,6 +39,8 @@
         </a>
       </header>
       <div class="wt-cart__drawer__body">
+        {%- comment -%} p2g: PrintToGift cart extras {%- endcomment -%}
+        {% render 'p2g-cart-extras' %}
         {% if settings.enable_free_shipping_bar and cart != empty %}
           {% render 'cart-free-shipping-bar' %}
         {% endif %}

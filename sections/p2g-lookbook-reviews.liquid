@@ -1,0 +1,356 @@
+{{ 'p2g-sections.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+{%- liquid
+  assign s = section.settings
+  assign looks = section.blocks | where: 'type', 'look'
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign apps = section.blocks | where: 'type', '@app'
+-%}
+<section id="p2g-lookbook-{{ section.id }}" class="p2g-sec" style="--s-bg:{{ s.bg }};--s-card:{{ s.card }};--s-ink:{{ s.ink }};--s-border:{{ s.border }};--s-accent:{{ s.accent }};--s-pt:{{ s.pt }}px;--s-pb:{{ s.pb }}px;">
+  <div class="p2g-sec__wrap">
+    {%- if s.show_look and looks.size > 0 -%}
+      <span id="{{ s.look_anchor }}" tabindex="-1"></span>
+      <header class="p2g-sec__head">
+        {%- if s.look_eyebrow != blank -%}<p class="p2g-sec__eyebrow">{{ s.look_eyebrow }}</p>{%- endif -%}
+        <h2 class="p2g-sec__title">{{ s.look_heading }}</h2>
+        {%- if s.look_sub != blank -%}<p class="p2g-sec__sub">{{ s.look_sub }}</p>{%- endif -%}
+      </header>
+      <div class="p2g-look" role="list">
+        {%- for block in looks -%}
+          <figure class="p2g-look__item" role="listitem" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:990px) 24vw, (min-width:750px) 32vw, 72vw', alt: block.settings.alt, loading: 'lazy' }}
+            {%- elsif block.settings.image_url != blank -%}
+              <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt | escape }}" width="700" height="{% cycle '875', '700', '930' %}" loading="lazy">
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}<figcaption class="p2g-look__cap">{{ block.settings.caption }}</figcaption>{%- endif -%}
+          </figure>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_rev -%}
+      <span id="{{ s.rev_anchor }}" tabindex="-1"></span>
+      {%- if apps.size > 0 -%}
+        <h2 class="p2g-sec__sub2">{{ s.rev_heading }}</h2>
+        {%- for block in apps -%}{% render block %}{%- endfor -%}
+      {%- else -%}
+        {%- capture rev_html -%}
+          {%- for block in reviews -%}
+            {%- if block.settings.placeholder and request.design_mode != true -%}{%- continue -%}{%- endif -%}
+            <article class="p2g-rev__card" {{ block.shopify_attributes }}>
+              {%- if block.settings.placeholder -%}<span class="p2g-rev__tag">Placeholder (hidden on live store)</span>{%- endif -%}
+              <div class="p2g-rev__stars" role="img" aria-label="{{ block.settings.stars }} / 5">{%- for i in (1..5) -%}{%- if i <= block.settings.stars -%}&#9733;{%- else -%}&#9734;{%- endif -%}{%- endfor -%}</div>
+              <p class="p2g-rev__text">{{ block.settings.text }}</p>
+              {%- if block.settings.photo != blank -%}{{ block.settings.photo | image_url: width: 600 | image_tag: class: 'p2g-rev__photo', widths: '300, 450, 600', loading: 'lazy', alt: block.settings.product_name }}{%- endif -%}
+              <div><span class="p2g-rev__who">{{ block.settings.name }}</span>{%- if block.settings.location != blank -%} <span class="p2g-rev__meta">· {{ block.settings.location }}</span>{%- endif -%}
+              {%- if block.settings.product_name != blank -%}<div class="p2g-rev__meta">{{ block.settings.product_name }}</div>{%- endif -%}</div>
+            </article>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign rev_trim = rev_html | strip -%}
+        {%- if rev_trim != blank -%}
+          <h2 class="p2g-sec__sub2">{{ s.rev_heading }}</h2>
+          <div class="p2g-rev">{{ rev_html }}</div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G Lookbook & Reviews",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Lookbook"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_look",
+      "label": "Show lookbook",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "look_anchor",
+      "label": "Lookbook anchor id",
+      "default": "p2g-lookbook"
+    },
+    {
+      "type": "text",
+      "id": "look_eyebrow",
+      "label": "Eyebrow",
+      "default": "Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "look_heading",
+      "label": "Heading",
+      "default": "Made to be worn, hugged and handed down"
+    },
+    {
+      "type": "textarea",
+      "id": "look_sub",
+      "label": "Subheading",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rev",
+      "label": "Show reviews",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rev_anchor",
+      "label": "Reviews anchor id",
+      "default": "p2g-reviews"
+    },
+    {
+      "type": "text",
+      "id": "rev_heading",
+      "label": "Reviews heading",
+      "default": "What our customers say"
+    },
+    {
+      "type": "paragraph",
+      "content": "If a review app (Judge.me, Loox, Okendo...) is installed, add its app block below and it replaces the manual reviews. Otherwise add review blocks. Blocks marked 'placeholder' are hidden on the live store."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "color",
+      "id": "card",
+      "label": "Cards",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Borders",
+      "default": "#E7E5E4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent / buttons",
+      "default": "#EA580C"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "look",
+      "name": "Lookbook image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Fallback image URL",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Customer name"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": ""
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "default": 5,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review text",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        },
+        {
+          "type": "checkbox",
+          "id": "placeholder",
+          "label": "This is a placeholder (hide on live store)",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "P2G Lookbook & Reviews",
+      "blocks": [
+        {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -174,6 +174,7 @@
     var first = this.occasions.filter(function (o) { return o.handle === preset; })[0] || this.occasions[0];
     if (first) this.applyOccasion(first, false);
     this.setTier(0);
+    var tq = +qs.get('tier'); if (tq) this.onTierEvent({ qty: tq, scroll: false });
     this.setActive(0);
     this.setView('full');
     if (document.fonts && document.fonts.load) document.fonts.load('40px Bungee').then(function () { self.draw(); });

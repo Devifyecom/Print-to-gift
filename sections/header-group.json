@@ -195,6 +195,10 @@
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)"
       }
+    },
+    "p2g-cart-drawer": {
+      "type": "p2g-cart-drawer",
+      "settings": {}
     }
   },
   "order": [
@@ -202,6 +206,7 @@
     "announcement-bar",
     "header",
     "page_header_logo_banner_DJLpfi",
-    "notification_popup_LER4nx"
+    "notification_popup_LER4nx",
+    "p2g-cart-drawer"
   ]
 }

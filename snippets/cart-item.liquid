@@ -9,7 +9,10 @@
 <li id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item wt-cart__item">
   <picture class="wt-cart__item__thumb">
     <a href="{{ item.url }}" aria-label="{{ item.title }}" tabindex="{{ tab_index }}" class="wt-cart__item__link">
-      {% if item.image %}
+      {%- comment -%} p2g: show the customer's design preview when present {%- endcomment -%}
+      {% if item.properties._Preview != blank %}
+        <img class="card__img p2g-cart-preview" src="{{ item.properties._Preview }}" alt="{{ alt }}" loading="lazy" width="200" height="250">
+      {% elsif item.image %}
         <img
           class="card__img"
           srcset="
@@ -124,7 +127,7 @@
                       {{ property.last | split: '/' | last }}
                     </a>
                   {%- else -%}
-                    {{ property.last }}
+                    {{ property.last | truncate: 40 }}
                   {%- endif -%}
                 </span>
               </div>

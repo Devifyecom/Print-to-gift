@@ -1,0 +1,60 @@
+/* shared by p2g-occasions, p2g-bundles, p2g-lookbook-reviews */
+.p2g-sec { --s-bg:#FAF8F5; --s-card:#fff; --s-ink:#18181B; --s-border:#E7E5E4; --s-accent:#EA580C; background:var(--s-bg); color:var(--s-ink); font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif; line-height:1.55; padding:var(--s-pt,56px) 1.25rem var(--s-pb,56px); }
+.p2g-sec *, .p2g-sec *::before, .p2g-sec *::after { box-sizing:border-box; }
+.p2g-sec__wrap { max-width:1240px; margin:0 auto; }
+.p2g-sec__head { text-align:center; margin-bottom:2rem; }
+.p2g-sec__eyebrow { margin:0 0 .5rem; font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--s-accent); }
+.p2g-sec__title { margin:0; font-family:Fraunces,'Playfair Display',Georgia,serif; font-weight:600; line-height:1.15; font-size:clamp(1.8rem,1.2rem + 2.6vw,3rem); }
+.p2g-sec__sub { margin:.75rem auto 0; max-width:40rem; opacity:.75; }
+.p2g-btn { display:inline-flex; align-items:center; justify-content:center; min-height:2.9rem; padding:.65rem 1.3rem; border-radius:999px; font-weight:800; font-size:.92rem; text-decoration:none; border:2px solid var(--s-accent); background:var(--s-accent); color:#fff; transition:background-color .2s,color .2s,transform .2s; cursor:pointer; }
+.p2g-btn:hover { background:color-mix(in srgb,var(--s-accent) 88%,#000); border-color:color-mix(in srgb,var(--s-accent) 88%,#000); }
+.p2g-btn--ghost { background:transparent; color:var(--s-accent); }
+.p2g-btn--ghost:hover { background:color-mix(in srgb,var(--s-accent) 8%,transparent); }
+.p2g-btn:focus-visible, .p2g-sec a:focus-visible { outline:3px solid var(--s-ink); outline-offset:3px; }
+/* occasions */
+.p2g-occ { display:grid; grid-template-columns:repeat(2,1fr); gap:.9rem; }
+.p2g-occ__card { display:flex; flex-direction:column; background:var(--s-card); border:1px solid var(--s-border); border-radius:1.1rem; overflow:hidden; }
+.p2g-occ__media { aspect-ratio:4/5; background:#EFEAE3; overflow:hidden; }
+.p2g-occ__media img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+.p2g-occ__card:hover .p2g-occ__media img { transform:scale(1.04); }
+.p2g-occ__body { padding:1rem; display:flex; flex-direction:column; gap:.4rem; flex:1; }
+.p2g-occ__name { margin:0; font-family:Fraunces,'Playfair Display',Georgia,serif; font-weight:600; font-size:1.2rem; line-height:1.2; }
+.p2g-occ__cap { margin:0; font-size:.88rem; opacity:.75; flex:1; }
+.p2g-occ__cta { margin-top:.6rem; font-weight:800; font-size:.9rem; color:var(--s-accent); text-decoration:none; }
+.p2g-occ__cta:hover { text-decoration:underline; }
+@media (min-width:750px) { .p2g-occ { grid-template-columns:repeat(4,1fr); gap:1.2rem; } }
+/* bundles */
+.p2g-bun { display:grid; gap:1rem; }
+.p2g-bun__card { position:relative; display:flex; flex-direction:column; gap:.6rem; background:var(--s-card); border:2px solid var(--s-border); border-radius:1.25rem; padding:1.5rem 1.25rem 1.25rem; }
+.p2g-bun__card--hl { border-color:var(--s-accent); box-shadow:0 18px 36px -22px var(--s-accent); }
+.p2g-bun__badge { position:absolute; top:-.8rem; left:50%; transform:translateX(-50%); background:var(--s-accent); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:.3rem .8rem; border-radius:999px; white-space:nowrap; }
+.p2g-bun__qty { font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
+.p2g-bun__pct { margin:0; font-family:Fraunces,'Playfair Display',Georgia,serif; font-weight:700; font-size:2.4rem; line-height:1; color:var(--s-accent); }
+.p2g-bun__name { margin:0; font-weight:800; font-size:1.05rem; }
+.p2g-bun__list { margin:.2rem 0 0; padding:0; list-style:none; display:grid; gap:.3rem; font-size:.88rem; }
+.p2g-bun__list li { display:flex; gap:.5rem; }
+.p2g-bun__list li::before { content:"\2713"; color:var(--s-accent); font-weight:800; }
+.p2g-bun__price { margin-top:.4rem; padding-top:.8rem; border-top:1px dashed var(--s-border); font-size:.86rem; display:grid; gap:.1rem; }
+.p2g-bun__price strong { font-size:1.3rem; }
+.p2g-bun__price s { opacity:.55; }
+.p2g-bun__card .p2g-btn { margin-top:auto; }
+.p2g-bun__note { text-align:center; margin:1.25rem 0 0; font-size:.8rem; opacity:.65; }
+@media (min-width:750px) { .p2g-bun { grid-template-columns:repeat(3,1fr); gap:1.4rem; align-items:stretch; } .p2g-bun__card--hl { transform:translateY(-.5rem); } }
+/* lookbook + reviews */
+.p2g-look { display:flex; gap:.9rem; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.5rem; -webkit-overflow-scrolling:touch; }
+.p2g-look__item { flex:0 0 72%; scroll-snap-align:center; margin:0; position:relative; border-radius:1rem; overflow:hidden; background:#EFEAE3; }
+.p2g-look__item img { width:100%; height:auto; display:block; }
+.p2g-look__cap { position:absolute; left:.6rem; bottom:.6rem; right:.6rem; background:rgba(24,24,27,.72); color:#fff; font-size:.78rem; font-weight:600; padding:.35rem .65rem; border-radius:.6rem; }
+@media (min-width:750px) { .p2g-look { display:block; columns:3; column-gap:1rem; overflow:visible; } .p2g-look__item { margin:0 0 1rem; break-inside:avoid; } }
+@media (min-width:990px) { .p2g-look { columns:4; } }
+.p2g-rev { display:grid; gap:1rem; margin-top:1rem; }
+.p2g-rev__card { background:var(--s-card); border:1px solid var(--s-border); border-radius:1.1rem; padding:1.1rem; display:flex; flex-direction:column; gap:.6rem; }
+.p2g-rev__stars { color:#F5B301; letter-spacing:.1em; font-size:1rem; }
+.p2g-rev__text { margin:0; font-size:.92rem; }
+.p2g-rev__who { font-weight:800; font-size:.86rem; }
+.p2g-rev__meta { font-size:.78rem; opacity:.65; }
+.p2g-rev__photo { width:100%; height:auto; border-radius:.8rem; display:block; }
+.p2g-rev__tag { align-self:flex-start; background:#FEF3C7; color:#92400E; font-size:.7rem; font-weight:800; padding:.15rem .5rem; border-radius:999px; }
+.p2g-sec__sub2 { margin:3rem 0 .5rem; text-align:center; font-family:Fraunces,'Playfair Display',Georgia,serif; font-weight:600; font-size:clamp(1.5rem,1.1rem + 1.6vw,2.2rem); }
+@media (min-width:750px) { .p2g-rev { grid-template-columns:repeat(3,1fr); } }
+@media (prefers-reduced-motion: reduce) { .p2g-occ__media img, .p2g-btn { transition:none; } .p2g-look { scroll-behavior:auto; } }
