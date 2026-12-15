@@ -98,29 +98,7 @@
     "always_mobile_navigation": false,
     "colors_solid_button_labels": "#d43c3c",
     "sections": {
-      "ptg-cart-drawer": {
-        "type": "ptg-cart-drawer",
-        "settings": {
-          "heading": "Your cart",
-          "show_free_shipping": true,
-          "show_savings": true,
-          "checkout_label": "Checkout",
-          "show_note": true,
-          "note_label": "Add an order or gift note",
-          "cross_sell_heading": "Made with your photo",
-          "cross_sell_products": [],
-          "protection_product": "",
-          "protection_title": "Shipping protection",
-          "protection_text": "Covers loss, theft or damage in transit.",
-          "empty_heading": "Your cart is empty",
-          "empty_text": "Turn a favourite photo into a gift they'll keep forever.",
-          "empty_button": "Start your portrait",
-          "empty_link": "",
-          "empty_collection": "",
-          "empty_collection_heading": "Customer favourites"
-        }
-      }
-    },
+      },
     "content_for_index": [],
     "blocks": {
       "13791442132806306766": {

@@ -85,63 +85,6 @@
             "enable-striped-rows": true
           }
         },
-        "ptg_options": {
-          "type": "ptg_options",
-          "disabled": true,
-          "settings": {
-            "show_numbers": true,
-            "hide_picker": true
-          }
-        },
-        "ptg_upload": {
-          "type": "ptg_upload",
-          "disabled": true,
-          "settings": {
-            "title": "Upload your photo",
-            "show_number": true,
-            "upload_label": "Photo [n]",
-            "required": true,
-            "photo_guide": true,
-            "editor": true,
-            "auto_open": true,
-            "send_later": true,
-            "send_later_title": "Order now, send your photo later",
-            "send_later_text": "We'll email you an upload link. Today's price is locked in."
-          }
-        },
-        "ptg_names": {
-          "type": "ptg_names",
-          "disabled": true,
-          "settings": {
-            "title": "Name",
-            "show_number": true,
-            "label": "Name [n]",
-            "placeholder": "e.g. Biscuit",
-            "max": 20
-          }
-        },
-        "ptg_card": {
-          "type": "ptg_card",
-          "disabled": true,
-          "settings": {
-            "product": "write-something-personal",
-            "title": "Write something personal",
-            "text": "Your words, sealed in an envelope",
-            "to_label": "To",
-            "to_placeholder": "Sarah",
-            "message_label": "Your message",
-            "message_placeholder": "Write it the way you would say it out loud.",
-            "message_max": 200,
-            "hint": "Printed exactly as you type it, spelling and all.",
-            "from_label": "From",
-            "from_placeholder": "James"
-          }
-        },
-        "ptg_summary": {
-          "type": "ptg_summary",
-          "disabled": true,
-          "settings": {}
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -326,11 +269,6 @@
         "separator_Qt7zAY",
         "price",
         "variant_picker",
-        "ptg_options",
-        "ptg_upload",
-        "ptg_names",
-        "ptg_card",
-        "ptg_summary",
         "buy_buttons",
         "promo_67ttgj",
         "payments_badge_EFynmG",
