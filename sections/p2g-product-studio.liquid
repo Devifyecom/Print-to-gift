@@ -6,6 +6,7 @@
   assign canvases = section.blocks | where: 'type', 'canvas'
   assign occasions = section.blocks | where: 'type', 'occasion'
   assign s = section.settings
+  assign first_cv = canvases | first
 -%}
 <section id="p2g-product-studio-{{ section.id }}" class="p2g-studio" data-p2g-studio data-uid="{{ section.id }}" style="--p2g-bg:{{ s.bg }};--p2g-card:{{ s.card }};--p2g-ink:{{ s.ink }};--p2g-border:{{ s.border }};--p2g-accent:{{ s.accent }};--p2g-pt:{{ s.pt }}px;--p2g-pb:{{ s.pb }}px;">
   <script type="application/json" data-p2g-data>
@@ -16,6 +17,9 @@
       "maxFileMb": {{ s.max_file_mb }},
       "headlineMax": {{ s.headline_max }},
       "subtitleMax": {{ s.subtitle_max }},
+      "taglineMax": {{ s.tagline_max | default: 40 }},
+      "titlePrefix": {{ s.title_prefix | json }},
+      "titleSuffix": {{ s.title_suffix | json }},
       "heicSrc": {{ s.heic_src | json }},
       "addUrl": {{ routes.cart_add_url | append: '.js' | json }},
       "tiers": [
@@ -100,7 +104,33 @@
     "preview_failed": {{ 'p2g.studio.preview_failed' | t | json }},
     "close": {{ 'p2g.studio.close' | t | json }},
     "preview_label": {{ 'p2g.studio.preview_label' | t | json }},
-    "stage_empty": {{ 'p2g.studio.stage_empty' | t | json }}
+    "stage_empty": {{ 'p2g.studio.stage_empty' | t | json }},
+    "preview_chip": {{ 'p2g.studio.preview_chip' | t | json }},
+    "reset_photos": {{ 'p2g.studio.reset_photos' | t | json }},
+    "add_price": {{ 'p2g.studio.add_price' | t | json }},
+    "canvas_shade": {{ 'p2g.studio.canvas_shade' | t | json }},
+    "select_size": {{ 'p2g.studio.select_size' | t | json }},
+    "block_occasion": {{ 'p2g.studio.block_occasion' | t | json }},
+    "block_shade": {{ 'p2g.studio.block_shade' | t | json }},
+    "block_glow": {{ 'p2g.studio.block_glow' | t | json }},
+    "block_photos": {{ 'p2g.studio.block_photos' | t | json }},
+    "block_text": {{ 'p2g.studio.block_text' | t | json }},
+    "block_bundle": {{ 'p2g.studio.block_bundle' | t | json }},
+    "tagline": {{ 'p2g.studio.tagline' | t | json }},
+    "err_tagline": {{ 'p2g.studio.err_tagline' | t | json }},
+    "pieces": {{ 'p2g.studio.pieces' | t | json }},
+    "single_piece": {{ 'p2g.studio.single_piece' | t | json }},
+    "single_sub": {{ 'p2g.studio.single_sub' | t | json }},
+    "save_badge": {{ 'p2g.studio.save_badge' | t | json }},
+    "save_today": {{ 'p2g.studio.save_today' | t | json }},
+    "slot_1": {{ 'p2g.studio.slot_1' | t | json }},
+    "slot_2": {{ 'p2g.studio.slot_2' | t | json }},
+    "slot_3": {{ 'p2g.studio.slot_3' | t | json }},
+    "slot_4": {{ 'p2g.studio.slot_4' | t | json }},
+    "slot_5": {{ 'p2g.studio.slot_5' | t | json }},
+    "zoom_pan": {{ 'p2g.studio.zoom_pan' | t | json }},
+    "upload_n": {{ 'p2g.studio.upload_n' | t | json }},
+    "from_tab": {{ 'p2g.studio.from_tab' | t | json }}
     },
     "canvases": [
       {%- for block in canvases -%}
@@ -111,8 +141,10 @@
         {
           "type": {{ block.settings.type | json }},
           "title": {{ prod.title | default: block.settings.title | json }},
+          "blurb": {{ block.settings.blurb | default: block.settings.spec | json }},
           "giftbox": {{ gb | json }},
-          "useVariantImage": {{ block.settings.use_variant_image | json }},
+          "useVariantImage": {{ block.settings.use_variant_image | default: true | json }},
+          "mockupIndex": {{ block.settings.mockup_index | default: 0 }},
           "sizeGuide": {{ block.settings.size_guide | json }},
           "print": {"top": {{ block.settings.print_top }}, "left": {{ block.settings.print_left }}, "width": {{ block.settings.print_width }}, "ratio": {{ block.settings.print_ratio | times: 1.0 }}},
           "mockups": {
@@ -135,6 +167,7 @@
           "headlineAlt": {{ block.settings.headline_alt | json }},
           "subtitle": {{ block.settings.subtitle | json }},
           "subtitleAlt": {{ block.settings.subtitle_alt | json }},
+          "tagline": {{ block.settings.tagline | json }},
           "glow": {{ block.settings.glow | json }},
           "photos": [
             {%- for n in (1..5) -%}
@@ -149,69 +182,61 @@
   }
   </script>
 
+  <span id="{{ s.anchor_choose }}" tabindex="-1"></span>
   <div class="p2g-studio__wrap">
-    <header class="p2g-head">
-      {%- if s.eyebrow != blank -%}<p class="p2g-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-      <h2 class="p2g-title">{{ s.heading }}</h2>
-      {%- if s.subheading != blank -%}<p class="p2g-sub">{{ s.subheading }}</p>{%- endif -%}
-    </header>
-
-    <div class="p2g-step" id="{{ s.anchor_choose }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">1</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:16.8px">{{ s.step1 }}</h3></div>
-    <div class="p2g-cards" role="group" aria-label="{{ s.step1 | escape }}">
-      {%- for block in canvases -%}
-        {%- assign prod = block.settings.product -%}
-        {%- if prod == blank and forloop.first and product != blank -%}{%- assign prod = product -%}{%- endif -%}
-        <button type="button" class="p2g-card" data-canvas="{{ forloop.index0 }}" data-canvas-block="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
-          <span class="p2g-card__media">
-            {%- if block.settings.card_image != blank -%}
-              {{ block.settings.card_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
-            {%- elsif block.settings.card_image_url != blank -%}
-              <img src="{{ block.settings.card_image_url }}" alt="" width="600" height="750" loading="lazy">
-            {%- elsif prod.featured_image != blank -%}
-              {{ prod.featured_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
-            {%- else -%}
-              <span style="display:contents;--p2g-fabric:{{ s.fabric_1_hex }}">{%- render 'p2g-silhouette', type: block.settings.type -%}</span>
-            {%- endif -%}
-            <span class="p2g-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          </span>
-          <span class="p2g-card__body">
-            <span class="p2g-card__name">{{ prod.title | default: block.settings.title }}</span>
-            <span class="p2g-card__spec">{{ block.settings.spec }}</span>
-            <span class="p2g-card__price">{%- if prod != blank -%}{%- assign from_price = prod.price_min | money_with_currency -%}{{ 'p2g.studio.from' | t: price: from_price }}{%- else -%}{{ block.settings.price_label }}{%- endif -%}</span>
-          </span>
-        </button>
-      {%- endfor -%}
-    </div>
-
-    <div class="p2g-step" id="{{ s.anchor_studio }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">2</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:16.8px">{{ s.step2 }}</h3></div>
-    {%- assign first_cv = canvases | first -%}
     <div class="p2g-layout">
       <div class="p2g-stagecol">
-        <div class="p2g-stage" data-p2g="stage" data-type="{{ first_cv.settings.type | default: 'tee' }}" data-view="full" data-light="false" style="--p2g-fabric:{{ s.fabric_1_hex }}">
-          <div class="p2g-stage__inner">
-            {%- assign sil_types = 'tee,hoodie,blanket,towel' | split: ',' -%}{%- for t in sil_types -%}{%- render 'p2g-silhouette', type: t -%}{%- endfor -%}
-            <img class="p2g-stage__mock" data-p2g="mock" alt="" width="800" height="1000" hidden>
-            <div class="p2g-print" data-p2g="print" style="top:{{ first_cv.settings.print_top | default: 24 }}%;left:{{ first_cv.settings.print_left | default: 28 }}%;width:{{ first_cv.settings.print_width | default: 44 }}%;aspect-ratio:{{ first_cv.settings.print_ratio | default: 0.8 }}">
-              <canvas data-p2g="canvas" data-ratio="{{ first_cv.settings.print_ratio | default: 0.8 }}" width="1000" height="1250" role="img" aria-label="{{ 'p2g.studio.preview_label' | t | escape }}"></canvas>
-            </div>
+        {%- if s.eyebrow != blank -%}<p class="p2g-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="p2g-title">{{ s.heading }}</h2>
+        <div class="p2g-stagecard" id="{{ s.anchor_studio }}" tabindex="-1">
+          <div class="p2g-stagecard__bar">
+            <span class="p2g-chipnote" data-p2g="stage-note"></span>
+            <button type="button" class="p2g-linkbtn" data-p2g="reset-photos">{{ 'p2g.studio.reset_photos' | t }}</button>
           </div>
-          <div class="p2g-stage__boxwrap" aria-hidden="true"><img data-p2g="giftbox-img" alt="" width="800" height="1000" hidden><div class="p2g-box"></div><div class="p2g-bow"></div></div>
+          <div class="p2g-stage" data-p2g="stage" data-type="{{ first_cv.settings.type | default: 'tee' }}" data-view="full" data-light="false" style="--p2g-fabric:{{ s.fabric_1_hex }}">
+            <div class="p2g-stage__inner">
+              {%- assign sil_types = 'tee,hoodie,blanket,towel' | split: ',' -%}{%- for t in sil_types -%}{%- render 'p2g-silhouette', type: t -%}{%- endfor -%}
+              <img class="p2g-stage__mock" data-p2g="mock" alt="" width="1200" height="1200" hidden>
+              <div class="p2g-print" data-p2g="print" style="top:{{ first_cv.settings.print_top | default: 24 }}%;left:{{ first_cv.settings.print_left | default: 28 }}%;width:{{ first_cv.settings.print_width | default: 44 }}%;aspect-ratio:{{ first_cv.settings.print_ratio | default: 0.8 }}">
+                <canvas data-p2g="canvas" data-ratio="{{ first_cv.settings.print_ratio | default: 0.8 }}" width="1000" height="1250" role="img" aria-label="{{ 'p2g.studio.preview_label' | t | escape }}"></canvas>
+              </div>
+            </div>
+            <div class="p2g-stage__boxwrap" aria-hidden="true"><img data-p2g="giftbox-img" alt="" width="800" height="1000" hidden><div class="p2g-box"></div><div class="p2g-bow"></div></div>
+          </div>
+          <div class="p2g-views" role="group" aria-label="{{ 'p2g.studio.view_full' | t | escape }}">
+            <button type="button" class="p2g-viewbtn" data-viewbtn="full" aria-pressed="true">{{ 'p2g.studio.view_full' | t }}</button>
+            <button type="button" class="p2g-viewbtn" data-viewbtn="closeup" aria-pressed="false">{{ 'p2g.studio.view_closeup' | t }}</button>
+            <button type="button" class="p2g-viewbtn" data-viewbtn="giftbox" aria-pressed="false">{{ 'p2g.studio.view_giftbox' | t }}</button>
+          </div>
+          <p class="p2g-hint">{{ 'p2g.studio.stage_hint' | t }}</p>
         </div>
-        <div class="p2g-views" role="group" aria-label="{{ 'p2g.studio.view_full' | t | escape }}">
-          <button type="button" class="p2g-pill" data-viewbtn="full" aria-pressed="true">{{ 'p2g.studio.view_full' | t }}</button>
-          <button type="button" class="p2g-pill" data-viewbtn="closeup" aria-pressed="false">{{ 'p2g.studio.view_closeup' | t }}</button>
-          <button type="button" class="p2g-pill" data-viewbtn="giftbox" aria-pressed="false">{{ 'p2g.studio.view_giftbox' | t }}</button>
-        </div>
-        <p class="p2g-hint">{{ 'p2g.studio.stage_hint' | t }}</p>
-        <p class="p2g-hint" data-p2g="stage-note"></p>
       </div>
 
       <form class="p2g-panel" method="post" action="{{ routes.cart_add_url }}" enctype="multipart/form-data" accept-charset="UTF-8" novalidate data-p2g-form>
         <input type="hidden" name="id" data-p2g="form-id" value="{{ product.selected_or_first_available_variant.id }}">
         <span hidden data-p2g="guide-park"><button type="button" class="p2g-link" data-p2g="guide-open">{{ 'p2g.studio.size_guide' | t }}</button></span>
 
+        <div class="p2g-tabs" role="group" aria-label="{{ 'p2g.studio.choose_canvas' | t | escape }}">
+          {%- for block in canvases -%}
+            {%- assign prod = block.settings.product -%}
+            {%- if prod == blank and forloop.first and product != blank -%}{%- assign prod = product -%}{%- endif -%}
+            <button type="button" class="p2g-tab" data-canvas="{{ forloop.index0 }}" data-canvas-block="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+              <span class="p2g-tab__name">{{ block.settings.tab_label | default: prod.title | default: block.settings.title }}</span>
+              {%- if prod != blank -%}{%- assign tab_price = prod.price_min | money -%}<span class="p2g-tab__price">{{ 'p2g.studio.from_tab' | t: price: tab_price }}</span>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="p2g-prodhead">
+          {%- if s.badge != blank -%}<span class="p2g-badge">{{ s.badge }}</span>{%- endif -%}
+          <h3 class="p2g-prodtitle" data-p2g="title"></h3>
+          <p class="p2g-blurb" data-p2g="blurb"></p>
+          <div class="p2g-unitprice"><strong data-p2g="unit-price"></strong><s data-p2g="unit-compare" hidden></s><span class="p2g-savebadge" data-p2g="unit-save" hidden></span></div>
+        </div>
+
+        {%- if occasions.size > 0 -%}
         <section class="p2g-block" aria-labelledby="p2g-occ-{{ section.id }}">
-          <h3 class="p2g-block__title" id="p2g-occ-{{ section.id }}">{{ 'p2g.studio.occasions' | t }} <small>{{ 'p2g.studio.occasions_hint' | t }}</small></h3>
+          <h3 class="p2g-block__title" id="p2g-occ-{{ section.id }}">{{ 'p2g.studio.block_occasion' | t }} <small>{{ 'p2g.studio.occasions_hint' | t }}</small></h3>
           <div class="p2g-chips">
             {%- for block in occasions -%}
               <button type="button" class="p2g-chip" data-occasion="{{ block.settings.handle }}" data-occasion-block="{{ block.settings.handle }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.name }}</button>
@@ -222,77 +247,85 @@
             <button type="button" class="p2g-pill" data-alt="1" aria-pressed="false">{{ 'p2g.studio.alt_boyfriend' | t }}</button>
           </div>
         </section>
+        {%- endif -%}
+
+        <section class="p2g-block">
+          <h3 class="p2g-block__title">{{ 'p2g.studio.block_shade' | t }}</h3>
+          <div data-p2g="options"></div>
+        </section>
+
+        <section class="p2g-block">
+          <h3 class="p2g-block__title">{{ 'p2g.studio.block_glow' | t }}</h3>
+          <div class="p2g-glows" role="group" aria-label="{{ 'p2g.studio.glow' | t | escape }}">
+            {%- for n in (1..6) -%}
+              {%- assign kn = 'glow_' | append: n | append: '_name' -%}{%- assign kh = 'glow_' | append: n | append: '_hex' -%}
+              <button type="button" class="p2g-glowcard" style="--g:{{ s[kh] }}" data-glow="{{ s[kh] }}" data-glow-name="{{ s[kn] | escape }}" aria-pressed="false"><span class="p2g-glowcard__dot" aria-hidden="true"></span><span>{{ s[kn] }}</span></button>
+            {%- endfor -%}
+          </div>
+        </section>
 
         <section class="p2g-block" aria-labelledby="p2g-ph-{{ section.id }}">
-          <h3 class="p2g-block__title" id="p2g-ph-{{ section.id }}">{{ 'p2g.studio.photos' | t }} <small>{{ 'p2g.studio.photos_hint' | t }} · {{ s.max_file_mb }} MB</small></h3>
+          <h3 class="p2g-block__title" id="p2g-ph-{{ section.id }}">{{ 'p2g.studio.block_photos' | t }} <small>{{ 'p2g.studio.photos_hint' | t }}</small></h3>
           <div class="p2g-slots">
-            {%- for n in (1..5) -%}
-              {%- assign idx = forloop.index0 -%}
-              <div class="p2g-slot" data-slot="{{ idx }}">
+            {%- assign slot_order = '0,4,1,2,3' | split: ',' -%}
+            {%- for sl in slot_order -%}
+              {%- assign idx = sl | plus: 0 -%}{%- assign n = idx | plus: 1 -%}
+              <div class="p2g-slot{% if idx == 3 %} p2g-slot--wide{% endif %}" data-slot="{{ idx }}">
+                <div class="p2g-slot__top">
+                  <span class="p2g-slot__name">{%- case n -%}{%- when 1 -%}{{ 'p2g.studio.slot_1' | t }}{%- when 2 -%}{{ 'p2g.studio.slot_2' | t }}{%- when 3 -%}{{ 'p2g.studio.slot_3' | t }}{%- when 4 -%}{{ 'p2g.studio.slot_4' | t }}{%- else -%}{{ 'p2g.studio.slot_5' | t }}{%- endcase -%}</span>
+                  <button type="button" class="p2g-linkbtn" data-p2g="remove" hidden>{{ 'p2g.studio.remove' | t }}</button>
+                </div>
                 <button type="button" class="p2g-thumb" data-p2g="thumb" aria-pressed="false" aria-label="{{ 'p2g.studio.photo_n' | t: n: n | escape }}">{{ n }}</button>
-                <div class="p2g-slot__meta">
-                  <span class="p2g-slot__name">{{ 'p2g.studio.photo_n' | t: n: n }}</span>
-                  <span class="p2g-slot__role">{%- case n -%}{%- when 1 -%}{{ 'p2g.studio.role_1' | t }}{%- when 2 -%}{{ 'p2g.studio.role_2' | t }}{%- when 3 -%}{{ 'p2g.studio.role_3' | t }}{%- when 4 -%}{{ 'p2g.studio.role_4' | t }}{%- else -%}{{ 'p2g.studio.role_5' | t }}{%- endcase -%}</span>
-                  <span class="p2g-slot__sample" data-p2g="sample-tag" hidden>{{ 'p2g.studio.sample' | t }}</span>
+                <span class="p2g-slot__sample" data-p2g="sample-tag" hidden>{{ 'p2g.studio.sample' | t }}</span>
+                <button type="button" class="p2g-upbtn" data-p2g="upload"><span data-p2g="upload-label">{{ 'p2g.studio.upload' | t }}</span> #{{ n }}</button>
+                <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" hidden aria-label="{{ 'p2g.studio.photo_n' | t: n: n | escape }}">
+                <div class="p2g-slot__adj" role="group" aria-label="{{ 'p2g.studio.zoom_pan' | t | escape }}">
+                  <span>{{ 'p2g.studio.zoom_pan' | t }}</span>
+                  <button type="button" class="p2g-mb" data-adj="zoom:-0.1" aria-label="{{ 'p2g.studio.zoom_out' | t | escape }}">−</button>
+                  <button type="button" class="p2g-mb" data-adj="zoom:0.1" aria-label="{{ 'p2g.studio.zoom_in' | t | escape }}">+</button>
+                  <button type="button" class="p2g-mb" data-adj="panX:-5" aria-label="{{ 'p2g.studio.pan_left' | t | escape }}">◀</button>
+                  <button type="button" class="p2g-mb" data-adj="panX:5" aria-label="{{ 'p2g.studio.pan_right' | t | escape }}">▶</button>
+                  <button type="button" class="p2g-mb" data-adj="panY:-5" aria-label="{{ 'p2g.studio.pan_up' | t | escape }}">▲</button>
+                  <button type="button" class="p2g-mb" data-adj="panY:5" aria-label="{{ 'p2g.studio.pan_down' | t | escape }}">▼</button>
                 </div>
-                <div class="p2g-slot__btns">
-                  <button type="button" class="p2g-mini p2g-mini--accent" data-p2g="upload"><span data-p2g="upload-label">{{ 'p2g.studio.upload' | t }}</span></button>
-                  <button type="button" class="p2g-mini" data-p2g="remove" hidden>{{ 'p2g.studio.remove' | t }}</button>
-                  <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" hidden aria-label="{{ 'p2g.studio.photo_n' | t: n: n | escape }}">
-                </div>
+                <p class="p2g-err" role="alert" data-p2g-err="slot{{ idx }}" hidden></p>
               </div>
-              <p class="p2g-err" role="alert" data-p2g-err="slot{{ idx }}" hidden></p>
             {%- endfor -%}
           </div>
           <p class="p2g-err" role="alert" data-p2g-err="photos" hidden></p>
           <div class="p2g-adjust" data-p2g="adjust">
             <strong data-p2g="adjust-title"></strong>
             <div class="p2g-adjust__row"><label for="p2g-zoom-{{ section.id }}">{{ 'p2g.studio.zoom' | t }}</label>
-              <button type="button" class="p2g-step-btn" data-adj="zoom:-0.1" aria-label="{{ 'p2g.studio.zoom_out' | t | escape }}">−</button>
-              <input id="p2g-zoom-{{ section.id }}" type="range" min="1" max="3" step="0.05" value="1" data-p2g-range="zoom">
-              <button type="button" class="p2g-step-btn" data-adj="zoom:0.1" aria-label="{{ 'p2g.studio.zoom_in' | t | escape }}">+</button></div>
+              <input id="p2g-zoom-{{ section.id }}" type="range" min="1" max="3" step="0.05" value="1" data-p2g-range="zoom"></div>
             <div class="p2g-adjust__row"><label for="p2g-px-{{ section.id }}">{{ 'p2g.studio.pan_x' | t }}</label>
-              <button type="button" class="p2g-step-btn" data-adj="panX:-5" aria-label="{{ 'p2g.studio.pan_left' | t | escape }}">←</button>
-              <input id="p2g-px-{{ section.id }}" type="range" min="-50" max="50" step="1" value="0" data-p2g-range="panX">
-              <button type="button" class="p2g-step-btn" data-adj="panX:5" aria-label="{{ 'p2g.studio.pan_right' | t | escape }}">→</button></div>
+              <input id="p2g-px-{{ section.id }}" type="range" min="-50" max="50" step="1" value="0" data-p2g-range="panX"></div>
             <div class="p2g-adjust__row"><label for="p2g-py-{{ section.id }}">{{ 'p2g.studio.pan_y' | t }}</label>
-              <button type="button" class="p2g-step-btn" data-adj="panY:-5" aria-label="{{ 'p2g.studio.pan_up' | t | escape }}">↑</button>
-              <input id="p2g-py-{{ section.id }}" type="range" min="-50" max="50" step="1" value="0" data-p2g-range="panY">
-              <button type="button" class="p2g-step-btn" data-adj="panY:5" aria-label="{{ 'p2g.studio.pan_down' | t | escape }}">↓</button></div>
+              <input id="p2g-py-{{ section.id }}" type="range" min="-50" max="50" step="1" value="0" data-p2g-range="panY"></div>
           </div>
         </section>
 
         <section class="p2g-block">
-          <h3 class="p2g-block__title">{{ 'p2g.studio.glow' | t }}</h3>
-          <div class="p2g-glows" role="group" aria-label="{{ 'p2g.studio.glow' | t | escape }}">
-            {%- for n in (1..6) -%}
-              {%- assign kn = 'glow_' | append: n | append: '_name' -%}{%- assign kh = 'glow_' | append: n | append: '_hex' -%}
-              <button type="button" class="p2g-glow" style="--g:{{ s[kh] }}" data-glow="{{ s[kh] }}" data-glow-name="{{ s[kn] | escape }}" aria-label="{{ s[kn] | escape }}" title="{{ s[kn] | escape }}" aria-pressed="false"></button>
-            {%- endfor -%}
+          <h3 class="p2g-block__title">{{ 'p2g.studio.block_text' | t }}</h3>
+          <div class="p2g-texts">
+            <div class="p2g-field"><label class="p2g-label" for="p2g-h-{{ section.id }}">{{ 'p2g.studio.top_headline' | t }}</label>
+              <input class="p2g-input" id="p2g-h-{{ section.id }}" type="text" maxlength="{{ s.headline_max | plus: 20 }}" data-p2g="headline" autocomplete="off">
+              <span class="p2g-count" data-p2g="headline-count"></span><p class="p2g-err" role="alert" data-p2g-err="headline" hidden></p></div>
+            <div class="p2g-field"><label class="p2g-label" for="p2g-s-{{ section.id }}">{{ 'p2g.studio.bottom_subtitle' | t }}</label>
+              <input class="p2g-input" id="p2g-s-{{ section.id }}" type="text" maxlength="{{ s.subtitle_max | plus: 20 }}" data-p2g="subtitle" autocomplete="off">
+              <span class="p2g-count" data-p2g="subtitle-count"></span><p class="p2g-err" role="alert" data-p2g-err="subtitle" hidden></p></div>
+            <div class="p2g-field"><label class="p2g-label" for="p2g-t-{{ section.id }}">{{ 'p2g.studio.tagline' | t }}</label>
+              <input class="p2g-input" id="p2g-t-{{ section.id }}" type="text" maxlength="{{ s.tagline_max | default: 40 | plus: 20 }}" data-p2g="tagline" autocomplete="off">
+              <span class="p2g-count" data-p2g="tagline-count"></span><p class="p2g-err" role="alert" data-p2g-err="tagline" hidden></p></div>
           </div>
         </section>
 
-        <section class="p2g-block">
-          <h3 class="p2g-block__title">{{ 'p2g.studio.text' | t }}</h3>
-          <div class="p2g-field"><label class="p2g-label" for="p2g-h-{{ section.id }}">{{ 'p2g.studio.top_headline' | t }}</label>
-            <input class="p2g-input" id="p2g-h-{{ section.id }}" type="text" maxlength="{{ s.headline_max | plus: 20 }}" data-p2g="headline" autocomplete="off">
-            <span class="p2g-count" data-p2g="headline-count" aria-live="off"></span><p class="p2g-err" role="alert" data-p2g-err="headline" hidden></p></div>
-          <div class="p2g-field"><label class="p2g-label" for="p2g-s-{{ section.id }}">{{ 'p2g.studio.bottom_subtitle' | t }}</label>
-            <input class="p2g-input" id="p2g-s-{{ section.id }}" type="text" maxlength="{{ s.subtitle_max | plus: 20 }}" data-p2g="subtitle" autocomplete="off">
-            <span class="p2g-count" data-p2g="subtitle-count" aria-live="off"></span><p class="p2g-err" role="alert" data-p2g-err="subtitle" hidden></p></div>
-        </section>
-
-        <section class="p2g-block">
-          <div data-p2g="options"></div>
-        </section>
-
-        <section class="p2g-block" aria-labelledby="p2g-bd-{{ section.id }}">
-          <h3 class="p2g-block__title" id="p2g-bd-{{ section.id }}">{{ 'p2g.studio.bundle' | t }}</h3>
+        <section class="p2g-block p2g-block--bundle" aria-labelledby="p2g-bd-{{ section.id }}">
+          <h3 class="p2g-block__title" id="p2g-bd-{{ section.id }}">{{ 'p2g.studio.block_bundle' | t }}</h3>
           <div class="p2g-tiers" role="group" aria-labelledby="p2g-bd-{{ section.id }}">
-            <button type="button" class="p2g-tier" data-tier="0" aria-pressed="true"><span><span class="p2g-tier__name">{{ 'p2g.studio.single' | t }}</span></span><span class="p2g-tier__price" data-p2g="tier-price"></span></button>
+            <button type="button" class="p2g-tier" data-tier="0" aria-pressed="true"><span class="p2g-tier__badge p2g-tier__badge--none">&nbsp;</span><span class="p2g-tier__name">{{ 'p2g.studio.single_piece' | t }}</span><span class="p2g-tier__sub">{{ 'p2g.studio.single_sub' | t }}</span></button>
             {%- for n in (1..3) -%}
-              {%- assign kq = 'tier' | append: n | append: '_qty' -%}{%- assign kp = 'tier' | append: n | append: '_pct' -%}{%- assign kn = 'tier' | append: n | append: '_name' -%}{%- assign kb = 'tier' | append: n | append: '_badge' -%}
-              <button type="button" class="p2g-tier" data-tier="{{ n }}" aria-pressed="false"><span><span class="p2g-tier__name">{{ s[kn] }} · {{ s[kq] }} pcs{% if s[kb] != blank %}<span class="p2g-tier__badge">{{ s[kb] }}</span>{% endif %}</span><span class="p2g-tier__sub">{{ 'p2g.studio.save_pct' | t: pct: s[kp] }}</span></span><span class="p2g-tier__price" data-p2g="tier-price"></span></button>
+              {%- assign kq = 'tier' | append: n | append: '_qty' -%}{%- assign kp = 'tier' | append: n | append: '_pct' -%}{%- assign kn = 'tier' | append: n | append: '_name' -%}
+              <button type="button" class="p2g-tier" data-tier="{{ n }}" aria-pressed="false"><span class="p2g-tier__badge">{{ 'p2g.studio.save_badge' | t: pct: s[kp] }}</span><span class="p2g-tier__name">{{ 'p2g.studio.pieces' | t: n: s[kq] }}</span><span class="p2g-tier__sub">{{ s[kn] }}</span></button>
             {%- endfor -%}
           </div>
           <div class="p2g-total" data-p2g="price" aria-live="polite">
@@ -306,7 +339,7 @@
         <div class="p2g-buy">
           <p class="p2g-err" role="alert" data-p2g-err="form" hidden></p>
           <p class="p2g-ok" role="status" data-p2g="success" hidden></p>
-          <button type="submit" class="p2g-add" data-p2g="add"><span data-p2g="add-label">{{ 'p2g.studio.add' | t }}</span></button>
+          <button type="submit" class="p2g-add" data-p2g="add"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-p2g="add-label">{{ 'p2g.studio.add' | t }}</span></button>
           <ul class="p2g-trust">
             {%- for k in (1..3) -%}{%- assign kt = 'trust' | append: k -%}{%- if s[kt] != blank -%}<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ s[kt] }}</li>{%- endif -%}{%- endfor -%}
           </ul>
@@ -335,39 +368,48 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Step into the studio"
+      "label": "Eyebrow chip",
+      "default": "Step 2 • Live 5-photo superstar collage builder"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Design a gift they'll never forget"
-    },
-    {
-      "type": "textarea",
-      "id": "subheading",
-      "label": "Subheading",
-      "default": "Pick a canvas, add up to 5 photos and watch your superstar bootleg design come to life. Preview before you buy."
-    },
-    {
-      "type": "text",
-      "id": "step1",
-      "label": "Step 1 title",
-      "default": "Choose your canvas"
-    },
-    {
-      "type": "text",
-      "id": "step2",
-      "label": "Step 2 title",
-      "default": "Create your 90s Superstar collage"
+      "default": "Personalize Your 90s Superstar Design"
     },
     {
       "type": "text",
       "id": "anchor_choose",
-      "label": "Step 1 anchor id",
+      "label": "Product tabs anchor id",
       "default": "p2g-choose-product",
       "info": "Menu links like #p2g-choose-product scroll here."
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Product badge",
+      "default": "5-Photo Superstar Collage + Heart Frame"
+    },
+    {
+      "type": "text",
+      "id": "title_prefix",
+      "label": "Product title prefix",
+      "default": "Custom "
+    },
+    {
+      "type": "text",
+      "id": "title_suffix",
+      "label": "Product title suffix",
+      "default": " — 5-Photo Superstar Edition"
+    },
+    {
+      "type": "range",
+      "id": "tagline_max",
+      "label": "Bottom tagline max characters",
+      "default": 40,
+      "min": 10,
+      "max": 70,
+      "step": 1
     },
     {
       "type": "text",
@@ -550,7 +592,7 @@
     },
     {
       "type": "header",
-      "content": "Fabric colors (match product Color values)"
+      "content": "Fabric colors (match your product's Color option values)"
     },
     {
       "type": "text",
@@ -810,6 +852,18 @@
         },
         {
           "type": "text",
+          "id": "tab_label",
+          "label": "Tab label",
+          "default": "T-Shirt"
+        },
+        {
+          "type": "textarea",
+          "id": "blurb",
+          "label": "Product blurb",
+          "default": "Crafted from 240GSM vintage-washed combed cotton. Soft, breathable, and printed with museum-grade pigment inks that never crack or peel."
+        },
+        {
+          "type": "text",
           "id": "price_label",
           "label": "Price label (shown if no product is picked)",
           "default": "From $44.95 AUD"
@@ -819,21 +873,21 @@
           "content": "Images"
         },
         {
-          "type": "image_picker",
-          "id": "card_image",
-          "label": "Card image"
-        },
-        {
-          "type": "text",
-          "id": "card_image_url",
-          "label": "Card image URL (fallback)"
-        },
-        {
           "type": "checkbox",
           "id": "use_variant_image",
-          "label": "Use the variant's image as the mockup",
-          "default": false,
-          "info": "Leave off to use the built-in shape or the mockups below."
+          "label": "Use the real product photo as the mockup",
+          "default": true,
+          "info": "Uses the selected color's variant image. Falls back to the product's featured image."
+        },
+        {
+          "type": "range",
+          "id": "mockup_index",
+          "label": "Use product image number (0 = automatic)",
+          "default": 0,
+          "min": 0,
+          "max": 15,
+          "step": 1,
+          "info": "Pick a blank photo of the product, e.g. 3 = third product image. Overrides the variant image."
         },
         {
           "type": "image_picker",
@@ -891,7 +945,7 @@
           "label": "Top",
           "default": 24,
           "min": 0,
-          "max": 60,
+          "max": 70,
           "step": 1,
           "unit": "%"
         },
@@ -901,7 +955,7 @@
           "label": "Left",
           "default": 28,
           "min": 0,
-          "max": 60,
+          "max": 70,
           "step": 1,
           "unit": "%"
         },
@@ -910,8 +964,8 @@
           "id": "print_width",
           "label": "Width",
           "default": 44,
-          "min": 20,
-          "max": 90,
+          "min": 15,
+          "max": 95,
           "step": 1,
           "unit": "%"
         },
@@ -990,6 +1044,11 @@
           "label": "Alternate subtitle"
         },
         {
+          "type": "text",
+          "id": "tagline",
+          "label": "Bottom tagline (small text under the subtitle)"
+        },
+        {
           "type": "color",
           "id": "glow",
           "label": "Glow color",
@@ -1065,10 +1124,12 @@
             "spec": "240GSM Combed Cotton, Garment-Dyed",
             "price_label": "From $44.95 AUD",
             "print_top": 24,
-            "print_left": 28,
-            "print_width": 44,
+            "print_left": 32,
+            "print_width": 36,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>",
+            "tab_label": "T-Shirt",
+            "blurb": "Crafted from 240GSM vintage-washed combed cotton. Soft, breathable, and printed with museum-grade pigment inks that never crack or peel."
           }
         },
         {
@@ -1078,11 +1139,13 @@
             "title": "Plush Sherpa Memory Blanket",
             "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
             "price_label": "From $69.95 AUD",
-            "print_top": 14,
-            "print_left": 12,
-            "print_width": 76,
+            "print_top": 18,
+            "print_left": 18,
+            "print_width": 64,
             "print_ratio": "1",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>150</td><td>200</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>150</td><td>200</td></tr></tbody></table>",
+            "tab_label": "Blanket",
+            "blurb": "Ultra-soft fleece with a plush sherpa backing, printed edge to edge with your memories. Warm, cuddly and made to be gifted."
           }
         },
         {
@@ -1092,11 +1155,13 @@
             "title": "450GSM Oversized Hoodie",
             "spec": "Heavyweight Drop-Shoulder Fleece",
             "price_label": "From $74.95 AUD",
-            "print_top": 30,
-            "print_left": 30,
-            "print_width": 40,
+            "print_top": 36,
+            "print_left": 33,
+            "print_width": 34,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>58</td><td>68</td></tr><tr><td>M</td><td>61</td><td>70</td></tr><tr><td>L</td><td>64</td><td>72</td></tr><tr><td>XL</td><td>67</td><td>74</td></tr><tr><td>2XL</td><td>70</td><td>76</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>58</td><td>68</td></tr><tr><td>M</td><td>61</td><td>70</td></tr><tr><td>L</td><td>64</td><td>72</td></tr><tr><td>XL</td><td>67</td><td>74</td></tr><tr><td>2XL</td><td>70</td><td>76</td></tr></tbody></table>",
+            "tab_label": "Hoodie",
+            "blurb": "Heavyweight 450GSM drop-shoulder fleece with a relaxed oversized fit. Cozy, durable and printed to last wash after wash."
           }
         },
         {
@@ -1106,11 +1171,13 @@
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
             "price_label": "From $59.95 AUD",
-            "print_top": 12,
-            "print_left": 18,
-            "print_width": 64,
+            "print_top": 15,
+            "print_left": 20,
+            "print_width": 60,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>100</td><td>180</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>100</td><td>180</td></tr></tbody></table>",
+            "tab_label": "Towel",
+            "blurb": "Oversized quick-dry velour microfiber that sheds sand in a shake. Vivid full-colour print, perfect for the beach, pool or gym."
           }
         },
         {
@@ -1123,6 +1190,7 @@
             "subtitle": "FOREVER MY FAVOURITE PERSON",
             "subtitle_alt": "FOREVER MY FAVOURITE PERSON",
             "glow": "#FF3EA5",
+            "tagline": "MY PERSON, MY HOME",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
@@ -1140,6 +1208,7 @@
             "subtitle": "OUR LITTLE MIRACLE",
             "subtitle_alt": "",
             "glow": "#38BDF8",
+            "tagline": "EST. 2026",
             "photo_1_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
@@ -1157,6 +1226,7 @@
             "subtitle": "ANOTHER YEAR OF AMAZING",
             "subtitle_alt": "",
             "glow": "#FACC15",
+            "tagline": "LEVEL UNLOCKED",
             "photo_1_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
@@ -1174,6 +1244,7 @@
             "subtitle": "LOVED MORE THAN WORDS CAN SAY",
             "subtitle_alt": "",
             "glow": "#FB923C",
+            "tagline": "WORLD'S GREATEST HUGS",
             "photo_1_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
@@ -1191,6 +1262,7 @@
             "subtitle": "HAPPY ANNIVERSARY, MY LOVE",
             "subtitle_alt": "",
             "glow": "#F43F5E",
+            "tagline": "STILL CHOOSING YOU",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
@@ -1208,6 +1280,7 @@
             "subtitle": "ALMOST HERE. CAN'T WAIT",
             "subtitle_alt": "",
             "glow": "#A78BFA",
+            "tagline": "BABY LOADING",
             "photo_1_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
@@ -1225,6 +1298,7 @@
             "subtitle": "MR & MRS, FOREVER & ALWAYS",
             "subtitle_alt": "",
             "glow": "#FACC15",
+            "tagline": "THE BEST DAY EVER",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
@@ -1242,6 +1316,7 @@
             "subtitle": "GOOD TIMES & GREAT PEOPLE",
             "subtitle_alt": "",
             "glow": "#A3E635",
+            "tagline": "NO REGRETS, JUST MEMORIES",
             "photo_1_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",

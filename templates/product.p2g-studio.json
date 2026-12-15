@@ -68,10 +68,12 @@
             "spec": "240GSM Combed Cotton, Garment-Dyed",
             "price_label": "From $44.95 AUD",
             "print_top": 24,
-            "print_left": 28,
-            "print_width": 44,
+            "print_left": 32,
+            "print_width": 36,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>",
+            "tab_label": "T-Shirt",
+            "blurb": "Crafted from 240GSM vintage-washed combed cotton. Soft, breathable, and printed with museum-grade pigment inks that never crack or peel."
           }
         },
         "canvas_2": {
@@ -81,11 +83,13 @@
             "title": "Plush Sherpa Memory Blanket",
             "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
             "price_label": "From $69.95 AUD",
-            "print_top": 14,
-            "print_left": 12,
-            "print_width": 76,
+            "print_top": 18,
+            "print_left": 18,
+            "print_width": 64,
             "print_ratio": "1",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>150</td><td>200</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>150</td><td>200</td></tr></tbody></table>",
+            "tab_label": "Blanket",
+            "blurb": "Ultra-soft fleece with a plush sherpa backing, printed edge to edge with your memories. Warm, cuddly and made to be gifted."
           }
         },
         "canvas_3": {
@@ -95,11 +99,13 @@
             "title": "450GSM Oversized Hoodie",
             "spec": "Heavyweight Drop-Shoulder Fleece",
             "price_label": "From $74.95 AUD",
-            "print_top": 30,
-            "print_left": 30,
-            "print_width": 40,
+            "print_top": 36,
+            "print_left": 33,
+            "print_width": 34,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>58</td><td>68</td></tr><tr><td>M</td><td>61</td><td>70</td></tr><tr><td>L</td><td>64</td><td>72</td></tr><tr><td>XL</td><td>67</td><td>74</td></tr><tr><td>2XL</td><td>70</td><td>76</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>58</td><td>68</td></tr><tr><td>M</td><td>61</td><td>70</td></tr><tr><td>L</td><td>64</td><td>72</td></tr><tr><td>XL</td><td>67</td><td>74</td></tr><tr><td>2XL</td><td>70</td><td>76</td></tr></tbody></table>",
+            "tab_label": "Hoodie",
+            "blurb": "Heavyweight 450GSM drop-shoulder fleece with a relaxed oversized fit. Cozy, durable and printed to last wash after wash."
           }
         },
         "canvas_4": {
@@ -109,11 +115,13 @@
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
             "price_label": "From $59.95 AUD",
-            "print_top": 12,
-            "print_left": 18,
-            "print_width": 64,
+            "print_top": 15,
+            "print_left": 20,
+            "print_width": 60,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>100</td><td>180</td></tr></tbody></table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>100</td><td>180</td></tr></tbody></table>",
+            "tab_label": "Towel",
+            "blurb": "Oversized quick-dry velour microfiber that sheds sand in a shake. Vivid full-colour print, perfect for the beach, pool or gym."
           }
         },
         "occasion_5": {
@@ -130,7 +138,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop",
+            "tagline": "MY PERSON, MY HOME"
           }
         },
         "occasion_6": {
@@ -147,7 +156,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "tagline": "EST. 2026"
           }
         },
         "occasion_7": {
@@ -164,7 +174,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "tagline": "LEVEL UNLOCKED"
           }
         },
         "occasion_8": {
@@ -181,7 +192,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "tagline": "WORLD'S GREATEST HUGS"
           }
         },
         "occasion_9": {
@@ -198,7 +210,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "tagline": "STILL CHOOSING YOU"
           }
         },
         "occasion_10": {
@@ -215,7 +228,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop",
+            "tagline": "BABY LOADING"
           }
         },
         "occasion_11": {
@@ -232,7 +246,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "tagline": "THE BEST DAY EVER"
           }
         },
         "occasion_12": {
@@ -249,7 +264,8 @@
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
+            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop",
+            "tagline": "NO REGRETS, JUST MEMORIES"
           }
         }
       },
