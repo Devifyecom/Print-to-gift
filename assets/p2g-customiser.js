@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var root = document.querySelector('[data-p2g-cz]'); if (!root) return;
+  var overlay = root.getAttribute('data-mode') === 'overlay';
   var D = JSON.parse(root.querySelector('[data-p2g-cz-data]').textContent), S = D.strings;
   var W = 1000; /* design width in units */
   function q(n) { return root.querySelector('[data-cz="' + n + '"]'); }
@@ -29,14 +30,13 @@
   /* ---------- product ---------- */
   var params = new URLSearchParams(location.search);
   function optName(o) { return typeof o === 'string' ? o : o.name; }
-  function loadProduct() {
-    var h = params.get('product');
+  function loadProduct(h, vid) {
+    h = h || params.get('product'); vid = +(vid || params.get('variant'));
     if (!h) return fail();
     fetch('/products/' + encodeURIComponent(h) + '.js', { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (p) {
         P = p;
-        var vid = +params.get('variant');
         variant = p.variants.filter(function (v) { return v.id === vid; })[0] || p.variants.filter(function (v) { return v.available; })[0] || p.variants[0];
         sel = [variant.option1, variant.option2, variant.option3].slice(0, p.options.length);
         pickArea(); el.title.textContent = p.title; renderOptions(); setMock(); showPrice();
@@ -96,7 +96,7 @@
           if (!v) { var t = P.variants.filter(function (x) { return x['option' + (i + 1)] === val; })[0]; if (t) { variant = t; sel = [t.option1, t.option2, t.option3].slice(0, P.options.length); } }
           else variant = v;
           renderOptions(); showPrice(); setMock();
-          var u = new URL(location.href); u.searchParams.set('variant', variant.id); history.replaceState(null, '', u);
+          if (!overlay) { var u = new URL(location.href); u.searchParams.set('variant', variant.id); history.replaceState(null, '', u); }
         });
         box.appendChild(b);
       });
@@ -463,6 +463,7 @@
   q('close').addEventListener('click', function (e) {
     e.preventDefault();
     if (dirty && !confirm('Leave the customiser? Your design will be lost.')) return;
+    if (overlay) { closeOverlay(); return; }
     dirty = false;
     var same = document.referrer && new URL(document.referrer).origin === location.origin;
     if (same && history.length > 1) history.back(); else location.href = P ? '/products/' + P.handle : D.shopUrl;
@@ -519,6 +520,17 @@
       .then(function () { busy = false; el.add.classList.remove('is-loading'); el.addLabel.textContent = S.add; render(); });
   });
 
-  tab('upload'); loadProduct();
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') el.done.hidden = true; });
+  function closeOverlay() { root.hidden = true; document.body.classList.remove('p2g-cz-open'); el.done.hidden = true; }
+  window.p2gCustomiser = {
+    open: function (handle, vid) {
+      root.hidden = false; document.body.classList.add('p2g-cz-open');
+      if (!P || P.handle !== handle) { loadProduct(handle, vid); }
+      else if (vid) { var v = P.variants.filter(function (x) { return x.id === +vid; })[0]; if (v) { variant = v; sel = [v.option1, v.option2, v.option3].slice(0, P.options.length); renderOptions(); showPrice(); setMock(); } }
+      requestAnimationFrame(function () { fit(); setTimeout(fit, 80); });
+    },
+    close: closeOverlay
+  };
+  tab('upload');
+  if (!overlay) { document.body.classList.add('p2g-cz-open'); loadProduct(); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!el.done.hidden) el.done.hidden = true; } });
 })();

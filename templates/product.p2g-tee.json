@@ -277,12 +277,17 @@
     "recs": {
       "type": "p2g-product-recs",
       "settings": {}
+    },
+    "customiser": {
+      "type": "p2g-customiser",
+      "settings": {}
     }
   },
   "order": [
     "main",
     "reviews",
     "faq",
-    "recs"
+    "recs",
+    "customiser"
   ]
 }

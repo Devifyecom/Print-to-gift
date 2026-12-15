@@ -3,7 +3,6 @@
 <script src="{{ 'p2g-product-page.js' | asset_url }}" defer="defer"></script>
 {%- liquid
   assign cur = product.selected_or_first_available_variant
-  assign cust_base = section.settings.customiser_url | default: '/pages/customise'
   assign style_words = section.settings.style_option_names | downcase | split: ','
   assign colour_words = 'color,colour' | split: ','
   assign size_words = 'size' | split: ','
@@ -14,7 +13,6 @@
       "product": {{ product | json }},
       "currentId": {{ cur.id | json }},
       "currency": {{ cart.currency.iso_code | json }},
-      "customiser": {{ cust_base | json }},
       "colours": {{ section.settings.colour_map | json }},
       "addUrl": {{ routes.cart_add_url | append: '.js' | json }},
       "strings": {
@@ -112,7 +110,7 @@
 
       {%- comment -%} ---- CTAs ---- {%- endcomment -%}
       <div class="p2g-pp__cta">
-        <a class="p2g-pp__btn p2g-pp__btn--primary" data-p2g-customise href="{{ cust_base }}{% if cust_base contains '?' %}&{% else %}?{% endif %}product={{ product.handle }}&variant={{ cur.id }}">
+        <a class="p2g-pp__btn p2g-pp__btn--primary" data-p2g-customise href="{{ product.url }}?customise=1&variant={{ cur.id }}">
           <span class="p2g-pp__btn-icon" aria-hidden="true">✦</span> <span data-p2g-customise-label>{{ section.settings.cta_label }}</span>
         </a>
         {%- if section.settings.show_add_to_cart -%}
@@ -224,7 +222,6 @@
     { "type": "richtext", "id": "size_chart", "label": "Size chart content", "info": "Shown in a pop-up. Leave empty to hide the link." },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "cta_label", "label": "Customise button text", "default": "Customise" },
-    { "type": "text", "id": "customiser_url", "label": "Customiser page", "info": "Create a page with the 'p2g-customiser' template. Product and variant are added to the link automatically.", "default": "/pages/customise" },
     { "type": "checkbox", "id": "show_add_to_cart", "label": "Also show a plain Add to cart button", "default": false },
     { "type": "text", "id": "add_label", "label": "Add to cart text", "default": "Add to cart" },
     { "type": "text", "id": "adding_label", "label": "Adding text", "default": "Adding…" },

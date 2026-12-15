@@ -15,7 +15,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ fam | remove_first: '&' }}&display=swap">
 <script src="{{ 'p2g-customiser.js' | asset_url }}" defer="defer"></script>
 
-<div id="p2g-cz-{{ section.id }}" class="p2g-cz" style="--p2g-accent: {{ section.settings.accent }};" data-p2g-cz>
+{%- assign cz_overlay = false -%}
+{%- if request.page_type == 'product' -%}{%- assign cz_overlay = true -%}{%- endif -%}
+<div id="p2g-cz-{{ section.id }}" class="p2g-cz" style="--p2g-accent: {{ section.settings.accent }};" data-p2g-cz{% if cz_overlay %} data-mode="overlay" hidden{% endif %}>
   <script type="application/json" data-p2g-cz-data>
     {
       "areaMap": {{ section.settings.area_map | json }},

@@ -3,7 +3,6 @@
 <section class="p2g-pp p2g-recs" style="--p2g-accent: {{ section.settings.accent }}; --p2g-pt: {{ section.settings.pad_top }}px; --p2g-pb: {{ section.settings.pad_bottom }}px;">
   <div class="p2g-recs__wrap">
     <h2 class="p2g-faq__title">{{ section.settings.heading }}</h2>
-    {%- assign cust_base = section.settings.customiser_url | default: '/pages/customise' -%}
     {%- if section.settings.collection != blank -%}
       <ul class="p2g-recs__grid" role="list">
         {%- for item in section.settings.collection.products limit: section.settings.limit -%}
@@ -15,7 +14,7 @@
               <p class="p2g-recs__brand">{{ section.settings.brand }}</p>
               <a class="p2g-recs__name" href="{{ item.url }}">{{ item.title }}</a>
               <p class="p2g-recs__price">{{ item.price | money }}{% if item.compare_at_price > item.price %} <s>{{ item.compare_at_price | money }}</s>{% endif %}</p>
-              <a class="p2g-recs__cta" href="{{ cust_base }}{% if cust_base contains '?' %}&{% else %}?{% endif %}product={{ item.handle }}&variant={{ item.selected_or_first_available_variant.id }}">✦ {{ section.settings.cta_label }}</a>
+              <a class="p2g-recs__cta" href="{{ item.url }}?customise=1&variant={{ item.selected_or_first_available_variant.id }}">✦ {{ section.settings.cta_label }}</a>
             </li>
           {%- endif -%}
         {%- endfor -%}
@@ -36,7 +35,6 @@
     { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 6 },
     { "type": "text", "id": "brand", "label": "Small label", "default": "PRINTTOGIFT CUSTOM" },
     { "type": "text", "id": "cta_label", "label": "Button text", "default": "Customise" },
-    { "type": "text", "id": "customiser_url", "label": "Customiser page", "default": "/pages/customise" },
     { "type": "color", "id": "accent", "label": "Accent color", "default": "#EA580C" },
     { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
     { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 56 }
