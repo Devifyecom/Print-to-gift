@@ -3,7 +3,8 @@
 .p2g-studio *, .p2g-studio *::before, .p2g-studio *::after { box-sizing:border-box; }
 .p2g-studio__wrap { max-width:1240px; margin:0 auto; }
 .p2g-studio h2, .p2g-studio h3 { font-family:Fraunces,'Playfair Display',Georgia,serif; font-weight:600; margin:0; line-height:1.15; }
-:where(.p2g-studio) button { font:inherit; color:inherit; cursor:pointer; }
+:where(.p2g-studio) :is(button,input,select) { font:inherit; color:inherit; cursor:pointer; text-transform:none; letter-spacing:normal; }
+.p2g-studio .p2g-block__title, .p2g-studio .p2g-label { text-transform:none; letter-spacing:normal; }
 .p2g-studio button:focus-visible, .p2g-studio input:focus-visible, .p2g-studio select:focus-visible, .p2g-studio textarea:focus-visible { outline:3px solid var(--p2g-ink); outline-offset:2px; }
 .p2g-studio [hidden] { display:none !important; }
 .p2g-head { text-align:center; margin-bottom:28px; }

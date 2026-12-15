@@ -64,3 +64,5 @@
 .p2g-occ__media .p2g-sil__body { fill:var(--p2g-fabric,#2B2B2D); stroke:rgba(0,0,0,.18); stroke-width:2; }
 .p2g-occ__media .p2g-sil__shade { fill:rgba(0,0,0,.14); }
 .p2g-occ__media .p2g-sil__line { fill:none; stroke:rgba(255,255,255,.14); stroke-width:3; stroke-linecap:round; }
+
+:where(.p2g-sec) :is(a,button) { text-transform:none; letter-spacing:normal; }

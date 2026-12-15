@@ -29,3 +29,5 @@
   .p2g-hero__show { min-height: 480px; }
 }
 @media (prefers-reduced-motion: reduce) { .p2g-hero__btn, .p2g-hero__shot { transition: none; } .p2g-hero__show { scroll-behavior: auto; } }
+
+:where(.p2g-hero) :is(a,button) { text-transform:none; letter-spacing:normal; }
