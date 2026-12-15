@@ -116,3 +116,6 @@
 .p2g-recs__price { font-size:14px; margin-bottom:8px !important; } .p2g-recs__price s { color:var(--p2g-mute); }
 .p2g-recs__cta { display:block; text-align:center; background:var(--p2g-ink); color:#fff; text-decoration:none; font-weight:700; border-radius:8px; padding:10px; font-size:13px; }
 .p2g-recs__cta:hover { background:#000; color:#fff; }
+
+.p2g-pp__app { margin:14px 0; }
+.p2g-pp__app:empty { display:none; }

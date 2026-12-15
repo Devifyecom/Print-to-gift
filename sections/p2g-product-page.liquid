@@ -122,6 +122,13 @@
       </div>
       {%- if section.settings.paylater != blank -%}<div class="p2g-pp__paylater">{{ section.settings.paylater }}</div>{%- endif -%}
 
+      {%- comment -%} ---- app blocks (reviews, pay-later, upsell and any other app) ---- {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="p2g-pp__app" {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
       {%- comment -%} ---- blocks ---- {%- endcomment -%}
       {%- assign has_tiers = false -%}
       {%- for block in section.blocks -%}{%- if block.type == 'tier' -%}{%- assign has_tiers = true -%}{%- endif -%}{%- endfor -%}
@@ -231,6 +238,7 @@
     { "type": "text", "id": "tiers_title", "label": "Title", "info": "Display only: create matching Shopify automatic discounts for these quantities.", "default": "Buy more, save more. Mix designs and sizes." }
   ],
   "blocks": [
+    { "type": "@app" },
     {
       "type": "tier",
       "name": "Discount tier",
