@@ -17,12 +17,18 @@
 
 {%- assign cz_overlay = false -%}
 {%- if request.page_type == 'product' -%}{%- assign cz_overlay = true -%}{%- endif -%}
+{%- for b in section.blocks -%}
+  {%- if b.type == 'mockup' and b.settings.image != blank -%}
+    <script type="application/json" data-p2g-cz-mockup>{ "handle": {{ b.settings.product.handle | json }}, "keyword": {{ b.settings.keyword | json }}, "colour": {{ b.settings.colour | json }}, "url": {{ b.settings.image | image_url: width: 1400 | json }} }</script>
+  {%- endif -%}
+{%- endfor -%}
 <div id="p2g-cz-{{ section.id }}" class="p2g-cz" style="--p2g-accent: {{ section.settings.accent }};" data-p2g-cz{% if cz_overlay %} data-mode="overlay" hidden{% endif %}>
   <script type="application/json" data-p2g-cz-data>
     {
       "areaMap": {{ section.settings.area_map | json }},
       "area": { "top": {{ section.settings.area_top }}, "left": {{ section.settings.area_left }}, "width": {{ section.settings.area_width }}, "ratio": {{ section.settings.area_ratio | json }} },
       "mockupIndex": {{ section.settings.mockup_index }},
+      "fallback": {{ section.settings.fallback_mockup | json }},
       "fonts": {{ font_list | json }},
       "swatches": {{ section.settings.text_colours | json }},
       "colourMap": {{ section.settings.colour_map | json }},
@@ -155,15 +161,20 @@
     <main class="p2g-cz__work">
       <div class="p2g-cz__stagewrap">
         <div class="p2g-cz__stage" data-cz="stage">
+          <canvas data-cz="mockc" class="p2g-cz__mockc" hidden></canvas>
           <img data-cz="mock" alt="" crossorigin="anonymous" draggable="false">
           <canvas data-cz="canvas" aria-label="Design canvas"></canvas>
         </div>
         <p class="p2g-cz__msg" data-cz="msg" role="alert" hidden></p>
       </div>
+      <button type="button" class="p2g-cz__inspo" data-cz="inspo" hidden><img data-cz="inspothumb" alt=""><span>{{ section.settings.inspiration_label }}</span></button>
       <p class="p2g-cz__foot">{{ section.settings.footer_note }}</p>
     </main>
   </div>
 
+  <div class="p2g-cz__inspopanel" data-cz="inspopanel" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.inspiration_label | escape }}">
+    <div class="p2g-cz__inspocard"><button type="button" class="p2g-cz__sbtn" data-cz="inspoclose" aria-label="Close">&times;</button><div class="p2g-cz__inspogrid" data-cz="inspogrid"></div></div>
+  </div>
   <div class="p2g-cz__sheetwrap" data-cz="sheet" hidden role="dialog" aria-modal="true" aria-label="Order">
     <div class="p2g-cz__sheet">
       <header class="p2g-cz__shead">
@@ -237,6 +248,8 @@
     { "type": "range", "id": "area_width", "label": "Width", "min": 10, "max": 100, "step": 1, "unit": "%", "default": 44 },
     { "type": "text", "id": "area_ratio", "label": "Width / height ratio", "info": "0.8 is portrait, 1 is square, 1.3 is landscape.", "default": "0.8" },
     { "type": "textarea", "id": "area_map", "label": "Per-product print areas", "info": "One per line: keyword:top,left,width,ratio. Keyword is matched in the product handle, type or title. Example: hoodie:30,30,40,0.8", "default": "hoodie:30,30,40,0.8\nsweat:30,30,40,0.8\nbaby:28,30,40,0.8\nblanket:14,12,76,1\ntowel:12,18,64,0.8" },
+    { "type": "select", "id": "fallback_mockup", "label": "When no blank photo is found", "info": "Add blank photos with the 'Blank product photo' blocks below, or upload them to the product and put the word blank in the image's alt text (for example: blank black). Otherwise this fallback is used.", "default": "silhouette", "options": [ { "value": "silhouette", "label": "Show a plain generated product" }, { "value": "variant", "label": "Use the product photo" } ] },
+    { "type": "text", "id": "inspiration_label", "label": "Inspiration button", "default": "Inspiration" },
     { "type": "range", "id": "mockup_index", "label": "Product photo to use as the blank mockup", "info": "0 uses the selected colour's photo. Otherwise use product image number N (a plain, unprinted photo works best).", "min": 0, "max": 12, "step": 1, "default": 0 },
     { "type": "header", "content": "Text tool" },
     { "type": "textarea", "id": "fonts", "label": "Fonts (Google Fonts names, one per line)", "default": "Bungee\nAnton\nBebas Neue\nOswald\nPacifico\nPermanent Marker\nPlayfair Display\nFraunces\nPlus Jakarta Sans\nRighteous" },
@@ -290,6 +303,19 @@
     { "type": "text", "id": "keep_editing_label", "label": "Keep editing link", "default": "Keep Editing" },
     { "type": "text", "id": "new_design_label", "label": "Start new design link", "default": "Start New Design" },
     { "type": "url", "id": "back_url", "label": "Where the close button goes if there is no history", "default": "/collections/all" }
+  ],
+  "blocks": [
+    {
+      "type": "mockup",
+      "name": "Blank product photo",
+      "settings": [
+        { "type": "paragraph", "content": "A plain, undecorated photo customers design on. Leave Product and Keyword empty to use it for every product." },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "keyword", "label": "Or keyword", "info": "Matched in product handle, type or title. Example: hoodie" },
+        { "type": "text", "id": "colour", "label": "Colour", "info": "Exactly as in the product's Colour option, for example Black. Leave empty for all colours." },
+        { "type": "image_picker", "id": "image", "label": "Blank photo" }
+      ]
+    }
   ]
 }
 {% endschema %}

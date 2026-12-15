@@ -7,7 +7,7 @@
   var W = 1000; /* design width in units */
   function q(n) { return root.querySelector('[data-cz="' + n + '"]'); }
   function qa(s) { return [].slice.call(root.querySelectorAll(s)); }
-  var el = { stage: q('stage'), mock: q('mock'), canvas: q('canvas'), msg: q('msg'), title: q('title'), price: q('price'), options: q('options'),
+  var el = { stage: q('stage'), mock: q('mock'), mockc: q('mockc'), inspo: q('inspo'), inspothumb: q('inspothumb'), inspopanel: q('inspopanel'), inspogrid: q('inspogrid'), canvas: q('canvas'), msg: q('msg'), title: q('title'), price: q('price'), options: q('options'),
     layers: q('layers'), uploads: q('uploads'), editor: q('editor'), noselect: q('noselect'), nolayers: q('nolayers'), file: q('file'), drop: q('drop'),
     add: q('add'), addLabel: q('add-label'), qty: q('qty'), undo: q('undo'), redo: q('redo'), uploaderr: q('uploaderr'), swatches: q('swatches'), presets: q('presets') };
   var ctx = el.canvas.getContext('2d');
@@ -40,6 +40,7 @@
         variant = p.variants.filter(function (v) { return v.id === vid; })[0] || p.variants.filter(function (v) { return v.available; })[0] || p.variants[0];
         sel = [variant.option1, variant.option2, variant.option3].slice(0, p.options.length);
         pickArea(); el.title.textContent = p.title; renderOptions(); setMock(); showPrice();
+        var f0 = fixUrl(p.featured_image || (p.images && p.images[0])); el.inspo.hidden = !f0 || !(p.images && p.images.length); if (f0) el.inspothumb.src = f0 + (f0.indexOf('?') > -1 ? '&' : '?') + 'width=80';
         fonts(); seedPresets(); renderEditorFonts(); renderLayers();
       }).catch(fail);
   }
@@ -67,8 +68,57 @@
     u = fixUrl(u); if (!u) return '';
     return u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=1400';
   }
+  /* blank (undecorated) product: 1) blank photo blocks, 2) product media with "blank" in the alt text, 3) generated plain product or the product photo */
+  var mockBlocks = [].slice.call(document.querySelectorAll('[data-p2g-cz-mockup]')).map(function (n) { try { return JSON.parse(n.textContent); } catch (e) { return null; } }).filter(Boolean);
+  var blankMode = false;
+  function colourName(v) { var ci = idxOf(/colou?r/i); return ci > -1 && v ? String(v['option' + (ci + 1)] || '') : ''; }
+  function blankFor(colour) {
+    var hay = (P.handle + ' ' + (P.type || '') + ' ' + P.title).toLowerCase(), c = String(colour || '').toLowerCase();
+    var cands = mockBlocks.filter(function (b) {
+      var okP = (!b.handle && !b.keyword) || (b.handle && b.handle === P.handle) || (b.keyword && hay.indexOf(String(b.keyword).toLowerCase()) > -1);
+      return okP;
+    });
+    var exact = cands.filter(function (b) { return b.colour && String(b.colour).toLowerCase() === c; })[0] || cands.filter(function (b) { return !b.colour; })[0];
+    if (exact) return { url: exact.url };
+    var media = (P.media || []).filter(function (m) { return m.alt && /blank/i.test(m.alt) && m.media_type !== 'video'; });
+    if (media.length) {
+      var m = media.filter(function (x) { return c && x.alt.toLowerCase().indexOf(c) > -1; })[0] || media.filter(function (x) { return !P.options || !colourValues().some(function (cv) { return x.alt.toLowerCase().indexOf(cv.toLowerCase()) > -1; }); })[0];
+      if (m) { var u = fixUrl(m.src || (m.preview_image && m.preview_image.src)); return { url: u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=1400' }; }
+    }
+    return null;
+  }
+  function plainThumb() {
+    if (!blankMode) return el.mock.src;
+    try { var c = document.createElement('canvas'); c.width = 400; c.height = 500; drawBlank(c.getContext('2d'), 400, 500); return c.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  function colourValues() { var ci = idxOf(/colou?r/i); return ci > -1 ? (P.options[ci].values || []) : []; }
+  function kindOf() { var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(); return /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : 'tee'; }
+  function fabric() { var n = colourName(variant), c = colours[n.toLowerCase()] || cssColor(n); return c === '#d4d4d8' ? '#2B2B2D' : c; }
+  function rrect(p, x, y, w, h, r) { p.moveTo(x + r, y); p.arcTo(x + w, y, x + w, y + h, r); p.arcTo(x + w, y + h, x, y + h, r); p.arcTo(x, y + h, x, y, r); p.arcTo(x, y, x + w, y, r); p.closePath(); }
+  function drawBlank(c, w, h) {
+    var kind = kindOf(), col = fabric(), s = w / 400;
+    mctx.fillStyle = col; var hex = mctx.fillStyle, n = parseInt(hex.slice(1), 16), lum = ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) / 255;
+    c.save(); c.fillStyle = '#f4f4f5'; c.fillRect(0, 0, w, h); c.scale(s, h / 500);
+    var body = new Path2D(), shade = new Path2D(), line = new Path2D();
+    if (kind === 'hoodie') {
+      body = new Path2D('M135 62 Q200 24 265 62 L352 132 L338 340 L296 332 L296 452 Q296 462 286 462 L114 462 Q104 462 104 452 L104 332 L62 340 L48 132 Z');
+      shade = new Path2D('M150 66 Q200 118 250 66 Q200 40 150 66 Z'); line = new Path2D('M200 118 L200 190 M184 190 L216 190 M140 392 Q200 372 260 392');
+    } else if (kind === 'blanket') { rrect(body, 26, 52, 348, 396, 16); rrect(line, 40, 66, 320, 368, 10); }
+    else if (kind === 'towel') { rrect(body, 66, 26, 268, 448, 10); shade = new Path2D('M66 26 H334 V52 H66 Z M66 448 H334 V474 H66 Z'); line = new Path2D('M66 62 H334 M66 438 H334'); }
+    else { body = new Path2D('M146 38 Q200 78 254 38 L334 62 Q352 66 362 84 L394 148 Q398 158 388 164 L336 192 Q326 196 322 186 L312 164 L312 440 Q312 458 294 458 L106 458 Q88 458 88 440 L88 164 L78 186 Q74 196 64 192 L12 164 Q2 158 6 148 L38 84 Q48 66 66 62 Z'); shade = new Path2D('M146 38 Q200 78 254 38 Q232 36 200 36 Q168 36 146 38 Z M150 44 Q200 90 250 44 Q200 70 150 44 Z'); line = new Path2D('M88 440 Q200 452 312 440 M312 164 L336 192 M88 164 L64 192'); }
+    c.save(); c.shadowColor = 'rgba(0,0,0,.22)'; c.shadowBlur = 24; c.shadowOffsetY = 12; c.fillStyle = col; c.fill(body); c.restore();
+    c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 2; c.stroke(body);
+    c.fillStyle = 'rgba(0,0,0,.14)'; c.fill(shade);
+    c.strokeStyle = lum < .45 ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.2)'; c.lineWidth = 3; c.lineCap = 'round'; if (kind === 'blanket') c.setLineDash([6, 6]); c.stroke(line);
+    c.restore();
+  }
   function setMock() {
-    var u = mockUrl(); if (!u) { fit(); return; }
+    var bl = blankFor(colourName(variant)), u;
+    if (bl) { blankMode = false; u = bl.url; }
+    else if (D.fallback !== 'variant') { blankMode = true; el.mock.hidden = true; el.mockc.hidden = false; el.stage.dataset.ratio = .8; fit(); return; }
+    else { blankMode = false; u = mockUrl(); }
+    el.mock.hidden = false; el.mockc.hidden = true;
+    if (!u) { fit(); return; }
     var im = new Image(); im.crossOrigin = 'anonymous';
     im.onload = function () { el.mock.src = u; el.stage.dataset.ratio = im.naturalWidth / im.naturalHeight; fit(); };
     im.onerror = function () { el.mock.src = u; el.stage.dataset.ratio = .8; fit(); };
@@ -114,6 +164,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     el.canvas.width = Math.round(w * dpr); el.canvas.height = Math.round(h * dpr);
     if (area) { var aW = w * area.width / 100; k = aW / W; ax = w * area.left / 100; ay = h * area.top / 100; }
+    if (blankMode && P) { el.mockc.width = el.canvas.width; el.mockc.height = el.canvas.height; drawBlank(el.mockc.getContext('2d'), el.mockc.width, el.mockc.height); }
     render();
   }
   window.addEventListener('resize', fit);
@@ -475,7 +526,7 @@
     var c = document.createElement('canvas'), sc, x;
     if (withMock) {
       var r = parseFloat(el.stage.dataset.ratio) || .8; c.width = w; c.height = Math.round(w / r); x = c.getContext('2d');
-      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(mockImg, 0, 0, c.width, c.height);
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); if (mockImg) x.drawImage(mockImg, 0, 0, c.width, c.height); else drawBlank(x, c.width, c.height);
       sc = (c.width * area.width / 100) / W; x.save(); x.beginPath(); x.rect(c.width * area.left / 100, c.height * area.top / 100, W * sc, H * sc); x.clip();
       objs.forEach(function (o) { drawObj(x, o, sc, c.width * area.left / 100, c.height * area.top / 100); }); x.restore();
     } else {
@@ -487,6 +538,7 @@
   function blobOf(c, name) { return new Promise(function (res) { try { c.toBlob(function (b) { res(b ? new File([b], name, { type: 'image/png' }) : null); }, 'image/png'); } catch (e) { res(null); } }); }
   function exportPreview() {
     return new Promise(function (res) {
+      if (blankMode) { try { blobOf(renderTo(1000, true, null), 'p2g-preview.png').then(res); } catch (e) { res(null); } return; }
       var im = new Image(); im.crossOrigin = 'anonymous';
       im.onload = function () { try { blobOf(renderTo(1000, true, im), 'p2g-preview.png').then(res); } catch (e) { res(null); } };
       im.onerror = function () { res(null); }; im.src = el.mock.src;
@@ -523,12 +575,12 @@
     q('scontinue').textContent = plain ? q('splain').dataset.label : q('scontinue').dataset.label;
     var th = q('prevthumb'); th.removeAttribute('src');
     setStep('confirm'); openSheet();
-    if (plain) { th.src = el.mock.src; return; }
+    if (plain) { th.src = plainThumb(); return; }
     exportPreview().then(function (f) {
       previewFile = f;
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       if (f) { previewUrl = URL.createObjectURL(f); th.src = previewUrl; }
-      else { try { previewUrl = renderTo(600, false).toDataURL('image/png'); th.src = previewUrl; } catch (e) { th.src = el.mock.src; } }
+      else { try { previewUrl = renderTo(600, false).toDataURL('image/png'); th.src = previewUrl; } catch (e) { th.src = plainThumb(); } }
     });
   });
   q('agree').addEventListener('change', function () { q('scontinue').disabled = !this.checked; });
@@ -558,8 +610,9 @@
       cvals.forEach(function (c) {
         var sample = P.variants.filter(function (v) { return v['option' + (ci + 1)] === c && sel.every(function (x, i) { return i === ci || i === si || v['option' + (i + 1)] === x; }); })[0] || P.variants.filter(function (v) { return v['option' + (ci + 1)] === c; })[0];
         var b = document.createElement('button'); b.type = 'button'; b.className = 'p2g-cz__cthumb' + (c === stepColour ? ' is-active' : ''); b.title = c; b.setAttribute('aria-label', c);
-        var src = sample && sample.featured_image ? fixUrl(sample.featured_image.src) : fixUrl(P.featured_image);
-        if (src) { var im = document.createElement('img'); im.alt = ''; im.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'width=160'; b.appendChild(im); }
+        var bl = blankFor(c), src = bl ? bl.url.replace(/width=1400/, 'width=160') : (D.fallback === 'variant' ? (sample && sample.featured_image ? fixUrl(sample.featured_image.src) : fixUrl(P.featured_image)) : '');
+        if (src && bl) { var im0 = document.createElement('img'); im0.alt = ''; im0.src = src; b.appendChild(im0); }
+        else if (src) { var im = document.createElement('img'); im.alt = ''; im.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'width=160'; b.appendChild(im); }
         else { var d = document.createElement('i'); d.style.background = colours[c.toLowerCase()] || cssColor(c); b.appendChild(d); }
         var n = colourQty(c); if (n) { var bd = document.createElement('span'); bd.className = 'bd'; bd.textContent = n; b.appendChild(bd); }
         b.addEventListener('click', function () { stepColour = c; renderOptionsStep(); });
@@ -617,12 +670,13 @@
         .then(function (res) { if (res.status || res.errors) throw new Error(res.description || res.message || 'Could not add to cart.'); return res; });
     }
     function files() {
-      if (plain) return Promise.resolve([null, null]);
+      if (plain) return Promise.all([null, exportPreview()]);
       var printC; try { printC = renderTo(2400, false); } catch (e) { printC = null; }
       return Promise.all([printC ? blobOf(printC, 'p2g-print-file.png') : null, previewFile ? Promise.resolve(previewFile) : exportPreview()]);
     }
     firstDone = files().then(function (r) {
       var fd = new FormData(); fd.append('id', lines[0].v.id); fd.append('quantity', lines[0].q);
+      if (plain) { if (r[1]) fd.append('properties[_Preview]', r[1], 'p2g-preview.png'); fd.append('properties[_Plain]', '1'); }
       if (!plain) {
         if (r[0]) fd.append('properties[Print file]', r[0], 'p2g-print-file.png');
         if (r[1]) fd.append('properties[_Preview]', r[1], 'p2g-preview.png');
@@ -653,7 +707,7 @@
 
   function renderDone(lines) {
     var ul = q('doneitems'); ul.innerHTML = '';
-    var thumb = plain ? el.mock.src : (previewUrl || el.mock.src);
+    var thumb = plain ? plainThumb() : (previewUrl || plainThumb());
     lines.forEach(function (ln) {
       var li = document.createElement('li');
       li.innerHTML = '<img alt="" src="' + esc(thumb) + '"><div><b>' + esc(P.title) + '</b><span>' + esc(ln.v.public_title || ln.v.title || '') + '</span></div><em>× ' + ln.q + '</em>';
@@ -693,6 +747,14 @@
     },
     close: closeOverlay
   };
+  function showInspo() {
+    var g = el.inspogrid; g.innerHTML = '';
+    (P.images || []).slice(0, 10).forEach(function (u) { var im = document.createElement('img'); im.alt = ''; u = fixUrl(typeof u === 'object' ? u.src : u); im.src = u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=900'; g.appendChild(im); });
+    el.inspopanel.hidden = false;
+  }
+  el.inspo.addEventListener('click', showInspo);
+  q('inspoclose').addEventListener('click', function () { el.inspopanel.hidden = true; });
+  el.inspopanel.addEventListener('click', function (e) { if (e.target === el.inspopanel) el.inspopanel.hidden = true; });
   tab('upload');
   if (!overlay) { document.body.classList.add('p2g-cz-open'); loadProduct(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });

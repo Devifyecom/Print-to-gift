@@ -112,7 +112,7 @@
             {%- endfor -%}
           {%- endif -%}
           {%- assign p2g_has_design = false -%}
-          {%- if item.properties._Preview != blank -%}{%- assign p2g_has_design = true -%}{%- endif -%}
+          {%- if item.properties._Preview != blank and item.properties._Plain == blank -%}{%- assign p2g_has_design = true -%}{%- endif -%}
           {%- for property in item.properties -%}
             {%- assign property_first_char = property.first | slice: 0 -%}
             {%- assign p2g_hide = false -%}
