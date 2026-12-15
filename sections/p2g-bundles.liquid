@@ -36,7 +36,7 @@
           <span class="p2g-bun__qty">{{ q }} pieces</span>
           <p class="p2g-bun__pct">{{ pct }}% off</p>
           <h3 class="p2g-bun__name">{{ block.settings.name }}</h3>
-          {%- if block.settings.tag != blank -%}<p style="margin:0;opacity:.7;font-size:.88rem">{{ block.settings.tag }}</p>{%- endif -%}
+          {%- if block.settings.tag != blank -%}<p style="margin:0;opacity:.7;font-size:14.08px">{{ block.settings.tag }}</p>{%- endif -%}
           <ul class="p2g-bun__list">
             {%- assign lines = block.settings.features | newline_to_br | split: '<br />' -%}
             {%- for line in lines -%}{%- assign line_t = line | strip -%}{%- if line_t != blank -%}<li>{{ line_t }}</li>{%- endif -%}{%- endfor -%}

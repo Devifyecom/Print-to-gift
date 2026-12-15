@@ -156,7 +156,7 @@
       {%- if s.subheading != blank -%}<p class="p2g-sub">{{ s.subheading }}</p>{%- endif -%}
     </header>
 
-    <div class="p2g-step" id="{{ s.anchor_choose }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">1</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:1.05rem">{{ s.step1 }}</h3></div>
+    <div class="p2g-step" id="{{ s.anchor_choose }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">1</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:16.8px">{{ s.step1 }}</h3></div>
     <div class="p2g-cards" role="group" aria-label="{{ s.step1 | escape }}">
       {%- for block in canvases -%}
         {%- assign prod = block.settings.product -%}
@@ -183,7 +183,7 @@
       {%- endfor -%}
     </div>
 
-    <div class="p2g-step" id="{{ s.anchor_studio }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">2</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:1.05rem">{{ s.step2 }}</h3></div>
+    <div class="p2g-step" id="{{ s.anchor_studio }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">2</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:16.8px">{{ s.step2 }}</h3></div>
     {%- assign first_cv = canvases | first -%}
     <div class="p2g-layout">
       <div class="p2g-stagecol">
