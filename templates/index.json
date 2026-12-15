@@ -64,7 +64,19 @@
         "shot_6"
       ],
       "settings": {
-        "cta1_target": "p2g-choose-product"
+        "eyebrow": "Personalised keepsakes, made to be unwrapped",
+        "title": "Turn fleeting moments into wearable heirlooms.",
+        "sub": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it.",
+        "cta1": "Start Creating Your Gift",
+        "cta1_target": "p2g-choose-product",
+        "cta2": "Explore Bundle Savings",
+        "cta2_target": "p2g-bundles",
+        "cta1_link": "",
+        "bg": "#faf8f5",
+        "ink": "#18181b",
+        "accent": "#ea580c",
+        "pt": 48,
+        "pb": 56
       }
     },
     "canvas_picker": {
@@ -73,37 +85,45 @@
         "canvas_1": {
           "type": "canvas",
           "settings": {
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "type": "tee",
             "title": "Heavyweight Vintage T-Shirt",
             "spec": "240GSM Combed Cotton, Garment-Dyed",
-            "price_label": "From $44.95 AUD"
+            "price_label": "From $44.95 AUD",
+            "image_url": ""
           }
         },
         "canvas_2": {
           "type": "canvas",
           "settings": {
+            "product": "photo-printed-digital-blanket",
             "type": "blanket",
             "title": "Plush Sherpa Memory Blanket",
             "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
-            "price_label": "From $69.95 AUD"
+            "price_label": "From $69.95 AUD",
+            "image_url": ""
           }
         },
         "canvas_3": {
           "type": "canvas",
           "settings": {
+            "product": "letter-print-hoodie-mens-womens-high-quality-hoodie",
             "type": "hoodie",
             "title": "450GSM Oversized Hoodie",
             "spec": "Heavyweight Drop-Shoulder Fleece",
-            "price_label": "From $74.95 AUD"
+            "price_label": "From $74.95 AUD",
+            "image_url": ""
           }
         },
         "canvas_4": {
           "type": "canvas",
           "settings": {
+            "product": "custom-pet-art-fleece-blanket",
             "type": "towel",
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
-            "price_label": "From $59.95 AUD"
+            "price_label": "From $59.95 AUD",
+            "image_url": ""
           }
         }
       },
@@ -113,7 +133,21 @@
         "canvas_3",
         "canvas_4"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Step 1",
+        "heading": "Choose your canvas",
+        "sub": "Pick the keepsake, then design it with up to 5 photos in our live studio.",
+        "cta": "Design this →",
+        "anchor": "p2g-choose-product",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "fabric": "#2b2b2d",
+        "pt": 56,
+        "pb": 56
+      }
     },
     "occasions": {
       "type": "p2g-occasions",
@@ -209,7 +243,21 @@
         "occasion_7",
         "occasion_8"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Gift occasions",
+        "heading": "Every moment deserves to be worn",
+        "sub": "Pick a moment and we'll load a ready-made design into the studio. Swap in your own photos in seconds.",
+        "cta": "Customize This Theme →",
+        "anchor": "p2g-occasions",
+        "studio_product": "",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
     },
     "bundles": {
       "type": "p2g-bundles",
@@ -256,7 +304,25 @@
         "tier_2",
         "tier_3"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Bundle & save",
+        "heading": "The more you gift, the more you save",
+        "sub": "Choose a pack, then design every piece in the studio.",
+        "cta": "Activate bundle",
+        "anchor": "p2g-bundles",
+        "example_label": "Example per piece",
+        "total_label": "Pack total",
+        "note": "Discounts are applied automatically at checkout.",
+        "example_product": "",
+        "studio_product": "",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
     },
     "lookbook_reviews": {
       "type": "p2g-lookbook-reviews",
@@ -354,7 +420,23 @@
         "block_8",
         "block_9"
       ],
-      "settings": {}
+      "settings": {
+        "show_look": true,
+        "look_anchor": "p2g-lookbook",
+        "look_eyebrow": "Lookbook",
+        "look_heading": "Made to be worn, hugged and handed down",
+        "look_sub": "",
+        "show_rev": true,
+        "rev_anchor": "p2g-reviews",
+        "rev_heading": "What our customers say",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
     },
     "1649160937e2665513": {
       "type": "newsletter",
