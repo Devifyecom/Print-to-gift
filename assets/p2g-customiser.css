@@ -100,3 +100,11 @@ body:has(.p2g-cz) { overflow:hidden; }
   .p2g-cz__rail button.is-active { border-left-color:transparent; border-top-color:var(--p2g-accent); }
   .p2g-cz__panel { order:3; border-right:0; padding:14px; }
 }
+
+/* guard against the theme's global button styles */
+.p2g-cz__undo button { color:var(--p2g-ink); background:#fff; }
+.p2g-cz__undo svg { stroke:currentColor; fill:none; display:block; }
+.p2g-cz__rail button, .p2g-cz__tools button, .p2g-cz__layers button, .p2g-cz__uploads button, .p2g-cz__presets button, .p2g-cz__qty button { border-radius:0; box-shadow:none; min-height:0; }
+.p2g-cz__tools button, .p2g-cz__uploads button, .p2g-cz__presets button { border-radius:8px; }
+.p2g-cz__rail button { color:var(--p2g-mute); background:none; }
+.p2g-cz__rail button.is-active { color:var(--p2g-ink); background:var(--p2g-soft); }
