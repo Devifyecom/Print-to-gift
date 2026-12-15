@@ -19,6 +19,18 @@
   var MINIS = [[.08, .3, .9], [.93, .38, .8], [.15, .85, .7], [.86, .88, 1], [.5, .13, .6], [.42, .86, .7], [.97, .72, .6]];
   var BOUND = new WeakSet();
 
+  var SIZE_ORDER = ['xxs', 'xs', 's', 'm', 'l', 'xl', '2xl', 'xxl', '3xl', 'xxxl', '4xl', '5xl'];
+  function sortSizes(vals) {
+    var norm = vals.map(function (v) { return String(v).toLowerCase().replace(/\s+/g, ''); });
+    if (!norm.every(function (n) { return SIZE_ORDER.indexOf(n) >= 0; })) return vals;
+    return vals.slice().sort(function (a, b) { return SIZE_ORDER.indexOf(String(a).toLowerCase().replace(/\s+/g, '')) - SIZE_ORDER.indexOf(String(b).toLowerCase().replace(/\s+/g, '')); });
+  }
+  function cssColor(name) {
+    var n = String(name).toLowerCase().replace(/[^a-z ]/g, '').trim(), w = n.split(/\s+/);
+    var c = [n.replace(/\s+/g, ''), w[0], w[w.length - 1]];
+    for (var i = 0; i < c.length; i++) if (c[i] && window.CSS && CSS.supports('color', c[i])) return c[i];
+    return '#d6d3d1';
+  }
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function hexToRgba(hex, a) {
     var h = String(hex || '#ff3ea5').replace('#', '');
@@ -378,6 +390,7 @@
     p.options.forEach(function (name, i) {
       var kind = self.optionKind(name);
       var vals = p.variants.map(function (v) { return v['option' + (i + 1)]; }).filter(function (v, k, a) { return a.indexOf(v) === k; });
+      if (kind === 'size') vals = sortSizes(vals);
       var wrap = document.createElement('div'); wrap.className = 'p2g-field p2g-field--' + kind; wrap.setAttribute('data-optname', name);
       var id = 'p2g-opt-' + self.root.getAttribute('data-uid') + '-' + i;
       var labelText = kind === 'color' ? self.S.canvas_shade : (kind === 'size' ? self.S.select_size : name);
@@ -393,7 +406,7 @@
           var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-opt', name); b.setAttribute('data-val', val);
           if (kind === 'color') {
             var f = self.cfg.fabrics.filter(function (x) { return x.name.toLowerCase() === String(val).toLowerCase(); })[0];
-            b.className = 'p2g-swatch'; b.setAttribute('aria-label', val); b.title = val; b.style.setProperty('--sw', f ? f.hex : '#d6d3d1');
+            b.className = 'p2g-swatch'; b.setAttribute('aria-label', val); b.title = val; b.style.setProperty('--sw', f ? f.hex : cssColor(val));
           } else { b.className = 'p2g-sizeopt'; b.textContent = val; }
           var any = p.variants.some(function (v) { return v['option' + (i + 1)] === val && v.available; });
           if (!any) b.classList.add('is-soldout');
