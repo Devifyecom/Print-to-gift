@@ -185,3 +185,7 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__inspogrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
 .p2g-cz__inspogrid img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:10px; background:var(--p2g-soft); display:block; }
 @media (max-width:899px) { .p2g-cz__inspo { top:8px; left:8px; padding-right:10px; } .p2g-cz__inspo span { display:none; } }
+
+.p2g-cz__side { display:flex; align-items:center; gap:6px; height:38px; padding:0 12px; border:1px solid var(--p2g-line); border-radius:8px; background:#fff; color:var(--p2g-ink); font-weight:700; font-size:13px; min-width:0; }
+.p2g-cz__side[hidden] { display:none; }
+.p2g-cz__prev { gap:10px; } .p2g-cz__prev img[hidden] { display:none; } .p2g-cz__prev img + img { max-width:50%; }

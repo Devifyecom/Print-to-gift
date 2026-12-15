@@ -50,6 +50,8 @@
     var x = document.createElement('button'); x.type = 'button'; x.className = 'p2g-vd__x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;'; x.addEventListener('click', close);
     var img = document.createElement('img'); img.alt = 'Your design'; img.src = b.getAttribute('data-p2g-viewdesign');
     card.appendChild(x); card.appendChild(img);
+    var p2 = b.getAttribute('data-p2g-preview2');
+    if (p2) { var img2 = document.createElement('img'); img2.alt = 'Your design (back)'; img2.src = p2; card.appendChild(img2); }
     var print = b.getAttribute('data-p2g-print');
     if (print) { var a = document.createElement('a'); a.href = print; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open print file'; card.appendChild(a); }
     o.appendChild(card); document.body.appendChild(o);

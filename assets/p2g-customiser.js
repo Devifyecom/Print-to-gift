@@ -95,7 +95,7 @@
   function kindOf() { var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(); return /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : 'tee'; }
   function fabric() { var n = colourName(variant), c = colours[n.toLowerCase()] || cssColor(n); return c === '#d4d4d8' ? '#2B2B2D' : c; }
   function rrect(p, x, y, w, h, r) { p.moveTo(x + r, y); p.arcTo(x + w, y, x + w, y + h, r); p.arcTo(x + w, y + h, x, y + h, r); p.arcTo(x, y + h, x, y, r); p.arcTo(x, y, x + w, y, r); p.closePath(); }
-  function drawBlank(c, w, h) {
+  function drawSil(c, w, h) {
     var kind = kindOf(), col = fabric(), s = w / 400;
     mctx.fillStyle = col; var hex = mctx.fillStyle, n = parseInt(hex.slice(1), 16), lum = ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) / 255;
     c.save(); c.fillStyle = '#f4f4f5'; c.fillRect(0, 0, w, h); c.scale(s, h / 500);
@@ -112,11 +112,78 @@
     c.strokeStyle = lum < .45 ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.2)'; c.lineWidth = 3; c.lineCap = 'round'; if (kind === 'blanket') c.setLineDash([6, 6]); c.stroke(line);
     c.restore();
   }
+
+  /* ---------- built-in blank product photos (recoloured to the selected colour) ---------- */
+  var MOCKS = D.mocks || {}, mockMode = 'photo', samples = {}, mockTok = 0;
+  var SAMPLE_AREA = { tee: { front: { top: 25, left: 33, width: 33.5, ratio: .85 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } } };
+  function sampleKind() {
+    if (!D.useSamples || !P) return null;
+    var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(), k = /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : /tee|t-shirt|tshirt|shirt/.test(h) ? 'tee' : null;
+    return k && MOCKS[k] && MOCKS[k].front ? k : null;
+  }
+  function hasBack() { var k = mockMode === 'sample' && sampleKind(); return !!(k && MOCKS[k].back); }
+  function areaFor(sd) { if (mockMode === 'sample') { var k = sampleKind(), a = SAMPLE_AREA[k] || {}; return a[sd] || a.front; } return area; }
+  function loadImg(u, cors) { return new Promise(function (res, rej) { var im = new Image(); if (cors) im.crossOrigin = 'anonymous'; im.onload = function () { res(im); }; im.onerror = rej; im.src = u; }); }
+  function loadSample(kind, sd) {
+    var key = kind + '|' + sd; if (samples[key]) return Promise.resolve(samples[key]);
+    var m = MOCKS[kind][sd]; if (!m) return Promise.reject();
+    return Promise.all([loadImg(m.img, true), loadImg(m.mask, true)]).then(function (r) {
+      var w = r[0].naturalWidth, h = r[0].naturalHeight, base = document.createElement('canvas'); base.width = w; base.height = h;
+      var bc = base.getContext('2d'); bc.drawImage(r[0], 0, 0);
+      var mc = document.createElement('canvas'); mc.width = w; mc.height = h; var mx = mc.getContext('2d'); mx.drawImage(r[1], 0, 0);
+      var bd = bc.getImageData(0, 0, w, h).data, md = mx.getImageData(0, 0, w, h).data, n = w * h, mask = new Uint8Array(n), lum = new Float32Array(n), vals = [];
+      for (var i = 0; i < n; i++) { mask[i] = md[i * 4]; lum[i] = .299 * bd[i * 4] + .587 * bd[i * 4 + 1] + .114 * bd[i * 4 + 2]; if (mask[i] > 200 && (i % 7 === 0)) vals.push(lum[i]); }
+      vals.sort(function (a, b) { return a - b; });
+      var s_ = { w: w, h: h, base: base, mask: mask, lum: lum, ref: vals[Math.floor(vals.length * .92)] || 235, cache: {} };
+      samples[key] = s_; return s_;
+    });
+  }
+  function rgbOf(hex) { mctx.fillStyle = '#000'; mctx.fillStyle = hex; var v = mctx.fillStyle; if (v.charAt(0) !== '#') return [43, 43, 45]; var n = parseInt(v.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  function hexForColour(name) { var n = String(name || ''), c = colours[n.toLowerCase()] || cssColor(n); return c === '#d4d4d8' ? '#2B2B2D' : c; }
+  function tinted(S, hex) {
+    if (S.cache[hex]) return S.cache[hex];
+    var rgb = rgbOf(hex), lc = (.299 * rgb[0] + .587 * rgb[1] + .114 * rgb[2]) / 255;
+    if (rgb[0] > 236 && rgb[1] > 236 && rgb[2] > 236) { S.cache[hex] = S.base; return S.base; }
+    var out = document.createElement('canvas'); out.width = S.w; out.height = S.h; var o = out.getContext('2d'); o.drawImage(S.base, 0, 0);
+    var id = o.getImageData(0, 0, S.w, S.h), d = id.data, n = S.w * S.h, dark = lc < .5, kk = dark ? 2.1 : 1.3, i, j, a, sh, v;
+    for (i = 0; i < n; i++) {
+      a = S.mask[i] / 255; if (!a) continue; j = i * 4; sh = S.lum[i] / S.ref; sh = Math.max(.2, Math.min(1.15, 1 + (sh - 1) * kk));
+      var hl = dark ? Math.max(0, S.lum[i] / S.ref - .96) * 90 : 0;
+      for (var c = 0; c < 3; c++) { v = rgb[c] * sh + hl; d[j + c] = d[j + c] * (1 - a) + Math.max(0, Math.min(255, v)) * a; }
+    }
+    o.putImageData(id, 0, 0); S.cache[hex] = out; return out;
+  }
+  function drawBlank(c, w, h, sd) {
+    sd = sd || side;
+    if (mockMode === 'sample') {
+      var k = sampleKind(), S = k && (samples[k + '|' + sd] || samples[k + '|front']);
+      if (S) { c.save(); c.imageSmoothingQuality = 'high'; c.drawImage(tinted(S, hexForColour(colourName(variant))), 0, 0, w, h); c.restore(); return; }
+    }
+    drawSil(c, w, h);
+  }
+  function applySide() {
+    var ar = areaFor(side); if (ar) { area = { top: ar.top, left: ar.left, width: ar.width, ratio: ar.ratio }; H = W / area.ratio; }
+    var k = sampleKind(), S = k && samples[k + '|' + side]; if (S) el.stage.dataset.ratio = S.w / S.h;
+    var b = q('side'); if (b) { b.hidden = !hasBack(); b.querySelector('span').textContent = side === 'back' ? 'Back' : 'Front'; }
+  }
+  function setSide(sd) { if (sd === 'back' && !hasBack()) sd = 'front'; side = sd; selId = null; applySide(); syncEditor(); renderLayers(); fit(); }
   function setMock() {
     var bl = blankFor(colourName(variant)), u;
-    if (bl) { blankMode = false; u = bl.url; }
-    else if (D.fallback !== 'variant') { blankMode = true; el.mock.hidden = true; el.mockc.hidden = false; el.stage.dataset.ratio = .8; fit(); return; }
-    else { blankMode = false; u = mockUrl(); }
+    if (bl) { ++mockTok; blankMode = false; mockMode = 'photo'; pickArea(); side = 'front'; applySide(); u = bl.url; }
+    else if (sampleKind()) {
+      var tok = ++mockTok, kk0 = sampleKind(), want = MOCKS[kk0].back ? ['front', 'back'] : ['front'];
+      Promise.all(want.map(function (sd) { return loadSample(kk0, sd); })).then(function () {
+        if (tok !== mockTok) return;
+        mockMode = 'sample'; blankMode = true; el.mock.hidden = true; el.mockc.hidden = false;
+        if (side === 'back' && !MOCKS[kk0].back) side = 'front'; applySide(); fit(); renderLayers();
+      }).catch(function () {
+        if (tok !== mockTok) return;
+        mockMode = 'sil'; blankMode = true; el.mock.hidden = true; el.mockc.hidden = false; el.stage.dataset.ratio = .8; pickArea(); applySide(); fit();
+      });
+      return;
+    }
+    else if (D.fallback !== 'variant') { ++mockTok; mockMode = 'sil'; blankMode = true; el.mock.hidden = true; el.mockc.hidden = false; el.stage.dataset.ratio = .8; pickArea(); applySide(); fit(); return; }
+    else { ++mockTok; blankMode = false; mockMode = 'photo'; pickArea(); side = 'front'; applySide(); u = mockUrl(); }
     el.mock.hidden = false; el.mockc.hidden = true;
     if (!u) { fit(); return; }
     var im = new Image(); im.crossOrigin = 'anonymous';
@@ -164,7 +231,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     el.canvas.width = Math.round(w * dpr); el.canvas.height = Math.round(h * dpr);
     if (area) { var aW = w * area.width / 100; k = aW / W; ax = w * area.left / 100; ay = h * area.top / 100; }
-    if (blankMode && P) { el.mockc.width = el.canvas.width; el.mockc.height = el.canvas.height; drawBlank(el.mockc.getContext('2d'), el.mockc.width, el.mockc.height); }
+    if (blankMode && P) { el.mockc.width = el.canvas.width; el.mockc.height = el.canvas.height; drawBlank(el.mockc.getContext('2d'), el.mockc.width, el.mockc.height, side); }
     render();
   }
   window.addEventListener('resize', fit);
@@ -269,13 +336,13 @@
     var cw = el.canvas.width, ch = el.canvas.height; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cw, ch);
     ctx.scale(dpr, dpr);
     ctx.save(); ctx.beginPath(); ctx.rect(ax, ay, W * k, H * k); ctx.clip();
-    objs.forEach(function (o) { drawObj(ctx, o, k, ax, ay); });
+    objs.forEach(function (o) { if (onSide(o)) drawObj(ctx, o, k, ax, ay); });
     ctx.restore();
     /* print area */
     ctx.save(); ctx.setLineDash([6, 5]); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.strokeRect(ax + .5, ay + .5, W * k, H * k);
     ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineDashOffset = 5.5; ctx.strokeRect(ax + .5, ay + .5, W * k, H * k); ctx.restore();
     if (guides) { ctx.save(); ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 1; ctx.beginPath(); if (guides.v) { ctx.moveTo(ax + W * k / 2, ay); ctx.lineTo(ax + W * k / 2, ay + H * k); } if (guides.h) { ctx.moveTo(ax, ay + H * k / 2); ctx.lineTo(ax + W * k, ay + H * k / 2); } ctx.stroke(); ctx.restore(); }
-    var s = byId(selId); if (s && !s.hidden) drawHandles(s);
+    var s = byId(selId); if (s && !s.hidden && onSide(s)) drawHandles(s);
   }
   function drawHandles(o) {
     var b = box(o), hw = b.w / 2, hh = b.h / 2, cy = b.cy;
@@ -290,7 +357,9 @@
 
   /* ---------- model ---------- */
   function byId(id) { return objs.filter(function (o) { return o.id === id; })[0]; }
-  function addObj(o) { o.id = nextId++; objs.push(o); select(o.id); commit(); return o; }
+  var side = 'front';
+  function onSide(o) { return (o.side || 'front') === side; }
+  function addObj(o) { o.id = nextId++; o.side = side; objs.push(o); select(o.id); commit(); return o; }
   function addImage(imgId) {
     var im = imgs[imgId], r = im.el.naturalWidth / im.el.naturalHeight, w = W * .7, h = w / r;
     if (h > H * .7) { h = H * .7; w = h * r; }
@@ -434,14 +503,14 @@
       var th;
       if (o.type === 'image' && imgs[o.imgId]) { th = document.createElement('img'); th.src = imgs[o.imgId].url; th.alt = ''; } else { th = document.createElement('span'); th.textContent = 'T'; }
       th.className = 'th';
-      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = o.type === 'text' ? (o.text || 'Text').replace(/\n/g, ' ') : (o.name || 'Photo');
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = (o.type === 'text' ? (o.text || 'Text').replace(/\n/g, ' ') : (o.name || 'Photo')) + ((o.side || 'front') === 'back' ? ' (back)' : '');
       li.appendChild(th); li.appendChild(nm);
       function btn(t, label, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', label); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); li.appendChild(b); }
       btn(o.hidden ? '○' : '●', 'Show or hide', function () { o.hidden = !o.hidden; commit(); });
       btn('↑', 'Move up', function () { var i = objs.indexOf(o); if (i < objs.length - 1) { objs.splice(i, 1); objs.splice(i + 1, 0, o); commit(); } });
       btn('↓', 'Move down', function () { var i = objs.indexOf(o); if (i > 0) { objs.splice(i, 1); objs.splice(i - 1, 0, o); commit(); } });
       btn('✕', 'Delete', function () { remove(o.id); });
-      li.addEventListener('click', function () { selId = o.id; syncEditor(); renderLayers(); render(); });
+      li.addEventListener('click', function () { selId = o.id; if (!onSide(o)) setSide(o.side || 'front'); syncEditor(); renderLayers(); render(); });
       el.layers.appendChild(li);
     });
   }
@@ -459,7 +528,7 @@
   }
   function hitObj(u) {
     for (var i = objs.length - 1; i >= 0; i--) {
-      var o = objs[i]; if (o.hidden) continue;
+      var o = objs[i]; if (o.hidden || !onSide(o)) continue;
       var b = box(o), l = local(o, u);
       if (Math.abs(l.x) <= b.w / 2 && Math.abs(l.y - b.cy) <= b.h / 2) return o;
     }
@@ -522,29 +591,34 @@
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   /* ---------- export + cart ---------- */
-  function renderTo(w, withMock, mockImg) {
-    var c = document.createElement('canvas'), sc, x;
+  function renderTo(w, withMock, mockImg, sd) {
+    sd = sd || side; var ar = areaFor(sd) || area, Hs = W / ar.ratio, c = document.createElement('canvas'), sc, x;
+    var list = objs.filter(function (o) { return (o.side || 'front') === sd; });
     if (withMock) {
-      var r = parseFloat(el.stage.dataset.ratio) || .8; c.width = w; c.height = Math.round(w / r); x = c.getContext('2d');
-      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); if (mockImg) x.drawImage(mockImg, 0, 0, c.width, c.height); else drawBlank(x, c.width, c.height);
-      sc = (c.width * area.width / 100) / W; x.save(); x.beginPath(); x.rect(c.width * area.left / 100, c.height * area.top / 100, W * sc, H * sc); x.clip();
-      objs.forEach(function (o) { drawObj(x, o, sc, c.width * area.left / 100, c.height * area.top / 100); }); x.restore();
+      var kS = mockMode === 'sample' && sampleKind(), S = kS && samples[kS + '|' + sd], r = S ? S.w / S.h : (parseFloat(el.stage.dataset.ratio) || .8);
+      c.width = w; c.height = Math.round(w / r); x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); if (mockImg) x.drawImage(mockImg, 0, 0, c.width, c.height); else drawBlank(x, c.width, c.height, sd);
+      sc = (c.width * ar.width / 100) / W; x.save(); x.beginPath(); x.rect(c.width * ar.left / 100, c.height * ar.top / 100, W * sc, Hs * sc); x.clip();
+      list.forEach(function (o) { drawObj(x, o, sc, c.width * ar.left / 100, c.height * ar.top / 100); }); x.restore();
     } else {
-      sc = w / W; c.width = w; c.height = Math.round(H * sc); x = c.getContext('2d');
-      objs.forEach(function (o) { drawObj(x, o, sc, 0, 0); });
+      sc = w / W; c.width = w; c.height = Math.round(Hs * sc); x = c.getContext('2d');
+      list.forEach(function (o) { drawObj(x, o, sc, 0, 0); });
     }
     return c;
   }
   function blobOf(c, name) { return new Promise(function (res) { try { c.toBlob(function (b) { res(b ? new File([b], name, { type: 'image/png' }) : null); }, 'image/png'); } catch (e) { res(null); } }); }
-  function exportPreview() {
+  function exportPreview(sd) {
+    sd = sd || side;
     return new Promise(function (res) {
-      if (blankMode) { try { blobOf(renderTo(1000, true, null), 'p2g-preview.png').then(res); } catch (e) { res(null); } return; }
+      if (blankMode) { try { blobOf(renderTo(1000, true, null, sd), 'p2g-preview.png').then(res); } catch (e) { res(null); } return; }
       var im = new Image(); im.crossOrigin = 'anonymous';
-      im.onload = function () { try { blobOf(renderTo(1000, true, im), 'p2g-preview.png').then(res); } catch (e) { res(null); } };
+      im.onload = function () { try { blobOf(renderTo(1000, true, im, sd), 'p2g-preview.png').then(res); } catch (e) { res(null); } };
       im.onerror = function () { res(null); }; im.src = el.mock.src;
     });
   }
   /* ---------- order steps: review -> colours & sizes -> done ---------- */
+  function designSides() { return ['front', 'back'].filter(function (sd) { return liveObjs().some(function (o) { return (o.side || 'front') === sd; }); }); }
+  var previews = {};
   var sheet = q('sheet'), step = 'confirm', plain = false, previewFile = null, previewUrl = '', qtys = {}, stepColour = null, upsCache = null, building = false;
   var tiers = String(D.tiers || '').split(',').map(function (t) { var m = t.split(':'); return { q: +m[0], p: +m[1] }; }).filter(function (t) { return t.q > 0 && t.p > 0; }).sort(function (a, b) { return a.q - b.q; });
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
@@ -575,12 +649,16 @@
     q('scontinue').textContent = plain ? q('splain').dataset.label : q('scontinue').dataset.label;
     var th = q('prevthumb'); th.removeAttribute('src');
     setStep('confirm'); openSheet();
+    var th2 = q('prevthumb2'); th2.hidden = true; th2.removeAttribute('src'); previews = {};
     if (plain) { th.src = plainThumb(); return; }
-    exportPreview().then(function (f) {
-      previewFile = f;
+    var sides = designSides();
+    Promise.all(sides.map(function (sd) { return exportPreview(sd); })).then(function (fs) {
+      fs.forEach(function (f, i) { previews[sides[i]] = f; });
+      previewFile = fs[0];
       if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (f) { previewUrl = URL.createObjectURL(f); th.src = previewUrl; }
-      else { try { previewUrl = renderTo(600, false).toDataURL('image/png'); th.src = previewUrl; } catch (e) { th.src = plainThumb(); } }
+      if (fs[0]) { previewUrl = URL.createObjectURL(fs[0]); th.src = previewUrl; }
+      else { try { previewUrl = renderTo(600, false, null, sides[0]).toDataURL('image/png'); th.src = previewUrl; } catch (e) { th.src = plainThumb(); } }
+      if (fs[1]) { th2.src = URL.createObjectURL(fs[1]); th2.hidden = false; }
     });
   });
   q('agree').addEventListener('change', function () { q('scontinue').disabled = !this.checked; });
@@ -611,6 +689,7 @@
         var sample = P.variants.filter(function (v) { return v['option' + (ci + 1)] === c && sel.every(function (x, i) { return i === ci || i === si || v['option' + (i + 1)] === x; }); })[0] || P.variants.filter(function (v) { return v['option' + (ci + 1)] === c; })[0];
         var b = document.createElement('button'); b.type = 'button'; b.className = 'p2g-cz__cthumb' + (c === stepColour ? ' is-active' : ''); b.title = c; b.setAttribute('aria-label', c);
         var bl = blankFor(c), src = bl ? bl.url.replace(/width=1400/, 'width=160') : (D.fallback === 'variant' ? (sample && sample.featured_image ? fixUrl(sample.featured_image.src) : fixUrl(P.featured_image)) : '');
+        if (!bl && mockMode === 'sample') { var kk1 = sampleKind(), S1 = samples[kk1 + '|front']; if (S1) { var cv = document.createElement('canvas'); cv.width = 128; cv.height = 128; var cx = cv.getContext('2d'), sc1 = Math.min(128 / S1.w, 128 / S1.h); cx.drawImage(tinted(S1, hexForColour(c)), (128 - S1.w * sc1) / 2, (128 - S1.h * sc1) / 2, S1.w * sc1, S1.h * sc1); cv.setAttribute('aria-hidden', 'true'); b.appendChild(cv); src = ''; } }
         if (src && bl) { var im0 = document.createElement('img'); im0.alt = ''; im0.src = src; b.appendChild(im0); }
         else if (src) { var im = document.createElement('img'); im.alt = ''; im.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'width=160'; b.appendChild(im); }
         else { var d = document.createElement('i'); d.style.background = colours[c.toLowerCase()] || cssColor(c); b.appendChild(d); }
@@ -670,21 +749,25 @@
         .then(function (res) { if (res.status || res.errors) throw new Error(res.description || res.message || 'Could not add to cart.'); return res; });
     }
     function files() {
-      if (plain) return Promise.all([null, exportPreview()]);
-      var printC; try { printC = renderTo(2400, false); } catch (e) { printC = null; }
-      return Promise.all([printC ? blobOf(printC, 'p2g-print-file.png') : null, previewFile ? Promise.resolve(previewFile) : exportPreview()]);
+      var sides = plain ? ['front'] : designSides();
+      return Promise.all(sides.map(function (sd) {
+        var pc = null; if (!plain) { try { pc = renderTo(2400, false, null, sd); } catch (e) { pc = null; } }
+        return Promise.all([pc ? blobOf(pc, 'p2g-print-' + sd + '.png') : null, previews[sd] ? Promise.resolve(previews[sd]) : exportPreview(sd)]).then(function (r) { return { sd: sd, print: r[0], prev: r[1] }; });
+      }));
     }
-    firstDone = files().then(function (r) {
+    firstDone = files().then(function (list) {
       var fd = new FormData(); fd.append('id', lines[0].v.id); fd.append('quantity', lines[0].q);
-      if (plain) { if (r[1]) fd.append('properties[_Preview]', r[1], 'p2g-preview.png'); fd.append('properties[_Plain]', '1'); }
+      list.forEach(function (it, i) {
+        if (it.prev) fd.append('properties[' + (i === 0 ? '_Preview' : '_PreviewBack') + ']', it.prev, 'p2g-preview-' + it.sd + '.png');
+        if (it.print) fd.append('properties[Print file' + (list.length > 1 || it.sd === 'back' ? ' (' + it.sd + ')' : '') + ']', it.print, 'p2g-print-' + it.sd + '.png');
+      });
+      if (plain) fd.append('properties[_Plain]', '1');
       if (!plain) {
-        if (r[0]) fd.append('properties[Print file]', r[0], 'p2g-print-file.png');
-        if (r[1]) fd.append('properties[_Preview]', r[1], 'p2g-preview.png');
         var used = []; live.forEach(function (o) { if (o.type === 'image' && used.indexOf(o.imgId) < 0) used.push(o.imgId); });
         used.slice(0, 6).forEach(function (id, i) { var f = imgs[id].file; if (f) fd.append('properties[Photo ' + (i + 1) + ']', f, f.name); });
         var texts = live.filter(function (o) { return o.type === 'text'; }).map(function (o) { return o.text.replace(/\n/g, ' / '); });
         if (texts.length) fd.append('properties[Text]', texts.join(' | ').slice(0, 200));
-        fd.append('properties[_Layout]', JSON.stringify(live.map(function (o) { return o.type === 'text' ? { t: 'text', text: o.text, font: o.font, size: Math.round(o.size), color: o.color, x: Math.round(o.x), y: Math.round(o.y), r: +(o.rot || 0).toFixed(2) } : { t: 'img', x: Math.round(o.x), y: Math.round(o.y), w: Math.round(o.w), h: Math.round(o.h), r: +(o.rot || 0).toFixed(2), f: o.filter }; })));
+        fd.append('properties[_Layout]', JSON.stringify(live.map(function (o) { return o.type === 'text' ? { s: o.side || 'front', t: 'text', text: o.text, font: o.font, size: Math.round(o.size), color: o.color, x: Math.round(o.x), y: Math.round(o.y), r: +(o.rot || 0).toFixed(2) } : { s: o.side || 'front', t: 'img', x: Math.round(o.x), y: Math.round(o.y), w: Math.round(o.w), h: Math.round(o.h), r: +(o.rot || 0).toFixed(2), f: o.filter }; })));
       }
       if (lines.length === 1 && drawer && typeof drawer.getSectionsToRender === 'function') { fd.append('sections', drawer.getSectionsToRender().map(function (s) { return s.id; }).join(',')); fd.append('sections_url', window.location.pathname); }
       return post(fd);
@@ -755,6 +838,7 @@
   el.inspo.addEventListener('click', showInspo);
   q('inspoclose').addEventListener('click', function () { el.inspopanel.hidden = true; });
   el.inspopanel.addEventListener('click', function (e) { if (e.target === el.inspopanel) el.inspopanel.hidden = true; });
+  q('side').addEventListener('click', function () { setSide(side === 'front' ? 'back' : 'front'); });
   tab('upload');
   if (!overlay) { document.body.classList.add('p2g-cz-open'); loadProduct(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
