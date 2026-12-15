@@ -39,7 +39,7 @@
         P = p;
         variant = p.variants.filter(function (v) { return v.id === vid; })[0] || p.variants.filter(function (v) { return v.available; })[0] || p.variants[0];
         sel = [variant.option1, variant.option2, variant.option3].slice(0, p.options.length);
-        pickArea(); el.title.textContent = p.title; renderOptions(); setMock(); showPrice();
+        pickArea(); el.title.textContent = p.title; renderOptions(); renderQuickColours(); setMock(); showPrice();
         var f0 = fixUrl(p.featured_image || (p.images && p.images[0])); el.inspo.hidden = !f0 || !(p.images && p.images.length); if (f0) el.inspothumb.src = f0 + (f0.indexOf('?') > -1 ? '&' : '?') + 'width=80';
         fonts(); seedPresets(); renderEditorFonts(); renderLayers();
       }).catch(fail);
@@ -174,7 +174,7 @@
       var tok = ++mockTok, kk0 = sampleKind(), want = MOCKS[kk0].back ? ['front', 'back'] : ['front'];
       Promise.all(want.map(function (sd) { return loadSample(kk0, sd); })).then(function () {
         if (tok !== mockTok) return;
-        mockMode = 'sample'; blankMode = true; el.mock.hidden = true; el.mockc.hidden = false;
+        mockMode = 'sample'; blankMode = true; el.mock.hidden = true; el.mockc.hidden = false; renderQuickColours();
         if (side === 'back' && !MOCKS[kk0].back) side = 'front'; applySide(); fit(); renderLayers();
       }).catch(function () {
         if (tok !== mockTok) return;
@@ -192,6 +192,28 @@
     im.src = u;
   }
   function showPrice() { if (variant) el.price.textContent = fmtr.format(variant.price / 100) + (variant.available ? '' : ' · sold out'); }
+  function colourThumbEl(c) {
+    var ci = idxOf(/colou?r/i), si = idxOf(/size/i), b = document.createElement('button'); b.type = 'button'; b.className = 'p2g-cz__cthumb' + (c === sel[ci] ? ' is-active' : ''); b.title = c; b.setAttribute('aria-label', c);
+    var bl = blankFor(c), el_;
+    if (bl) { el_ = document.createElement('img'); el_.alt = ''; el_.src = bl.url.replace(/width=1400/, 'width=160'); }
+    else if (mockMode === 'sample' && sampleKind() && samples[sampleKind() + '|front']) {
+      var S1 = samples[sampleKind() + '|front']; el_ = document.createElement('canvas'); el_.width = 128; el_.height = 128; var cx = el_.getContext('2d'), sc1 = Math.min(128 / S1.w, 128 / S1.h);
+      cx.drawImage(tinted(S1, hexForColour(c)), (128 - S1.w * sc1) / 2, (128 - S1.h * sc1) / 2, S1.w * sc1, S1.h * sc1);
+    } else { el_ = document.createElement('i'); el_.style.background = hexForColour(c); }
+    b.appendChild(el_); b.addEventListener('click', function () { chooseOption(ci, c); }); return b;
+  }
+  function renderQuickColours() {
+    var ci = idxOf(/colou?r/i), box = q('quickcol'); if (!P || ci < 0) { box.hidden = true; return; }
+    box.hidden = false; q('quickname').textContent = sel[ci]; var t = q('qthumbs'); t.innerHTML = '';
+    (P.options[ci].values || []).forEach(function (c) { t.appendChild(colourThumbEl(c)); });
+  }
+  function chooseOption(i, val) {
+    sel[i] = val; var v = curVariant();
+    if (!v) { var t = P.variants.filter(function (x) { return x['option' + (i + 1)] === val; })[0]; if (t) { variant = t; sel = [t.option1, t.option2, t.option3].slice(0, P.options.length); } }
+    else variant = v;
+    renderOptions(); renderQuickColours(); showPrice(); setMock();
+    if (!overlay) { var u = new URL(location.href); u.searchParams.set('variant', variant.id); history.replaceState(null, '', u); }
+  }
   function renderOptions() {
     el.options.innerHTML = '';
     P.options.forEach(function (o, i) {
@@ -208,13 +230,7 @@
         if (!ok) b.classList.add('is-unavailable');
         if (isCol) { b.className += ' sw'; b.title = val; b.setAttribute('aria-label', val); var s = document.createElement('i'); s.style.setProperty('--c', colours[val.toLowerCase()] || cssColor(val)); b.appendChild(s); }
         else b.textContent = val;
-        b.addEventListener('click', function () {
-          sel[i] = val; var v = curVariant();
-          if (!v) { var t = P.variants.filter(function (x) { return x['option' + (i + 1)] === val; })[0]; if (t) { variant = t; sel = [t.option1, t.option2, t.option3].slice(0, P.options.length); } }
-          else variant = v;
-          renderOptions(); showPrice(); setMock();
-          if (!overlay) { var u = new URL(location.href); u.searchParams.set('variant', variant.id); history.replaceState(null, '', u); }
-        });
+        b.addEventListener('click', function () { chooseOption(i, val); });
         box.appendChild(b);
       });
       el.options.appendChild(wrap);
@@ -832,7 +848,21 @@
   };
   function showInspo() {
     var g = el.inspogrid; g.innerHTML = '';
-    (P.images || []).slice(0, 10).forEach(function (u) { var im = document.createElement('img'); im.alt = ''; u = fixUrl(typeof u === 'object' ? u.src : u); im.src = u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=900'; g.appendChild(im); });
+    var ci = idxOf(/colou?r/i), si = idxOf(/size/i);
+    function src(u, w) { u = fixUrl(typeof u === 'object' && u ? u.src : u); return u ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=' + w : ''; }
+    if (ci > -1) {
+      (P.options[ci].values || []).forEach(function (c) {
+        var sample = P.variants.filter(function (v) { return v['option' + (ci + 1)] === c && sel.every(function (x, i) { return i === ci || i === si || v['option' + (i + 1)] === x; }); })[0] || P.variants.filter(function (v) { return v['option' + (ci + 1)] === c; })[0];
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'p2g-cz__inspotile' + (c === sel[ci] ? ' is-active' : ''); b.setAttribute('aria-pressed', c === sel[ci]);
+        var u = sample && sample.featured_image ? src(sample.featured_image, 500) : src(P.featured_image, 500);
+        if (u) { var im = document.createElement('img'); im.alt = ''; im.src = u; b.appendChild(im); } else { var d = document.createElement('i'); d.style.background = hexForColour(c); b.appendChild(d); }
+        var sp = document.createElement('span'); sp.textContent = c; b.appendChild(sp);
+        b.addEventListener('click', function () { chooseOption(ci, c); el.inspopanel.hidden = true; });
+        g.appendChild(b);
+      });
+    } else {
+      (P.images || []).slice(0, 10).forEach(function (u) { var im = document.createElement('img'); im.alt = ''; im.src = src(u, 900); g.appendChild(im); });
+    }
     el.inspopanel.hidden = false;
   }
   el.inspo.addEventListener('click', showInspo);

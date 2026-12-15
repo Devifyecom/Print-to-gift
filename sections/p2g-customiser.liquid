@@ -89,6 +89,7 @@
     </nav>
 
     <aside class="p2g-cz__panel">
+      <div class="p2g-cz__quickcol" data-cz="quickcol" hidden><p>{{ section.settings.colour_label }} <b data-cz="quickname"></b></p><div class="p2g-cz__qthumbs" data-cz="qthumbs"></div></div>
       <section data-cz-pane="upload">
         <h2>{{ section.settings.upload_title }}</h2>
         <p class="p2g-cz__hint">{{ section.settings.upload_hint }}</p>
@@ -181,7 +182,7 @@
   </div>
 
   <div class="p2g-cz__inspopanel" data-cz="inspopanel" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.inspiration_label | escape }}">
-    <div class="p2g-cz__inspocard"><button type="button" class="p2g-cz__sbtn" data-cz="inspoclose" aria-label="Close">&times;</button><div class="p2g-cz__inspogrid" data-cz="inspogrid"></div></div>
+    <div class="p2g-cz__inspocard"><button type="button" class="p2g-cz__sbtn" data-cz="inspoclose" aria-label="Close">&times;</button><h2 class="p2g-cz__inspotitle">{{ section.settings.inspiration_title }}</h2><div class="p2g-cz__inspogrid" data-cz="inspogrid"></div></div>
   </div>
   <div class="p2g-cz__sheetwrap" data-cz="sheet" hidden role="dialog" aria-modal="true" aria-label="Order">
     <div class="p2g-cz__sheet">
@@ -258,7 +259,9 @@
     { "type": "textarea", "id": "area_map", "label": "Per-product print areas", "info": "One per line: keyword:top,left,width,ratio. Keyword is matched in the product handle, type or title. Example: hoodie:30,30,40,0.8", "default": "hoodie:30,30,40,0.8\nsweat:30,30,40,0.8\nbaby:28,30,40,0.8\nblanket:14,12,76,1\ntowel:12,18,64,0.8" },
     { "type": "checkbox", "id": "use_samples", "label": "Use the built-in blank product photos", "info": "Tee, hoodie (front and back), blanket and towel, recoloured to the colour the customer picks. Your own blank photos below take priority.", "default": true },
     { "type": "select", "id": "fallback_mockup", "label": "When no blank photo is found", "info": "Add blank photos with the 'Blank product photo' blocks below, or upload them to the product and put the word blank in the image's alt text (for example: blank black). Otherwise this fallback is used.", "default": "silhouette", "options": [ { "value": "silhouette", "label": "Show a plain generated product" }, { "value": "variant", "label": "Use the product photo" } ] },
+    { "type": "text", "id": "colour_label", "label": "Colour row label", "default": "Colour" },
     { "type": "text", "id": "inspiration_label", "label": "Inspiration button", "default": "Inspiration" },
+    { "type": "text", "id": "inspiration_title", "label": "Inspiration popup title", "default": "Choose a colour" },
     { "type": "range", "id": "mockup_index", "label": "Product photo to use as the blank mockup", "info": "0 uses the selected colour's photo. Otherwise use product image number N (a plain, unprinted photo works best).", "min": 0, "max": 12, "step": 1, "default": 0 },
     { "type": "header", "content": "Text tool" },
     { "type": "textarea", "id": "fonts", "label": "Fonts (Google Fonts names, one per line)", "default": "Bungee\nAnton\nBebas Neue\nOswald\nPacifico\nPermanent Marker\nPlayfair Display\nFraunces\nPlus Jakarta Sans\nRighteous" },
