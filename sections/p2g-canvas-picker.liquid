@@ -13,7 +13,7 @@
     <ul class="p2g-occ" style="list-style:none;margin:0;padding:0">
       {%- for block in section.blocks -%}
         {%- assign prod = block.settings.product -%}
-        <li class="p2g-occ__card" {{ block.shopify_attributes }}>
+        <li class="p2g-occ__card p2g-occ__card--link" {{ block.shopify_attributes }}>
           <div class="p2g-occ__media" style="display:grid;place-items:center">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
@@ -29,7 +29,7 @@
             <h3 class="p2g-occ__name">{{ prod.title | default: block.settings.title }}</h3>
             <p class="p2g-occ__cap">{{ block.settings.spec }}</p>
             <p style="margin:0;font-weight:800;color:var(--s-accent)">{%- if prod != blank -%}{{ prod.price_min | money_with_currency }}{%- else -%}{{ block.settings.price_label }}{%- endif -%}</p>
-            <a class="p2g-occ__cta" href="{% if prod != blank %}{{ prod.url }}#p2g-studio{% else %}#{% endif %}">{{ s.cta }}</a>
+            <a class="p2g-occ__cta p2g-occ__cta--cover" href="{% if prod != blank %}{{ prod.url }}{% else %}#{% endif %}"{% if prod != blank %} aria-label="{{ s.cta | strip_html | escape }}: {{ prod.title | escape }}"{% endif %}>{{ s.cta }}</a>
           </div>
         </li>
       {%- endfor -%}

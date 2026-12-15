@@ -66,3 +66,9 @@
 .p2g-occ__media .p2g-sil__line { fill:none; stroke:rgba(255,255,255,.14); stroke-width:3; stroke-linecap:round; }
 
 :where(.p2g-sec) :is(a,button) { text-transform:none; letter-spacing:normal; }
+
+/* canvas picker: whole card is the link (stretched link on the button) */
+.p2g-occ__card--link { position:relative; cursor:pointer; transition:transform .18s, box-shadow .18s; }
+.p2g-occ__card--link:hover { transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(24,24,27,.45); }
+.p2g-occ__cta--cover::after { content:""; position:absolute; inset:0; z-index:2; }
+.p2g-occ__card--link:focus-within { outline:3px solid var(--s-ink); outline-offset:2px; }
