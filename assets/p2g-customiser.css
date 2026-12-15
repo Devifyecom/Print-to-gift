@@ -108,3 +108,5 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__tools button, .p2g-cz__uploads button, .p2g-cz__presets button { border-radius:8px; }
 .p2g-cz__rail button { color:var(--p2g-mute); background:none; }
 .p2g-cz__rail button.is-active { color:var(--p2g-ink); background:var(--p2g-soft); }
+.p2g-cz__undo button { width:38px; min-width:0; padding:0; }
+.p2g-cz__undo svg { flex:0 0 20px; width:20px; height:20px; }
