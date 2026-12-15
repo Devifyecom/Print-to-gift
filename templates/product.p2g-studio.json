@@ -86,19 +86,21 @@
         "canvas_1": {
           "type": "canvas",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "type": "tee",
             "title": "Heavyweight Vintage T-Shirt",
             "spec": "240GSM Combed Cotton, Garment-Dyed",
+            "tab_label": "T-Shirt",
+            "blurb": "Crafted from 240GSM vintage-washed combed cotton. Soft, breathable, and printed with museum-grade pigment inks that never crack or peel.",
             "price_label": "From $44.95 AUD",
             "use_variant_image": true,
+            "mockup_index": 0,
+            "giftbox_url": "",
             "print_top": 24,
             "print_left": 32,
             "print_width": 36,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>",
-            "tab_label": "T-Shirt",
-            "blurb": "Crafted from 240GSM vintage-washed combed cotton. Soft, breathable, and printed with museum-grade pigment inks that never crack or peel."
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>S</td>\n<td>51</td>\n<td>69</td>\n</tr>\n<tr>\n<td>M</td>\n<td>54</td>\n<td>71</td>\n</tr>\n<tr>\n<td>L</td>\n<td>57</td>\n<td>74</td>\n</tr>\n<tr>\n<td>XL</td>\n<td>60</td>\n<td>76</td>\n</tr>\n<tr>\n<td>2XL</td>\n<td>63</td>\n<td>78</td>\n</tr>\n</tbody>\n</table>"
           }
         },
         "canvas_2": {
@@ -108,14 +110,17 @@
             "type": "blanket",
             "title": "Plush Sherpa Memory Blanket",
             "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
+            "tab_label": "Blanket",
+            "blurb": "Ultra-soft fleece with a plush sherpa backing, printed edge to edge with your memories. Warm, cuddly and made to be gifted.",
             "price_label": "From $69.95 AUD",
+            "use_variant_image": true,
+            "mockup_index": 0,
+            "giftbox_url": "",
             "print_top": 18,
             "print_left": 18,
             "print_width": 64,
             "print_ratio": "1",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>150</td><td>200</td></tr></tbody></table>",
-            "tab_label": "Blanket",
-            "blurb": "Ultra-soft fleece with a plush sherpa backing, printed edge to edge with your memories. Warm, cuddly and made to be gifted."
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody><tr>\n<td>Standard</td>\n<td>150</td>\n<td>200</td>\n</tr></tbody>\n</table>"
           }
         },
         "canvas_3": {
@@ -125,14 +130,17 @@
             "type": "hoodie",
             "title": "450GSM Oversized Hoodie",
             "spec": "Heavyweight Drop-Shoulder Fleece",
+            "tab_label": "Hoodie",
+            "blurb": "Heavyweight 450GSM drop-shoulder fleece with a relaxed oversized fit. Cozy, durable and printed to last wash after wash.",
             "price_label": "From $74.95 AUD",
+            "use_variant_image": true,
+            "mockup_index": 0,
+            "giftbox_url": "",
             "print_top": 36,
             "print_left": 33,
             "print_width": 34,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>58</td><td>68</td></tr><tr><td>M</td><td>61</td><td>70</td></tr><tr><td>L</td><td>64</td><td>72</td></tr><tr><td>XL</td><td>67</td><td>74</td></tr><tr><td>2XL</td><td>70</td><td>76</td></tr></tbody></table>",
-            "tab_label": "Hoodie",
-            "blurb": "Heavyweight 450GSM drop-shoulder fleece with a relaxed oversized fit. Cozy, durable and printed to last wash after wash."
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>S</td>\n<td>58</td>\n<td>68</td>\n</tr>\n<tr>\n<td>M</td>\n<td>61</td>\n<td>70</td>\n</tr>\n<tr>\n<td>L</td>\n<td>64</td>\n<td>72</td>\n</tr>\n<tr>\n<td>XL</td>\n<td>67</td>\n<td>74</td>\n</tr>\n<tr>\n<td>2XL</td>\n<td>70</td>\n<td>76</td>\n</tr>\n</tbody>\n</table>"
           }
         },
         "canvas_4": {
@@ -142,14 +150,17 @@
             "type": "towel",
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
+            "tab_label": "Towel",
+            "blurb": "Oversized quick-dry velour microfiber that sheds sand in a shake. Vivid full-colour print, perfect for the beach, pool or gym.",
             "price_label": "From $59.95 AUD",
+            "use_variant_image": true,
+            "mockup_index": 0,
+            "giftbox_url": "",
             "print_top": 15,
             "print_left": 20,
             "print_width": 60,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>100</td><td>180</td></tr></tbody></table>",
-            "tab_label": "Towel",
-            "blurb": "Oversized quick-dry velour microfiber that sheds sand in a shake. Vivid full-colour print, perfect for the beach, pool or gym."
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody><tr>\n<td>Standard</td>\n<td>100</td>\n<td>180</td>\n</tr></tbody>\n</table>"
           }
         },
         "occasion_5": {
@@ -161,13 +172,13 @@
             "headline_alt": "I LOVE MY BOYFRIEND",
             "subtitle": "FOREVER MY FAVOURITE PERSON",
             "subtitle_alt": "FOREVER MY FAVOURITE PERSON",
+            "tagline": "MY PERSON, MY HOME",
             "glow": "#ff3ea5",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop",
-            "tagline": "MY PERSON, MY HOME"
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_6": {
@@ -179,13 +190,13 @@
             "headline_alt": "",
             "subtitle": "OUR LITTLE MIRACLE",
             "subtitle_alt": "",
+            "tagline": "EST. 2026",
             "glow": "#38bdf8",
             "photo_1_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "tagline": "EST. 2026"
+            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_7": {
@@ -197,13 +208,13 @@
             "headline_alt": "",
             "subtitle": "ANOTHER YEAR OF AMAZING",
             "subtitle_alt": "",
+            "tagline": "LEVEL UNLOCKED",
             "glow": "#facc15",
             "photo_1_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "tagline": "LEVEL UNLOCKED"
+            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_8": {
@@ -215,13 +226,13 @@
             "headline_alt": "",
             "subtitle": "LOVED MORE THAN WORDS CAN SAY",
             "subtitle_alt": "",
+            "tagline": "WORLD'S GREATEST HUGS",
             "glow": "#fb923c",
             "photo_1_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "tagline": "WORLD'S GREATEST HUGS"
+            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_9": {
@@ -233,13 +244,13 @@
             "headline_alt": "",
             "subtitle": "HAPPY ANNIVERSARY, MY LOVE",
             "subtitle_alt": "",
+            "tagline": "STILL CHOOSING YOU",
             "glow": "#f43f5e",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "tagline": "STILL CHOOSING YOU"
+            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_10": {
@@ -251,13 +262,13 @@
             "headline_alt": "",
             "subtitle": "ALMOST HERE. CAN'T WAIT",
             "subtitle_alt": "",
+            "tagline": "BABY LOADING",
             "glow": "#a78bfa",
             "photo_1_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop",
-            "tagline": "BABY LOADING"
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_11": {
@@ -269,13 +280,13 @@
             "headline_alt": "",
             "subtitle": "MR & MRS, FOREVER & ALWAYS",
             "subtitle_alt": "",
+            "tagline": "THE BEST DAY EVER",
             "glow": "#facc15",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "tagline": "THE BEST DAY EVER"
+            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_12": {
@@ -287,13 +298,13 @@
             "headline_alt": "",
             "subtitle": "GOOD TIMES & GREAT PEOPLE",
             "subtitle_alt": "",
+            "tagline": "NO REGRETS, JUST MEMORIES",
             "glow": "#a3e635",
             "photo_1_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
             "photo_4_url": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop",
-            "tagline": "NO REGRETS, JUST MEMORIES"
+            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
           }
         }
       },
@@ -314,10 +325,11 @@
       "settings": {
         "eyebrow": "Step into the studio",
         "heading": "Design a gift they'll never forget",
-        "subheading": "Pick a canvas, add up to 5 photos and watch your superstar bootleg design come to life. Preview before you buy.",
-        "step1": "Choose your canvas",
-        "step2": "Create your 90s Superstar collage",
         "anchor_choose": "p2g-choose-product",
+        "badge": "5-Photo Superstar Collage + Heart Frame",
+        "title_prefix": "Custom",
+        "title_suffix": "— 5-Photo Superstar Edition",
+        "tagline_max": 40,
         "anchor_studio": "p2g-studio",
         "trust1": "48hr dispatch from our studio",
         "trust2": "Preview before you buy",
