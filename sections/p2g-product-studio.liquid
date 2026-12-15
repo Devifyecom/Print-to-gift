@@ -1,0 +1,1267 @@
+{{ 'p2g-studio.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<script src="{{ 'p2g-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'p2g-studio.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign canvases = section.blocks | where: 'type', 'canvas'
+  assign occasions = section.blocks | where: 'type', 'occasion'
+  assign s = section.settings
+-%}
+<section id="p2g-product-studio-{{ section.id }}" class="p2g-studio" data-p2g-studio data-uid="{{ section.id }}" style="--p2g-bg:{{ s.bg }};--p2g-card:{{ s.card }};--p2g-ink:{{ s.ink }};--p2g-border:{{ s.border }};--p2g-accent:{{ s.accent }};--p2g-pt:{{ s.pt }}px;--p2g-pb:{{ s.pb }}px;">
+  <script type="application/json" data-p2g-data>
+  {
+    "cfg": {
+      "currency": {{ cart.currency.iso_code | json }},
+      "locale": {{ s.price_locale | json }},
+      "maxFileMb": {{ s.max_file_mb }},
+      "headlineMax": {{ s.headline_max }},
+      "subtitleMax": {{ s.subtitle_max }},
+      "heicSrc": {{ s.heic_src | json }},
+      "addUrl": {{ routes.cart_add_url | append: '.js' | json }},
+      "tiers": [
+        {"qty": 1, "pct": 0}
+        {%- for n in (1..3) -%}
+          {%- assign kq = 'tier' | append: n | append: '_qty' -%}{%- assign kp = 'tier' | append: n | append: '_pct' -%}
+          ,{"qty": {{ s[kq] }}, "pct": {{ s[kp] }}}
+        {%- endfor -%}
+      ],
+      "fabrics": [
+        {%- for n in (1..6) -%}
+          {%- assign kn = 'fabric_' | append: n | append: '_name' -%}{%- assign kh = 'fabric_' | append: n | append: '_hex' -%}
+          {"name": {{ s[kn] | json }}, "hex": {{ s[kh] | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "glows": [
+        {%- for n in (1..6) -%}
+          {%- assign kn = 'glow_' | append: n | append: '_name' -%}{%- assign kh = 'glow_' | append: n | append: '_hex' -%}
+          {"name": {{ s[kn] | json }}, "hex": {{ s[kh] | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    },
+    "strings": {
+    "choose_canvas": {{ 'p2g.studio.choose_canvas' | t | json }},
+    "studio_title": {{ 'p2g.studio.studio_title' | t | json }},
+    "from": {{ 'p2g.studio.from' | t | json }},
+    "view_full": {{ 'p2g.studio.view_full' | t | json }},
+    "view_closeup": {{ 'p2g.studio.view_closeup' | t | json }},
+    "view_giftbox": {{ 'p2g.studio.view_giftbox' | t | json }},
+    "stage_hint": {{ 'p2g.studio.stage_hint' | t | json }},
+    "occasions": {{ 'p2g.studio.occasions' | t | json }},
+    "occasions_hint": {{ 'p2g.studio.occasions_hint' | t | json }},
+    "alt_girlfriend": {{ 'p2g.studio.alt_girlfriend' | t | json }},
+    "alt_boyfriend": {{ 'p2g.studio.alt_boyfriend' | t | json }},
+    "photos": {{ 'p2g.studio.photos' | t | json }},
+    "photos_hint": {{ 'p2g.studio.photos_hint' | t | json }},
+    "photo_n": {{ 'p2g.studio.photo_n' | t | json }},
+    "role_1": {{ 'p2g.studio.role_1' | t | json }},
+    "role_2": {{ 'p2g.studio.role_2' | t | json }},
+    "role_3": {{ 'p2g.studio.role_3' | t | json }},
+    "role_4": {{ 'p2g.studio.role_4' | t | json }},
+    "role_5": {{ 'p2g.studio.role_5' | t | json }},
+    "upload": {{ 'p2g.studio.upload' | t | json }},
+    "replace": {{ 'p2g.studio.replace' | t | json }},
+    "remove": {{ 'p2g.studio.remove' | t | json }},
+    "sample": {{ 'p2g.studio.sample' | t | json }},
+    "adjust_photo": {{ 'p2g.studio.adjust_photo' | t | json }},
+    "zoom": {{ 'p2g.studio.zoom' | t | json }},
+    "pan_x": {{ 'p2g.studio.pan_x' | t | json }},
+    "pan_y": {{ 'p2g.studio.pan_y' | t | json }},
+    "zoom_in": {{ 'p2g.studio.zoom_in' | t | json }},
+    "zoom_out": {{ 'p2g.studio.zoom_out' | t | json }},
+    "pan_left": {{ 'p2g.studio.pan_left' | t | json }},
+    "pan_right": {{ 'p2g.studio.pan_right' | t | json }},
+    "pan_up": {{ 'p2g.studio.pan_up' | t | json }},
+    "pan_down": {{ 'p2g.studio.pan_down' | t | json }},
+    "glow": {{ 'p2g.studio.glow' | t | json }},
+    "text": {{ 'p2g.studio.text' | t | json }},
+    "top_headline": {{ 'p2g.studio.top_headline' | t | json }},
+    "bottom_subtitle": {{ 'p2g.studio.bottom_subtitle' | t | json }},
+    "size_guide": {{ 'p2g.studio.size_guide' | t | json }},
+    "bundle": {{ 'p2g.studio.bundle' | t | json }},
+    "single": {{ 'p2g.studio.single' | t | json }},
+    "save_pct": {{ 'p2g.studio.save_pct' | t | json }},
+    "you_save": {{ 'p2g.studio.you_save' | t | json }},
+    "per_piece": {{ 'p2g.studio.per_piece' | t | json }},
+    "discount_note": {{ 'p2g.studio.discount_note' | t | json }},
+    "add": {{ 'p2g.studio.add' | t | json }},
+    "adding": {{ 'p2g.studio.adding' | t | json }},
+    "added": {{ 'p2g.studio.added' | t | json }},
+    "no_product": {{ 'p2g.studio.no_product' | t | json }},
+    "sold_out": {{ 'p2g.studio.sold_out' | t | json }},
+    "unavailable": {{ 'p2g.studio.unavailable' | t | json }},
+    "err_photo": {{ 'p2g.studio.err_photo' | t | json }},
+    "err_headline": {{ 'p2g.studio.err_headline' | t | json }},
+    "err_subtitle": {{ 'p2g.studio.err_subtitle' | t | json }},
+    "err_file_type": {{ 'p2g.studio.err_file_type' | t | json }},
+    "err_file_size": {{ 'p2g.studio.err_file_size' | t | json }},
+    "heic_converting": {{ 'p2g.studio.heic_converting' | t | json }},
+    "heic_fail": {{ 'p2g.studio.heic_fail' | t | json }},
+    "err_add": {{ 'p2g.studio.err_add' | t | json }},
+    "preview_failed": {{ 'p2g.studio.preview_failed' | t | json }},
+    "close": {{ 'p2g.studio.close' | t | json }},
+    "preview_label": {{ 'p2g.studio.preview_label' | t | json }},
+    "stage_empty": {{ 'p2g.studio.stage_empty' | t | json }}
+    },
+    "canvases": [
+      {%- for block in canvases -%}
+        {%- assign prod = block.settings.product -%}
+        {%- if prod == blank and forloop.first and product != blank -%}{%- assign prod = product -%}{%- endif -%}
+        {%- assign gb = block.settings.giftbox_url -%}
+        {%- if block.settings.giftbox_image != blank -%}{%- assign gb = block.settings.giftbox_image | image_url: width: 1000 -%}{%- endif -%}
+        {
+          "type": {{ block.settings.type | json }},
+          "title": {{ prod.title | default: block.settings.title | json }},
+          "giftbox": {{ gb | json }},
+          "useVariantImage": {{ block.settings.use_variant_image | json }},
+          "sizeGuide": {{ block.settings.size_guide | json }},
+          "print": {"top": {{ block.settings.print_top }}, "left": {{ block.settings.print_left }}, "width": {{ block.settings.print_width }}, "ratio": {{ block.settings.print_ratio | times: 1.0 }}},
+          "mockups": {
+            {%- for n in (1..6) -%}
+              {%- assign kn = 'fabric_' | append: n | append: '_name' -%}{%- assign km = 'mockup_' | append: n -%}
+              {%- assign mu = '' -%}{%- if block.settings[km] != blank -%}{%- assign mu = block.settings[km] | image_url: width: 1000 -%}{%- endif -%}
+              {{ s[kn] | downcase | json }}: {{ mu | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          },
+          "product": {{ prod | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    "occasions": [
+      {%- for block in occasions -%}
+        {
+          "handle": {{ block.settings.handle | json }},
+          "name": {{ block.settings.name | json }},
+          "headline": {{ block.settings.headline | json }},
+          "headlineAlt": {{ block.settings.headline_alt | json }},
+          "subtitle": {{ block.settings.subtitle | json }},
+          "subtitleAlt": {{ block.settings.subtitle_alt | json }},
+          "glow": {{ block.settings.glow | json }},
+          "photos": [
+            {%- for n in (1..5) -%}
+              {%- assign kp = 'photo_' | append: n -%}{%- assign ku = 'photo_' | append: n | append: '_url' -%}
+              {%- assign pu = block.settings[ku] -%}{%- if block.settings[kp] != blank -%}{%- assign pu = block.settings[kp] | image_url: width: 800 -%}{%- endif -%}
+              {{ pu | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+
+  <div class="p2g-studio__wrap">
+    <header class="p2g-head">
+      {%- if s.eyebrow != blank -%}<p class="p2g-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="p2g-title">{{ s.heading }}</h2>
+      {%- if s.subheading != blank -%}<p class="p2g-sub">{{ s.subheading }}</p>{%- endif -%}
+    </header>
+
+    <div class="p2g-step" id="{{ s.anchor_choose }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">1</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:1.05rem">{{ s.step1 }}</h3></div>
+    <div class="p2g-cards" role="group" aria-label="{{ s.step1 | escape }}">
+      {%- for block in canvases -%}
+        {%- assign prod = block.settings.product -%}
+        {%- if prod == blank and forloop.first and product != blank -%}{%- assign prod = product -%}{%- endif -%}
+        <button type="button" class="p2g-card" data-canvas="{{ forloop.index0 }}" data-canvas-block="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+          <span class="p2g-card__media">
+            {%- if block.settings.card_image != blank -%}
+              {{ block.settings.card_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
+            {%- elsif block.settings.card_image_url != blank -%}
+              <img src="{{ block.settings.card_image_url }}" alt="" width="600" height="750" loading="lazy">
+            {%- elsif prod.featured_image != blank -%}
+              {{ prod.featured_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
+            {%- else -%}
+              <span style="display:contents;--p2g-fabric:{{ s.fabric_1_hex }}">{%- render 'p2g-silhouette', type: block.settings.type -%}</span>
+            {%- endif -%}
+            <span class="p2g-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </span>
+          <span class="p2g-card__body">
+            <span class="p2g-card__name">{{ prod.title | default: block.settings.title }}</span>
+            <span class="p2g-card__spec">{{ block.settings.spec }}</span>
+            <span class="p2g-card__price">{%- if prod != blank -%}{%- assign from_price = prod.price_min | money_with_currency -%}{{ 'p2g.studio.from' | t: price: from_price }}{%- else -%}{{ block.settings.price_label }}{%- endif -%}</span>
+          </span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="p2g-step" id="{{ s.anchor_studio }}" tabindex="-1"><span class="p2g-step__n" aria-hidden="true">2</span><h3 class="p2g-step__t" style="font-family:inherit;font-weight:800;font-size:1.05rem">{{ s.step2 }}</h3></div>
+    {%- assign first_cv = canvases | first -%}
+    <div class="p2g-layout">
+      <div class="p2g-stagecol">
+        <div class="p2g-stage" data-p2g="stage" data-type="{{ first_cv.settings.type | default: 'tee' }}" data-view="full" data-light="false" style="--p2g-fabric:{{ s.fabric_1_hex }}">
+          <div class="p2g-stage__inner">
+            {%- assign sil_types = 'tee,hoodie,blanket,towel' | split: ',' -%}{%- for t in sil_types -%}{%- render 'p2g-silhouette', type: t -%}{%- endfor -%}
+            <img class="p2g-stage__mock" data-p2g="mock" alt="" width="800" height="1000" hidden>
+            <div class="p2g-print" data-p2g="print" style="top:{{ first_cv.settings.print_top | default: 24 }}%;left:{{ first_cv.settings.print_left | default: 28 }}%;width:{{ first_cv.settings.print_width | default: 44 }}%;aspect-ratio:{{ first_cv.settings.print_ratio | default: 0.8 }}">
+              <canvas data-p2g="canvas" data-ratio="{{ first_cv.settings.print_ratio | default: 0.8 }}" width="1000" height="1250" role="img" aria-label="{{ 'p2g.studio.preview_label' | t | escape }}"></canvas>
+            </div>
+          </div>
+          <div class="p2g-stage__boxwrap" aria-hidden="true"><img data-p2g="giftbox-img" alt="" width="800" height="1000" hidden><div class="p2g-box"></div><div class="p2g-bow"></div></div>
+        </div>
+        <div class="p2g-views" role="group" aria-label="{{ 'p2g.studio.view_full' | t | escape }}">
+          <button type="button" class="p2g-pill" data-viewbtn="full" aria-pressed="true">{{ 'p2g.studio.view_full' | t }}</button>
+          <button type="button" class="p2g-pill" data-viewbtn="closeup" aria-pressed="false">{{ 'p2g.studio.view_closeup' | t }}</button>
+          <button type="button" class="p2g-pill" data-viewbtn="giftbox" aria-pressed="false">{{ 'p2g.studio.view_giftbox' | t }}</button>
+        </div>
+        <p class="p2g-hint">{{ 'p2g.studio.stage_hint' | t }}</p>
+        <p class="p2g-hint" data-p2g="stage-note"></p>
+      </div>
+
+      <form class="p2g-panel" method="post" action="{{ routes.cart_add_url }}" enctype="multipart/form-data" accept-charset="UTF-8" novalidate data-p2g-form>
+        <input type="hidden" name="id" data-p2g="form-id" value="{{ product.selected_or_first_available_variant.id }}">
+        <span hidden data-p2g="guide-park"><button type="button" class="p2g-link" data-p2g="guide-open">{{ 'p2g.studio.size_guide' | t }}</button></span>
+
+        <section class="p2g-block" aria-labelledby="p2g-occ-{{ section.id }}">
+          <h3 class="p2g-block__title" id="p2g-occ-{{ section.id }}">{{ 'p2g.studio.occasions' | t }} <small>{{ 'p2g.studio.occasions_hint' | t }}</small></h3>
+          <div class="p2g-chips">
+            {%- for block in occasions -%}
+              <button type="button" class="p2g-chip" data-occasion="{{ block.settings.handle }}" data-occasion-block="{{ block.settings.handle }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.name }}</button>
+            {%- endfor -%}
+          </div>
+          <div class="p2g-alt" data-p2g="alt-toggle" role="group" hidden>
+            <button type="button" class="p2g-pill" data-alt="0" aria-pressed="true">{{ 'p2g.studio.alt_girlfriend' | t }}</button>
+            <button type="button" class="p2g-pill" data-alt="1" aria-pressed="false">{{ 'p2g.studio.alt_boyfriend' | t }}</button>
+          </div>
+        </section>
+
+        <section class="p2g-block" aria-labelledby="p2g-ph-{{ section.id }}">
+          <h3 class="p2g-block__title" id="p2g-ph-{{ section.id }}">{{ 'p2g.studio.photos' | t }} <small>{{ 'p2g.studio.photos_hint' | t }} · {{ s.max_file_mb }} MB</small></h3>
+          <div class="p2g-slots">
+            {%- for n in (1..5) -%}
+              {%- assign idx = forloop.index0 -%}
+              <div class="p2g-slot" data-slot="{{ idx }}">
+                <button type="button" class="p2g-thumb" data-p2g="thumb" aria-pressed="false" aria-label="{{ 'p2g.studio.photo_n' | t: n: n | escape }}">{{ n }}</button>
+                <div class="p2g-slot__meta">
+                  <span class="p2g-slot__name">{{ 'p2g.studio.photo_n' | t: n: n }}</span>
+                  <span class="p2g-slot__role">{%- case n -%}{%- when 1 -%}{{ 'p2g.studio.role_1' | t }}{%- when 2 -%}{{ 'p2g.studio.role_2' | t }}{%- when 3 -%}{{ 'p2g.studio.role_3' | t }}{%- when 4 -%}{{ 'p2g.studio.role_4' | t }}{%- else -%}{{ 'p2g.studio.role_5' | t }}{%- endcase -%}</span>
+                  <span class="p2g-slot__sample" data-p2g="sample-tag" hidden>{{ 'p2g.studio.sample' | t }}</span>
+                </div>
+                <div class="p2g-slot__btns">
+                  <button type="button" class="p2g-mini p2g-mini--accent" data-p2g="upload"><span data-p2g="upload-label">{{ 'p2g.studio.upload' | t }}</span></button>
+                  <button type="button" class="p2g-mini" data-p2g="remove" hidden>{{ 'p2g.studio.remove' | t }}</button>
+                  <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" hidden aria-label="{{ 'p2g.studio.photo_n' | t: n: n | escape }}">
+                </div>
+              </div>
+              <p class="p2g-err" role="alert" data-p2g-err="slot{{ idx }}" hidden></p>
+            {%- endfor -%}
+          </div>
+          <p class="p2g-err" role="alert" data-p2g-err="photos" hidden></p>
+          <div class="p2g-adjust" data-p2g="adjust">
+            <strong data-p2g="adjust-title"></strong>
+            <div class="p2g-adjust__row"><label for="p2g-zoom-{{ section.id }}">{{ 'p2g.studio.zoom' | t }}</label>
+              <button type="button" class="p2g-step-btn" data-adj="zoom:-0.1" aria-label="{{ 'p2g.studio.zoom_out' | t | escape }}">−</button>
+              <input id="p2g-zoom-{{ section.id }}" type="range" min="1" max="3" step="0.05" value="1" data-p2g-range="zoom">
+              <button type="button" class="p2g-step-btn" data-adj="zoom:0.1" aria-label="{{ 'p2g.studio.zoom_in' | t | escape }}">+</button></div>
+            <div class="p2g-adjust__row"><label for="p2g-px-{{ section.id }}">{{ 'p2g.studio.pan_x' | t }}</label>
+              <button type="button" class="p2g-step-btn" data-adj="panX:-5" aria-label="{{ 'p2g.studio.pan_left' | t | escape }}">←</button>
+              <input id="p2g-px-{{ section.id }}" type="range" min="-50" max="50" step="1" value="0" data-p2g-range="panX">
+              <button type="button" class="p2g-step-btn" data-adj="panX:5" aria-label="{{ 'p2g.studio.pan_right' | t | escape }}">→</button></div>
+            <div class="p2g-adjust__row"><label for="p2g-py-{{ section.id }}">{{ 'p2g.studio.pan_y' | t }}</label>
+              <button type="button" class="p2g-step-btn" data-adj="panY:-5" aria-label="{{ 'p2g.studio.pan_up' | t | escape }}">↑</button>
+              <input id="p2g-py-{{ section.id }}" type="range" min="-50" max="50" step="1" value="0" data-p2g-range="panY">
+              <button type="button" class="p2g-step-btn" data-adj="panY:5" aria-label="{{ 'p2g.studio.pan_down' | t | escape }}">↓</button></div>
+          </div>
+        </section>
+
+        <section class="p2g-block">
+          <h3 class="p2g-block__title">{{ 'p2g.studio.glow' | t }}</h3>
+          <div class="p2g-glows" role="group" aria-label="{{ 'p2g.studio.glow' | t | escape }}">
+            {%- for n in (1..6) -%}
+              {%- assign kn = 'glow_' | append: n | append: '_name' -%}{%- assign kh = 'glow_' | append: n | append: '_hex' -%}
+              <button type="button" class="p2g-glow" style="--g:{{ s[kh] }}" data-glow="{{ s[kh] }}" data-glow-name="{{ s[kn] | escape }}" aria-label="{{ s[kn] | escape }}" title="{{ s[kn] | escape }}" aria-pressed="false"></button>
+            {%- endfor -%}
+          </div>
+        </section>
+
+        <section class="p2g-block">
+          <h3 class="p2g-block__title">{{ 'p2g.studio.text' | t }}</h3>
+          <div class="p2g-field"><label class="p2g-label" for="p2g-h-{{ section.id }}">{{ 'p2g.studio.top_headline' | t }}</label>
+            <input class="p2g-input" id="p2g-h-{{ section.id }}" type="text" maxlength="{{ s.headline_max | plus: 20 }}" data-p2g="headline" autocomplete="off">
+            <span class="p2g-count" data-p2g="headline-count" aria-live="off"></span><p class="p2g-err" role="alert" data-p2g-err="headline" hidden></p></div>
+          <div class="p2g-field"><label class="p2g-label" for="p2g-s-{{ section.id }}">{{ 'p2g.studio.bottom_subtitle' | t }}</label>
+            <input class="p2g-input" id="p2g-s-{{ section.id }}" type="text" maxlength="{{ s.subtitle_max | plus: 20 }}" data-p2g="subtitle" autocomplete="off">
+            <span class="p2g-count" data-p2g="subtitle-count" aria-live="off"></span><p class="p2g-err" role="alert" data-p2g-err="subtitle" hidden></p></div>
+        </section>
+
+        <section class="p2g-block">
+          <div data-p2g="options"></div>
+        </section>
+
+        <section class="p2g-block" aria-labelledby="p2g-bd-{{ section.id }}">
+          <h3 class="p2g-block__title" id="p2g-bd-{{ section.id }}">{{ 'p2g.studio.bundle' | t }}</h3>
+          <div class="p2g-tiers" role="group" aria-labelledby="p2g-bd-{{ section.id }}">
+            <button type="button" class="p2g-tier" data-tier="0" aria-pressed="true"><span><span class="p2g-tier__name">{{ 'p2g.studio.single' | t }}</span></span><span class="p2g-tier__price" data-p2g="tier-price"></span></button>
+            {%- for n in (1..3) -%}
+              {%- assign kq = 'tier' | append: n | append: '_qty' -%}{%- assign kp = 'tier' | append: n | append: '_pct' -%}{%- assign kn = 'tier' | append: n | append: '_name' -%}{%- assign kb = 'tier' | append: n | append: '_badge' -%}
+              <button type="button" class="p2g-tier" data-tier="{{ n }}" aria-pressed="false"><span><span class="p2g-tier__name">{{ s[kn] }} · {{ s[kq] }} pcs{% if s[kb] != blank %}<span class="p2g-tier__badge">{{ s[kb] }}</span>{% endif %}</span><span class="p2g-tier__sub">{{ 'p2g.studio.save_pct' | t: pct: s[kp] }}</span></span><span class="p2g-tier__price" data-p2g="tier-price"></span></button>
+            {%- endfor -%}
+          </div>
+          <div class="p2g-total" data-p2g="price" aria-live="polite">
+            <div><span class="p2g-total__now" data-p2g="price-now"></span><span class="p2g-total__orig" data-p2g="price-orig" hidden></span></div>
+            <span class="p2g-total__save" data-p2g="price-save" hidden></span>
+            <span class="p2g-total__each" data-p2g="price-each"></span>
+            <span class="p2g-total__note">{{ 'p2g.studio.discount_note' | t }}</span>
+          </div>
+        </section>
+
+        <div class="p2g-buy">
+          <p class="p2g-err" role="alert" data-p2g-err="form" hidden></p>
+          <p class="p2g-ok" role="status" data-p2g="success" hidden></p>
+          <button type="submit" class="p2g-add" data-p2g="add"><span data-p2g="add-label">{{ 'p2g.studio.add' | t }}</span></button>
+          <ul class="p2g-trust">
+            {%- for k in (1..3) -%}{%- assign kt = 'trust' | append: k -%}{%- if s[kt] != blank -%}<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ s[kt] }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <dialog class="p2g-dialog" data-p2g="guide" aria-labelledby="p2g-guide-t-{{ section.id }}">
+    <div class="p2g-dialog__in">
+      <div class="p2g-dialog__head"><span id="p2g-guide-t-{{ section.id }}">{{ 'p2g.studio.size_guide' | t }}</span><button type="button" class="p2g-mini" data-p2g="guide-close">{{ 'p2g.studio.close' | t }}</button></div>
+      <div data-p2g="guide-body"></div>
+    </div>
+  </dialog>
+</section>
+{% schema %}
+{
+  "name": "P2G Product Studio",
+  "tag": "section",
+  "class": "p2g-section-studio",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Step into the studio"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Design a gift they'll never forget"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Pick a canvas, add up to 5 photos and watch your superstar bootleg design come to life. Preview before you buy."
+    },
+    {
+      "type": "text",
+      "id": "step1",
+      "label": "Step 1 title",
+      "default": "Choose your canvas"
+    },
+    {
+      "type": "text",
+      "id": "step2",
+      "label": "Step 2 title",
+      "default": "Create your 90s Superstar collage"
+    },
+    {
+      "type": "text",
+      "id": "anchor_choose",
+      "label": "Step 1 anchor id",
+      "default": "p2g-choose-product",
+      "info": "Menu links like #p2g-choose-product scroll here."
+    },
+    {
+      "type": "text",
+      "id": "anchor_studio",
+      "label": "Step 2 anchor id",
+      "default": "p2g-studio",
+      "info": "Hero/bundle buttons scroll to this id."
+    },
+    {
+      "type": "header",
+      "content": "Trust row"
+    },
+    {
+      "type": "text",
+      "id": "trust1",
+      "label": "Trust 1",
+      "default": "48hr dispatch from our studio"
+    },
+    {
+      "type": "text",
+      "id": "trust2",
+      "label": "Trust 2",
+      "default": "Preview before you buy"
+    },
+    {
+      "type": "text",
+      "id": "trust3",
+      "label": "Trust 3",
+      "default": "Secure checkout"
+    },
+    {
+      "type": "header",
+      "content": "Limits & shipping"
+    },
+    {
+      "type": "range",
+      "id": "max_file_mb",
+      "label": "Max photo size (MB)",
+      "default": 20,
+      "min": 2,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "headline_max",
+      "label": "Top headline max characters",
+      "default": 28,
+      "min": 10,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "subtitle_max",
+      "label": "Bottom subtitle max characters",
+      "default": 40,
+      "min": 10,
+      "max": 70,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "free_ship",
+      "label": "Free Express Shipping threshold (AUD)",
+      "default": 75,
+      "min": 10,
+      "max": 300,
+      "step": 5
+    },
+    {
+      "type": "text",
+      "id": "price_locale",
+      "label": "Price format locale",
+      "default": "en-AU",
+      "info": "Used for formatting prices in the studio, e.g. en-AU."
+    },
+    {
+      "type": "text",
+      "id": "heic_src",
+      "label": "HEIC converter script URL",
+      "default": "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
+      "info": "Loaded only when a HEIC photo is chosen."
+    },
+    {
+      "type": "header",
+      "content": "Bundle tiers"
+    },
+    {
+      "type": "paragraph",
+      "content": "These labels are shown only. The discount itself must be created in Shopify Admin as automatic discounts (minimum quantity 3 / 6 / 10)."
+    },
+    {
+      "type": "range",
+      "id": "tier1_qty",
+      "label": "Tier 1 quantity",
+      "default": 3,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "tier1_pct",
+      "label": "Tier 1 discount (%)",
+      "default": 15,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "tier1_name",
+      "label": "Tier 1 name",
+      "default": "3-Pack"
+    },
+    {
+      "type": "text",
+      "id": "tier1_badge",
+      "label": "Tier 1 badge",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "tier2_qty",
+      "label": "Tier 2 quantity",
+      "default": 6,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "tier2_pct",
+      "label": "Tier 2 discount (%)",
+      "default": 25,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "tier2_name",
+      "label": "Tier 2 name",
+      "default": "6-Pack"
+    },
+    {
+      "type": "text",
+      "id": "tier2_badge",
+      "label": "Tier 2 badge",
+      "default": "Most Popular"
+    },
+    {
+      "type": "range",
+      "id": "tier3_qty",
+      "label": "Tier 3 quantity",
+      "default": 10,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "tier3_pct",
+      "label": "Tier 3 discount (%)",
+      "default": 35,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "tier3_name",
+      "label": "Tier 3 name",
+      "default": "10-Pack"
+    },
+    {
+      "type": "text",
+      "id": "tier3_badge",
+      "label": "Tier 3 badge",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fabric colors (match your product's Color option values)"
+    },
+    {
+      "type": "text",
+      "id": "fabric_1_name",
+      "label": "Color 1 name",
+      "default": "Vintage Washed Black"
+    },
+    {
+      "type": "color",
+      "id": "fabric_1_hex",
+      "label": "Color 1 swatch",
+      "default": "#2B2B2D"
+    },
+    {
+      "type": "text",
+      "id": "fabric_2_name",
+      "label": "Color 2 name",
+      "default": "Optic White"
+    },
+    {
+      "type": "color",
+      "id": "fabric_2_hex",
+      "label": "Color 2 swatch",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "fabric_3_name",
+      "label": "Color 3 name",
+      "default": "Midnight Navy"
+    },
+    {
+      "type": "color",
+      "id": "fabric_3_hex",
+      "label": "Color 3 swatch",
+      "default": "#1B2A49"
+    },
+    {
+      "type": "text",
+      "id": "fabric_4_name",
+      "label": "Color 4 name",
+      "default": "Forest Green"
+    },
+    {
+      "type": "color",
+      "id": "fabric_4_hex",
+      "label": "Color 4 swatch",
+      "default": "#2F4A3A"
+    },
+    {
+      "type": "text",
+      "id": "fabric_5_name",
+      "label": "Color 5 name",
+      "default": "Warm Sand"
+    },
+    {
+      "type": "color",
+      "id": "fabric_5_hex",
+      "label": "Color 5 swatch",
+      "default": "#D9C3A0"
+    },
+    {
+      "type": "text",
+      "id": "fabric_6_name",
+      "label": "Color 6 name",
+      "default": "Dusty Rose"
+    },
+    {
+      "type": "color",
+      "id": "fabric_6_hex",
+      "label": "Color 6 swatch",
+      "default": "#D9A5A5"
+    },
+    {
+      "type": "header",
+      "content": "Airbrush glow colors"
+    },
+    {
+      "type": "text",
+      "id": "glow_1_name",
+      "label": "Glow 1 name",
+      "default": "Neon Pink"
+    },
+    {
+      "type": "color",
+      "id": "glow_1_hex",
+      "label": "Glow 1 color",
+      "default": "#FF3EA5"
+    },
+    {
+      "type": "text",
+      "id": "glow_2_name",
+      "label": "Glow 2 name",
+      "default": "Electric Blue"
+    },
+    {
+      "type": "color",
+      "id": "glow_2_hex",
+      "label": "Glow 2 color",
+      "default": "#38BDF8"
+    },
+    {
+      "type": "text",
+      "id": "glow_3_name",
+      "label": "Glow 3 name",
+      "default": "Sunset Orange"
+    },
+    {
+      "type": "color",
+      "id": "glow_3_hex",
+      "label": "Glow 3 color",
+      "default": "#FB923C"
+    },
+    {
+      "type": "text",
+      "id": "glow_4_name",
+      "label": "Glow 4 name",
+      "default": "Lime Pop"
+    },
+    {
+      "type": "color",
+      "id": "glow_4_hex",
+      "label": "Glow 4 color",
+      "default": "#A3E635"
+    },
+    {
+      "type": "text",
+      "id": "glow_5_name",
+      "label": "Glow 5 name",
+      "default": "Violet Haze"
+    },
+    {
+      "type": "color",
+      "id": "glow_5_hex",
+      "label": "Glow 5 color",
+      "default": "#A78BFA"
+    },
+    {
+      "type": "text",
+      "id": "glow_6_name",
+      "label": "Glow 6 name",
+      "default": "Gold Rush"
+    },
+    {
+      "type": "color",
+      "id": "glow_6_hex",
+      "label": "Glow 6 color",
+      "default": "#FACC15"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "color",
+      "id": "card",
+      "label": "Cards",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Borders",
+      "default": "#E7E5E4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent / buttons",
+      "default": "#EA580C"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top spacing (px)",
+      "default": 40,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "canvas",
+      "name": "Canvas",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Pick the Shopify product for this canvas. Needs Color and Size options."
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Mockup shape",
+          "default": "tee",
+          "options": [
+            {
+              "value": "tee",
+              "label": "T-shirt"
+            },
+            {
+              "value": "hoodie",
+              "label": "Hoodie"
+            },
+            {
+              "value": "blanket",
+              "label": "Blanket"
+            },
+            {
+              "value": "towel",
+              "label": "Beach towel"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name (shown if no product is picked)",
+          "default": "Heavyweight Vintage T-Shirt"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Fabric spec line",
+          "default": "240GSM Combed Cotton, Garment-Dyed"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label (shown if no product is picked)",
+          "default": "From $44.95 AUD"
+        },
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "card_image_url",
+          "label": "Card image URL (fallback)",
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "use_variant_image",
+          "label": "Use the variant's image as the mockup",
+          "default": false,
+          "info": "Leave off to use the built-in shape or the mockups below."
+        },
+        {
+          "type": "image_picker",
+          "id": "giftbox_image",
+          "label": "Luxury gift box image"
+        },
+        {
+          "type": "text",
+          "id": "giftbox_url",
+          "label": "Gift box image URL (fallback)",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "mockup_1",
+          "label": "Mockup for color 1",
+          "info": "Blank product photo in this fabric color."
+        },
+        {
+          "type": "image_picker",
+          "id": "mockup_2",
+          "label": "Mockup for color 2",
+          "info": "Blank product photo in this fabric color."
+        },
+        {
+          "type": "image_picker",
+          "id": "mockup_3",
+          "label": "Mockup for color 3",
+          "info": "Blank product photo in this fabric color."
+        },
+        {
+          "type": "image_picker",
+          "id": "mockup_4",
+          "label": "Mockup for color 4",
+          "info": "Blank product photo in this fabric color."
+        },
+        {
+          "type": "image_picker",
+          "id": "mockup_5",
+          "label": "Mockup for color 5",
+          "info": "Blank product photo in this fabric color."
+        },
+        {
+          "type": "image_picker",
+          "id": "mockup_6",
+          "label": "Mockup for color 6",
+          "info": "Blank product photo in this fabric color."
+        },
+        {
+          "type": "header",
+          "content": "Print area (percent of the mockup)"
+        },
+        {
+          "type": "range",
+          "id": "print_top",
+          "label": "Top",
+          "default": 24,
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "print_left",
+          "label": "Left",
+          "default": 28,
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "print_width",
+          "label": "Width",
+          "default": 44,
+          "min": 20,
+          "max": 90,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "select",
+          "id": "print_ratio",
+          "label": "Print shape",
+          "default": "0.8",
+          "options": [
+            {
+              "value": "0.8",
+              "label": "Portrait 4:5"
+            },
+            {
+              "value": "1",
+              "label": "Square 1:1"
+            },
+            {
+              "value": "1.25",
+              "label": "Landscape 5:4"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Size guide"
+        },
+        {
+          "type": "html",
+          "id": "size_guide",
+          "label": "Size guide (HTML table)",
+          "default": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>"
+        }
+      ]
+    },
+    {
+      "type": "occasion",
+      "name": "Occasion preset",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle (used in ?preset=)",
+          "default": "romantic-partner"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Occasion name",
+          "default": "Romantic Partner"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Top headline",
+          "default": "I LOVE MY GIRLFRIEND"
+        },
+        {
+          "type": "text",
+          "id": "headline_alt",
+          "label": "Alternate headline (shows a toggle)",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Bottom subtitle",
+          "default": "FOREVER MY FAVOURITE PERSON"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_alt",
+          "label": "Alternate subtitle",
+          "default": ""
+        },
+        {
+          "type": "color",
+          "id": "glow",
+          "label": "Glow color",
+          "default": "#FF3EA5"
+        },
+        {
+          "type": "header",
+          "content": "Photos"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_1",
+          "label": "Photo 1"
+        },
+        {
+          "type": "text",
+          "id": "photo_1_url",
+          "label": "Photo 1 fallback URL",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_2",
+          "label": "Photo 2"
+        },
+        {
+          "type": "text",
+          "id": "photo_2_url",
+          "label": "Photo 2 fallback URL",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_3",
+          "label": "Photo 3"
+        },
+        {
+          "type": "text",
+          "id": "photo_3_url",
+          "label": "Photo 3 fallback URL",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_4",
+          "label": "Photo 4"
+        },
+        {
+          "type": "text",
+          "id": "photo_4_url",
+          "label": "Photo 4 fallback URL",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_5",
+          "label": "Photo 5"
+        },
+        {
+          "type": "text",
+          "id": "photo_5_url",
+          "label": "Photo 5 fallback URL",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "P2G Product Studio",
+      "blocks": [
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "tee",
+            "title": "Heavyweight Vintage T-Shirt",
+            "spec": "240GSM Combed Cotton, Garment-Dyed",
+            "price_label": "From $44.95 AUD",
+            "print_top": 24,
+            "print_left": 28,
+            "print_width": 44,
+            "print_ratio": "0.8",
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>51</td><td>69</td></tr><tr><td>M</td><td>54</td><td>71</td></tr><tr><td>L</td><td>57</td><td>74</td></tr><tr><td>XL</td><td>60</td><td>76</td></tr><tr><td>2XL</td><td>63</td><td>78</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "blanket",
+            "title": "Plush Sherpa Memory Blanket",
+            "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
+            "price_label": "From $69.95 AUD",
+            "print_top": 14,
+            "print_left": 12,
+            "print_width": 76,
+            "print_ratio": "1",
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>150</td><td>200</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "hoodie",
+            "title": "450GSM Oversized Hoodie",
+            "spec": "Heavyweight Drop-Shoulder Fleece",
+            "price_label": "From $74.95 AUD",
+            "print_top": 30,
+            "print_left": 30,
+            "print_width": 40,
+            "print_ratio": "0.8",
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>S</td><td>58</td><td>68</td></tr><tr><td>M</td><td>61</td><td>70</td></tr><tr><td>L</td><td>64</td><td>72</td></tr><tr><td>XL</td><td>67</td><td>74</td></tr><tr><td>2XL</td><td>70</td><td>76</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "towel",
+            "title": "Oversized Resort Beach Towel",
+            "spec": "Sand-Free Quick-Dry Velour Microfiber",
+            "price_label": "From $59.95 AUD",
+            "print_top": 12,
+            "print_left": 18,
+            "print_width": 64,
+            "print_ratio": "0.8",
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table><thead><tr><th>Size</th><th>Width (cm)</th><th>Length (cm)</th></tr></thead><tbody><tr><td>Standard</td><td>100</td><td>180</td></tr></tbody></table>"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "romantic-partner",
+            "name": "Romantic Partner",
+            "headline": "I LOVE MY GIRLFRIEND",
+            "headline_alt": "I LOVE MY BOYFRIEND",
+            "subtitle": "FOREVER MY FAVOURITE PERSON",
+            "subtitle_alt": "FOREVER MY FAVOURITE PERSON",
+            "glow": "#FF3EA5",
+            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "newborn",
+            "name": "Newborn & First Milestones",
+            "headline": "WELCOME TO THE WORLD",
+            "headline_alt": "",
+            "subtitle": "OUR LITTLE MIRACLE",
+            "subtitle_alt": "",
+            "glow": "#38BDF8",
+            "photo_1_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "kids-birthdays",
+            "name": "Kids' Birthdays",
+            "headline": "HAPPY BIRTHDAY SUPERSTAR",
+            "headline_alt": "",
+            "subtitle": "ANOTHER YEAR OF AMAZING",
+            "subtitle_alt": "",
+            "glow": "#FACC15",
+            "photo_1_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1530268729831-4b0b9e170218?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "grandparents",
+            "name": "Grandparents Tribute",
+            "headline": "BEST GRANDPARENTS EVER",
+            "headline_alt": "",
+            "subtitle": "LOVED MORE THAN WORDS CAN SAY",
+            "subtitle_alt": "",
+            "glow": "#FB923C",
+            "photo_1_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "anniversary",
+            "name": "Romantic Anniversary",
+            "headline": "FOREVER STARTS HERE",
+            "headline_alt": "",
+            "subtitle": "HAPPY ANNIVERSARY, MY LOVE",
+            "subtitle_alt": "",
+            "glow": "#F43F5E",
+            "photo_1_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "maternity",
+            "name": "Maternity & Expecting Couples",
+            "headline": "BABY ON THE WAY",
+            "headline_alt": "",
+            "subtitle": "ALMOST HERE. CAN'T WAIT",
+            "subtitle_alt": "",
+            "glow": "#A78BFA",
+            "photo_1_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "newlyweds",
+            "name": "Newlyweds & Wedding Keepsakes",
+            "headline": "JUST MARRIED",
+            "headline_alt": "",
+            "subtitle": "MR & MRS, FOREVER & ALWAYS",
+            "subtitle_alt": "",
+            "glow": "#FACC15",
+            "photo_1_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80&auto=format&fit=crop"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "handle": "friends-pets",
+            "name": "Friends' Birthdays & Beloved Pets",
+            "headline": "BEST FRIENDS FOREVER",
+            "headline_alt": "",
+            "subtitle": "GOOD TIMES & GREAT PEOPLE",
+            "subtitle_alt": "",
+            "glow": "#A3E635",
+            "photo_1_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

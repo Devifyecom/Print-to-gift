@@ -1,0 +1,24 @@
+{%- comment -%}
+  p2g-silhouette: flat garment/blanket/towel mockup drawn in the fabric colour (CSS var --p2g-fabric).
+  Param: type (tee | hoodie | blanket | towel)
+{%- endcomment -%}
+<svg class="p2g-sil p2g-sil--{{ type }}" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+  {%- case type -%}
+    {%- when 'hoodie' -%}
+      <path class="p2g-sil__body" d="M135 62 Q200 24 265 62 L352 132 L338 340 L296 332 L296 452 Q296 462 286 462 L114 462 Q104 462 104 452 L104 332 L62 340 L48 132 Z"/>
+      <path class="p2g-sil__shade" d="M150 66 Q200 118 250 66 Q200 40 150 66 Z"/>
+      <path class="p2g-sil__line" d="M200 118 L200 190 M184 190 L216 190"/>
+      <path class="p2g-sil__line" d="M140 392 Q200 372 260 392"/>
+    {%- when 'blanket' -%}
+      <rect class="p2g-sil__body" x="26" y="52" width="348" height="396" rx="16"/>
+      <rect class="p2g-sil__line" x="40" y="66" width="320" height="368" rx="10" fill="none" stroke-dasharray="6 6"/>
+    {%- when 'towel' -%}
+      <rect class="p2g-sil__body" x="66" y="26" width="268" height="448" rx="10"/>
+      <rect class="p2g-sil__shade" x="66" y="26" width="268" height="26" rx="10"/>
+      <rect class="p2g-sil__shade" x="66" y="448" width="268" height="26" rx="10"/>
+      <path class="p2g-sil__line" d="M66 62 H334 M66 438 H334"/>
+    {%- else -%}
+      <path class="p2g-sil__body" d="M124 40 L36 94 L68 166 L112 144 L112 442 Q112 456 126 456 L274 456 Q288 456 288 442 L288 144 L332 166 L364 94 L276 40 Q248 76 200 76 Q152 76 124 40 Z"/>
+      <path class="p2g-sil__shade" d="M124 40 Q152 76 200 76 Q248 76 276 40 Q250 58 200 58 Q150 58 124 40 Z"/>
+  {%- endcase -%}
+</svg>

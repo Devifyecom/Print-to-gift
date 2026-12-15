@@ -1,0 +1,27 @@
+/* p2g header enhancement — only active while .p2g-header-on is set by p2g-core.js */
+.wt-header.p2g-header-on .wt-header__panel__label {
+  font-size: 0;
+}
+.wt-header.p2g-header-on .wt-header__panel__label::after {
+  content: var(--p2g-bag-label, "Gift Bag");
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wt-header.p2g-header-on .wt-header__panel__counter {
+  background: #EA580C;
+  color: #fff;
+}
+.wt-header.p2g-header-on .wt-header__nav-teaser__link {
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-weight: 600;
+}
+.wt-header.p2g-header-on .wt-header__nav-teaser__link:hover,
+.wt-header.p2g-header-on .wt-header__nav-teaser__link:focus-visible {
+  color: #EA580C;
+}
+.wt-header.p2g-header-on a:focus-visible,
+.wt-header.p2g-header-on button:focus-visible {
+  outline: 2px solid #EA580C;
+  outline-offset: 2px;
+}

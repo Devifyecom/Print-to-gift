@@ -1,0 +1,267 @@
+{{ 'p2g-hero.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<script src="{{ 'p2g-core.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign t1 = '#' | append: section.settings.cta1_target
+  if section.settings.cta1_link != blank
+    assign t1 = section.settings.cta1_link | append: t1
+  endif
+  assign t2 = '#' | append: section.settings.cta2_target
+-%}
+<section id="p2g-hero-{{ section.id }}" class="p2g-hero" style="--h-bg:{{ section.settings.bg }};--h-ink:{{ section.settings.ink }};--h-accent:{{ section.settings.accent }};--h-pt:{{ section.settings.pt }}px;--h-pb:{{ section.settings.pb }}px;">
+  <div class="p2g-hero__wrap">
+    <div class="p2g-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="p2g-hero__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h1 class="p2g-hero__title">{{ section.settings.title }}</h1>
+      <p class="p2g-hero__sub">{{ section.settings.sub }}</p>
+      <div class="p2g-hero__ctas">
+        {%- if section.settings.cta1 != blank -%}<a class="p2g-hero__btn p2g-hero__btn--primary" href="{{ t1 }}">{{ section.settings.cta1 }}</a>{%- endif -%}
+        {%- if section.settings.cta2 != blank -%}<a class="p2g-hero__btn p2g-hero__btn--secondary" href="{{ t2 }}">{{ section.settings.cta2 }}</a>{%- endif -%}
+      </div>
+      <ul class="p2g-hero__badges">
+        {%- for block in section.blocks -%}{%- if block.type == 'badge' -%}
+          <li class="p2g-hero__badge p2g-hero__badge--{{ block.settings.icon }}" {{ block.shopify_attributes }}>
+            {%- case block.settings.icon -%}
+              {%- when 'star' -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5L9 8.9z"/></svg>
+              {%- when 'layers' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>
+              {%- when 'eye' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              {%- else -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>
+            {%- endcase -%}
+            <span>{{ block.settings.text }}</span>
+          </li>
+        {%- endif -%}{%- endfor -%}
+      </ul>
+    </div>
+    <div class="p2g-hero__show" role="list" aria-label="{{ section.settings.title | escape }}">
+      {%- assign shot_i = 0 -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'shot' -%}
+        {%- assign shot_i = shot_i | plus: 1 -%}
+        <figure class="p2g-hero__shot" role="listitem" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {%- if shot_i == 1 -%}{{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width:750px) 40vw, 72vw', alt: block.settings.alt, loading: 'eager', fetchpriority: 'high' }}
+            {%- else -%}{{ block.settings.image | image_url: width: 800 | image_tag: widths: '400, 600, 800', sizes: '(min-width:750px) 20vw, 72vw', alt: block.settings.alt, loading: 'lazy' }}{%- endif -%}
+          {%- elsif block.settings.image_url != blank -%}
+            <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt | escape }}" width="800" height="1000" loading="{% if shot_i == 1 %}eager{% else %}lazy{% endif %}"{% if shot_i == 1 %} fetchpriority="high"{% endif %}>
+          {%- endif -%}
+        </figure>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Personalised keepsakes, made to be unwrapped"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Headline",
+      "default": "Turn fleeting moments into wearable heirlooms."
+    },
+    {
+      "type": "textarea",
+      "id": "sub",
+      "label": "Subheadline",
+      "default": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it."
+    },
+    {
+      "type": "text",
+      "id": "cta1",
+      "label": "Primary button",
+      "default": "Start Creating Your Gift"
+    },
+    {
+      "type": "text",
+      "id": "cta1_target",
+      "label": "Primary button scrolls to (element id)",
+      "default": "p2g-studio"
+    },
+    {
+      "type": "text",
+      "id": "cta2",
+      "label": "Secondary button",
+      "default": "Explore Bundle Savings"
+    },
+    {
+      "type": "text",
+      "id": "cta2_target",
+      "label": "Secondary button scrolls to (element id)",
+      "default": "p2g-bundles"
+    },
+    {
+      "type": "url",
+      "id": "cta1_link",
+      "label": "Primary button link (use on pages without the studio)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent / buttons",
+      "default": "#EA580C"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top spacing (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom spacing (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "star",
+          "options": [
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "layers",
+              "label": "Layers"
+            },
+            {
+              "value": "eye",
+              "label": "Eye"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Preview Before You Buy"
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "name": "Showcase image",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Fallback image URL",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "default": "Customer collage on a vintage photo tee"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "P2G Hero",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "star",
+            "text": "4.9\u2605 Verified Reviews"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "layers",
+            "text": "5-Photo Superstar Collage Engine"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "eye",
+            "text": "Preview Before You Buy"
+          }
+        },
+        {
+          "type": "shot",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        },
+        {
+          "type": "shot",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        },
+        {
+          "type": "shot",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

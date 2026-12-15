@@ -1,0 +1,134 @@
+{{ 'p2g-announcement.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+{%- if section.settings.enhance_header -%}
+  {%- render 'p2g-header-enhance', bag_label: section.settings.bag_label, accent: section.settings.accent -%}
+{%- endif -%}
+<div id="p2g-announcement-{{ section.id }}" class="p2g-ann{% if section.settings.marquee %} p2g-ann--marquee{% endif %}" style="--p2g-ann-bg: {{ section.settings.bg }}; --p2g-ann-fg: {{ section.settings.fg }}; --p2g-ann-speed: {{ section.settings.speed }}s;" role="region" aria-label="Announcements">
+  <div class="p2g-ann__inner">
+    {%- for block in section.blocks -%}
+      <p class="p2g-ann__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a class="p2g-ann__link" href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}<span>{{ block.settings.text }}</span>{%- endif -%}
+      </p>
+    {%- endfor -%}
+    {%- if section.settings.marquee -%}
+      {%- for block in section.blocks -%}
+        <p class="p2g-ann__item p2g-ann__dup" aria-hidden="true"><span>{{ block.settings.text }}</span></p>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "P2G Announcement",
+  "tag": "section",
+  "class": "p2g-section-announcement",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee",
+      "label": "Scroll messages on mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll duration (seconds)",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "header",
+      "content": "Header styling"
+    },
+    {
+      "type": "paragraph",
+      "content": "Restyles the theme's own header (brand colours, Gift Bag label). Turn on Sticky in the header section settings."
+    },
+    {
+      "type": "checkbox",
+      "id": "enhance_header",
+      "label": "Enable PrintToGift header styling",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bag_label",
+      "label": "Cart button label",
+      "default": "Gift Bag"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#EA580C"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free Express Shipping Over $75 AUD"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "P2G Announcement",
+      "blocks": [
+        {
+          "type": "message",
+          "settings": {
+            "text": "Free Express Shipping Over $75 AUD"
+          }
+        },
+        {
+          "type": "message",
+          "settings": {
+            "text": "Bundle & Save Up to 35% Off"
+          }
+        },
+        {
+          "type": "message",
+          "settings": {
+            "text": "Fast 48hr Dispatch"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

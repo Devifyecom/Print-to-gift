@@ -11,6 +11,35 @@
   "type": "header",
   "name": "Header Group",
   "sections": {
+    "p2g-announcement": {
+      "type": "p2g-announcement",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "Free Express Shipping Over $75 AUD"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "Bundle & Save Up to 35% Off"
+          }
+        },
+        "message_3": {
+          "type": "message",
+          "settings": {
+            "text": "Fast 48hr Dispatch"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2",
+        "message_3"
+      ],
+      "settings": {}
+    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -39,7 +68,8 @@
         "checkbox_close_announcement": true,
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "#eef0fa"
-      }
+      },
+      "disabled": true
     },
     "header": {
       "type": "page-header",
@@ -168,6 +198,7 @@
     }
   },
   "order": [
+    "p2g-announcement",
     "announcement-bar",
     "header",
     "page_header_logo_banner_DJLpfi",

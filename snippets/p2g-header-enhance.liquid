@@ -1,0 +1,7 @@
+{%- comment -%}
+  p2g-header-enhance: scoped styling hook for the theme's own header. Rendered by p2g-announcement.
+  Params: bag_label, accent
+{%- endcomment -%}
+{{ 'p2g-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'p2g-core.js' | asset_url }}" defer="defer"></script>
+<span hidden data-p2g-header-config data-bag-label="{{ bag_label | escape }}" style="--p2g-accent: {{ accent }}"></span>
