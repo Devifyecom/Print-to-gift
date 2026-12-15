@@ -1,0 +1,274 @@
+{{ 'p2g-product-page.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<script src="{{ 'p2g-product-page.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign cur = product.selected_or_first_available_variant
+  assign cust_base = section.settings.customiser_url | default: '/pages/customise'
+  assign style_words = section.settings.style_option_names | downcase | split: ','
+  assign colour_words = 'color,colour' | split: ','
+  assign size_words = 'size' | split: ','
+-%}
+<section id="p2g-pp-{{ section.id }}" class="p2g-pp" style="--p2g-accent: {{ section.settings.accent }}; --p2g-pt: {{ section.settings.pad_top }}px; --p2g-pb: {{ section.settings.pad_bottom }}px;" data-p2g-pp data-section="{{ section.id }}">
+  <script type="application/json" data-p2g-pp-data>
+    {
+      "product": {{ product | json }},
+      "currentId": {{ cur.id | json }},
+      "currency": {{ cart.currency.iso_code | json }},
+      "customiser": {{ cust_base | json }},
+      "colours": {{ section.settings.colour_map | json }},
+      "addUrl": {{ routes.cart_add_url | append: '.js' | json }},
+      "strings": {
+        "soldOut": {{ 'products.product.sold_out' | t | json }},
+        "customise": {{ section.settings.cta_label | json }},
+        "adding": {{ section.settings.adding_label | json }},
+        "added": {{ section.settings.added_label | json }},
+        "save": {{ section.settings.save_label | json }}
+      }
+    }
+  </script>
+
+  <div class="p2g-pp__grid">
+    {%- comment -%} ---- gallery ---- {%- endcomment -%}
+    <div class="p2g-pp__gallery" data-p2g-gallery>
+      {%- if product.media.size > 1 -%}
+        <ul class="p2g-pp__thumbs" role="list" data-p2g-thumbs>
+          {%- for media in product.media -%}
+            <li>
+              <button type="button" class="p2g-pp__thumb{% if forloop.first %} is-active{% endif %}" data-p2g-thumb="{{ media.id }}" data-index="{{ forloop.index0 }}" aria-label="{{ media.alt | default: product.title | escape }} {{ forloop.index }}">
+                {{ media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80,160', alt: '' }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <div class="p2g-pp__stage" data-p2g-stage>
+        {%- for media in product.media -%}
+          <div class="p2g-pp__slide{% if forloop.first %} is-active{% endif %}" data-p2g-slide="{{ media.id }}">
+            {%- if media.media_type == 'image' -%}
+              {{ media | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title }}
+            {%- else -%}
+              {{ media | media_tag: image_size: '1400x', controls: true }}
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="p2g-pp__slide is-active p2g-pp__ph">{{ 'product-1' | placeholder_svg_tag }}</div>
+        {%- endfor -%}
+        {%- if product.media.size > 1 -%}
+          <button type="button" class="p2g-pp__arrow p2g-pp__arrow--prev" data-p2g-arrow="-1" aria-label="Previous image">&#8249;</button>
+          <button type="button" class="p2g-pp__arrow p2g-pp__arrow--next" data-p2g-arrow="1" aria-label="Next image">&#8250;</button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} ---- buy box ---- {%- endcomment -%}
+    <div class="p2g-pp__info">
+      {%- if section.settings.eyebrow != blank -%}<p class="p2g-pp__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h1 class="p2g-pp__title">{{ product.title }}</h1>
+
+      {%- assign rating = section.settings.rating | plus: 0.0 -%}
+      {%- if rating > 0 -%}
+        <p class="p2g-pp__rating" aria-label="Rated {{ rating }} out of 5">
+          <span class="p2g-pp__stars" style="--p2g-rate: {{ rating | divided_by: 5.0 | times: 100 }}%" aria-hidden="true">★★★★★</span>
+          {%- if section.settings.review_count != blank -%}<a href="#p2g-reviews" class="p2g-pp__reviews">{{ section.settings.review_count }} {{ section.settings.reviews_label }}</a>{%- endif -%}
+        </p>
+      {%- endif -%}
+
+      <p class="p2g-pp__price" data-p2g-price-row>
+        <span class="p2g-pp__price-now" data-p2g-price>{{ cur.price | money }}</span>
+        <s class="p2g-pp__price-was" data-p2g-compare{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s>
+        <span class="p2g-pp__save" data-p2g-savebadge{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}></span>
+      </p>
+      {%- if section.settings.spec != blank -%}<p class="p2g-pp__spec">{{ section.settings.spec }}</p>{%- endif -%}
+
+      {%- comment -%} ---- options ---- {%- endcomment -%}
+      {%- unless product.has_only_default_variant -%}
+        <div class="p2g-pp__options">
+          {%- for option in product.options_with_values -%}
+            {%- assign oname = option.name | downcase -%}
+            {%- assign kind = 'pill' -%}
+            {%- if colour_words contains oname -%}{%- assign kind = 'swatch' -%}{%- endif -%}
+            {%- if size_words contains oname -%}{%- assign kind = 'size' -%}{%- endif -%}
+            {%- if style_words contains oname -%}{%- assign kind = 'style' -%}{%- endif -%}
+            <fieldset class="p2g-pp__opt p2g-pp__opt--{{ kind }}" data-p2g-option="{{ forloop.index0 }}" data-kind="{{ kind }}">
+              <legend>
+                <span class="p2g-pp__optname">{{ option.name }}:</span>
+                <span class="p2g-pp__optval" data-p2g-optval>{{ option.selected_value }}</span>
+                {%- if kind == 'size' and section.settings.size_chart != blank -%}
+                  <button type="button" class="p2g-pp__sizelink" data-p2g-open="size"><u>{{ section.settings.size_chart_label }}</u>{% if section.settings.size_range != blank %} · {{ section.settings.size_range }}{% endif %}</button>
+                {%- endif -%}
+              </legend>
+              <div class="p2g-pp__opts" role="radiogroup" aria-label="{{ option.name | escape }}">
+                {%- for value in option.values -%}
+                  <button type="button" role="radio" class="p2g-pp__choice{% if option.selected_value == value %} is-active{% endif %}" data-value="{{ value | escape }}" aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                    {%- if kind == 'swatch' -%} title="{{ value | escape }}" aria-label="{{ value | escape }}"{%- endif -%}>
+                    {%- if kind == 'swatch' -%}<span class="p2g-pp__sw" data-sw="{{ value | escape }}"></span>{%- else -%}{{ value }}{%- endif -%}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+
+      {%- comment -%} ---- CTAs ---- {%- endcomment -%}
+      <div class="p2g-pp__cta">
+        <a class="p2g-pp__btn p2g-pp__btn--primary" data-p2g-customise href="{{ cust_base }}{% if cust_base contains '?' %}&{% else %}?{% endif %}product={{ product.handle }}&variant={{ cur.id }}">
+          <span class="p2g-pp__btn-icon" aria-hidden="true">✦</span> <span data-p2g-customise-label>{{ section.settings.cta_label }}</span>
+        </a>
+        {%- if section.settings.show_add_to_cart -%}
+          <button type="button" class="p2g-pp__btn p2g-pp__btn--ghost" data-p2g-add{% unless cur.available %} disabled{% endunless %}>
+            <span data-p2g-add-label>{{ section.settings.add_label }}</span>
+          </button>
+        {%- endif -%}
+        <p class="p2g-pp__msg" data-p2g-msg role="status" hidden></p>
+      </div>
+      {%- if section.settings.paylater != blank -%}<div class="p2g-pp__paylater">{{ section.settings.paylater }}</div>{%- endif -%}
+
+      {%- comment -%} ---- blocks ---- {%- endcomment -%}
+      {%- assign has_tiers = false -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'tier' -%}{%- assign has_tiers = true -%}{%- endif -%}{%- endfor -%}
+      {%- if has_tiers -%}
+        <div class="p2g-pp__tiers">
+          {%- if section.settings.tiers_title != blank -%}<p class="p2g-pp__tiers-title">{{ section.settings.tiers_title }}</p>{%- endif -%}
+          <ul class="p2g-pp__tiers-grid" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'tier' -%}
+                <li {{ block.shopify_attributes }}><span>{{ block.settings.qty }}+</span><strong>{{ block.settings.percent }}% off</strong></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- assign has_usp = false -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'usp' -%}{%- assign has_usp = true -%}{%- endif -%}{%- endfor -%}
+      {%- if has_usp -%}
+        <ul class="p2g-pp__usps" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'usp' -%}<li {{ block.shopify_attributes }}><strong>{{ block.settings.lead }}</strong> {{ block.settings.text }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- assign has_trust = false -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'trust' -%}{%- assign has_trust = true -%}{%- endif -%}{%- endfor -%}
+      {%- if has_trust -%}
+        <ul class="p2g-pp__trust" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust' -%}
+              <li {{ block.shopify_attributes }}>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {%- case block.settings.icon -%}
+                    {%- when 'shirt' -%}<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0Z"/>
+                    {%- when 'shield' -%}<path d="M12 3 4 6v6c0 4.5 3.2 7.6 8 9 4.8-1.4 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>
+                    {%- when 'star' -%}<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>
+                    {%- when 'eye' -%}<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                    {%- when 'truck' -%}<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+                    {%- when 'heart' -%}<path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20Z"/>
+                    {%- else -%}<path d="m5 12 4 4 10-10"/>
+                  {%- endcase -%}
+                </svg>
+                <span>{{ block.settings.label }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="p2g-pp__acc">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordion' -%}
+            <details class="p2g-pp__detail" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}<span class="p2g-pp__chev" aria-hidden="true"></span></summary>
+              <div class="p2g-pp__detail-body rte">{{ block.settings.content }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.size_chart != blank -%}
+    <div class="p2g-pp__modal" data-p2g-modal="size" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.size_chart_label | escape }}">
+      <div class="p2g-pp__modal-card">
+        <button type="button" class="p2g-pp__modal-close" data-p2g-close aria-label="Close">&times;</button>
+        <h2>{{ section.settings.size_chart_label }}</h2>
+        <div class="rte">{{ section.settings.size_chart }}</div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "P2G Product Page",
+  "tag": "section",
+  "class": "p2g-section-product-page",
+  "settings": [
+    { "type": "header", "content": "Look" },
+    { "type": "color", "id": "accent", "label": "Accent color", "default": "#EA580C" },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "header", "content": "Product details" },
+    { "type": "text", "id": "eyebrow", "label": "Small label above title", "default": "PRINTTOGIFT CUSTOM" },
+    { "type": "text", "id": "rating", "label": "Average rating (0-5)", "info": "Leave empty to hide stars. Use your real review score." },
+    { "type": "text", "id": "review_count", "label": "Review count", "info": "Your real number, for example 124." },
+    { "type": "text", "id": "reviews_label", "label": "Reviews link text", "default": "Reviews" },
+    { "type": "text", "id": "spec", "label": "Spec line", "default": "200 GSM · Combed cotton · Pre-shrunk" },
+    { "type": "text", "id": "save_label", "label": "Save badge text", "default": "SAVE {percent}%" },
+    { "type": "header", "content": "Options" },
+    { "type": "text", "id": "style_option_names", "label": "Option names shown as style cards", "info": "Comma separated, lowercase.", "default": "style,type,fit" },
+    { "type": "textarea", "id": "colour_map", "label": "Colour swatches (one per line: Name:#hex)", "info": "Names not listed here are matched by their CSS colour name.", "default": "Black:#111111\nWhite:#FFFFFF\nNatural:#E8DFD0\nCharcoal:#3A3A3C\nNavy:#1F2A44\nPink:#F2B8C6" },
+    { "type": "text", "id": "size_chart_label", "label": "Size chart link text", "default": "Size chart" },
+    { "type": "text", "id": "size_range", "label": "Size range text", "default": "XS to 4XL" },
+    { "type": "richtext", "id": "size_chart", "label": "Size chart content", "info": "Shown in a pop-up. Leave empty to hide the link." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "cta_label", "label": "Customise button text", "default": "Customise" },
+    { "type": "url", "id": "customiser_url", "label": "Customiser page", "info": "Create a page with the 'p2g-customiser' template. Product and variant are added to the link automatically.", "default": "/pages/customise" },
+    { "type": "checkbox", "id": "show_add_to_cart", "label": "Also show a plain Add to cart button", "default": false },
+    { "type": "text", "id": "add_label", "label": "Add to cart text", "default": "Add to cart" },
+    { "type": "text", "id": "adding_label", "label": "Adding text", "default": "Adding…" },
+    { "type": "text", "id": "added_label", "label": "Added message", "default": "Added to your bag." },
+    { "type": "richtext", "id": "paylater", "label": "Pay-later note", "info": "Optional. Leave empty if you don't offer it." },
+    { "type": "header", "content": "Volume discount ladder" },
+    { "type": "text", "id": "tiers_title", "label": "Title", "info": "Display only: create matching Shopify automatic discounts for these quantities.", "default": "Buy more, save more. Mix designs and sizes." }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Discount tier",
+      "settings": [
+        { "type": "number", "id": "qty", "label": "Quantity", "default": 3 },
+        { "type": "number", "id": "percent", "label": "Percent off", "default": 15 }
+      ]
+    },
+    {
+      "type": "usp",
+      "name": "Selling line",
+      "settings": [
+        { "type": "text", "id": "lead", "label": "Bold lead", "default": "Your photo, iconic." },
+        { "type": "text", "id": "text", "label": "Text", "default": "Printed to last." }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Trust icon",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "shirt", "options": [
+          { "value": "shirt", "label": "Shirt" }, { "value": "shield", "label": "Shield" }, { "value": "star", "label": "Star" },
+          { "value": "eye", "label": "Eye" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Check" } ] },
+        { "type": "text", "id": "label", "label": "Label", "default": "See your design first" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Shipping & Returns" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Add your shipping and returns details here.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "P2G Product Page" }]
+}
+{% endschema %}

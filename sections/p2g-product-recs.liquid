@@ -1,0 +1,46 @@
+{{ 'p2g-product-page.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<section class="p2g-pp p2g-recs" style="--p2g-accent: {{ section.settings.accent }}; --p2g-pt: {{ section.settings.pad_top }}px; --p2g-pb: {{ section.settings.pad_bottom }}px;">
+  <div class="p2g-recs__wrap">
+    <h2 class="p2g-faq__title">{{ section.settings.heading }}</h2>
+    {%- assign cust_base = section.settings.customiser_url | default: '/pages/customise' -%}
+    {%- if section.settings.collection != blank -%}
+      <ul class="p2g-recs__grid" role="list">
+        {%- for item in section.settings.collection.products limit: section.settings.limit -%}
+          {%- if item.handle != product.handle -%}
+            <li class="p2g-recs__card">
+              <a class="p2g-recs__img" href="{{ item.url }}">
+                {%- if item.featured_media -%}{{ item.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,600', sizes: '(min-width: 990px) 20vw, 45vw', alt: item.title }}{%- endif -%}
+              </a>
+              <p class="p2g-recs__brand">{{ section.settings.brand }}</p>
+              <a class="p2g-recs__name" href="{{ item.url }}">{{ item.title }}</a>
+              <p class="p2g-recs__price">{{ item.price | money }}{% if item.compare_at_price > item.price %} <s>{{ item.compare_at_price | money }}</s>{% endif %}</p>
+              <a class="p2g-recs__cta" href="{{ cust_base }}{% if cust_base contains '?' %}&{% else %}?{% endif %}product={{ item.handle }}&variant={{ item.selected_or_first_available_variant.id }}">✦ {{ section.settings.cta_label }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="p2g-faq__sub">Choose a collection in the section settings.</p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G You May Also Like",
+  "tag": "section",
+  "class": "p2g-section-recs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 6 },
+    { "type": "text", "id": "brand", "label": "Small label", "default": "PRINTTOGIFT CUSTOM" },
+    { "type": "text", "id": "cta_label", "label": "Button text", "default": "Customise" },
+    { "type": "url", "id": "customiser_url", "label": "Customiser page", "default": "/pages/customise" },
+    { "type": "color", "id": "accent", "label": "Accent color", "default": "#EA580C" },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "P2G You May Also Like" }]
+}
+{% endschema %}

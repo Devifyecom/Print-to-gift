@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "p2g-customiser", "settings": {} }
+  },
+  "order": ["main"]
+}

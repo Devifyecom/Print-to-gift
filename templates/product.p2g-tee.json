@@ -1,0 +1,288 @@
+{
+  "sections": {
+    "main": {
+      "type": "p2g-product-page",
+      "blocks": {
+        "tier_1": {
+          "type": "tier",
+          "settings": {
+            "qty": 2,
+            "percent": 15
+          }
+        },
+        "tier_2": {
+          "type": "tier",
+          "settings": {
+            "qty": 3,
+            "percent": 20
+          }
+        },
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "qty": 5,
+            "percent": 25
+          }
+        },
+        "tier_4": {
+          "type": "tier",
+          "settings": {
+            "qty": 10,
+            "percent": 30
+          }
+        },
+        "usp_1": {
+          "type": "usp",
+          "settings": {
+            "lead": "Vintage bootleg print.",
+            "text": "Your photo, iconic."
+          }
+        },
+        "usp_2": {
+          "type": "usp",
+          "settings": {
+            "lead": "Upload a photo.",
+            "text": "Move, resize and style it right on the product."
+          }
+        },
+        "usp_3": {
+          "type": "usp",
+          "settings": {
+            "lead": "Put anyone on it.",
+            "text": "Friends, family or pets."
+          }
+        },
+        "usp_4": {
+          "type": "usp",
+          "settings": {
+            "lead": "Make it yours.",
+            "text": "Effects, text and more."
+          }
+        },
+        "usp_5": {
+          "type": "usp",
+          "settings": {
+            "lead": "Relaxed unisex fit.",
+            "text": "Softer every wash."
+          }
+        },
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shirt",
+            "label": "Premium garments"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "label": "Prints that last"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "star",
+            "label": "Made with care"
+          }
+        },
+        "trust_4": {
+          "type": "trust",
+          "settings": {
+            "icon": "eye",
+            "label": "See your design first"
+          }
+        },
+        "acc_1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & Returns",
+            "content": "<p>Add your shipping times and returns policy here.</p>"
+          }
+        },
+        "acc_2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Care instructions",
+            "content": "<p>Add your care instructions here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tier_1",
+        "tier_2",
+        "tier_3",
+        "tier_4",
+        "usp_1",
+        "usp_2",
+        "usp_3",
+        "usp_4",
+        "usp_5",
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4",
+        "acc_1",
+        "acc_2"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "p2g-lookbook-reviews",
+      "blocks": {
+        "block_1": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_2": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_3": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_4": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_5": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_6": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_7": {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        },
+        "block_8": {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        },
+        "block_9": {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6",
+        "block_7",
+        "block_8",
+        "block_9"
+      ],
+      "settings": {
+        "show_look": false,
+        "look_anchor": "p2g-lookbook",
+        "look_eyebrow": "Lookbook",
+        "look_heading": "Made to be worn, hugged and handed down",
+        "look_sub": "",
+        "show_rev": true,
+        "rev_anchor": "p2g-reviews",
+        "rev_heading": "What our customers say",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
+    },
+    "faq": {
+      "type": "p2g-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I design on my phone?",
+            "answer": "<p>Yes. The customiser works on phones and tablets.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "What's the print quality like?",
+            "answer": "<p>Replace with your own print quality details.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I order multiple sizes?",
+            "answer": "<p>Add each size to your bag separately from the customiser.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {}
+    },
+    "recs": {
+      "type": "p2g-product-recs",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "faq",
+    "recs"
+  ]
+}
