@@ -93,14 +93,14 @@
             "image_url": ""
           }
         },
-        "canvas_2": {
+        "canvas_4": {
           "type": "canvas",
           "settings": {
-            "product": "photo-printed-digital-blanket",
-            "type": "blanket",
-            "title": "Plush Sherpa Memory Blanket",
-            "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
-            "price_label": "From $69.95 AUD",
+            "product": "custom-pet-art-fleece-blanket",
+            "type": "towel",
+            "title": "Oversized Resort Beach Towel",
+            "spec": "Sand-Free Quick-Dry Velour Microfiber",
+            "price_label": "From $59.95 AUD",
             "image_url": ""
           }
         },
@@ -115,23 +115,23 @@
             "image_url": ""
           }
         },
-        "canvas_4": {
+        "canvas_2": {
           "type": "canvas",
           "settings": {
-            "product": "custom-pet-art-fleece-blanket",
-            "type": "towel",
-            "title": "Oversized Resort Beach Towel",
-            "spec": "Sand-Free Quick-Dry Velour Microfiber",
-            "price_label": "From $59.95 AUD",
+            "product": "photo-printed-digital-blanket",
+            "type": "blanket",
+            "title": "Plush Sherpa Memory Blanket",
+            "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
+            "price_label": "From $69.95 AUD",
             "image_url": ""
           }
         }
       },
       "block_order": [
         "canvas_1",
-        "canvas_2",
+        "canvas_4",
         "canvas_3",
-        "canvas_4"
+        "canvas_2"
       ],
       "settings": {
         "eyebrow": "Step 1",
