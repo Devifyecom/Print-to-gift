@@ -1,8 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "p2g-hero",
-      "disabled": true,
       "blocks": {
         "badge_1": {
           "type": "badge",
@@ -55,7 +63,22 @@
         "shot_5",
         "shot_6"
       ],
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Personalised keepsakes, made to be unwrapped",
+        "title": "Turn fleeting moments into wearable heirlooms.",
+        "sub": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it.",
+        "cta1": "Start Creating Your Gift",
+        "cta1_target": "p2g-studio",
+        "cta2": "Explore Bundle Savings",
+        "cta2_target": "p2g-bundles",
+        "cta1_link": "",
+        "bg": "#faf8f5",
+        "ink": "#18181b",
+        "accent": "#ea580c",
+        "pt": 48,
+        "pb": 56
+      }
     },
     "main": {
       "type": "p2g-product-studio",
@@ -63,10 +86,12 @@
         "canvas_1": {
           "type": "canvas",
           "settings": {
+            "product": "",
             "type": "tee",
             "title": "Heavyweight Vintage T-Shirt",
             "spec": "240GSM Combed Cotton, Garment-Dyed",
             "price_label": "From $44.95 AUD",
+            "use_variant_image": true,
             "print_top": 24,
             "print_left": 32,
             "print_width": 36,
@@ -79,6 +104,7 @@
         "canvas_2": {
           "type": "canvas",
           "settings": {
+            "product": "printed-cotton-fleece-blanket-sofa-cover-blanket-lazy-blanket",
             "type": "blanket",
             "title": "Plush Sherpa Memory Blanket",
             "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
@@ -95,6 +121,7 @@
         "canvas_3": {
           "type": "canvas",
           "settings": {
+            "product": "letter-print-hoodie-mens-womens-high-quality-hoodie",
             "type": "hoodie",
             "title": "450GSM Oversized Hoodie",
             "spec": "Heavyweight Drop-Shoulder Fleece",
@@ -111,6 +138,7 @@
         "canvas_4": {
           "type": "canvas",
           "settings": {
+            "product": "custom-pet-art-fleece-blanket",
             "type": "towel",
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
@@ -133,7 +161,7 @@
             "headline_alt": "I LOVE MY BOYFRIEND",
             "subtitle": "FOREVER MY FAVOURITE PERSON",
             "subtitle_alt": "FOREVER MY FAVOURITE PERSON",
-            "glow": "#FF3EA5",
+            "glow": "#ff3ea5",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
@@ -151,7 +179,7 @@
             "headline_alt": "",
             "subtitle": "OUR LITTLE MIRACLE",
             "subtitle_alt": "",
-            "glow": "#38BDF8",
+            "glow": "#38bdf8",
             "photo_1_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
@@ -169,7 +197,7 @@
             "headline_alt": "",
             "subtitle": "ANOTHER YEAR OF AMAZING",
             "subtitle_alt": "",
-            "glow": "#FACC15",
+            "glow": "#facc15",
             "photo_1_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
@@ -187,7 +215,7 @@
             "headline_alt": "",
             "subtitle": "LOVED MORE THAN WORDS CAN SAY",
             "subtitle_alt": "",
-            "glow": "#FB923C",
+            "glow": "#fb923c",
             "photo_1_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
@@ -205,7 +233,7 @@
             "headline_alt": "",
             "subtitle": "HAPPY ANNIVERSARY, MY LOVE",
             "subtitle_alt": "",
-            "glow": "#F43F5E",
+            "glow": "#f43f5e",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
@@ -223,7 +251,7 @@
             "headline_alt": "",
             "subtitle": "ALMOST HERE. CAN'T WAIT",
             "subtitle_alt": "",
-            "glow": "#A78BFA",
+            "glow": "#a78bfa",
             "photo_1_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
@@ -241,7 +269,7 @@
             "headline_alt": "",
             "subtitle": "MR & MRS, FOREVER & ALWAYS",
             "subtitle_alt": "",
-            "glow": "#FACC15",
+            "glow": "#facc15",
             "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
@@ -259,7 +287,7 @@
             "headline_alt": "",
             "subtitle": "GOOD TIMES & GREAT PEOPLE",
             "subtitle_alt": "",
-            "glow": "#A3E635",
+            "glow": "#a3e635",
             "photo_1_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
             "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
@@ -283,7 +311,67 @@
         "occasion_11",
         "occasion_12"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Step into the studio",
+        "heading": "Design a gift they'll never forget",
+        "subheading": "Pick a canvas, add up to 5 photos and watch your superstar bootleg design come to life. Preview before you buy.",
+        "step1": "Choose your canvas",
+        "step2": "Create your 90s Superstar collage",
+        "anchor_choose": "p2g-choose-product",
+        "anchor_studio": "p2g-studio",
+        "trust1": "48hr dispatch from our studio",
+        "trust2": "Preview before you buy",
+        "trust3": "Secure checkout",
+        "max_file_mb": 20,
+        "headline_max": 28,
+        "subtitle_max": 40,
+        "free_ship": 75,
+        "price_locale": "en-AU",
+        "heic_src": "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
+        "tier1_qty": 3,
+        "tier1_pct": 15,
+        "tier1_name": "3-Pack",
+        "tier1_badge": "",
+        "tier2_qty": 6,
+        "tier2_pct": 25,
+        "tier2_name": "6-Pack",
+        "tier2_badge": "Most Popular",
+        "tier3_qty": 10,
+        "tier3_pct": 35,
+        "tier3_name": "10-Pack",
+        "tier3_badge": "",
+        "fabric_1_name": "Vintage Washed Black",
+        "fabric_1_hex": "#2b2b2d",
+        "fabric_2_name": "Optic White",
+        "fabric_2_hex": "#ffffff",
+        "fabric_3_name": "Midnight Navy",
+        "fabric_3_hex": "#1b2a49",
+        "fabric_4_name": "Forest Green",
+        "fabric_4_hex": "#2f4a3a",
+        "fabric_5_name": "Warm Sand",
+        "fabric_5_hex": "#d9c3a0",
+        "fabric_6_name": "Dusty Rose",
+        "fabric_6_hex": "#d9a5a5",
+        "glow_1_name": "Neon Pink",
+        "glow_1_hex": "#ff3ea5",
+        "glow_2_name": "Electric Blue",
+        "glow_2_hex": "#38bdf8",
+        "glow_3_name": "Sunset Orange",
+        "glow_3_hex": "#fb923c",
+        "glow_4_name": "Lime Pop",
+        "glow_4_hex": "#a3e635",
+        "glow_5_name": "Violet Haze",
+        "glow_5_hex": "#a78bfa",
+        "glow_6_name": "Gold Rush",
+        "glow_6_hex": "#facc15",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 40,
+        "pb": 56
+      }
     },
     "occasions": {
       "type": "p2g-occasions",
@@ -379,7 +467,21 @@
         "occasion_7",
         "occasion_8"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Gift occasions",
+        "heading": "Every moment deserves to be worn",
+        "sub": "Pick a moment and we'll load a ready-made design into the studio. Swap in your own photos in seconds.",
+        "cta": "Customize This Theme →",
+        "anchor": "p2g-occasions",
+        "studio_product": "",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
     },
     "bundles": {
       "type": "p2g-bundles",
@@ -426,7 +528,25 @@
         "tier_2",
         "tier_3"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Bundle & save",
+        "heading": "The more you gift, the more you save",
+        "sub": "Choose a pack, then design every piece in the studio.",
+        "cta": "Activate bundle",
+        "anchor": "p2g-bundles",
+        "example_label": "Example per piece",
+        "total_label": "Pack total",
+        "note": "Discounts are applied automatically at checkout.",
+        "example_product": "",
+        "studio_product": "",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
     },
     "lookbook_reviews": {
       "type": "p2g-lookbook-reviews",
@@ -524,7 +644,23 @@
         "block_8",
         "block_9"
       ],
-      "settings": {}
+      "settings": {
+        "show_look": true,
+        "look_anchor": "p2g-lookbook",
+        "look_eyebrow": "Lookbook",
+        "look_heading": "Made to be worn, hugged and handed down",
+        "look_sub": "",
+        "show_rev": true,
+        "rev_anchor": "p2g-reviews",
+        "rev_heading": "What our customers say",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
     }
   },
   "order": [
