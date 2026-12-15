@@ -32,13 +32,25 @@
       "shopUrl": {{ section.settings.back_url | default: '/collections/all' | json }},
       "heicSrc": "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
       "maxUploads": {{ section.settings.max_uploads }},
+      "tiers": {{ section.settings.tiers | json }},
+      "upsellLimit": {{ section.settings.upsell_limit }},
       "strings": {
         "needDesign": {{ section.settings.err_empty | json }},
         "adding": {{ section.settings.adding_label | json }},
         "add": {{ section.settings.add_label | json }},
         "yourText": {{ section.settings.default_text | json }},
         "noProduct": {{ section.settings.err_product | json }},
-        "limit": {{ section.settings.err_limit | json }}
+        "limit": {{ section.settings.err_limit | json }},
+        "tierStart": {{ section.settings.tier_start | json }},
+        "tierNext": {{ section.settings.tier_next | json }},
+        "tierDone": {{ section.settings.tier_done | json }},
+        "doneTitle": {{ section.settings.done_title | json }},
+        "reviewTitle": {{ section.settings.review_title | json }},
+        "optionsTitle": {{ section.settings.options_title | json }},
+        "emptyTitle": {{ section.settings.empty_title | json }},
+        "soldOut": {{ section.settings.sold_out_label | json }},
+        "moreProducts": {{ section.settings.more_products_label | json }},
+        "chooseOptions": {{ section.settings.choose_options_label | json }}
       }
     }
   </script>
@@ -152,12 +164,60 @@
     </main>
   </div>
 
-  <div class="p2g-cz__done" data-cz="done" hidden role="dialog" aria-modal="true">
-    <div class="p2g-cz__donecard">
-      <h2>{{ section.settings.done_title }}</h2>
-      <p>{{ section.settings.done_text }}</p>
-      <a class="p2g-cz__btn" href="{{ routes.cart_url }}">{{ section.settings.done_cart }}</a>
-      <button type="button" class="p2g-cz__btn p2g-cz__btn--ghost" data-cz="again">{{ section.settings.done_continue }}</button>
+  <div class="p2g-cz__sheetwrap" data-cz="sheet" hidden role="dialog" aria-modal="true" aria-label="Order">
+    <div class="p2g-cz__sheet">
+      <header class="p2g-cz__shead">
+        <button type="button" class="p2g-cz__sbtn" data-cz="sback" aria-label="Back" hidden>&#8249;</button>
+        <h2 data-cz="stitle">{{ section.settings.review_title }}</h2>
+        <button type="button" class="p2g-cz__sbtn" data-cz="sclose" aria-label="Close">&times;</button>
+      </header>
+
+      <div class="p2g-cz__sbody" data-cz-step="confirm">
+        <div class="p2g-cz__prev"><img data-cz="prevthumb" alt=""></div>
+        <div data-cz="confirmdesign">
+          <h3>{{ section.settings.confirm_heading }}</h3>
+          <label class="p2g-cz__check"><input type="checkbox" data-cz="agree"><span>{{ section.settings.confirm_text }}</span></label>
+        </div>
+        <p class="p2g-cz__emptynote" data-cz="confirmempty" hidden>{{ section.settings.empty_text }}</p>
+        <div class="p2g-cz__sfoot">
+          <button type="button" class="p2g-cz__sprimary" data-cz="scontinue" disabled>{{ section.settings.continue_label }}</button>
+          <button type="button" class="p2g-cz__slink" data-cz="splain">{{ section.settings.plain_label }}</button>
+          <button type="button" class="p2g-cz__slink" data-cz="sedit">{{ section.settings.keep_designing_label }}</button>
+        </div>
+      </div>
+
+      <div class="p2g-cz__sbody" data-cz-step="options" hidden>
+        <div class="p2g-cz__ohead">
+          <h3>{{ section.settings.options_heading }}</h3>
+          {%- if section.settings.size_guide != blank -%}<button type="button" class="p2g-cz__slink p2g-cz__guidebtn" data-cz="guidebtn">{{ section.settings.size_guide_label }}</button>{%- endif -%}
+        </div>
+        {%- if section.settings.size_guide != blank -%}<div class="p2g-cz__guide rte" data-cz="guide" hidden>{{ section.settings.size_guide }}</div>{%- endif -%}
+        <div class="p2g-cz__colours" data-cz="colours"></div>
+        <div class="p2g-cz__sizes" data-cz="sizes"></div>
+        <p class="p2g-cz__err" data-cz="oerr" hidden></p>
+        <div class="p2g-cz__sfoot">
+          <div class="p2g-cz__tierbox" data-cz="tierbox"><p data-cz="tiertext"></p><div class="p2g-cz__tierbars" data-cz="tierbars"></div></div>
+          <dl class="p2g-cz__sum"><div><dt>Items:</dt><dd data-cz="sumitems">0</dd></div><div data-cz="sumdisc" hidden><dt>{{ section.settings.discount_label }}</dt><dd data-cz="sumdiscv"></dd></div><div class="is-total"><dt>Total:</dt><dd data-cz="sumtotal">$0.00</dd></div></dl>
+          <button type="button" class="p2g-cz__sprimary" data-cz="sadd" disabled>{{ section.settings.cart_label }}</button>
+        </div>
+      </div>
+
+      <div class="p2g-cz__sbody" data-cz-step="done" hidden>
+        <div class="p2g-cz__ok">
+          <p class="p2g-cz__okhead"><span class="p2g-cz__tick">&#10003;</span> {{ section.settings.done_text }}</p>
+          <ul data-cz="doneitems"></ul>
+        </div>
+        <div data-cz="upsell" hidden>
+          <h3>{{ section.settings.upsell_heading }}</h3>
+          <p class="p2g-cz__hint">{{ section.settings.upsell_hint }}</p>
+          <ul class="p2g-cz__ups" data-cz="upslist"></ul>
+          <button type="button" class="p2g-cz__slink" data-cz="upsmore" hidden></button>
+        </div>
+        <div class="p2g-cz__sfoot">
+          <a class="p2g-cz__sprimary" href="{{ routes.cart_url }}">{{ section.settings.done_cart }} <span class="p2g-cz__badge" data-cz="cartcount"></span></a>
+          <div class="p2g-cz__sbtns"><button type="button" class="p2g-cz__slink" data-cz="sedit2">{{ section.settings.keep_editing_label }}</button><button type="button" class="p2g-cz__slink" data-cz="snew">{{ section.settings.new_design_label }}</button></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -190,7 +250,7 @@
     { "type": "text", "id": "upload_button", "label": "Upload button", "default": "Upload photos" },
     { "type": "text", "id": "text_title", "label": "Text tab title", "default": "Add text" },
     { "type": "text", "id": "text_button", "label": "Add text button", "default": "Add text" },
-    { "type": "text", "id": "add_label", "label": "Add to bag button", "default": "Add to bag" },
+    { "type": "text", "id": "add_label", "label": "Top button (starts the order steps)", "default": "Review & add" },
     { "type": "text", "id": "adding_label", "label": "Adding label", "default": "Adding…" },
     { "type": "number", "id": "max_uploads", "label": "Maximum photos", "default": 8 },
     { "type": "text", "id": "footer_note", "label": "Footer note", "default": "Preview only. Final print colours may vary slightly." },
@@ -199,10 +259,36 @@
     { "type": "text", "id": "err_empty", "label": "Empty design message", "default": "Add a photo or some text first." },
     { "type": "text", "id": "err_product", "label": "No product message", "default": "We couldn't find that product. Choose one to customise." },
     { "type": "text", "id": "err_limit", "label": "Too many photos message", "default": "You've reached the photo limit." },
-    { "type": "text", "id": "done_title", "label": "Added title", "default": "Added to your bag" },
-    { "type": "text", "id": "done_text", "label": "Added text", "default": "Your design is saved with the item." },
-    { "type": "text", "id": "done_cart", "label": "View bag button", "default": "View bag" },
-    { "type": "text", "id": "done_continue", "label": "Keep designing button", "default": "Keep designing" },
+    { "type": "header", "content": "Order steps" },
+    { "type": "text", "id": "review_title", "label": "Step 1 title", "default": "Review your design" },
+    { "type": "text", "id": "empty_title", "label": "Step 1 title when there is no design", "default": "No design added yet" },
+    { "type": "text", "id": "confirm_heading", "label": "Confirmation heading", "default": "One quick confirmation" },
+    { "type": "text", "id": "confirm_text", "label": "Confirmation checkbox text", "default": "I have the rights to this design and I'm happy with how it looks. Good to go." },
+    { "type": "text", "id": "empty_text", "label": "No-design message", "default": "You haven't added a photo or text. You can keep designing or buy the plain product." },
+    { "type": "text", "id": "continue_label", "label": "Continue button", "default": "Continue" },
+    { "type": "text", "id": "plain_label", "label": "Plain product link", "default": "Skip customisation and buy plain" },
+    { "type": "text", "id": "keep_designing_label", "label": "Keep designing link", "default": "Keep designing" },
+    { "type": "text", "id": "options_title", "label": "Step 2 title", "default": "Review my design" },
+    { "type": "text", "id": "options_heading", "label": "Step 2 heading", "default": "Choose colours and sizes" },
+    { "type": "text", "id": "size_guide_label", "label": "Size guide link", "default": "Size Guide" },
+    { "type": "richtext", "id": "size_guide", "label": "Size guide content", "info": "Optional. Shown under the heading when the link is tapped." },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
+    { "type": "text", "id": "tiers", "label": "Discount tiers (quantity:percent)", "info": "Display only. Create matching Shopify automatic discounts.", "default": "2:15,3:20,5:25,10:30" },
+    { "type": "text", "id": "tier_start", "label": "Tier text (nothing unlocked)", "info": "Use {n} for quantity and {p} for percent.", "default": "Add {n} to Save {p}%" },
+    { "type": "text", "id": "tier_next", "label": "Tier text (next tier)", "default": "Add {n} more to save {p}%" },
+    { "type": "text", "id": "tier_done", "label": "Tier text (best tier)", "default": "You're saving {p}%" },
+    { "type": "text", "id": "discount_label", "label": "Discount line", "default": "Bundle discount:" },
+    { "type": "text", "id": "cart_label", "label": "Add to cart button", "default": "Add to Cart" },
+    { "type": "text", "id": "done_title", "label": "Step 3 title", "default": "Mission complete" },
+    { "type": "text", "id": "done_text", "label": "Added message", "default": "Your design's in the cart" },
+    { "type": "text", "id": "upsell_heading", "label": "Extras heading", "default": "Side quests" },
+    { "type": "text", "id": "upsell_hint", "label": "Extras hint", "default": "Optional: these aren't in your cart." },
+    { "type": "range", "id": "upsell_limit", "label": "Extras to load", "min": 0, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "choose_options_label", "label": "Extras button", "default": "Choose options" },
+    { "type": "text", "id": "more_products_label", "label": "Show more text", "info": "Use {n} for the number.", "default": "Show {n} more" },
+    { "type": "text", "id": "done_cart", "label": "View cart button", "default": "View Cart" },
+    { "type": "text", "id": "keep_editing_label", "label": "Keep editing link", "default": "Keep Editing" },
+    { "type": "text", "id": "new_design_label", "label": "Start new design link", "default": "Start New Design" },
     { "type": "url", "id": "back_url", "label": "Where the close button goes if there is no history", "default": "/collections/all" }
   ]
 }

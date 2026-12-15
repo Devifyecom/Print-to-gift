@@ -15,7 +15,14 @@
 .p2g-cart__upsell-btn:disabled { opacity:.6; cursor:progress; }
 .p2g-cart__upsell-btn:focus-visible { outline:3px solid #18181B; outline-offset:2px; }
 .wt-cart__drawer__body:has(.p2g-cart) .wt-free-shipping-bar { display:none; }
-.p2g-cart-preview { width:100%; height:100%; object-fit:contain; background:#18181B; border-radius:8px; }
+.p2g-cart-preview { width:100%; height:100%; object-fit:contain; background:#f4f4f5; border-radius:8px; }
 @media (prefers-reduced-motion: reduce) { .p2g-cart__bar span { transition:none; } }
 
 .p2g-cart :is(button,a) { text-transform:none; letter-spacing:normal; }
+
+.p2g-viewdesign { background:none; border:0; padding:2px 0; margin:4px 0 0; font:inherit; font-weight:600; font-size:14px; text-decoration:underline; text-transform:none; letter-spacing:normal; color:inherit; cursor:pointer; min-width:0; min-height:0; display:inline-block; }
+.p2g-vd { position:fixed; inset:0; z-index:2147483100; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:20px; }
+.p2g-vd__card { background:#fff; border-radius:14px; padding:16px; max-width:560px; width:100%; max-height:92vh; overflow:auto; text-align:center; position:relative; }
+.p2g-vd__card img { max-width:100%; max-height:70vh; object-fit:contain; background:#f4f4f5; border-radius:10px; display:block; margin:0 auto 12px; }
+.p2g-vd__card a, .p2g-vd__card button.p2g-vd__x { font:inherit; font-weight:600; text-transform:none; letter-spacing:normal; }
+.p2g-vd__x { position:absolute; top:8px; right:10px; width:36px; height:36px; border:0; border-radius:10px; background:#ececee; font-size:22px; line-height:1; cursor:pointer; padding:0; min-width:0; min-height:0; color:#18181B; }
