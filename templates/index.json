@@ -9,147 +9,352 @@
  */
 {
   "sections": {
-    "featured_product_GyMra9": {
-      "type": "featured-product",
+    "hero": {
+      "type": "p2g-hero",
       "blocks": {
-        "title_GVh7EC": {
-          "type": "title",
+        "badge_1": {
+          "type": "badge",
           "settings": {
-            "brand": "",
-            "enable_vendor_link": false,
-            "size_text": 140,
-            "size_text_mobile": 100
+            "icon": "star",
+            "text": "4.9★ Verified Reviews"
           }
         },
-        "price_6ttMrJ": {
-          "type": "price",
+        "badge_2": {
+          "type": "badge",
           "settings": {
-            "show_tax_included": true,
-            "show_shipping_policy": true,
-            "size_text": 140,
-            "size_text_mobile": 100
+            "icon": "layers",
+            "text": "5-Photo Superstar Collage Engine"
           }
         },
-        "variant_picker_GN7FC7": {
-          "type": "variant_picker",
+        "badge_3": {
+          "type": "badge",
           "settings": {
-            "picker_type": "button",
-            "color_swatch_names": "",
-            "variant_picture_swatch_names": "",
-            "thumb_size": 60,
-            "radius": "default",
-            "border_radius": 0,
-            "dropdown_swatch_names": "",
-            "margin-top": 8,
-            "margin-bottom": 8,
-            "size_icon": "check_mark",
-            "size_link": "",
-            "variant_name": "",
-            "size_content": "",
-            "metafield": "",
-            "enable-striped-rows": true
+            "icon": "eye",
+            "text": "Preview Before You Buy"
           }
         },
-        "inventory_D7fPzM": {
-          "type": "inventory",
+        "shot_4": {
+          "type": "shot",
           "settings": {
-            "inventory_threshold": 10,
-            "show_inventory_quantity": true
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
           }
         },
-        "bulletpoints_Cz7LMj": {
-          "type": "bulletpoints",
+        "shot_5": {
+          "type": "shot",
           "settings": {
-            "metafield": "",
-            "default_text": "Bulletpoint text 1\nBulletpoint text 2\nBulletpoint text 3"
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
           }
         },
-        "buy_buttons_EqPUJF": {
-          "type": "buy_buttons",
+        "shot_6": {
+          "type": "shot",
           "settings": {
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": true,
-            "button-background": "rgba(0,0,0,0)",
-            "button-text": "rgba(0,0,0,0)",
-            "button-text-hover": "rgba(0,0,0,0)",
-            "button-background-hover": "rgba(0,0,0,0)",
-            "show_qty_selector": true
-          }
-        },
-        "separator_Qg8wp7": {
-          "type": "separator",
-          "disabled": true,
-          "settings": {
-            "show-separator-line": true,
-            "color-background": "#000000",
-            "margin-top": 8,
-            "margin-bottom": 8
-          }
-        },
-        "description_cpNWxU": {
-          "type": "description",
-          "disabled": true,
-          "settings": {
-            "is_open": false,
-            "icon": "none"
-          }
-        },
-        "separator_tY7jUE": {
-          "type": "separator",
-          "disabled": true,
-          "settings": {
-            "show-separator-line": true,
-            "color-background": "#000000",
-            "margin-top": 8,
-            "margin-bottom": 8
-          }
-        },
-        "share_buttons_Y9UVz3": {
-          "type": "share_buttons",
-          "disabled": true,
-          "settings": {
-            "heading": "Share",
-            "social_facebook_link": true,
-            "social_twitter_link": true,
-            "social_pinterest_link": true,
-            "social_whatsapp_link": true,
-            "mail_link": true
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
           }
         }
       },
       "block_order": [
-        "title_GVh7EC",
-        "price_6ttMrJ",
-        "variant_picker_GN7FC7",
-        "inventory_D7fPzM",
-        "bulletpoints_Cz7LMj",
-        "buy_buttons_EqPUJF",
-        "separator_Qg8wp7",
-        "description_cpNWxU",
-        "separator_tY7jUE",
-        "share_buttons_Y9UVz3"
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "shot_4",
+        "shot_5",
+        "shot_6"
       ],
-      "disabled": true,
-      "name": "t:sections.featured-product.presets.name",
       "settings": {
-        "advanced_heading": false,
-        "heading": "Featured product",
-        "heading_richtext": "<h2>Your headline here</h2>",
-        "product": "custom-pet-art-fleece-blanket",
-        "desktop-media-size": "normal",
-        "desktop-layout": "carousel-vertical",
-        "desktop-image-ratio": "original",
-        "enable_video_looping": false,
-        "video_controls": false,
-        "video_custom_play_controls": false,
-        "video_custom_mute_controls": false,
-        "enable-preselected-variant": true,
-        "enable-image-zoom": true,
-        "mobile-image": "normal",
-        "show-thumbnails-mobile": false,
-        "margin-top": 20,
-        "margin-bottom": 20
+        "cta1_target": "p2g-choose-product"
       }
+    },
+    "canvas_picker": {
+      "type": "p2g-canvas-picker",
+      "blocks": {
+        "canvas_1": {
+          "type": "canvas",
+          "settings": {
+            "type": "tee",
+            "title": "Heavyweight Vintage T-Shirt",
+            "spec": "240GSM Combed Cotton, Garment-Dyed",
+            "price_label": "From $44.95 AUD"
+          }
+        },
+        "canvas_2": {
+          "type": "canvas",
+          "settings": {
+            "type": "blanket",
+            "title": "Plush Sherpa Memory Blanket",
+            "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
+            "price_label": "From $69.95 AUD"
+          }
+        },
+        "canvas_3": {
+          "type": "canvas",
+          "settings": {
+            "type": "hoodie",
+            "title": "450GSM Oversized Hoodie",
+            "spec": "Heavyweight Drop-Shoulder Fleece",
+            "price_label": "From $74.95 AUD"
+          }
+        },
+        "canvas_4": {
+          "type": "canvas",
+          "settings": {
+            "type": "towel",
+            "title": "Oversized Resort Beach Towel",
+            "spec": "Sand-Free Quick-Dry Velour Microfiber",
+            "price_label": "From $59.95 AUD"
+          }
+        }
+      },
+      "block_order": [
+        "canvas_1",
+        "canvas_2",
+        "canvas_3",
+        "canvas_4"
+      ],
+      "settings": {}
+    },
+    "occasions": {
+      "type": "p2g-occasions",
+      "blocks": {
+        "occasion_1": {
+          "type": "occasion",
+          "settings": {
+            "handle": "newborn",
+            "name": "Newborn",
+            "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
+            "image_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "alt": "Newborn keepsake example"
+          }
+        },
+        "occasion_2": {
+          "type": "occasion",
+          "settings": {
+            "handle": "kids-birthdays",
+            "name": "Kids' Birthdays",
+            "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
+            "image_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "alt": "Kids' Birthdays keepsake example"
+          }
+        },
+        "occasion_3": {
+          "type": "occasion",
+          "settings": {
+            "handle": "grandparents",
+            "name": "Grandparents",
+            "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "alt": "Grandparents keepsake example"
+          }
+        },
+        "occasion_4": {
+          "type": "occasion",
+          "settings": {
+            "handle": "anniversary",
+            "name": "Anniversaries",
+            "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
+            "image_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "alt": "Anniversaries keepsake example"
+          }
+        },
+        "occasion_5": {
+          "type": "occasion",
+          "settings": {
+            "handle": "maternity",
+            "name": "Maternity Couples",
+            "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Maternity Couples keepsake example"
+          }
+        },
+        "occasion_6": {
+          "type": "occasion",
+          "settings": {
+            "handle": "newlyweds",
+            "name": "Newlyweds",
+            "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "alt": "Newlyweds keepsake example"
+          }
+        },
+        "occasion_7": {
+          "type": "occasion",
+          "settings": {
+            "handle": "friends-pets",
+            "name": "Friends' Birthdays",
+            "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
+            "image_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
+            "alt": "Friends' Birthdays keepsake example"
+          }
+        },
+        "occasion_8": {
+          "type": "occasion",
+          "settings": {
+            "handle": "friends-pets",
+            "name": "Pets & Passions",
+            "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
+            "image_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
+            "alt": "Pets & Passions keepsake example"
+          }
+        }
+      },
+      "block_order": [
+        "occasion_1",
+        "occasion_2",
+        "occasion_3",
+        "occasion_4",
+        "occasion_5",
+        "occasion_6",
+        "occasion_7",
+        "occasion_8"
+      ],
+      "settings": {}
+    },
+    "bundles": {
+      "type": "p2g-bundles",
+      "blocks": {
+        "tier_1": {
+          "type": "tier",
+          "settings": {
+            "qty": 3,
+            "pct": 15,
+            "name": "Family & Couple Trio",
+            "tag": "Matching tees for you and yours",
+            "features": "3 personalised pieces\nMix designs and sizes\nPerfect for couples and small families",
+            "highlight": false,
+            "badge": ""
+          }
+        },
+        "tier_2": {
+          "type": "tier",
+          "settings": {
+            "qty": 6,
+            "pct": 25,
+            "name": "Best Value Party / Bridal Pack",
+            "tag": "The crowd favourite",
+            "features": "6 personalised pieces\nIdeal for hen parties and birthday crews\nBiggest savings per gift without the bulk order",
+            "highlight": true,
+            "badge": "Most Popular"
+          }
+        },
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "qty": 10,
+            "pct": 35,
+            "name": "Family Reunion & Milestone Pack",
+            "tag": "Everyone gets one",
+            "features": "10 personalised pieces\nReunions, milestones and big celebrations\nLowest price per piece",
+            "highlight": false,
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "tier_1",
+        "tier_2",
+        "tier_3"
+      ],
+      "settings": {}
+    },
+    "lookbook_reviews": {
+      "type": "p2g-lookbook-reviews",
+      "blocks": {
+        "block_1": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_2": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_3": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_4": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_5": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_6": {
+          "type": "look",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "alt": "Lookbook photo placeholder",
+            "caption": ""
+          }
+        },
+        "block_7": {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        },
+        "block_8": {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        },
+        "block_9": {
+          "type": "review",
+          "settings": {
+            "name": "Customer name",
+            "location": "City, State",
+            "stars": 5,
+            "text": "Placeholder: replace with a real, verified customer review.",
+            "product_name": "Product name",
+            "placeholder": true
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2",
+        "block_3",
+        "block_4",
+        "block_5",
+        "block_6",
+        "block_7",
+        "block_8",
+        "block_9"
+      ],
+      "settings": {}
     },
     "1649160937e2665513": {
       "type": "newsletter",
@@ -192,7 +397,11 @@
     }
   },
   "order": [
-    "featured_product_GyMra9",
+    "hero",
+    "canvas_picker",
+    "occasions",
+    "bundles",
+    "lookbook_reviews",
     "1649160937e2665513"
   ]
 }

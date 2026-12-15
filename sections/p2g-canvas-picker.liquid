@@ -1,0 +1,253 @@
+{{ 'p2g-sections.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+<script src="{{ 'p2g-core.js' | asset_url }}" defer="defer"></script>
+{%- assign s = section.settings -%}
+<section id="p2g-canvas-picker-{{ section.id }}" class="p2g-sec" style="--s-bg:{{ s.bg }};--s-card:{{ s.card }};--s-ink:{{ s.ink }};--s-border:{{ s.border }};--s-accent:{{ s.accent }};--s-pt:{{ s.pt }}px;--s-pb:{{ s.pb }}px;">
+  <span id="{{ s.anchor }}" tabindex="-1"></span>
+  <div class="p2g-sec__wrap">
+    <header class="p2g-sec__head">
+      {%- if s.eyebrow != blank -%}<p class="p2g-sec__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="p2g-sec__title">{{ s.heading }}</h2>
+      {%- if s.sub != blank -%}<p class="p2g-sec__sub">{{ s.sub }}</p>{%- endif -%}
+    </header>
+    <ul class="p2g-occ" style="list-style:none;margin:0;padding:0">
+      {%- for block in section.blocks -%}
+        {%- assign prod = block.settings.product -%}
+        <li class="p2g-occ__card" {{ block.shopify_attributes }}>
+          <div class="p2g-occ__media" style="display:grid;place-items:center">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
+            {%- elsif block.settings.image_url != blank -%}
+              <img src="{{ block.settings.image_url }}" alt="" width="700" height="875" loading="lazy">
+            {%- elsif prod.featured_image != blank -%}
+              {{ prod.featured_image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: '', loading: 'lazy' }}
+            {%- else -%}
+              <span style="display:block;width:78%;--p2g-fabric:{{ s.fabric }}">{%- render 'p2g-silhouette', type: block.settings.type -%}</span>
+            {%- endif -%}
+          </div>
+          <div class="p2g-occ__body">
+            <h3 class="p2g-occ__name">{{ prod.title | default: block.settings.title }}</h3>
+            <p class="p2g-occ__cap">{{ block.settings.spec }}</p>
+            <p style="margin:0;font-weight:800;color:var(--s-accent)">{%- if prod != blank -%}{{ prod.price_min | money_with_currency }}{%- else -%}{{ block.settings.price_label }}{%- endif -%}</p>
+            <a class="p2g-occ__cta" href="{% if prod != blank %}{{ prod.url }}#p2g-studio{% else %}#{% endif %}">{{ s.cta }}</a>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G Canvas Picker",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Step 1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose your canvas"
+    },
+    {
+      "type": "textarea",
+      "id": "sub",
+      "label": "Subheading",
+      "default": "Pick the keepsake, then design it with up to 5 photos in our live studio."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Card button label",
+      "default": "Design this →"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor id",
+      "default": "p2g-choose-product"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FAF8F5"
+    },
+    {
+      "type": "color",
+      "id": "card",
+      "label": "Cards",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#18181B"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Borders",
+      "default": "#E7E5E4"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent / buttons",
+      "default": "#EA580C"
+    },
+    {
+      "type": "color",
+      "id": "fabric",
+      "label": "Mockup fabric color",
+      "default": "#2B2B2D"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom spacing (px)",
+      "default": 56,
+      "min": 0,
+      "max": 120,
+      "step": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "canvas",
+      "name": "Canvas",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Opens this product's page (use the p2g-studio template)."
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Mockup shape",
+          "default": "tee",
+          "options": [
+            {
+              "value": "tee",
+              "label": "T-shirt"
+            },
+            {
+              "value": "hoodie",
+              "label": "Hoodie"
+            },
+            {
+              "value": "blanket",
+              "label": "Blanket"
+            },
+            {
+              "value": "towel",
+              "label": "Beach towel"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name (if no product picked)",
+          "default": "Heavyweight Vintage T-Shirt"
+        },
+        {
+          "type": "text",
+          "id": "spec",
+          "label": "Fabric spec line",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label (if no product picked)",
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Fallback image URL",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "P2G Canvas Picker",
+      "blocks": [
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "tee",
+            "title": "Heavyweight Vintage T-Shirt",
+            "spec": "240GSM Combed Cotton, Garment-Dyed",
+            "price_label": "From $44.95 AUD"
+          }
+        },
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "blanket",
+            "title": "Plush Sherpa Memory Blanket",
+            "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
+            "price_label": "From $69.95 AUD"
+          }
+        },
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "hoodie",
+            "title": "450GSM Oversized Hoodie",
+            "spec": "Heavyweight Drop-Shoulder Fleece",
+            "price_label": "From $74.95 AUD"
+          }
+        },
+        {
+          "type": "canvas",
+          "settings": {
+            "type": "towel",
+            "title": "Oversized Resort Beach Towel",
+            "spec": "Sand-Free Quick-Dry Velour Microfiber",
+            "price_label": "From $59.95 AUD"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
