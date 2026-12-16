@@ -82,6 +82,17 @@
     "canvas_picker": {
       "type": "p2g-canvas-picker",
       "blocks": {
+        "canvas_4": {
+          "type": "canvas",
+          "settings": {
+            "product": "bootleg-classic-tee",
+            "type": "towel",
+            "title": "Oversized Resort Beach Towel",
+            "spec": "Sand-Free Quick-Dry Velour Microfiber",
+            "price_label": "From $59.95 AUD",
+            "image_url": ""
+          }
+        },
         "canvas_1": {
           "type": "canvas",
           "settings": {
@@ -90,17 +101,6 @@
             "title": "Heavyweight Vintage T-Shirt",
             "spec": "240GSM Combed Cotton, Garment-Dyed",
             "price_label": "From $44.95 AUD",
-            "image_url": ""
-          }
-        },
-        "canvas_4": {
-          "type": "canvas",
-          "settings": {
-            "product": "custom-pet-art-fleece-blanket",
-            "type": "towel",
-            "title": "Oversized Resort Beach Towel",
-            "spec": "Sand-Free Quick-Dry Velour Microfiber",
-            "price_label": "From $59.95 AUD",
             "image_url": ""
           }
         },
@@ -128,8 +128,8 @@
         }
       },
       "block_order": [
-        "canvas_1",
         "canvas_4",
+        "canvas_1",
         "canvas_3",
         "canvas_2"
       ],
