@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ fam | remove_first: '&' }}&display=swap">
+<script src="{{ 'p2g-customiser-fx.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'p2g-customiser.js' | asset_url }}" defer="defer"></script>
 
 {%- assign cz_overlay = false -%}
@@ -46,11 +47,13 @@
       "heicSrc": "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
       "maxUploads": {{ section.settings.max_uploads }},
       "tiers": {{ section.settings.tiers | json }},
+      "sizeMap": {{ section.settings.size_map | json }},
+      "areaLabel": {{ section.settings.print_area_label | json }},
+      "bgRemove": {{ section.settings.bg_remove | json }},
       "upsellLimit": {{ section.settings.upsell_limit }},
       "strings": {
         "needDesign": {{ section.settings.err_empty | json }},
         "adding": {{ section.settings.adding_label | json }},
-        "add": {{ section.settings.add_label | json }},
         "yourText": {{ section.settings.default_text | json }},
         "noProduct": {{ section.settings.err_product | json }},
         "limit": {{ section.settings.err_limit | json }},
@@ -68,117 +71,145 @@
     }
   </script>
 
-  <header class="p2g-cz__top">
-    <a class="p2g-cz__close" href="#" data-cz="close" aria-label="Close customiser"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="p2g-cz__ttl"><strong data-cz="title">{{ section.settings.loading_label }}</strong><span data-cz="price"></span></div>
-    <button type="button" class="p2g-cz__side" data-cz="side" hidden aria-label="Flip between front and back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span>Front</span></button>
-    <div class="p2g-cz__undo">
-      <button type="button" data-cz="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-      <button type="button" data-cz="redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-    </div>
-    <button type="button" class="p2g-cz__add" data-cz="add"><span data-cz="add-label">{{ section.settings.add_label }}</span></button>
-  </header>
-
   <div class="p2g-cz__body">
-    <nav class="p2g-cz__rail" role="tablist" aria-label="Tools">
-      <button type="button" role="tab" class="is-active" data-cz-tab="upload"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload</span></button>
-      <button type="button" role="tab" data-cz-tab="text"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button>
-      <button type="button" role="tab" data-cz-tab="edit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h4L20 9l-4-4L4 17v4Z"/></svg><span>Edit</span></button>
-      <button type="button" role="tab" data-cz-tab="layers"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>Layers</span></button>
-      <button type="button" role="tab" data-cz-tab="options"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg><span>Product</span></button>
-    </nav>
-
-    <aside class="p2g-cz__panel">
-      <div class="p2g-cz__quickcol" data-cz="quickcol" hidden><p>{{ section.settings.colour_label }} <b data-cz="quickname"></b></p><div class="p2g-cz__qthumbs" data-cz="qthumbs"></div></div>
-      <section data-cz-pane="upload">
-        <h2>{{ section.settings.upload_title }}</h2>
-        <p class="p2g-cz__hint">{{ section.settings.upload_hint }}</p>
-        <label class="p2g-cz__drop" data-cz="drop">
-          <input type="file" accept="image/*,.heic,.heif" multiple hidden data-cz="file">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-          <strong>{{ section.settings.upload_button }}</strong>
-          <small>JPG, PNG, HEIC, WebP</small>
-        </label>
-        <p class="p2g-cz__err" data-cz="uploaderr" hidden></p>
-        <div class="p2g-cz__uploads" data-cz="uploads"></div>
-      </section>
-
-      <section data-cz-pane="text" hidden>
-        <h2>{{ section.settings.text_title }}</h2>
-        <button type="button" class="p2g-cz__btn" data-cz="addtext">+ {{ section.settings.text_button }}</button>
-        <h3>Quick styles</h3>
-        <div class="p2g-cz__presets" data-cz="presets"></div>
-      </section>
-
-      <section data-cz-pane="edit" hidden>
-        <h2>Edit</h2>
-        <p class="p2g-cz__hint" data-cz="noselect">Select something on the canvas to edit it.</p>
-        <div data-cz="editor" hidden>
-          <div class="p2g-cz__tools">
-            <button type="button" data-cz="dup" title="Duplicate">Duplicate</button>
-            <button type="button" data-cz="front" title="Bring to front">Front</button>
-            <button type="button" data-cz="back" title="Send to back">Back</button>
-            <button type="button" data-cz="center" title="Centre in print area">Centre</button>
-            <button type="button" data-cz="flip" data-only="image" title="Flip">Flip</button>
-            <button type="button" data-cz="del" class="is-danger" title="Delete">Delete</button>
-          </div>
-          <div data-only="text">
-            <label class="p2g-cz__lbl">Text<textarea rows="2" data-cz-prop="text" maxlength="120"></textarea></label>
-            <label class="p2g-cz__lbl">Font<select data-cz-prop="font"></select></label>
-            <div class="p2g-cz__row">
-              <label class="p2g-cz__lbl">Colour<input type="color" data-cz-prop="color"></label>
-              <label class="p2g-cz__lbl">Outline<input type="color" data-cz-prop="stroke"></label>
-            </div>
-            <div class="p2g-cz__swatches" data-cz="swatches"></div>
-            <label class="p2g-cz__lbl">Outline thickness<input type="range" min="0" max="20" step="1" data-cz-prop="strokeW"></label>
-            <label class="p2g-cz__lbl">Size<input type="range" min="20" max="400" step="2" data-cz-prop="size"></label>
-            <label class="p2g-cz__lbl">Letter spacing<input type="range" min="-5" max="40" step="1" data-cz-prop="spacing"></label>
-            <div class="p2g-cz__row p2g-cz__toggles">
-              <label><input type="checkbox" data-cz-prop="bold"> Bold</label>
-              <label><input type="checkbox" data-cz-prop="italic"> Italic</label>
-              <label><input type="checkbox" data-cz-prop="upper"> CAPS</label>
-            </div>
-            <label class="p2g-cz__lbl">Curve<input type="range" min="-100" max="100" step="1" data-cz-prop="curve"></label>
-          </div>
-          <div data-only="image">
-            <label class="p2g-cz__lbl">Effect
-              <select data-cz-prop="filter"><option value="none">None</option><option value="bw">Black &amp; white</option><option value="sepia">Sepia</option><option value="vintage">Vintage</option><option value="pop">Pop colour</option></select>
-            </label>
-            <label class="p2g-cz__lbl">Opacity<input type="range" min="10" max="100" step="1" data-cz-prop="opacity"></label>
-            <label class="p2g-cz__lbl">Soft edges<input type="range" min="0" max="60" step="1" data-cz-prop="feather"></label>
-          </div>
-          <label class="p2g-cz__lbl">Rotate<input type="range" min="-180" max="180" step="1" data-cz-prop="rotDeg"></label>
-        </div>
-      </section>
-
-      <section data-cz-pane="layers" hidden>
-        <h2>Layers</h2>
-        <ol class="p2g-cz__layers" data-cz="layers"></ol>
-        <p class="p2g-cz__hint" data-cz="nolayers">Nothing here yet. Upload a photo or add text.</p>
-      </section>
-
-      <section data-cz-pane="options" hidden>
-        <h2>Product</h2>
-        <div data-cz="options"></div>
-        <label class="p2g-cz__lbl p2g-cz__qty">Quantity
-          <span><button type="button" data-cz="qminus" aria-label="Fewer">−</button><input type="number" min="1" max="99" value="1" data-cz="qty" inputmode="numeric"><button type="button" data-cz="qplus" aria-label="More">+</button></span>
-        </label>
-        {%- if section.settings.help != blank -%}<div class="p2g-cz__help rte">{{ section.settings.help }}</div>{%- endif -%}
-      </section>
-    </aside>
-
     <main class="p2g-cz__work">
-      <div class="p2g-cz__stagewrap">
-        <div class="p2g-cz__stage" data-cz="stage">
-          <canvas data-cz="mockc" class="p2g-cz__mockc" hidden></canvas>
-          <img data-cz="mock" alt="" crossorigin="anonymous" draggable="false">
-          <canvas data-cz="canvas" aria-label="Design canvas"></canvas>
+      <div class="p2g-cz__canvasbox">
+        <div class="p2g-cz__stagewrap" data-cz="stagewrap">
+          <div class="p2g-cz__stage" data-cz="stage">
+            <canvas data-cz="mockc" class="p2g-cz__mockc" hidden></canvas>
+            <img data-cz="mock" alt="" crossorigin="anonymous" draggable="false">
+            <canvas data-cz="canvas" aria-label="Design canvas"></canvas>
+            <span class="p2g-cz__arealabel" data-cz="arealabel" hidden></span>
+          </div>
         </div>
         <p class="p2g-cz__msg" data-cz="msg" role="alert" hidden></p>
+        <p class="p2g-cz__working" data-cz="working" role="status" hidden><i></i><span>{{ section.settings.bg_working }}</span></p>
       </div>
       <button type="button" class="p2g-cz__inspo" data-cz="inspo" hidden><img data-cz="inspothumb" alt=""><span>{{ section.settings.inspiration_label }}</span></button>
-      <p class="p2g-cz__foot">{{ section.settings.footer_note }}</p>
+      <button type="button" class="p2g-cz__float p2g-cz__areabtn" data-cz="areabtn" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>{{ section.settings.print_area_label }}</span></button>
+      <div class="p2g-cz__float p2g-cz__zoom">
+        <button type="button" data-cz="zoomout" aria-label="Zoom out" disabled><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5M7.5 10.5h6"/></svg></button>
+        <output data-cz="zoomval">100%</output>
+        <button type="button" data-cz="zoomin" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+        <button type="button" data-cz="zoomfit" aria-label="Fit to screen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+      {%- if section.settings.footer_note != blank -%}<p class="p2g-cz__foot">{{ section.settings.footer_note }}</p>{%- endif -%}
     </main>
+
+    <aside class="p2g-cz__side">
+      <header class="p2g-cz__top">
+        <div class="p2g-cz__ttl"><strong data-cz="title">{{ section.settings.loading_label }}</strong><span data-cz="price"></span></div>
+        <button type="button" class="p2g-cz__next" data-cz="add">{{ section.settings.next_label }}</button>
+        <button type="button" class="p2g-cz__ib" data-cz="side" hidden aria-label="Flip between front and back" title="Front / back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+        <button type="button" class="p2g-cz__ib" data-cz="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button type="button" class="p2g-cz__ib" data-cz="redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+        <a class="p2g-cz__ib" href="#" role="button" data-cz="close" aria-label="Close customiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      </header>
+
+      <div class="p2g-cz__panel" data-cz="panel">
+        <section class="p2g-cz__card" data-cz="editcard" hidden>
+          <div class="p2g-cz__cardhead"><h2>{{ section.settings.edit_title }}</h2><button type="button" class="p2g-cz__done" data-cz="deselect">{{ section.settings.edit_done }}</button></div>
+          <div data-cz="editor">
+            <div class="p2g-cz__tools">
+              <button type="button" data-cz="dup">Duplicate</button>
+              <button type="button" data-cz="front">Bring forward</button>
+              <button type="button" data-cz="back">Send back</button>
+              <button type="button" data-cz="center">Centre</button>
+              <button type="button" data-cz="flip" data-only="image">Flip</button>
+              <button type="button" data-cz="del" class="is-danger">Delete</button>
+            </div>
+            <div data-only="text">
+              <label class="p2g-cz__lbl">Text<textarea rows="2" data-cz-prop="text" maxlength="120"></textarea></label>
+              <label class="p2g-cz__lbl">Font<select data-cz-prop="font"></select></label>
+              <div class="p2g-cz__row">
+                <label class="p2g-cz__lbl">Colour<input type="color" data-cz-prop="color"></label>
+                <label class="p2g-cz__lbl">Outline<input type="color" data-cz-prop="stroke"></label>
+              </div>
+              <div class="p2g-cz__swatches" data-cz="swatches"></div>
+              <label class="p2g-cz__lbl">Outline thickness<input type="range" min="0" max="20" step="1" data-cz-prop="strokeW"></label>
+              <label class="p2g-cz__lbl">Size<input type="range" min="20" max="400" step="2" data-cz-prop="size"></label>
+              <label class="p2g-cz__lbl">Letter spacing<input type="range" min="-5" max="40" step="1" data-cz-prop="spacing"></label>
+              <div class="p2g-cz__toggles">
+                <label><input type="checkbox" data-cz-prop="bold"> Bold</label>
+                <label><input type="checkbox" data-cz-prop="italic"> Italic</label>
+                <label><input type="checkbox" data-cz-prop="upper"> CAPS</label>
+              </div>
+              <label class="p2g-cz__lbl">Curve<input type="range" min="-100" max="100" step="1" data-cz-prop="curve"></label>
+            </div>
+            <div data-only="image">
+              <label class="p2g-cz__switch" data-cz="cutrow"><input type="checkbox" data-cz="cut"><i></i><span>{{ section.settings.bg_label }}</span></label>
+              <label class="p2g-cz__lbl">Effect
+                <select data-cz-prop="filter"><option value="none">None</option><option value="bw">Black &amp; white</option><option value="sepia">Sepia</option><option value="vintage">Vintage</option><option value="pop">Pop colour</option></select>
+              </label>
+              <label class="p2g-cz__lbl">Opacity<input type="range" min="10" max="100" step="1" data-cz-prop="opacity"></label>
+              <label class="p2g-cz__lbl">Soft edges<input type="range" min="0" max="60" step="1" data-cz-prop="feather"></label>
+            </div>
+            <label class="p2g-cz__lbl">Rotate<input type="range" min="-180" max="180" step="1" data-cz-prop="rotDeg"></label>
+          </div>
+        </section>
+
+        <section class="p2g-cz__card" data-cz="quickcol" hidden>
+          <div class="p2g-cz__cardhead p2g-cz__cardhead--colour"><h2>{{ section.settings.colour_label }}</h2><b data-cz="quickname"></b></div>
+          <div class="p2g-cz__qthumbs" data-cz="qthumbs"></div>
+        </section>
+
+        <section class="p2g-cz__card" data-cz="optcard" hidden>
+          <div data-cz="options"></div>
+        </section>
+
+        <section class="p2g-cz__card">
+          <div class="p2g-cz__cardhead"><h2>{{ section.settings.upload_title }}</h2><span data-cz="upcount"></span></div>
+          {%- if section.settings.bg_remove -%}
+          <label class="p2g-cz__switch"><input type="checkbox" data-cz="autobg" checked><i></i><span>{{ section.settings.bg_label }}</span><em tabindex="0" title="{{ section.settings.bg_info | escape }}" aria-label="{{ section.settings.bg_info | escape }}">i</em></label>
+          {%- endif -%}
+          <label class="p2g-cz__drop" data-cz="drop">
+            <input type="file" accept="image/*,.heic,.heif" multiple hidden data-cz="file">
+            <span class="p2g-cz__uploads" data-cz="uploads"></span>
+            <span class="p2g-cz__plus" aria-hidden="true">+</span>
+          </label>
+          <button type="button" class="p2g-cz__upbtn" data-cz="upbtn"><span aria-hidden="true">+</span> {{ section.settings.upload_button }}</button>
+          <p class="p2g-cz__err" data-cz="uploaderr" hidden></p>
+        </section>
+
+        <section class="p2g-cz__card">
+          <div class="p2g-cz__cardhead"><h2>{{ section.settings.text_title }}</h2></div>
+          <label class="p2g-cz__slot"><span><b>{{ section.settings.text_1_label }}</b><em data-cz="count1">0/20</em></span><input type="text" maxlength="20" placeholder="{{ section.settings.text_placeholder | escape }}" data-cz-slot="1"></label>
+          <label class="p2g-cz__slot"><span><b>{{ section.settings.text_2_label }}</b><em data-cz="count2">0/30</em></span><input type="text" maxlength="30" placeholder="{{ section.settings.text_placeholder | escape }}" data-cz-slot="2"></label>
+          <div class="p2g-cz__art">
+            <div class="p2g-cz__arthead"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 4c1 5.500 2.500 7 8 8-5.500 1-7 2.500-8 8-1-5.500-2.500-7-8-8 5.500-1 7-2.500 8-8ZM4.500 1.500l2.500 2.500-2.500 2.500L2 4z"/></svg><h3>{{ section.settings.art_title }}</h3></div>
+            <div class="p2g-cz__artgrid" data-cz="artgrid"></div>
+            <button type="button" class="p2g-cz__more" data-cz="artmore" hidden>{{ section.settings.art_more }}</button>
+            <div class="p2g-cz__artform"><input type="text" maxlength="24" placeholder="{{ section.settings.art_placeholder | escape }}" data-cz="arttext"><button type="button" data-cz="artadd">{{ section.settings.art_add }}</button></div>
+          </div>
+          <details class="p2g-cz__adv">
+            <summary>{{ section.settings.text_more }}</summary>
+            <button type="button" class="p2g-cz__btn" data-cz="addtext">+ {{ section.settings.text_button }}</button>
+            <div class="p2g-cz__presets" data-cz="presets"></div>
+          </details>
+        </section>
+
+        <section class="p2g-cz__card"{% unless section.settings.show_spice %} hidden{% endunless %}>
+          <div class="p2g-cz__cardhead"><h2>{{ section.settings.spice_title }}</h2></div>
+          <h3 class="p2g-cz__sub">{{ section.settings.stickers_title }}</h3>
+          <div class="p2g-cz__tiles" data-cz="stickers"></div>
+          <h3 class="p2g-cz__sub">{{ section.settings.masks_title }}</h3>
+          <div class="p2g-cz__tiles p2g-cz__tiles--mask" data-cz="masks"></div>
+          <h3 class="p2g-cz__sub">{{ section.settings.backgrounds_title }}</h3>
+          <div class="p2g-cz__tiles p2g-cz__tiles--bg" data-cz="bgs"></div>
+        </section>
+
+        <section class="p2g-cz__card" data-cz="layercard" hidden>
+          <div class="p2g-cz__cardhead"><h2>Layers</h2></div>
+          <ol class="p2g-cz__layers" data-cz="layers"></ol>
+        </section>
+
+        {%- if section.settings.help != blank -%}<div class="p2g-cz__help rte">{{ section.settings.help }}</div>{%- endif -%}
+      </div>
+
+      <div class="p2g-cz__cta">
+        <button type="button" data-cz="continue"><span>{{ section.settings.cta_label }}</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </div>
+    </aside>
   </div>
 
   <div class="p2g-cz__inspopanel" data-cz="inspopanel" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.inspiration_label | escape }}">
@@ -250,6 +281,20 @@
   "settings": [
     { "type": "header", "content": "Look" },
     { "type": "color", "id": "accent", "label": "Accent color", "default": "#EA580C" },
+    { "type": "header", "content": "Customer tools" },
+    { "type": "checkbox", "id": "bg_remove", "label": "Offer automatic background removal", "info": "Runs free in the customer's browser. The first photo downloads a 44 MB model, later photos are quick.", "default": true },
+    { "type": "text", "id": "bg_label", "label": "Background removal label", "default": "Remove image background" },
+    { "type": "text", "id": "bg_info", "label": "Background removal tooltip", "default": "We cut the background out of your photo automatically. Switch it off to keep the original." },
+    { "type": "text", "id": "bg_working", "label": "Background removal progress message", "default": "Removing background… the first photo can take a little while" },
+    { "type": "text", "id": "art_title", "label": "Word Art title", "default": "Word Art" },
+    { "type": "text", "id": "art_more", "label": "Word Art show all link", "default": "See all 16 styles" },
+    { "type": "text", "id": "art_placeholder", "label": "Word Art placeholder", "default": "Enter text to stylise..." },
+    { "type": "text", "id": "art_add", "label": "Word Art button", "default": "Add" },
+    { "type": "checkbox", "id": "show_spice", "label": "Show stickers, masks and backgrounds", "default": true },
+    { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
+    { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },
+    { "type": "text", "id": "masks_title", "label": "Masks title", "default": "Add Masks" },
+    { "type": "text", "id": "backgrounds_title", "label": "Backgrounds title", "default": "Add Backgrounds" },
     { "type": "header", "content": "Print area" },
     { "type": "paragraph", "content": "The design is placed inside a rectangle on the product photo. Values are percentages of the photo. Add one line per product type below to override." },
     { "type": "range", "id": "area_top", "label": "Top", "min": 0, "max": 80, "step": 1, "unit": "%", "default": 26 },
@@ -257,6 +302,8 @@
     { "type": "range", "id": "area_width", "label": "Width", "min": 10, "max": 100, "step": 1, "unit": "%", "default": 44 },
     { "type": "text", "id": "area_ratio", "label": "Width / height ratio", "info": "0.8 is portrait, 1 is square, 1.3 is landscape.", "default": "0.8" },
     { "type": "textarea", "id": "area_map", "label": "Per-product print areas", "info": "One per line: keyword:top,left,width,ratio. Keyword is matched in the product handle, type or title. Example: hoodie:30,30,40,0.8", "default": "hoodie:30,30,40,0.8\nsweat:30,30,40,0.8\nbaby:28,30,40,0.8\nblanket:14,12,76,1\ntowel:12,18,64,0.8" },
+    { "type": "text", "id": "print_area_label", "label": "Print area button and label", "default": "Print area" },
+    { "type": "textarea", "id": "size_map", "label": "Print size shown to customers", "info": "One per line: keyword:size. Keywords: tee, hoodie, blanket, towel. Check these against your printer. Leave empty to hide the size.", "default": "tee:14 × 16 in (35.6 × 40.6 cm)\nhoodie:12 × 10 in (30.5 × 25.4 cm)\nblanket:30 × 38 in (76.2 × 96.5 cm)\ntowel:12 × 18 in (30.5 × 45.7 cm)" },
     { "type": "checkbox", "id": "use_samples", "label": "Use the built-in blank product photos", "info": "Tee, hoodie (front and back), blanket and towel, recoloured to the colour the customer picks. Your own blank photos below take priority.", "default": true },
     { "type": "select", "id": "fallback_mockup", "label": "When no blank photo is found", "info": "Add blank photos with the 'Blank product photo' blocks below, or upload them to the product and put the word blank in the image's alt text (for example: blank black). Otherwise this fallback is used.", "default": "silhouette", "options": [ { "value": "silhouette", "label": "Show a plain generated product" }, { "value": "variant", "label": "Use the product photo" } ] },
     { "type": "text", "id": "colour_label", "label": "Colour row label", "default": "Colour" },
@@ -270,16 +317,22 @@
     { "type": "textarea", "id": "colour_map", "label": "Colour swatches (Name:#hex per line)", "default": "Black:#111111\nWhite:#FFFFFF\nNatural:#E8DFD0\nCream:#EFE6D2\nSand:#D8C9AE\nKhaki:#B9A878\nCharcoal:#3A3A3C\nDark Grey:#4B5563\nGrey:#9CA3AF\nGray:#9CA3AF\nNavy:#1F2A44\nNavy Blue:#1F2A44\nBlue:#2F5FA7\nLight Blue:#9CC3E6\nRed:#B3261E\nBurgundy:#6D1F2C\nOrange:#E8772E\nYellow:#E7C94B\nGreen:#2F6B4F\nForest Green:#24472F\nPurple:#6B4BA0\nPink:#F2B8C6\nDusty Rose:#D9A5AE" },
     { "type": "header", "content": "Labels" },
     { "type": "text", "id": "loading_label", "label": "Loading title", "default": "Loading…" },
-    { "type": "text", "id": "upload_title", "label": "Upload tab title", "default": "Add your photos" },
-    { "type": "text", "id": "upload_hint", "label": "Upload hint", "default": "Pick clear, well lit photos. You can move, resize and rotate them on the product." },
-    { "type": "text", "id": "upload_button", "label": "Upload button", "default": "Upload photos" },
-    { "type": "text", "id": "text_title", "label": "Text tab title", "default": "Add text" },
+    { "type": "text", "id": "upload_title", "label": "Upload card title", "default": "Upload Your Images" },
+    { "type": "text", "id": "upload_button", "label": "Upload button", "default": "Upload Image" },
+    { "type": "text", "id": "text_title", "label": "Text card title", "default": "Add Your Text" },
+    { "type": "text", "id": "text_1_label", "label": "First text field", "default": "TEXT OPTION 1" },
+    { "type": "text", "id": "text_2_label", "label": "Second text field", "default": "TEXT OPTION 2" },
+    { "type": "text", "id": "text_placeholder", "label": "Text field placeholder", "default": "Enter your text..." },
+    { "type": "text", "id": "text_more", "label": "More text styles link", "default": "More text styles" },
     { "type": "text", "id": "text_button", "label": "Add text button", "default": "Add text" },
-    { "type": "text", "id": "add_label", "label": "Top button (starts the order steps)", "default": "Review & add" },
+    { "type": "text", "id": "edit_title", "label": "Edit card title", "default": "Edit selection" },
+    { "type": "text", "id": "edit_done", "label": "Edit card done button", "default": "Done" },
+    { "type": "text", "id": "next_label", "label": "Top button", "default": "Next" },
+    { "type": "text", "id": "cta_label", "label": "Bottom button", "default": "Continue" },
     { "type": "text", "id": "adding_label", "label": "Adding label", "default": "Adding…" },
-    { "type": "number", "id": "max_uploads", "label": "Maximum photos", "default": 8 },
+    { "type": "number", "id": "max_uploads", "label": "Maximum photos", "default": 10 },
     { "type": "text", "id": "footer_note", "label": "Footer note", "default": "Preview only. Final print colours may vary slightly." },
-    { "type": "richtext", "id": "help", "label": "Help text (Product tab)" },
+    { "type": "richtext", "id": "help", "label": "Help text (bottom of the panel)" },
     { "type": "header", "content": "Messages" },
     { "type": "text", "id": "err_empty", "label": "Empty design message", "default": "Add a photo or some text first." },
     { "type": "text", "id": "err_product", "label": "No product message", "default": "We couldn't find that product. Choose one to customise." },
