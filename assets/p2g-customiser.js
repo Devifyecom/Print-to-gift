@@ -380,6 +380,7 @@
   function drawObj(c, o, scale, ox, oy) {
     if (o.hidden) return;
     c.save(); c.translate(ox + o.x * scale, oy + o.y * scale); c.rotate(o.rot || 0); c.scale(scale, scale); c.globalAlpha = o.opacity == null ? 1 : o.opacity;
+    var pi = o.type === 'image' && imgs[o.imgId]; if (pi && pi.cutting && !pi.cut) c.globalAlpha *= .18;
     if (o.type === 'image') { var ic = imgCanvas(o); if (ic) { if (o.flip) c.scale(-1, 1); c.drawImage(ic, -o.w / 2, -o.h / 2, o.w, o.h); } }
     else drawText(c, o, textInfo(o));
     c.restore();
@@ -458,8 +459,9 @@
       setWorking(1);
       im.cutting = FX.removeBackground(im.el).then(function (c) { im.cut = c; return true; }, function (e) {
         if (window.console) console.warn('[p2g] background removal failed', e);
-        im.cutting = null; say('We couldn\u2019t remove the background from that photo, so we kept the original.'); return false;
+        im.cutting = null; render(); say('We couldn\u2019t remove the background from that photo, so we kept the original.'); return false;
       }).then(function (ok) { setWorking(-1); return ok; });
+      render();
     }
     return im.cutting;
   }
@@ -498,6 +500,17 @@
   }
   el.file.addEventListener('change', function () { handleFiles(el.file.files); });
   q('upbtn').addEventListener('click', function () { el.file.click(); });
+  function warm() { if (autoCut()) FX.warm(); }
+  [el.drop, q('upbtn'), q('tplup'), q('tpls')].forEach(function (n) { if (n) n.addEventListener('pointerdown', warm); });
+  el.drop.addEventListener('dragenter', warm);
+  if (q('autobg')) q('autobg').addEventListener('change', function () {
+    var on = this.checked;
+    objs.filter(function (o) { return o.type === 'image' && imgs[o.imgId] && !imgs[o.imgId].gen && !!o.cut !== on; }).forEach(function (o) {
+      var p = applyCut(o, on), id = o.id;
+      if (o.tpl === 'photo') p.then(function () { var t = byId(id); if (t && t.tpl === 'photo' && onSide(t)) layoutTpl(); });
+    });
+    render();
+  });
   ['dragover', 'dragenter'].forEach(function (e) { el.drop.addEventListener(e, function (ev) { ev.preventDefault(); el.drop.classList.add('is-over'); }); });
   ['dragleave', 'drop'].forEach(function (e) { el.drop.addEventListener(e, function (ev) { ev.preventDefault(); el.drop.classList.remove('is-over'); }); });
   el.drop.addEventListener('drop', function (ev) { if (ev.dataTransfer && ev.dataTransfer.files) handleFiles(ev.dataTransfer.files); });

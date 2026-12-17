@@ -17,6 +17,7 @@
       "let chain = Promise.resolve();",
       "onmessage = (e) => { chain = chain.then(async () => {",
       "  try { if (!p) p = get().catch(x => { p = null; throw x; });",
+      "    if (e.data.warm) { await p; return; }",
       "    const out = await (await p)(e.data.url); const im = Array.isArray(out) ? out[0] : out;",
       "    postMessage({ id: e.data.id, w: im.width, h: im.height, data: im.data });",
       "  } catch (x) { postMessage({ id: e.data.id, err: String(x) }); }",
@@ -28,6 +29,8 @@
     worker.onerror = function () { var all = jobs; jobs = {}; worker = null; Object.keys(all).forEach(function (k) { clearTimeout(all[k].t); all[k].rej(new Error('worker')); }); };
     return worker;
   }
+  /* start downloading the model before the customer has finished picking a photo */
+  FX.warm = function () { try { getWorker().postMessage({ warm: 1 }); } catch (e) {} };
   /* returns a canvas with a transparent background */
   FX.removeBackground = function (img) {
     var sc = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -44,7 +47,7 @@
           if (solid < d.w * d.h * .005) return rej(new Error('empty'));
           var c = cv(d.w, d.h); c.getContext('2d').putImageData(new ImageData(px, d.w, d.h), 0, 0); res(c);
         }), no = done(rej);
-        jobs[id] = { res: ok, rej: no, t: setTimeout(function () { delete jobs[id]; no(new Error('timeout')); }, 120000) };
+        jobs[id] = { res: ok, rej: no, t: setTimeout(function () { delete jobs[id]; no(new Error('timeout')); }, 300000) };
         try { getWorker().postMessage({ id: id, url: url }); } catch (e) { clearTimeout(jobs[id].t); delete jobs[id]; no(e); }
       }, 'image/png');
     });
