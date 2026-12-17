@@ -86,6 +86,14 @@ body.p2g-cz-open { overflow:hidden; }
 
 /* preview / mockups */
 .p2g-cz__pvbtn { top:8px; right:8px; padding:12px 16px; }
+.p2g-cz__sides { top:8px; left:50%; transform:translateX(-50%); gap:4px; padding:4px; }
+.p2g-cz__sides[hidden] { display:none; }
+.p2g-cz .p2g-cz__sides button { position:relative; min-width:84px; min-height:0; margin:0; padding:10px 18px; border:0; border-radius:11px; background:transparent; color:var(--p2g-ink); font-size:14px; font-weight:700; line-height:1.2; letter-spacing:0; text-transform:none; box-shadow:none; cursor:pointer; }
+.p2g-cz .p2g-cz__sides button:hover:not(.is-active) { background:var(--p2g-soft); }
+.p2g-cz .p2g-cz__sides button.is-active { background:var(--p2g-accent); color:#fff; }
+.p2g-cz__sides i { display:none; position:absolute; top:6px; right:7px; width:7px; height:7px; border-radius:50%; background:var(--p2g-accent); }
+.p2g-cz__sides button.has-art i { display:block; }
+.p2g-cz__sides button.is-active i { background:#fff; }
 .p2g-cz__pv { position:absolute; inset:0; z-index:4; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:14px; }
 .p2g-cz__pvcard { background:#fff; border-radius:18px; width:min(720px,100%); height:min(920px,100%); display:flex; flex-direction:column; padding:14px 16px 16px; gap:12px; }
 .p2g-cz__pvhead { display:flex; align-items:center; justify-content:space-between; }
@@ -222,6 +230,7 @@ body.p2g-cz-open { overflow:hidden; }
   .p2g-cz .p2g-cz__upbtn { min-height:50px !important; margin-top:14px; font-size:16px; }
   .p2g-cz__art { padding:12px; }
   .p2g-cz__pvbtn { padding:10px; border-radius:12px; } .p2g-cz__pvbtn span { display:none; }
+  .p2g-cz__sides { gap:2px; padding:3px; border-radius:12px; } .p2g-cz .p2g-cz__sides button { min-width:64px; padding:9px 12px; font-size:13px; border-radius:10px; }
   .p2g-cz__pv { padding:6px; } .p2g-cz__pvcard { padding:10px; gap:10px; } .p2g-cz__pvthumbs { justify-content:flex-start; } .p2g-cz__pvthumbs button { flex-basis:66px; }
   .p2g-cz__tpls { gap:6px; } .p2g-cz__tpls button { padding:3px; border-radius:11px; } .p2g-cz__tpls span { font-size:10.5px; }
   .p2g-cz__artgrid { grid-template-columns:repeat(auto-fill,minmax(76px,1fr)); }

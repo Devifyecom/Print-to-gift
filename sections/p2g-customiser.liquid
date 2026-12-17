@@ -32,7 +32,7 @@
       "fallback": {{ section.settings.fallback_mockup | json }},
       "useSamples": {{ section.settings.use_samples | json }},
       "mocks": {
-        "tee": { "front": { "img": {{ 'p2g-mock-tee.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-tee-mask.png' | asset_url | json }} } },
+        "tee": { "front": { "img": {{ 'p2g-mock-tee.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-tee-mask.png' | asset_url | json }} }, "back": { "img": {{ 'p2g-mock-tee-back.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-tee-back-mask.png' | asset_url | json }} } },
         "hoodie": { "front": { "img": {{ 'p2g-mock-hoodie-front.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-hoodie-front-mask.png' | asset_url | json }} }, "back": { "img": {{ 'p2g-mock-hoodie-back.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-hoodie-back-mask.png' | asset_url | json }} } },
         "blanket": { "front": { "img": {{ 'p2g-mock-blanket.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-blanket-mask.png' | asset_url | json }} } },
         "towel": { "front": { "img": {{ 'p2g-mock-towel.jpg' | asset_url | json }}, "mask": {{ 'p2g-mock-towel-mask.png' | asset_url | json }} } }
@@ -87,6 +87,10 @@
         <p class="p2g-cz__working" data-cz="working" role="status" hidden><i></i><span>{{ section.settings.bg_working }}</span></p>
       </div>
       <button type="button" class="p2g-cz__inspo" data-cz="inspo" hidden><img data-cz="inspothumb" alt=""><span>{{ section.settings.inspiration_label }}</span></button>
+      <div class="p2g-cz__float p2g-cz__sides" data-cz="sides" role="group" aria-label="Choose which side to design" hidden>
+        <button type="button" data-cz-side="front" class="is-active" aria-pressed="true">{{ section.settings.front_label }}<i aria-hidden="true"></i></button>
+        <button type="button" data-cz-side="back" aria-pressed="false">{{ section.settings.back_label }}<i aria-hidden="true"></i></button>
+      </div>
       {%- if section.settings.show_preview -%}
       <button type="button" class="p2g-cz__float p2g-cz__pvbtn" data-cz="pvbtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>{{ section.settings.preview_label }}</span></button>
       {%- endif -%}
@@ -104,7 +108,6 @@
       <header class="p2g-cz__top">
         <div class="p2g-cz__ttl"><strong data-cz="title">{{ section.settings.loading_label }}</strong><span data-cz="price"></span></div>
         <button type="button" class="p2g-cz__next" data-cz="add">{{ section.settings.next_label }}</button>
-        <button type="button" class="p2g-cz__ib" data-cz="side" hidden aria-label="Flip between front and back" title="Front / back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
         <button type="button" class="p2g-cz__ib" data-cz="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
         <button type="button" class="p2g-cz__ib" data-cz="redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
         <a class="p2g-cz__ib" href="#" role="button" data-cz="close" aria-label="Close customiser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
@@ -344,6 +347,8 @@
     { "type": "text", "id": "edge_title", "label": "Background edge title", "default": "Edge style" },
     { "type": "text", "id": "edge_torn", "label": "Distressed edge option", "default": "Distressed" },
     { "type": "text", "id": "edge_fade", "label": "Soft fade option", "default": "Soft fade" },
+    { "type": "text", "id": "front_label", "label": "Front side button", "default": "Front" },
+    { "type": "text", "id": "back_label", "label": "Back side button", "default": "Back" },
     { "type": "checkbox", "id": "show_spice", "label": "Show stickers, masks and backgrounds", "default": true },
     { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
     { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },

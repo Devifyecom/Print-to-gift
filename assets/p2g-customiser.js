@@ -115,7 +115,7 @@
 
   /* ---------- built-in blank product photos (recoloured to the selected colour) ---------- */
   var MOCKS = D.mocks || {}, mockMode = 'photo', samples = {}, mockTok = 0;
-  var SAMPLE_AREA = { tee: { front: { top: 26.94, left: 29.64, width: 40.02, ratio: .8744 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } } };
+  var SAMPLE_AREA = { tee: { front: { top: 26.94, left: 29.64, width: 40.02, ratio: .8744 }, back: { top: 23.5, left: 29.64, width: 40.02, ratio: .8744 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } } };
   function sampleKind() {
     if (!D.useSamples || !P) return null;
     var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(), k = /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : /tee|t-shirt|tshirt|shirt/.test(h) ? 'tee' : null;
@@ -164,7 +164,16 @@
   function applySide() {
     var ar = areaFor(side); if (ar) { area = { top: ar.top, left: ar.left, width: ar.width, ratio: ar.ratio }; H = W / area.ratio; }
     var k = sampleKind(), S = k && samples[k + '|' + side]; if (S) el.stage.dataset.ratio = S.w / S.h;
-    var b = q('side'); if (b) { b.hidden = !hasBack(); b.title = side === 'back' ? 'Back (tap for front)' : 'Front (tap for back)'; }
+    syncSides();
+  }
+  function syncSides() {
+    var box = q('sides'); if (!box) return;
+    box.hidden = !hasBack();
+    qa('[data-cz-side]').forEach(function (b) {
+      var sd = b.getAttribute('data-cz-side'), on = sd === side;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on);
+      b.classList.toggle('has-art', objs.some(function (o) { return (o.side || 'front') === sd && !o.hidden; }));
+    });
   }
   function setSide(sd) { if (sd === 'back' && !hasBack()) sd = 'front'; side = sd; selId = null; applySide(); syncEditor(); renderLayers(); fit(); followColour(); }
   function setMock() {
@@ -404,6 +413,7 @@
   }
   function render() {
     if (!area) return;
+    syncSides();
     var cw = el.canvas.width, ch = el.canvas.height; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cw, ch);
     ctx.scale(dpr, dpr);
     ctx.save(); ctx.beginPath(); ctx.rect(ax, ay, W * k, H * k); ctx.clip();
@@ -1049,11 +1059,11 @@
     var tok = ++pv.tok, sides = designSides(); if (sides.indexOf('front') < 0) sides.unshift('front');
     return Promise.all(sides.map(baseShot)).then(function (shots) {
       if (tok !== pv.tok) return;
-      var views = [], main = shots[0], names = { front: 'Front', back: 'Back' };
-      var focus = designSides()[0];
+      var views = [], names = { front: 'Front', back: 'Back' };
+      var focus = designSides()[0], main = shots[focus ? sides.indexOf(focus) : 0];
       shots.forEach(function (sh, i) { views.push({ id: sides[i], name: names[sides[i]], url: toUrl(sh) }); });
       if (focus) views.push({ id: 'close', name: 'Close-up', url: toUrl(closeUp(shots[sides.indexOf(focus)], focus)) });
-      var kind = mockMode === 'sample' && sampleKind(), S_ = kind && samples[kind + '|front'];
+      var kind = mockMode === 'sample' && sampleKind(), S_ = kind && samples[kind + '|' + (focus || 'front')];
       if (S_) { views.push({ id: 'wood', name: 'Flat lay', url: toUrl(scene(main, S_, 'wood')) }); views.push({ id: 'studio', name: 'Studio', url: toUrl(scene(main, S_, 'studio')) }); }
       pv.views = views;
       var t = q('pvthumbs'); t.innerHTML = '';
@@ -1319,7 +1329,7 @@
   el.inspo.addEventListener('click', showInspo);
   q('inspoclose').addEventListener('click', function () { el.inspopanel.hidden = true; });
   el.inspopanel.addEventListener('click', function (e) { if (e.target === el.inspopanel) el.inspopanel.hidden = true; });
-  q('side').addEventListener('click', function () { setSide(side === 'front' ? 'back' : 'front'); });
+  qa('[data-cz-side]').forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('data-cz-side') !== side) setSide(b.getAttribute('data-cz-side')); }); });
   if (!overlay) { document.body.classList.add('p2g-cz-open'); loadProduct(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 })();
