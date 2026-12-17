@@ -50,15 +50,19 @@
   function getProduct(h) {
     return fetch('/products/' + encodeURIComponent(h) + '.js', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
   }
+  var KIND_ORDER = ['tee', 'hoodie', 'blanket', 'towel', 'frame'], picked = D.switchProducts || [];
+  function rankOf(p) { var i = KIND_ORDER.indexOf(kindFor(p)); return i < 0 ? KIND_ORDER.length : i; }
   function loadOthers() {
     if (othersAsked || !D.showProducts || !q('prodcard')) { drawProducts(); return; }
     othersAsked = true;
-    fetch('/products.json?limit=250', { headers: { Accept: 'application/json' } })
+    /* products picked in Theme settings, in that order; otherwise every supported product, grouped by type */
+    (picked.length ? Promise.resolve(picked) : fetch('/products.json?limit=250', { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) {
-        var hs = (j.products || []).filter(function (p) {
-          return kindFor({ handle: p.handle, type: p.product_type, title: p.title, tags: [].concat(p.tags || []) });
-        }).slice(0, 12).map(function (p) { return p.handle; });
+        return (j.products || []).map(function (p, i) { var x = { handle: p.handle, type: p.product_type, title: p.title, tags: [].concat(p.tags || []) }; return { h: p.handle, i: i, k: kindFor(x), r: rankOf(x) }; })
+          .filter(function (x) { return x.k; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+          .slice(0, 12).map(function (x) { return x.h; });
+      })).then(function (hs) {
         return Promise.all(hs.map(function (h) { return getProduct(h).catch(function () { return null; }); }));
       }).then(function (ps) { others = ps.filter(Boolean); drawProducts(); })
       .catch(function () { othersAsked = false; });
@@ -116,11 +120,15 @@
   function drawProducts() {
     var card = q('prodcard'); if (!card || !P) return;
     var list = others.slice();
-    if (!list.some(function (p) { return p.handle === P.handle; })) list.unshift(P);
+    if (!list.some(function (p) { return p.handle === P.handle; })) {
+      var at = 0; if (!picked.length) while (at < list.length && rankOf(list[at]) <= rankOf(P)) at++;
+      list.splice(at, 0, P);
+    }
     card.hidden = !D.showProducts || list.length < 2; if (card.hidden) return;
     var box = q('prods');
-    if (box.children.length !== list.length) {
-      box.innerHTML = '';
+    var key = list.map(function (p) { return p.handle; }).join('|');
+    if (box._key !== key) {
+      box._key = key; box.innerHTML = '';
       list.forEach(function (p) {
         var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-cz-prod', p.handle);
         b.innerHTML = '<canvas width="240" height="240" aria-hidden="true"></canvas><b></b><span></span>';

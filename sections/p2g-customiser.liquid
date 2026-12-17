@@ -53,6 +53,7 @@
       "bgRemove": {{ section.settings.bg_remove | json }},
       "matchLabel": {{ section.settings.template_match | json }},
       "showProducts": {{ section.settings.show_products | json }},
+      "switchProducts": [{% for p2g_p in settings.p2g_switch_products %}{{ p2g_p.handle | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
       "backRemoved": {{ section.settings.back_removed_msg | json }},
       "noBack": {{ section.settings.products_no_back | json }},
       "upsellLimit": {{ section.settings.upsell_limit }},
