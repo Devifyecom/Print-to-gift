@@ -53,6 +53,7 @@
       "bgRemove": {{ section.settings.bg_remove | json }},
       "matchLabel": {{ section.settings.template_match | json }},
       "showProducts": {{ section.settings.show_products | json }},
+      "backRemoved": {{ section.settings.back_removed_msg | json }},
       "noBack": {{ section.settings.products_no_back | json }},
       "upsellLimit": {{ section.settings.upsell_limit }},
       "strings": {
@@ -117,6 +118,18 @@
       </header>
 
       <div class="p2g-cz__panel" data-cz="panel">
+        <section class="p2g-cz__card p2g-cz__backcard" data-cz="backcard" hidden>
+          <div data-cz="backgate">
+            <div class="p2g-cz__cardhead"><h2>{{ section.settings.back_empty_title }}</h2></div>
+            <p>{{ section.settings.back_empty_text }}</p>
+            <button type="button" class="p2g-cz__upbtn" data-cz="backadd"><span aria-hidden="true">+</span> {{ section.settings.back_add_label }}</button>
+            <button type="button" class="p2g-cz__backalt" data-cz="backskip">{{ section.settings.back_skip_label }}</button>
+          </div>
+          <div data-cz="backlive">
+            <div class="p2g-cz__cardhead"><h2>{{ section.settings.back_live_title }}</h2></div>
+            <button type="button" class="p2g-cz__backdel" data-cz="backdel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6"/></svg> {{ section.settings.back_remove_label }}</button>
+          </div>
+        </section>
         <section class="p2g-cz__card" data-cz="editcard" hidden>
           <div class="p2g-cz__cardhead"><h2>{{ section.settings.edit_title }}</h2><button type="button" class="p2g-cz__done" data-cz="deselect">{{ section.settings.edit_done }}</button></div>
           <div data-cz="editor">
@@ -361,6 +374,13 @@
     { "type": "text", "id": "products_no_back", "label": "Message when a product has no back print", "default": "This product only prints on the front. Your back design is saved for products with a back." },
     { "type": "text", "id": "front_label", "label": "Front side button", "default": "Front" },
     { "type": "text", "id": "back_label", "label": "Back side button", "default": "Back" },
+    { "type": "text", "id": "back_empty_title", "label": "Blank back title", "default": "The back is blank" },
+    { "type": "text", "id": "back_empty_text", "label": "Blank back text", "default": "Nothing will be printed on the back unless you add a design here." },
+    { "type": "text", "id": "back_add_label", "label": "Add back design button", "default": "Add a back design" },
+    { "type": "text", "id": "back_skip_label", "label": "Keep back blank button", "default": "Keep the back blank" },
+    { "type": "text", "id": "back_live_title", "label": "Back design title", "default": "You’re designing the back" },
+    { "type": "text", "id": "back_remove_label", "label": "Remove back design button", "default": "Remove back design" },
+    { "type": "text", "id": "back_removed_msg", "label": "Back design removed message", "default": "Back design removed. Tap undo to bring it back." },
     { "type": "checkbox", "id": "show_spice", "label": "Show stickers, masks and backgrounds", "default": true },
     { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
     { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },

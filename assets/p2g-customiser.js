@@ -315,16 +315,28 @@
     var k = sampleKind(), S = k && samples[k + '|' + side]; if (S) el.stage.dataset.ratio = S.w / S.h;
     syncSides();
   }
+  var backOn = false;
   function syncSides() {
     var box = q('sides'); if (!box) return;
     box.hidden = !hasBack();
+    /* the back stays blank until the customer asks for a back design */
+    var onBack = side === 'back' && hasBack(), gate = onBack && !backOn && !objs.some(function (o) { return o.side === 'back'; });
+    root.classList.toggle('is-backgate', gate);
+    q('backcard').hidden = !onBack; q('backgate').hidden = !gate; q('backlive').hidden = gate;
     qa('[data-cz-side]').forEach(function (b) {
       var sd = b.getAttribute('data-cz-side'), on = sd === side;
       b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on);
       b.classList.toggle('has-art', objs.some(function (o) { return (o.side || 'front') === sd && !o.hidden; }));
     });
   }
-  function setSide(sd) { if (sd === 'back' && !hasBack()) sd = 'front'; side = sd; selId = null; applySide(); syncEditor(); renderLayers(); fit(); followColour(); }
+  /* run fn against another side: slow uploads and cut-outs must finish on the side they started on */
+  function withSide(sd, fn) {
+    if (!sd || sd === side) return fn();
+    var ks = side, ka = area, kh = H, ksel = selId, ar = areaFor(sd) || area;
+    side = sd; area = ar; H = W / ar.ratio;
+    try { return fn(); } finally { side = ks; area = ka; H = kh; selId = ksel; syncEditor(); renderLayers(); render(); }
+  }
+  function setSide(sd) { backOn = false; if (sd === 'back' && !hasBack()) sd = 'front'; side = sd; selId = null; applySide(); syncEditor(); renderLayers(); fit(); followColour(); }
   function setMock() {
     var bl = blankFor(colourName(variant)), u;
     if (bl) { ++mockTok; blankMode = false; mockMode = 'photo'; pickArea(); side = 'front'; applySide(); u = bl.url; }
@@ -658,17 +670,20 @@
     var pending = 0;
     [].slice.call(list).forEach(function (f) {
       if (uploads.length + pending >= D.maxUploads) { uerr(S.limit); return; }
-      pending++; setWorking(1); var myOrd = ordSeq++;
+      pending++; setWorking(1); var myOrd = ordSeq++, mySide = side;
       var p = isHeic(f) ? loadHeic().then(function (h) { return h({ blob: f, toType: 'image/jpeg', quality: .92 }); }).then(function (b) { b = [].concat(b)[0]; return new File([b], f.name.replace(/\.hei[cf]$/i, '.jpg'), { type: 'image/jpeg' }); }) : Promise.resolve(f);
       p.then(function (file) {
         if (!/^image\//.test(file.type)) throw 0;
         var url = URL.createObjectURL(file);
         return loadImg(url).then(function (im) {
           var id = 'u' + (nextId++); imgs[id] = { el: im, file: file, url: url, name: file.name.replace(/\.[^.]+$/, '').slice(0, 24) };
-          uploads.push(id); renderUploads(); addImage(id);
-          var no = byId(selId);
-          if (tplId()) adoptPhoto(no, myOrd);
-          else if (autoCut()) applyCut(no, true);
+          uploads.push(id); renderUploads();
+          withSide(mySide, function () {
+            addImage(id);
+            var no = byId(selId);
+            if (tplId()) adoptPhoto(no, myOrd);
+            else if (autoCut()) applyCut(no, true);
+          });
         });
       }).catch(function () { uerr('That file could not be used. Try a JPG or PNG.'); }).then(function () { pending--; setWorking(-1); });
     });
@@ -683,7 +698,7 @@
     var on = this.checked;
     objs.filter(function (o) { return o.type === 'image' && imgs[o.imgId] && !imgs[o.imgId].gen && !!o.cut !== on; }).forEach(function (o) {
       var p = applyCut(o, on), id = o.id;
-      if (o.tpl === 'photo') p.then(function () { var t = byId(id); if (t && t.tpl === 'photo' && onSide(t)) layoutTpl(); });
+      if (o.tpl === 'photo') p.then(function () { var t = byId(id); if (t && t.tpl === 'photo') withSide(t.side || 'front', layoutTpl); });
     });
     render();
   });
@@ -780,7 +795,7 @@
   var ordSeq = 1;
   function adoptPhoto(o, ord) {
     o.tpl = 'photo'; o.ord = ord || ordSeq++; selId = null; layoutTpl();
-    if (autoCut() || (imgs[o.imgId] && imgs[o.imgId].cut)) applyCut(o, true).then(function () { var t = byId(o.id); if (t && t.tpl === 'photo') layoutTpl(); });
+    if (autoCut() || (imgs[o.imgId] && imgs[o.imgId].cut)) applyCut(o, true).then(function () { var t = byId(o.id); if (t && t.tpl === 'photo') withSide(t.side || 'front', layoutTpl); });
   }
   function tagText(b) { return b.tag != null ? b.tag : FX.templateDefaultTagline(b.tplId); }
   var titleTok = 0;
@@ -1479,6 +1494,15 @@
   el.inspo.addEventListener('click', showInspo);
   q('inspoclose').addEventListener('click', function () { el.inspopanel.hidden = true; });
   el.inspopanel.addEventListener('click', function (e) { if (e.target === el.inspopanel) el.inspopanel.hidden = true; });
+  q('backadd').addEventListener('click', function () { backOn = true; syncSides(); el.panel.scrollTop = 0; });
+  q('backskip').addEventListener('click', function () { setSide('front'); });
+  q('backdel').addEventListener('click', function () {
+    var had = objs.some(function (o) { return o.side === 'back'; });
+    objs = objs.filter(function (o) { return o.side !== 'back'; });
+    selId = null; if (had) commit();
+    setSide('front'); el.panel.scrollTop = 0;
+    if (had) say(D.backRemoved);
+  });
   qa('[data-cz-side]').forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('data-cz-side') !== side) setSide(b.getAttribute('data-cz-side')); }); });
   if (!overlay) { document.body.classList.add('p2g-cz-open'); loadProduct(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
