@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -126,7 +135,29 @@
         "acc_1",
         "acc_2"
       ],
-      "settings": {}
+      "settings": {
+        "accent": "#ea580c",
+        "pad_top": 32,
+        "pad_bottom": 40,
+        "eyebrow": "PRINTTOGIFT CUSTOM",
+        "rating": "",
+        "review_count": "",
+        "reviews_label": "Reviews",
+        "spec": "200 GSM · Combed cotton · Pre-shrunk",
+        "save_label": "SAVE {percent}%",
+        "style_option_names": "style,type,fit",
+        "colour_map": "Black:#111111\nWhite:#FFFFFF\nNatural:#E8DFD0\nCream:#EFE6D2\nSand:#D8C9AE\nKhaki:#B9A878\nCharcoal:#3A3A3C\nDark Grey:#4B5563\nGrey:#9CA3AF\nGray:#9CA3AF\nNavy:#1F2A44\nNavy Blue:#1F2A44\nBlue:#2F5FA7\nLight Blue:#9CC3E6\nRed:#B3261E\nBurgundy:#6D1F2C\nOrange:#E8772E\nYellow:#E7C94B\nGreen:#2F6B4F\nForest Green:#24472F\nPurple:#6B4BA0\nPink:#F2B8C6\nDusty Rose:#D9A5AE",
+        "size_chart_label": "Size chart",
+        "size_range": "XS to 4XL",
+        "size_chart": "",
+        "cta_label": "Customise",
+        "show_add_to_cart": true,
+        "add_label": "Buy plain, no customisation",
+        "adding_label": "Adding…",
+        "added_label": "Added to your bag.",
+        "paylater": "",
+        "tiers_title": "Buy more, save more. Mix designs and sizes."
+      }
     },
     "reviews": {
       "type": "p2g-lookbook-reviews",
@@ -272,15 +303,125 @@
         "q2",
         "q3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Custom printing FAQ",
+        "sub": "Confusion ends here.",
+        "accent": "#ea580c",
+        "pad_top": 40,
+        "pad_bottom": 40
+      }
     },
     "recs": {
       "type": "p2g-product-recs",
-      "settings": {}
+      "settings": {
+        "heading": "You may also like",
+        "collection": "",
+        "limit": 6,
+        "brand": "PRINTTOGIFT CUSTOM",
+        "cta_label": "Customise",
+        "accent": "#ea580c",
+        "pad_top": 40,
+        "pad_bottom": 56
+      }
     },
     "customiser": {
       "type": "p2g-customiser",
-      "settings": {}
+      "settings": {
+        "accent": "#ea580c",
+        "bg_remove": true,
+        "bg_label": "Remove image background",
+        "bg_info": "We cut the background out of your photo automatically. Switch it off to keep the original.",
+        "bg_working": "Removing background… the first photo can take a little while",
+        "art_title": "Word Art",
+        "art_more": "See all 16 styles",
+        "art_placeholder": "Enter text to stylise...",
+        "art_add": "Add",
+        "show_templates": true,
+        "templates_title": "Choose a template",
+        "template_name_label": "NAME OR TITLE",
+        "template_placeholder": "e.g. THE SMITHS",
+        "template_upload": "Add your photos",
+        "template_hint": "Add up to 6 photos. Your first photo is the big one in the middle. You can drag or resize anything afterwards.",
+        "show_preview": true,
+        "preview_label": "Preview",
+        "preview_title": "Your design",
+        "template_match": "Best match",
+        "edge_title": "Edge style",
+        "edge_torn": "Distressed",
+        "edge_fade": "Soft fade",
+        "show_spice": true,
+        "spice_title": "Spice it up",
+        "stickers_title": "Add Stickers",
+        "masks_title": "Add Masks",
+        "backgrounds_title": "Add Backgrounds",
+        "area_top": 26,
+        "area_left": 28,
+        "area_width": 44,
+        "area_ratio": "0.8",
+        "area_map": "hoodie:30,30,40,0.8\nsweat:30,30,40,0.8\nbaby:28,30,40,0.8\nblanket:14,12,76,1\ntowel:12,18,64,0.8",
+        "print_area_label": "Print area",
+        "size_map": "tee:14 × 16 in (35.6 × 40.6 cm)\nhoodie:12 × 10 in (30.5 × 25.4 cm)\nblanket:30 × 38 in (76.2 × 96.5 cm)\ntowel:12 × 18 in (30.5 × 45.7 cm)",
+        "use_samples": true,
+        "fallback_mockup": "silhouette",
+        "colour_label": "Colour",
+        "inspiration_label": "Inspiration",
+        "inspiration_title": "Choose a colour",
+        "mockup_index": 0,
+        "fonts": "Bungee\nAnton\nBebas Neue\nOswald\nPacifico\nPermanent Marker\nPlayfair Display\nFraunces\nPlus Jakarta Sans\nRighteous",
+        "text_colours": "#FFFFFF,#111111,#EA580C,#FACC15,#38BDF8,#A78BFA,#F472B6,#4ADE80",
+        "default_text": "YOUR TEXT",
+        "colour_map": "Black:#111111\nWhite:#FFFFFF\nNatural:#E8DFD0\nCream:#EFE6D2\nSand:#D8C9AE\nKhaki:#B9A878\nCharcoal:#3A3A3C\nDark Grey:#4B5563\nGrey:#9CA3AF\nGray:#9CA3AF\nNavy:#1F2A44\nNavy Blue:#1F2A44\nBlue:#2F5FA7\nLight Blue:#9CC3E6\nRed:#B3261E\nBurgundy:#6D1F2C\nOrange:#E8772E\nYellow:#E7C94B\nGreen:#2F6B4F\nForest Green:#24472F\nPurple:#6B4BA0\nPink:#F2B8C6\nDusty Rose:#D9A5AE",
+        "loading_label": "Loading…",
+        "upload_title": "Upload Your Images",
+        "upload_button": "Upload Image",
+        "text_title": "Add Your Text",
+        "text_1_label": "TEXT OPTION 1",
+        "text_2_label": "TEXT OPTION 2",
+        "text_placeholder": "Enter your text...",
+        "text_more": "More text styles",
+        "text_button": "Add text",
+        "edit_title": "Edit selection",
+        "edit_done": "Done",
+        "next_label": "Next",
+        "cta_label": "Continue",
+        "adding_label": "Adding…",
+        "max_uploads": 10,
+        "footer_note": "Preview only. Final print colours may vary slightly.",
+        "help": "",
+        "err_empty": "Add a photo or some text first.",
+        "err_product": "We couldn't find that product. Choose one to customise.",
+        "err_limit": "You've reached the photo limit.",
+        "review_title": "Review your design",
+        "empty_title": "No design added yet",
+        "confirm_heading": "One quick confirmation",
+        "confirm_text": "I have the rights to this design and I'm happy with how it looks. Good to go.",
+        "empty_text": "You haven't added a photo or text. You can keep designing or buy the plain product.",
+        "continue_label": "Continue",
+        "plain_label": "Skip customisation and buy plain",
+        "keep_designing_label": "Keep designing",
+        "options_title": "Review my design",
+        "options_heading": "Choose colours and sizes",
+        "size_guide_label": "Size Guide",
+        "size_guide": "",
+        "sold_out_label": "Sold out",
+        "tiers": "2:15,3:20,5:25,10:30",
+        "tier_start": "Add {n} to Save {p}%",
+        "tier_next": "Add {n} more to save {p}%",
+        "tier_done": "You're saving {p}%",
+        "discount_label": "Bundle discount:",
+        "cart_label": "Add to Cart",
+        "done_title": "Mission complete",
+        "done_text": "Your design's in the cart",
+        "upsell_heading": "Side quests",
+        "upsell_hint": "Optional: these aren't in your cart.",
+        "upsell_limit": 4,
+        "choose_options_label": "Choose options",
+        "more_products_label": "Show {n} more",
+        "done_cart": "View Cart",
+        "keep_editing_label": "Keep Editing",
+        "new_design_label": "Start New Design",
+        "back_url": "shopify://collections/all"
+      }
     }
   },
   "order": [
