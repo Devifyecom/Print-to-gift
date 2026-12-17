@@ -488,6 +488,7 @@
         },
         "occasion_3": {
           "type": "occasion",
+          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "grandparents",
@@ -512,6 +513,7 @@
         },
         "occasion_5": {
           "type": "occasion",
+          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "maternity",
@@ -524,6 +526,7 @@
         },
         "occasion_6": {
           "type": "occasion",
+          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "newlyweds",
@@ -536,6 +539,7 @@
         },
         "occasion_7": {
           "type": "occasion",
+          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "friends-pets",
@@ -549,7 +553,7 @@
         "occasion_8": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "custom-portrait-collage-graphic-t-shirt",
             "handle": "friends-pets",
             "name": "Pets & Passions",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
