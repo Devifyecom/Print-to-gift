@@ -462,9 +462,11 @@
         "occasion_1": {
           "type": "occasion",
           "settings": {
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "newborn",
             "name": "Newborn",
             "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
+            "image": "shopify://shop_images/71d57e6a-4d06-45b7-a8f2-d5feb2ed8d6d.webp",
             "image_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "alt": "Newborn keepsake example"
           }
@@ -472,6 +474,7 @@
         "occasion_2": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "kids-birthdays",
             "name": "Kids' Birthdays",
             "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
@@ -482,6 +485,7 @@
         "occasion_3": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "grandparents",
             "name": "Grandparents",
             "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
@@ -492,6 +496,7 @@
         "occasion_4": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "anniversary",
             "name": "Anniversaries",
             "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
@@ -502,6 +507,7 @@
         "occasion_5": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "maternity",
             "name": "Maternity Couples",
             "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
@@ -512,6 +518,7 @@
         "occasion_6": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "newlyweds",
             "name": "Newlyweds",
             "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
@@ -522,6 +529,7 @@
         "occasion_7": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "friends-pets",
             "name": "Friends' Birthdays",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
@@ -532,6 +540,7 @@
         "occasion_8": {
           "type": "occasion",
           "settings": {
+            "product": "",
             "handle": "friends-pets",
             "name": "Pets & Passions",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
