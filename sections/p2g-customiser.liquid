@@ -219,8 +219,10 @@
           <div class="p2g-cz__tiles" data-cz="stickers"></div>
           <h3 class="p2g-cz__sub">{{ section.settings.masks_title }}</h3>
           <div class="p2g-cz__tiles p2g-cz__tiles--mask" data-cz="masks"></div>
+          {%- if section.settings.show_backgrounds -%}
           <h3 class="p2g-cz__sub">{{ section.settings.backgrounds_title }}</h3>
           <div class="p2g-cz__tiles p2g-cz__tiles--bg" data-cz="bgs"></div>
+          {%- endif -%}
         </section>
 
         <section class="p2g-cz__card" data-cz="layercard" hidden>
@@ -346,6 +348,7 @@
     { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
     { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },
     { "type": "text", "id": "masks_title", "label": "Masks title", "default": "Add Masks" },
+    { "type": "checkbox", "id": "show_backgrounds", "label": "Show Add Backgrounds", "default": false },
     { "type": "text", "id": "backgrounds_title", "label": "Backgrounds title", "default": "Add Backgrounds" },
     { "type": "header", "content": "Print area" },
     { "type": "paragraph", "content": "The design is placed inside a rectangle on the product photo. Values are percentages of the photo. Add one line per product type below to override." },

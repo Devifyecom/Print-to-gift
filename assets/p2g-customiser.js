@@ -797,7 +797,7 @@
           selId = null; syncEditor(); commit();
         });
       });
-      q('bgs').appendChild(b);
+      if (q('bgs')) q('bgs').appendChild(b);
     });
   }
   buildExtras();
