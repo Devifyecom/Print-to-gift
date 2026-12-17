@@ -120,15 +120,14 @@
   function drawProducts() {
     var card = q('prodcard'); if (!card || !P) return;
     var list = others.slice();
-    if (!list.some(function (p) { return p.handle === P.handle; })) {
-      var at = 0; if (!picked.length) while (at < list.length && rankOf(list[at]) <= rankOf(P)) at++;
-      list.splice(at, 0, P);
-    }
+    /* the product being customised comes first, the rest keep their order */
+    var cur = list.filter(function (p) { return p.handle === P.handle; })[0] || P;
+    list = [cur].concat(list.filter(function (p) { return p.handle !== P.handle; }));
     card.hidden = !D.showProducts || list.length < 2; if (card.hidden) return;
     var box = q('prods');
     var key = list.map(function (p) { return p.handle; }).join('|');
     if (box._key !== key) {
-      box._key = key; box.innerHTML = '';
+      box._key = key; box.innerHTML = ''; box.scrollLeft = 0;
       list.forEach(function (p) {
         var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-cz-prod', p.handle);
         b.innerHTML = '<canvas width="240" height="240" aria-hidden="true"></canvas><b></b><span></span>';
