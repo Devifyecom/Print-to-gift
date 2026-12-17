@@ -115,7 +115,7 @@
 
   /* ---------- built-in blank product photos (recoloured to the selected colour) ---------- */
   var MOCKS = D.mocks || {}, mockMode = 'photo', samples = {}, mockTok = 0;
-  var SAMPLE_AREA = { tee: { front: { top: 25, left: 33, width: 33.5, ratio: .85 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } } };
+  var SAMPLE_AREA = { tee: { front: { top: 26.94, left: 29.64, width: 40.02, ratio: .8744 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } } };
   function sampleKind() {
     if (!D.useSamples || !P) return null;
     var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(), k = /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : /tee|t-shirt|tshirt|shirt/.test(h) ? 'tee' : null;
@@ -583,11 +583,11 @@
         var same = objs.filter(function (o) { return o.bg && onSide(o) && o.name === bg.name; }).length;
         objs = objs.filter(function (o) { return !(o.bg && onSide(o)); });
         if (same) { if (!byId(selId)) selId = null; syncEditor(); commit(); return; }
-        var id = 'g' + (nextId++), c = FX.background(i, 1400, Math.round(1400 * H / W)), url = c.toDataURL('image/jpeg', .9);
+        var pad = W * .05, bw = W - pad * 2, bh = H - pad * 2, id = 'g' + (nextId++), c = FX.background(i, 1400, Math.round(1400 * bh / bw)), url = c.toDataURL('image/jpeg', .9);
         loadImg(url).then(function (img) {
           imgs[id] = { el: img, url: url, name: bg.name, gen: true };
           objs = objs.filter(function (o) { return !(o.bg && onSide(o)); });
-          objs.unshift({ id: nextId++, side: side, type: 'image', bg: true, imgId: id, x: W / 2, y: H / 2, w: W, h: H, rot: 0, flip: false, opacity: 1, filter: 'none', feather: 0, name: bg.name });
+          objs.unshift({ id: nextId++, side: side, type: 'image', bg: true, imgId: id, x: W / 2, y: H / 2, w: bw, h: bh, rot: 0, flip: false, opacity: 1, filter: 'none', feather: 0, name: bg.name });
           selId = null; syncEditor(); commit();
         });
       });
