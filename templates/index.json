@@ -474,10 +474,11 @@
         "occasion_2": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "kids-birthdays",
             "name": "Kids' Birthdays",
             "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
+            "image": "shopify://shop_images/Gemini_Generated_Image_49cef69c00c650a0.jpg",
             "image_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "alt": "Kids' Birthdays keepsake example"
           }
@@ -485,10 +486,11 @@
         "occasion_3": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "grandparents",
             "name": "Grandparents",
             "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
+            "image": "shopify://shop_images/465c8312-6d45-4194-baab-29b7ff31eff9.webp",
             "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "alt": "Grandparents keepsake example"
           }
@@ -496,10 +498,11 @@
         "occasion_4": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "anniversary",
             "name": "Anniversaries",
             "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
+            "image": "shopify://shop_images/f8fc5d45-e48d-4abd-83a4-52ca78f365f5.webp",
             "image_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "alt": "Anniversaries keepsake example"
           }
@@ -507,10 +510,11 @@
         "occasion_5": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "maternity",
             "name": "Maternity Couples",
             "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
+            "image": "shopify://shop_images/19465e9c-7574-4a9d-be2a-8653039061c1.webp",
             "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "alt": "Maternity Couples keepsake example"
           }
@@ -518,10 +522,11 @@
         "occasion_6": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "newlyweds",
             "name": "Newlyweds",
             "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
+            "image": "shopify://shop_images/a8b46e8b-cf3d-46b7-ac0b-2629a1166cdc.webp",
             "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "alt": "Newlyweds keepsake example"
           }
@@ -529,10 +534,11 @@
         "occasion_7": {
           "type": "occasion",
           "settings": {
-            "product": "",
+            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "friends-pets",
             "name": "Friends' Birthdays",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
+            "image": "shopify://shop_images/Gemini_Generated_Image_78cc8002a329467c.jpg",
             "image_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
             "alt": "Friends' Birthdays keepsake example"
           }
@@ -544,6 +550,7 @@
             "handle": "friends-pets",
             "name": "Pets & Passions",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
+            "image": "shopify://shop_images/PDP-31.jpg",
             "image_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
             "alt": "Pets & Passions keepsake example"
           }
