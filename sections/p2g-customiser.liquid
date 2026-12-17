@@ -169,6 +169,14 @@
         </section>
         {%- endif -%}
 
+        <section class="p2g-cz__card" data-cz="edgecard" hidden>
+          <div class="p2g-cz__cardhead"><h2>{{ section.settings.edge_title }}</h2></div>
+          <div class="p2g-cz__seg" role="group" aria-label="{{ section.settings.edge_title | escape }}">
+            <button type="button" data-edge="torn">{{ section.settings.edge_torn }}</button>
+            <button type="button" data-edge="fade">{{ section.settings.edge_fade }}</button>
+          </div>
+        </section>
+
         <section class="p2g-cz__card" data-cz="optcard" hidden>
           <div data-cz="options"></div>
         </section>
@@ -328,6 +336,9 @@
     { "type": "text", "id": "preview_label", "label": "Preview button", "default": "Preview" },
     { "type": "text", "id": "preview_title", "label": "Preview window title", "default": "Your design" },
     { "type": "text", "id": "template_match", "label": "Template badge for the selected colour", "default": "Best match" },
+    { "type": "text", "id": "edge_title", "label": "Background edge title", "default": "Edge style" },
+    { "type": "text", "id": "edge_torn", "label": "Distressed edge option", "default": "Distressed" },
+    { "type": "text", "id": "edge_fade", "label": "Soft fade option", "default": "Soft fade" },
     { "type": "checkbox", "id": "show_spice", "label": "Show stickers, masks and backgrounds", "default": true },
     { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
     { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },

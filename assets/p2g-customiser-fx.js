@@ -190,8 +190,8 @@
     return null;
   };
   function tpl(id) { return FX.templates.filter(function (t) { return t.id === id; })[0] || FX.templates[0]; }
-  FX.templateBackground = function (id, w, h) {
-    var c = cv(w, h); tpl(id).draw(c.getContext('2d'), w, h, rng(5)); fadeEdges(c, .2); return c;
+  FX.templateBackground = function (id, w, h, fade) {
+    var c = cv(w, h); tpl(id).draw(c.getContext('2d'), w, h, rng(5)); if (fade) fadeEdges(c, fade); return c;
   };
   FX.templateTitle = function (id, text) {
     return loadFonts().then(function () { return drawArt(tpl(id).art, text.toUpperCase(), Math.round(Math.min(260, 2500 / Math.max(5, text.length)))); });
@@ -199,7 +199,7 @@
   FX.templateThumb = function (t) {
     return loadFonts().then(function () {
       var c = cv(240, 275), x = c.getContext('2d'); x.fillStyle = t.shirt || '#111'; x.fillRect(0, 0, 240, 275);
-      x.drawImage(FX.templateBackground(t.id, 240, 275), 0, 0);
+      x.drawImage(FX.templateBackground(t.id, 240, 275, .2), 0, 0);
       x.fillStyle = t.shirt ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.3)';
       [[55, 150, 24], [185, 150, 24], [120, 125, 34]].forEach(function (p) {
         x.beginPath(); x.arc(p[0], p[1], p[2], 0, 7); x.fill();
@@ -358,5 +358,34 @@
     for (var y = 0; y < h; y++) { var ry = ramp(y, h); for (var k = 0; k < w; k++) d[(y * w + k) * 4 + 3] *= rx[k] * ry; }
     x.putImageData(id, 0, 0);
   }
+  /* distressed (torn) edge: an alpha mask with wavy, ripped sides. topFade > 0 fades the top out instead of tearing it. */
+  var maskCache = {};
+  FX.edgeMask = function (ratio, topFade) {
+    var key = ratio.toFixed(3) + '|' + topFade; if (maskCache[key]) return maskCache[key];
+    var w = 1000, h = Math.round(w / ratio), c = cv(w, h), x = c.getContext('2d'), id = x.createImageData(w, h), d = id.data, r = rng(23);
+    var amp = Math.min(w, h) * .03;
+    function side(n) {
+      var out = new Float32Array(n);
+      [[170, .55], [55, .45], [17, .38], [5, .28]].forEach(function (o) {
+        var step = o[0], a = r();
+        for (var s = 0; s < n; s += step) {
+          var b = r();
+          for (var k = 0; k < step && s + k < n; k++) { var t = k / step; t = t * t * (3 - 2 * t); out[s + k] += (a + (b - a) * t) * o[1] * amp; }
+          a = b;
+        }
+      });
+      return out;
+    }
+    var L = side(h), Rr = side(h), T = side(w), B = side(w);
+    for (var py = 0; py < h; py++) for (var px = 0; px < w; px++) {
+      var e = Math.min(px - L[py], w - 1 - px - Rr[py], h - 1 - py - B[px]);
+      if (!topFade) e = Math.min(e, py - T[px]);
+      var al = Math.max(0, Math.min(1, e / 1.6));
+      if (al && e < amp * .9 && r() < .22 * Math.pow(1 - e / (amp * .9), 2)) al = 0;
+      if (topFade) { var f = Math.min(1, py / (h * topFade)); al *= f * f * (3 - 2 * f); }
+      d[(py * w + px) * 4 + 3] = al * 255;
+    }
+    x.putImageData(id, 0, 0); maskCache[key] = c; return c;
+  };
   FX.background = function (i, w, h, fade) { var c = cv(w, h); FX.backgrounds[i].draw(c.getContext('2d'), w, h, rng(11 + i * 97)); if (fade) fadeEdges(c, fade); return c; };
 })();

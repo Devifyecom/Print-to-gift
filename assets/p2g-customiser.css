@@ -106,6 +106,10 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__pvghost { background:#fff; border:2px solid var(--p2g-ink); color:var(--p2g-ink); }
 .p2g-cz__pvgo { background:var(--p2g-accent); border:0; color:#fff; }
 
+.p2g-cz__seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; background:#fff; border-radius:14px; }
+.p2g-cz__seg button { min-height:44px !important; border:0; border-radius:10px; background:transparent; color:var(--p2g-ink); font-weight:700; font-size:14px; }
+.p2g-cz__seg button.is-active { background:var(--p2g-ink); color:#fff; }
+
 /* switch */
 .p2g-cz__switch { position:relative; display:flex; align-items:center; gap:14px; margin-bottom:18px; font-weight:700; font-size:15px; cursor:pointer; }
 .p2g-cz__switch input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }

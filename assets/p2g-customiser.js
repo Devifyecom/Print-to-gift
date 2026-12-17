@@ -385,12 +385,28 @@
     else drawText(c, o, textInfo(o));
     c.restore();
   }
+  /* draws one side's objects. With a distressed background, the background and the customer's photos are clipped to its torn edge. */
+  var edgeLayer = document.createElement('canvas');
+  function drawScene(c, list, scale, ox, oy) {
+    var bg = list.filter(function (o) { return o.bg && o.edge === 'torn' && !o.hidden; })[0];
+    if (!bg) { list.forEach(function (o) { drawObj(c, o, scale, ox, oy); }); return; }
+    function inBox(o) { return o === bg || (o.type === 'image' && imgs[o.imgId] && !imgs[o.imgId].gen); }
+    var t = edgeLayer, x = t.getContext('2d');
+    if (t.width !== c.canvas.width || t.height !== c.canvas.height) { t.width = c.canvas.width; t.height = c.canvas.height; }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, t.width, t.height);
+    x.setTransform(c.getTransform()); x.imageSmoothingQuality = 'high';
+    list.forEach(function (o) { if (inBox(o)) drawObj(x, o, scale, ox, oy); });
+    x.save(); x.globalCompositeOperation = 'destination-in'; x.translate(ox + bg.x * scale, oy + bg.y * scale); x.rotate(bg.rot || 0); x.scale(scale, scale);
+    x.drawImage(FX.edgeMask(bg.w / bg.h, bg.tpl ? .2 : 0), -bg.w / 2, -bg.h / 2, bg.w, bg.h); x.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(t, 0, 0); c.restore();
+    list.forEach(function (o) { if (!inBox(o)) drawObj(c, o, scale, ox, oy); });
+  }
   function render() {
     if (!area) return;
     var cw = el.canvas.width, ch = el.canvas.height; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cw, ch);
     ctx.scale(dpr, dpr);
     ctx.save(); ctx.beginPath(); ctx.rect(ax, ay, W * k, H * k); ctx.clip();
-    objs.forEach(function (o) { if (onSide(o)) drawObj(ctx, o, k, ax, ay); });
+    drawScene(ctx, objs.filter(onSide), k, ax, ay);
     ctx.restore();
     if (showArea) {
       ctx.save(); ctx.setLineDash([7, 5]); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.strokeRect(ax + .5, ay + .5, W * k, H * k);
@@ -527,6 +543,38 @@
   q('cut').addEventListener('change', function () { var o = byId(selId); if (o && o.type === 'image') applyCut(o, this.checked); });
   q('deselect').addEventListener('click', function () { selId = null; syncEditor(); renderLayers(); render(); });
 
+  /* ---------- background edge style: distressed or soft fade ---------- */
+  var edgePref = 'torn';
+  function bgBox(tplId_) {
+    if (tplId_) return edgePref === 'torn' ? { w: W * .95, h: H * .855, y: H * (.12 + .855 / 2) } : { w: W, h: H * .88, y: H * .56 };
+    return { w: W * .9, h: H - W * .1, y: H / 2 };
+  }
+  function bgImage(o) {
+    var b = bgBox(o.tplId), pref = edgePref, fade = pref === 'fade', w = o.tplId ? 1200 : 1400, h = Math.round(w * b.h / b.w);
+    var url = (o.tplId ? FX.templateBackground(o.tplId, w, h, fade ? .2 : 0) : FX.background(o.bgi, w, h, fade ? .16 : 0)).toDataURL('image/png');
+    return loadImg(url).then(function (im) {
+      var gid = 'g' + (nextId++); imgs[gid] = { el: im, url: url, name: o.name, gen: true };
+      o.imgId = gid; o.edge = pref; o.w = b.w; o.h = b.h; o.x = W / 2; o.y = b.y; o.rot = 0; o._base = null; o._final = null; return o;
+    });
+  }
+  function syncEdge() {
+    var b = objs.filter(function (o) { return o.bg && onSide(o); })[0];
+    q('edgecard').hidden = !b;
+    if (b && b.edge) edgePref = b.edge;
+    if (b) qa('[data-edge]').forEach(function (n) { var on = n.getAttribute('data-edge') === (b.edge || 'fade'); n.classList.toggle('is-active', on); n.setAttribute('aria-pressed', on); });
+  }
+  qa('[data-edge]').forEach(function (n) {
+    n.addEventListener('click', function () {
+      edgePref = n.getAttribute('data-edge');
+      var b = objs.filter(function (o) { return o.bg && onSide(o); })[0]; if (!b || b.edge === edgePref || (b.bgi == null && !b.tplId)) return;
+      var id = b.id;
+      bgImage(JSON.parse(JSON.stringify(b, function (k_, v) { return k_.charAt(0) === '_' ? undefined : v; }))).then(function (nb) {
+        objs = objs.map(function (o) { return o.id === id ? nb : o; });
+        if (nb.tpl) layoutTpl(); else { syncEditor(); commit(); }
+      });
+    });
+  });
+
   /* ---------- poster templates ---------- */
   function autoCut() { var a = q('autobg'); return D.bgRemove && a && a.checked; }
   function tplBg() { return objs.filter(function (o) { return o.tpl === 'bg' && onSide(o); })[0]; }
@@ -556,7 +604,7 @@
       var im = imgs[o.imgId], s = slots[i]; o.hidden = !s; if (!s) return;
       var cut = o.cut && im.cut;
       if (cut) { o.crop = im.bbox || (im.bbox = bboxOf(im.cut)); o.feather = 0; } else { delete o.crop; o.feather = 28; }
-      o.fadeB = .2;
+      o.fadeB = edgePref === 'torn' ? 0 : .2;
       var c = o.crop || [0, 0, 1, 1], r = (im.el.naturalWidth * c[2]) / (im.el.naturalHeight * c[3]);
       o.h = Math.min(s[2] * H, s[3] * W / r); o.w = o.h * r; o.x = s[0] * W; o.y = s[1] * H - o.h / 2; o.rot = 0; o.z = s[4];
     });
@@ -600,12 +648,11 @@
   }
   function pickTpl(id) {
     if (tplId() === id) { clearTpl(); return; }
-    var fresh = !tplId(), gid = 'g' + (nextId++), url = FX.templateBackground(id, 1200, Math.round(1200 * H / W)).toDataURL('image/png'), sd = side;
-    loadImg(url).then(function (im) {
+    var fresh = !tplId(), sd = side;
+    bgImage({ id: nextId++, side: sd, type: 'image', bg: true, tpl: 'bg', tplId: id, flip: false, opacity: 1, filter: 'none', feather: 0, name: 'Template background' }).then(function (nb) {
       if (sd !== side) return;
-      imgs[gid] = { el: im, url: url, name: id, gen: true };
       objs = objs.filter(function (o) { return !(onSide(o) && (o.bg || o.tpl === 'bg')); });
-      objs.unshift({ id: nextId++, side: sd, type: 'image', bg: true, tpl: 'bg', tplId: id, imgId: gid, x: W / 2, y: H * .56, w: W, h: H * .88, rot: 0, flip: false, opacity: 1, filter: 'none', feather: 0, name: 'Template background' });
+      objs.unshift(nb);
       selId = null;
       if (fresh) {
         var mine = objs.filter(function (o) { return onSide(o) && o.type === 'image' && !imgs[o.imgId].gen; });
@@ -716,11 +763,9 @@
         var same = objs.filter(function (o) { return o.bg && onSide(o) && o.name === bg.name; }).length;
         objs = objs.filter(function (o) { return !(o.bg && onSide(o)); });
         if (same) { if (!byId(selId)) selId = null; syncEditor(); commit(); return; }
-        var pad = W * .05, bw = W - pad * 2, bh = H - pad * 2, id = 'g' + (nextId++), c = FX.background(i, 1400, Math.round(1400 * bh / bw), .16), url = c.toDataURL('image/png');
-        loadImg(url).then(function (img) {
-          imgs[id] = { el: img, url: url, name: bg.name, gen: true };
+        bgImage({ id: nextId++, side: side, type: 'image', bg: true, bgi: i, flip: false, opacity: 1, filter: 'none', feather: 0, name: bg.name }).then(function (nb) {
           objs = objs.filter(function (o) { return !(o.bg && onSide(o)); });
-          objs.unshift({ id: nextId++, side: side, type: 'image', bg: true, imgId: id, x: W / 2, y: H / 2, w: bw, h: bh, rot: 0, flip: false, opacity: 1, filter: 'none', feather: 0, name: bg.name });
+          objs.unshift(nb);
           selId = null; syncEditor(); commit();
         });
       });
@@ -793,7 +838,7 @@
 
   /* ---------- layers ---------- */
   function renderLayers() {
-    syncSlots(); syncTpl();
+    syncSlots(); syncTpl(); syncEdge();
     el.layers.innerHTML = ''; q('layercard').hidden = !objs.length;
     objs.slice().reverse().forEach(function (o) {
       var li = document.createElement('li'); if (o.id === selId) li.className = 'is-sel';
@@ -900,10 +945,10 @@
       c.width = w; c.height = Math.round(w / r); x = c.getContext('2d');
       x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); if (mockImg) x.drawImage(mockImg, 0, 0, c.width, c.height); else drawBlank(x, c.width, c.height, sd);
       sc = (c.width * ar.width / 100) / W; x.save(); x.beginPath(); x.rect(c.width * ar.left / 100, c.height * ar.top / 100, W * sc, Hs * sc); x.clip();
-      list.forEach(function (o) { drawObj(x, o, sc, c.width * ar.left / 100, c.height * ar.top / 100); }); x.restore();
+      drawScene(x, list, sc, c.width * ar.left / 100, c.height * ar.top / 100); x.restore();
     } else {
       sc = w / W; c.width = w; c.height = Math.round(Hs * sc); x = c.getContext('2d');
-      list.forEach(function (o) { drawObj(x, o, sc, 0, 0); });
+      drawScene(x, list, sc, 0, 0);
     }
     return c;
   }
