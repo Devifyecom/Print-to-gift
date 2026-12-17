@@ -274,6 +274,26 @@
         "pb": 56
       }
     },
+    "17975326923b2004b7": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_hTxHka": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_hTxHka"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "faq": {
       "type": "p2g-faq",
       "blocks": {
@@ -342,6 +362,8 @@
         "templates_title": "Choose a template",
         "template_name_label": "NAME OR TITLE",
         "template_placeholder": "e.g. THE SMITHS",
+        "template_tagline_label": "BOTTOM LINE",
+        "template_tagline_placeholder": "e.g. LITTLE SUPERSTAR",
         "template_upload": "Add your photos",
         "template_hint": "Add up to 6 photos. Your first photo is the big one in the middle. You can drag or resize anything afterwards.",
         "show_preview": true,
@@ -351,10 +373,23 @@
         "edge_title": "Edge style",
         "edge_torn": "Distressed",
         "edge_fade": "Soft fade",
+        "show_products": true,
+        "products_title": "See it on other products",
+        "products_no_back": "This product only prints on the front. Your back design is saved for products with a back.",
+        "front_label": "Front",
+        "back_label": "Back",
+        "back_empty_title": "The back is blank",
+        "back_empty_text": "Nothing will be printed on the back unless you add a design here.",
+        "back_add_label": "Add a back design",
+        "back_skip_label": "Keep the back blank",
+        "back_live_title": "You’re designing the back",
+        "back_remove_label": "Remove back design",
+        "back_removed_msg": "Back design removed. Tap undo to bring it back.",
         "show_spice": true,
         "spice_title": "Spice it up",
         "stickers_title": "Add Stickers",
         "masks_title": "Add Masks",
+        "show_backgrounds": false,
         "backgrounds_title": "Add Backgrounds",
         "area_top": 26,
         "area_left": 28,
@@ -429,6 +464,7 @@
   "order": [
     "main",
     "reviews",
+    "17975326923b2004b7",
     "faq",
     "recs",
     "customiser"
