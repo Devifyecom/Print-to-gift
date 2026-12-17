@@ -52,8 +52,17 @@
         "shot_6": {
           "type": "shot",
           "settings": {
-            "image": "shopify://shop_images/6259167195640487882_4096_gpu.jpg",
+            "image": "shopify://shop_images/8282803942653478090_4096_gpu.jpg",
             "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        },
+        "shot_DVAiwh": {
+          "type": "shot",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/7291919752931097926_2048.jpg",
+            "image_url": "",
             "alt": "Customer collage on a vintage photo tee"
           }
         }
@@ -64,7 +73,8 @@
         "badge_3",
         "shot_4",
         "shot_5",
-        "shot_6"
+        "shot_6",
+        "shot_DVAiwh"
       ],
       "settings": {
         "eyebrow": "Personalised keepsakes, made to be unwrapped",
