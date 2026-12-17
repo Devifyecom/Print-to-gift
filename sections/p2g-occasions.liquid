@@ -14,11 +14,15 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign href = '#p2g-studio'
-          if s.studio_product != blank
+          assign linked = false
+          if block.settings.product != blank
+            assign href = block.settings.product.url
+            assign linked = true
+          elsif s.studio_product != blank
             assign href = s.studio_product.url | append: '?preset=' | append: block.settings.handle | append: '#p2g-studio'
           endif
         -%}
-        <li class="p2g-occ__card" {{ block.shopify_attributes }}>
+        <li class="p2g-occ__card{% if linked %} p2g-occ__card--link{% endif %}" {{ block.shopify_attributes }}>
           <div class="p2g-occ__media">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: block.settings.alt, loading: 'lazy' }}
@@ -29,7 +33,7 @@
           <div class="p2g-occ__body">
             <h3 class="p2g-occ__name">{{ block.settings.name }}</h3>
             <p class="p2g-occ__cap">{{ block.settings.caption }}</p>
-            <a class="p2g-occ__cta" href="{{ href }}" data-p2g-preset="{{ block.settings.handle }}">{{ s.cta }}</a>
+            <a class="p2g-occ__cta{% if linked %} p2g-occ__cta--cover{% endif %}" href="{{ href }}"{% unless linked %} data-p2g-preset="{{ block.settings.handle }}"{% endunless %}>{{ s.cta }}</a>
           </div>
         </li>
       {%- endfor -%}
@@ -143,6 +147,12 @@
       "type": "occasion",
       "name": "Occasion",
       "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product link",
+          "info": "Clicking the card opens this product. Leave empty to link to the studio preset below."
+        },
         {
           "type": "text",
           "id": "handle",
