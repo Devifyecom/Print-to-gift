@@ -255,6 +255,7 @@
         "block_8",
         "block_9"
       ],
+      "disabled": true,
       "settings": {
         "show_look": false,
         "look_anchor": "p2g-lookbook",
@@ -313,6 +314,7 @@
     },
     "recs": {
       "type": "p2g-product-recs",
+      "disabled": true,
       "settings": {
         "heading": "You may also like",
         "collection": "",
