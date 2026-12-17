@@ -583,7 +583,7 @@
         var same = objs.filter(function (o) { return o.bg && onSide(o) && o.name === bg.name; }).length;
         objs = objs.filter(function (o) { return !(o.bg && onSide(o)); });
         if (same) { if (!byId(selId)) selId = null; syncEditor(); commit(); return; }
-        var pad = W * .05, bw = W - pad * 2, bh = H - pad * 2, id = 'g' + (nextId++), c = FX.background(i, 1400, Math.round(1400 * bh / bw)), url = c.toDataURL('image/jpeg', .9);
+        var pad = W * .05, bw = W - pad * 2, bh = H - pad * 2, id = 'g' + (nextId++), c = FX.background(i, 1400, Math.round(1400 * bh / bw), .16), url = c.toDataURL('image/png');
         loadImg(url).then(function (img) {
           imgs[id] = { el: img, url: url, name: bg.name, gen: true };
           objs = objs.filter(function (o) { return !(o.bg && onSide(o)); });

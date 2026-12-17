@@ -286,5 +286,12 @@
       });
     } }
   ];
-  FX.background = function (i, w, h) { var c = cv(w, h); FX.backgrounds[i].draw(c.getContext('2d'), w, h, rng(11 + i * 97)); return c; };
+  function fadeEdges(c, amount) {
+    var x = c.getContext('2d'), w = c.width, h = c.height, f = Math.min(w, h) * amount, id = x.getImageData(0, 0, w, h), d = id.data;
+    function ramp(p, n) { var t = Math.min(1, Math.min(p + .5, n - p - .5) / f); return t * t * (3 - 2 * t); }
+    var rx = new Float32Array(w); for (var i = 0; i < w; i++) rx[i] = ramp(i, w);
+    for (var y = 0; y < h; y++) { var ry = ramp(y, h); for (var k = 0; k < w; k++) d[(y * w + k) * 4 + 3] *= rx[k] * ry; }
+    x.putImageData(id, 0, 0);
+  }
+  FX.background = function (i, w, h, fade) { var c = cv(w, h); FX.backgrounds[i].draw(c.getContext('2d'), w, h, rng(11 + i * 97)); if (fade) fadeEdges(c, fade); return c; };
 })();
