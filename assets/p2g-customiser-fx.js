@@ -92,10 +92,10 @@
   function drawArt(a, text, size) {
     var font = (a.weight || 400) + ' ' + size + 'px "' + a.font + '", sans-serif';
     var m = cv(1, 1).getContext('2d'); m.font = font;
-    var tw = Math.ceil(m.measureText(text).width), pad = size, w = tw + pad * 2, h = Math.ceil(size * 2.6 + tw * (Math.abs(a.rot || 0) + (a.arch || 0)));
+    var tw = Math.ceil(m.measureText(text).width), pad = size, w = tw + pad * 2, h = Math.ceil(size * 2.6 * (a.sy || 1) + tw * (Math.abs(a.rot || 0) + (a.arch || 0)));
     var c = cv(w, h), x = c.getContext('2d');
     function each(fn) {
-      x.save(); x.translate(w / 2, h / 2); if (a.rot) x.rotate(a.rot); if (a.skew) x.transform(1, 0, a.skew, 1, 0, 0);
+      x.save(); x.translate(w / 2, h / 2); if (a.sy) x.scale(1, a.sy); if (a.rot) x.rotate(a.rot); if (a.skew) x.transform(1, 0, a.skew, 1, 0, 0);
       x.font = font; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.miterLimit = 2;
       if (!a.arch) { x.textAlign = 'center'; fn(text, 0, 0); }
       else {
@@ -142,6 +142,55 @@
       x.fillStyle = '#000'; x.fillRect(0, 0, 200, 200);
       var s = Math.min(176 / t.width, 120 / t.height); x.drawImage(t, (200 - t.width * s) / 2, (200 - t.height * s) / 2, t.width * s, t.height * s);
       return c.toDataURL('image/png');
+    });
+  };
+
+  /* ---------- poster templates (bootleg style): storm background + chrome title ---------- */
+  function poster(dark, mid, glow) {
+    return function (x, w, h, r) {
+      x.fillStyle = grad(x, h, [dark, mid, mid, dark]); x.fillRect(0, 0, w, h);
+      blobs(x, w, h, r, 30, glow, .2, .28);
+      for (var s = 0; s < 7; s++) {
+        var lx = w * (.08 + r() * .84), ly = h * (.08 + r() * .5), R = w * (.025 + r() * .035), g = x.createRadialGradient(lx, ly, 0, lx, ly, R);
+        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.25, 'rgba(' + glow + ',.5)'); g.addColorStop(1, 'rgba(' + glow + ',0)'); x.fillStyle = g; x.fillRect(lx - R, ly - R, R * 2, R * 2);
+      }
+      x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = 'rgb(' + glow + ')'; x.shadowBlur = w * .035;
+      function bolt(px, py, dir, len, lw) {
+        var pts = [[px, py]], end = py + len;
+        while (py < end) { px += (r() - .5 + dir) * w * .11; py += h * (.025 + r() * .045); pts.push([px, py]); if (lw > w * .0035 && r() < .28) bolt(px, py, (r() - .5) * 1.6, len * .35, lw * .55); }
+        [['rgba(' + glow + ',.8)', lw * 2.6], ['rgba(255,255,255,.95)', lw]].forEach(function (L) {
+          x.strokeStyle = L[0]; x.lineWidth = L[1]; x.beginPath(); pts.forEach(function (p, i) { i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.stroke();
+        });
+      }
+      [[.12, .12, .25], [.3, .06, -.2], [.7, .06, .2], [.88, .14, -.3], [.06, .45, .2], [.94, .42, -.2]].forEach(function (b) { bolt(w * b[0], h * b[1], b[2], h * (.3 + r() * .28), w * .0055); });
+      x.restore();
+    };
+  }
+  function chrome(fill, stroke, shadow) { return { font: 'Playfair Display', weight: 900, sy: 1.38, fill: fill, stroke: stroke, sw: .022, shadow: shadow, depth: .075, sparkle: 1 }; }
+  FX.templates = [
+    { id: 'storm', name: 'Blue Storm', draw: poster('#0d0a26', '#4a2f8f', '168,132,255'), art: chrome(['#1c4f9f', '#4f98df', '#f2faff', '#1a58ad', '#62b0ee'], '#cfe8ff', '#0b2f6b') },
+    { id: 'inferno', name: 'Inferno', draw: poster('#1f0505', '#8f1c12', '255,128,72'), art: chrome(['#a3160b', '#f0702a', '#fff3c4', '#b7210c', '#f9a23b'], '#ffe3a8', '#4d0903') },
+    { id: 'pink', name: 'Pink Haze', draw: poster('#240617', '#97286f', '255,120,210'), art: chrome(['#a81d72', '#f06bbd', '#fff0fa', '#b3247c', '#f794d2'], '#ffd9f0', '#510b36') },
+    { id: 'silver', name: 'Silver Night', draw: poster('#08090c', '#3c434f', '190,210,235'), art: chrome(['#6d7580', '#c3cad3', '#ffffff', '#4f5864', '#d9dee5'], '#f1f5f9', '#1b1f26') }
+  ];
+  function tpl(id) { return FX.templates.filter(function (t) { return t.id === id; })[0] || FX.templates[0]; }
+  FX.templateBackground = function (id, w, h) {
+    var c = cv(w, h); tpl(id).draw(c.getContext('2d'), w, h, rng(5)); fadeEdges(c, .2); return c;
+  };
+  FX.templateTitle = function (id, text) {
+    return loadFonts().then(function () { return drawArt(tpl(id).art, text.toUpperCase(), Math.round(Math.min(260, 2500 / Math.max(5, text.length)))); });
+  };
+  FX.templateThumb = function (t) {
+    return loadFonts().then(function () {
+      var c = cv(240, 275), x = c.getContext('2d'); x.fillStyle = '#111'; x.fillRect(0, 0, 240, 275);
+      x.drawImage(FX.templateBackground(t.id, 240, 275), 0, 0);
+      x.fillStyle = 'rgba(255,255,255,.3)';
+      [[55, 150, 24], [185, 150, 24], [120, 125, 34]].forEach(function (p) {
+        x.beginPath(); x.arc(p[0], p[1], p[2], 0, 7); x.fill();
+        x.beginPath(); x.ellipse(p[0], p[1] + p[2] * 2.7, p[2] * 1.8, p[2] * 1.65, 0, Math.PI, 0); x.fill();
+      });
+      var a = drawArt(t.art, 'NAME', 90), s = 220 / a.width; x.drawImage(a, 10, 10, 220, a.height * s);
+      return c.toDataURL('image/jpeg', .85);
     });
   };
 

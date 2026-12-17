@@ -335,11 +335,11 @@
   /* ---------- image processing ---------- */
   function baseCanvas(o) {
     var im = imgs[o.imgId]; if (!im) return null;
-    var f_ = o.filter || 'none', cut = !!(o.cut && im.cut), key = f_ + '|' + cut + '|' + (o.mask || '');
+    var f_ = o.filter || 'none', cut = !!(o.cut && im.cut), crop = cut && o.crop, key = f_ + '|' + cut + '|' + (o.mask || '') + '|' + (crop ? crop.join() : '') + '|' + (o.fadeB || 0);
     if (o._base && o._baseKey === key) return o._base;
-    var src = cut ? im.cut : im.el, sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, sc = Math.min(1, 2000 / Math.max(sw, sh));
+    var src = cut ? im.cut : im.el, fw = src.naturalWidth || src.width, fh = src.naturalHeight || src.height, cr = crop || [0, 0, 1, 1], sw = fw * cr[2], sh = fh * cr[3], sc = Math.min(1, 2000 / Math.max(sw, sh));
     var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(sw * sc)); c.height = Math.max(1, Math.round(sh * sc));
-    var x = c.getContext('2d'); x.drawImage(src, 0, 0, c.width, c.height);
+    var x = c.getContext('2d'); x.drawImage(src, fw * cr[0], fh * cr[1], sw, sh, 0, 0, c.width, c.height);
     if (f_ !== 'none') {
       var d = x.getImageData(0, 0, c.width, c.height), a = d.data;
       for (var i = 0; i < a.length; i += 4) {
@@ -350,6 +350,10 @@
         else if (f_ === 'pop') { a[i] = clamp((r - 128) * 1.25 + 128 + (r - l) * .5, 0, 255); a[i + 1] = clamp((g - 128) * 1.25 + 128 + (g - l) * .5, 0, 255); a[i + 2] = clamp((b - 128) * 1.25 + 128 + (b - l) * .5, 0, 255); }
       }
       x.putImageData(d, 0, 0);
+    }
+    if (o.fadeB) {
+      var fg = x.createLinearGradient(0, c.height * (1 - o.fadeB), 0, c.height); fg.addColorStop(0, 'rgba(0,0,0,1)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.save(); x.globalCompositeOperation = 'destination-in'; x.fillStyle = fg; x.fillRect(0, 0, c.width, c.height); x.restore();
     }
     if (o.mask) FX.applyMask(x, c.width, c.height, o.mask);
     o._base = c; o._baseKey = key; o._final = null; return c;
@@ -460,11 +464,14 @@
     return im.cutting;
   }
   function applyCut(o, on) {
-    if (!on) { o.cut = false; syncEditor(); commit(); return; }
+    if (!on) {
+      if (o.crop) { var e0 = imgs[o.imgId].el; o.h = o.w * e0.naturalHeight / e0.naturalWidth; delete o.crop; }
+      o.cut = false; syncEditor(); commit(); return Promise.resolve();
+    }
     var id = o.id;
-    cutOut(o.imgId).then(function (ok) {
+    return cutOut(o.imgId).then(function (ok) {
       var t = byId(id); if (!t) return;
-      if (ok) { t.cut = true; renderUploads(); commit(); }
+      if (ok) { t.cut = true; renderUploads(); if (t.tpl !== 'photo') commit(); }
       syncEditor();
     });
   }
@@ -473,7 +480,7 @@
     var pending = 0;
     [].slice.call(list).forEach(function (f) {
       if (uploads.length + pending >= D.maxUploads) { uerr(S.limit); return; }
-      pending++; setWorking(1);
+      pending++; setWorking(1); var myOrd = ordSeq++;
       var p = isHeic(f) ? loadHeic().then(function (h) { return h({ blob: f, toType: 'image/jpeg', quality: .92 }); }).then(function (b) { b = [].concat(b)[0]; return new File([b], f.name.replace(/\.hei[cf]$/i, '.jpg'), { type: 'image/jpeg' }); }) : Promise.resolve(f);
       p.then(function (file) {
         if (!/^image\//.test(file.type)) throw 0;
@@ -481,8 +488,9 @@
         return loadImg(url).then(function (im) {
           var id = 'u' + (nextId++); imgs[id] = { el: im, file: file, url: url, name: file.name.replace(/\.[^.]+$/, '').slice(0, 24) };
           uploads.push(id); renderUploads(); addImage(id);
-          var auto = q('autobg');
-          if (D.bgRemove && auto && auto.checked) applyCut(byId(selId), true);
+          var no = byId(selId);
+          if (tplId()) adoptPhoto(no, myOrd);
+          else if (autoCut()) applyCut(no, true);
         });
       }).catch(function () { uerr('That file could not be used. Try a JPG or PNG.'); }).then(function () { pending--; setWorking(-1); });
     });
@@ -505,6 +513,114 @@
   renderUploads();
   q('cut').addEventListener('change', function () { var o = byId(selId); if (o && o.type === 'image') applyCut(o, this.checked); });
   q('deselect').addEventListener('click', function () { selId = null; syncEditor(); renderLayers(); render(); });
+
+  /* ---------- poster templates ---------- */
+  function autoCut() { var a = q('autobg'); return D.bgRemove && a && a.checked; }
+  function tplBg() { return objs.filter(function (o) { return o.tpl === 'bg' && onSide(o); })[0]; }
+  function tplId() { var b = tplBg(); return b ? b.tplId : null; }
+  function bboxOf(c) {
+    var s = 200 / Math.max(c.width, c.height), t = document.createElement('canvas'); t.width = Math.max(1, Math.round(c.width * s)); t.height = Math.max(1, Math.round(c.height * s));
+    var x = t.getContext('2d'); x.drawImage(c, 0, 0, t.width, t.height);
+    var d = x.getImageData(0, 0, t.width, t.height).data, x0 = t.width, y0 = t.height, x1 = -1, y1 = -1;
+    for (var yy = 0; yy < t.height; yy++) for (var xx = 0; xx < t.width; xx++) if (d[(yy * t.width + xx) * 4 + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    if (x1 < 0) return [0, 0, 1, 1];
+    x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(t.width, x1 + 2); y1 = Math.min(t.height, y1 + 2);
+    return [x0 / t.width, y0 / t.height, (x1 - x0) / t.width, (y1 - y0) / t.height];
+  }
+  /* slots: [centre x, bottom y, max height, max width, depth] as fractions of the print area */
+  var SLOTS = {
+    1: [[.5, 1, .82, .94, 1]],
+    2: [[.35, 1, .8, .66, 2], [.74, .97, .66, .52, 1]],
+    3: [[.5, 1, .82, .62, 2], [.2, .76, .53, .42, 1], [.8, .76, .53, .42, 1]],
+    4: [[.5, 1, .82, .6, 2], [.2, .68, .48, .42, 1], [.8, .63, .44, .42, 1], [.79, 1, .43, .43, 3]],
+    5: [[.5, 1, .82, .58, 2], [.2, .64, .45, .41, 1], [.8, .61, .42, .41, 1], [.79, 1, .43, .43, 3], [.21, 1, .43, .43, 3]],
+    6: [[.5, 1, .82, .56, 2], [.19, .64, .45, .4, 1], [.81, .61, .42, .4, 1], [.82, 1, .42, .38, 3], [.18, 1, .42, .38, 3], [.58, 1, .27, .3, 4]]
+  };
+  function layoutTpl() {
+    var photos = objs.filter(function (o) { return o.tpl === 'photo' && onSide(o); }).sort(function (a, b) { return a.ord - b.ord; });
+    var slots = SLOTS[Math.min(6, photos.length)] || [];
+    photos.forEach(function (o, i) {
+      var im = imgs[o.imgId], s = slots[i]; o.hidden = !s; if (!s) return;
+      var cut = o.cut && im.cut;
+      if (cut) { o.crop = im.bbox || (im.bbox = bboxOf(im.cut)); o.feather = 0; } else { delete o.crop; o.feather = 28; }
+      o.fadeB = .2;
+      var c = o.crop || [0, 0, 1, 1], r = (im.el.naturalWidth * c[2]) / (im.el.naturalHeight * c[3]);
+      o.h = Math.min(s[2] * H, s[3] * W / r); o.w = o.h * r; o.x = s[0] * W; o.y = s[1] * H - o.h / 2; o.rot = 0; o.z = s[4];
+    });
+    photos.sort(function (a, b) { return (a.z || 9) - (b.z || 9); });
+    var mine = function (o) { return onSide(o) && o.tpl; }, bg = tplBg();
+    var title = objs.filter(function (o) { return o.tpl === 'title' && onSide(o); });
+    var rest = objs.filter(function (o) { return !mine(o); });
+    objs = (bg ? [bg] : []).concat(photos, title, rest);
+    if (!byId(selId)) selId = null;
+    syncEditor(); commit();
+  }
+  var ordSeq = 1;
+  function adoptPhoto(o, ord) {
+    o.tpl = 'photo'; o.ord = ord || ordSeq++; selId = null; layoutTpl();
+    if (autoCut() || (imgs[o.imgId] && imgs[o.imgId].cut)) applyCut(o, true).then(function () { var t = byId(o.id); if (t && t.tpl === 'photo') layoutTpl(); });
+  }
+  var titleTok = 0;
+  function renderTitle() {
+    var id = tplId(); if (!id) return;
+    var t = q('tpltext').value.trim(), tok = ++titleTok, sd = side;
+    function drop() { objs = objs.filter(function (o) { return !(o.tpl === 'title' && (o.side || 'front') === sd); }); }
+    if (!t) { drop(); layoutTpl(); return; }
+    FX.templateTitle(id, t).then(function (c) {
+      var gid = 'g' + (nextId++), url = c.toDataURL('image/png');
+      return loadImg(url).then(function (im) {
+        if (tok !== titleTok || sd !== side || !tplId()) return;
+        imgs[gid] = { el: im, url: url, name: t, gen: true };
+        drop();
+        var r = c.width / c.height, w = W * .97, h = w / r;
+        if (h > H * .27) { h = H * .27; w = h * r; }
+        objs.push({ id: nextId++, side: sd, type: 'image', tpl: 'title', art: t, imgId: gid, x: W / 2, y: H * .015 + h / 2, w: w, h: h, rot: 0, flip: false, opacity: 1, filter: 'none', feather: 0, name: t });
+        layoutTpl();
+      });
+    });
+  }
+  function clearTpl() {
+    objs = objs.filter(function (o) { return !(onSide(o) && (o.tpl === 'bg' || o.tpl === 'title')); });
+    objs.forEach(function (o) { if (onSide(o) && o.tpl === 'photo') { delete o.tpl; delete o.fadeB; o.feather = 0; o.hidden = false; } });
+    if (!byId(selId)) selId = null;
+    syncEditor(); commit();
+  }
+  function pickTpl(id) {
+    if (tplId() === id) { clearTpl(); return; }
+    var fresh = !tplId(), gid = 'g' + (nextId++), url = FX.templateBackground(id, 1200, Math.round(1200 * H / W)).toDataURL('image/png'), sd = side;
+    loadImg(url).then(function (im) {
+      if (sd !== side) return;
+      imgs[gid] = { el: im, url: url, name: id, gen: true };
+      objs = objs.filter(function (o) { return !(onSide(o) && (o.bg || o.tpl === 'bg')); });
+      objs.unshift({ id: nextId++, side: sd, type: 'image', bg: true, tpl: 'bg', tplId: id, imgId: gid, x: W / 2, y: H * .56, w: W, h: H * .88, rot: 0, flip: false, opacity: 1, filter: 'none', feather: 0, name: 'Template background' });
+      selId = null;
+      if (fresh) {
+        var mine = objs.filter(function (o) { return onSide(o) && o.type === 'image' && !imgs[o.imgId].gen; });
+        layoutTpl(); mine.forEach(function (m) { adoptPhoto(m); });
+      } else layoutTpl();
+      renderTitle();
+    });
+  }
+  function syncTpl() {
+    var box = q('tpls'); if (!box) return;
+    var id = tplId();
+    q('tplform').hidden = !id;
+    qa('[data-tpl]').forEach(function (b) { var on = b.getAttribute('data-tpl') === id; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
+    var inp = q('tpltext'), t = objs.filter(function (o) { return o.tpl === 'title' && onSide(o); })[0];
+    if (document.activeElement !== inp && (t || !id)) inp.value = t ? t.art : '';
+  }
+  if (q('tpls')) {
+    FX.templates.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-tpl', t.id);
+      var im = document.createElement('img'); im.alt = ''; var sp = document.createElement('span'); sp.textContent = t.name; b.appendChild(im); b.appendChild(sp);
+      FX.templateThumb(t).then(function (u) { im.src = u; });
+      b.addEventListener('click', function () { pickTpl(t.id); });
+      q('tpls').appendChild(b);
+    });
+    var tt = null;
+    q('tpltext').addEventListener('input', function () { clearTimeout(tt); tt = setTimeout(renderTitle, 350); });
+    q('tplup').addEventListener('click', function () { el.file.click(); });
+  }
 
   /* ---------- text option 1 and 2 ---------- */
   function slotObj(n) { return objs.filter(function (o) { return o.type === 'text' && o.slot === n && onSide(o); })[0]; }
@@ -660,7 +776,7 @@
 
   /* ---------- layers ---------- */
   function renderLayers() {
-    syncSlots();
+    syncSlots(); syncTpl();
     el.layers.innerHTML = ''; q('layercard').hidden = !objs.length;
     objs.slice().reverse().forEach(function (o) {
       var li = document.createElement('li'); if (o.id === selId) li.className = 'is-sel';

@@ -153,6 +153,18 @@
           <div class="p2g-cz__qthumbs" data-cz="qthumbs"></div>
         </section>
 
+        {%- if section.settings.show_templates -%}
+        <section class="p2g-cz__card">
+          <div class="p2g-cz__cardhead"><h2>{{ section.settings.templates_title }}</h2></div>
+          <div class="p2g-cz__tpls" data-cz="tpls"></div>
+          <div data-cz="tplform" hidden>
+            <label class="p2g-cz__slot p2g-cz__tplname"><span><b>{{ section.settings.template_name_label }}</b></span><input type="text" maxlength="18" placeholder="{{ section.settings.template_placeholder | escape }}" data-cz="tpltext"></label>
+            <button type="button" class="p2g-cz__upbtn" data-cz="tplup"><span aria-hidden="true">+</span> {{ section.settings.template_upload }}</button>
+            <p class="p2g-cz__tplhint">{{ section.settings.template_hint }}</p>
+          </div>
+        </section>
+        {%- endif -%}
+
         <section class="p2g-cz__card" data-cz="optcard" hidden>
           <div data-cz="options"></div>
         </section>
@@ -290,6 +302,12 @@
     { "type": "text", "id": "art_more", "label": "Word Art show all link", "default": "See all 16 styles" },
     { "type": "text", "id": "art_placeholder", "label": "Word Art placeholder", "default": "Enter text to stylise..." },
     { "type": "text", "id": "art_add", "label": "Word Art button", "default": "Add" },
+    { "type": "checkbox", "id": "show_templates", "label": "Show poster templates", "default": true },
+    { "type": "text", "id": "templates_title", "label": "Templates card title", "default": "Choose a template" },
+    { "type": "text", "id": "template_name_label", "label": "Template name field", "default": "NAME OR TITLE" },
+    { "type": "text", "id": "template_placeholder", "label": "Template name placeholder", "default": "e.g. THE SMITHS" },
+    { "type": "text", "id": "template_upload", "label": "Template upload button", "default": "Add your photos" },
+    { "type": "text", "id": "template_hint", "label": "Template hint", "default": "Add up to 6 photos. Your first photo is the big one in the middle. You can drag or resize anything afterwards." },
     { "type": "checkbox", "id": "show_spice", "label": "Show stickers, masks and backgrounds", "default": true },
     { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
     { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },
