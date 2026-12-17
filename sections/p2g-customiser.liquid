@@ -163,6 +163,7 @@
           <div class="p2g-cz__tpls" data-cz="tpls"></div>
           <div data-cz="tplform" hidden>
             <label class="p2g-cz__slot p2g-cz__tplname"><span><b>{{ section.settings.template_name_label }}</b></span><input type="text" maxlength="18" placeholder="{{ section.settings.template_placeholder | escape }}" data-cz="tpltext"></label>
+            <label class="p2g-cz__slot p2g-cz__tplname"><span><b>{{ section.settings.template_tagline_label }}</b></span><input type="text" maxlength="28" placeholder="{{ section.settings.template_tagline_placeholder | escape }}" data-cz="tpltag"></label>
             <button type="button" class="p2g-cz__upbtn" data-cz="tplup"><span aria-hidden="true">+</span> {{ section.settings.template_upload }}</button>
             <p class="p2g-cz__tplhint">{{ section.settings.template_hint }}</p>
           </div>
@@ -330,6 +331,8 @@
     { "type": "text", "id": "templates_title", "label": "Templates card title", "default": "Choose a template" },
     { "type": "text", "id": "template_name_label", "label": "Template name field", "default": "NAME OR TITLE" },
     { "type": "text", "id": "template_placeholder", "label": "Template name placeholder", "default": "e.g. THE SMITHS" },
+    { "type": "text", "id": "template_tagline_label", "label": "Template tagline field", "default": "BOTTOM LINE" },
+    { "type": "text", "id": "template_tagline_placeholder", "label": "Template tagline placeholder", "default": "e.g. LITTLE SUPERSTAR" },
     { "type": "text", "id": "template_upload", "label": "Template upload button", "default": "Add your photos" },
     { "type": "text", "id": "template_hint", "label": "Template hint", "default": "Add up to 6 photos. Your first photo is the big one in the middle. You can drag or resize anything afterwards." },
     { "type": "checkbox", "id": "show_preview", "label": "Show the Preview button (mockups)", "default": true },

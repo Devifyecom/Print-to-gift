@@ -77,11 +77,11 @@
     if (fontsReady) return fontsReady;
     fontsReady = new Promise(function (res) {
       var l = document.createElement('link'); l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?' + ART.map(function (a) { return 'family=' + a.font.replace(/ /g, '+') + (a.weight ? ':wght@' + a.weight : ''); }).join('&') + '&family=Graduate&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?' + ART.map(function (a) { return 'family=' + a.font.replace(/ /g, '+') + (a.weight ? ':wght@' + a.weight : ''); }).join('&') + '&family=Graduate&family=Barlow+Semi+Condensed:wght@800&display=swap';
       l.onload = l.onerror = res; document.head.appendChild(l);
     }).then(function () {
       if (!document.fonts || !document.fonts.load) return;
-      return Promise.all(ART.map(function (a) { return document.fonts.load((a.weight || 400) + ' 40px "' + a.font + '"').catch(function () {}); }));
+      return Promise.all(ART.concat([{ font: 'Barlow Semi Condensed', weight: 800 }]).map(function (a) { return document.fonts.load((a.weight || 400) + ' 40px "' + a.font + '"').catch(function () {}); }));
     });
     return fontsReady;
   }
@@ -171,8 +171,53 @@
     };
   }
   function chrome(fill, stroke, shadow) { return { font: 'Playfair Display', weight: 900, sy: 1.38, fill: fill, stroke: stroke, sw: .022, shadow: shadow, depth: .075, sparkle: 1 }; }
-  /* `match` picks the template suggested for the selected product colour (first hit in FX.templateFor wins) */
+  function glow(dark, mid, light, bolts) {
+    return function (x, w, h, r) {
+      x.fillStyle = grad(x, h, [dark, mid, mid, dark]); x.fillRect(0, 0, w, h);
+      blobs(x, w, h, r, 26, light, .24, .3);
+      var g = x.createRadialGradient(w / 2, h * .46, 0, w / 2, h * .46, w * .62);
+      g.addColorStop(0, 'rgba(' + light + ',.6)'); g.addColorStop(1, 'rgba(' + light + ',0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = 'rgb(' + light + ')'; x.shadowBlur = w * .04;
+      function bolt(px, py, dir, len, lw) {
+        var pts = [[px, py]], end = py + len;
+        while (py < end) { px += (r() - .5 + dir) * w * .12; py += h * (.025 + r() * .045); pts.push([px, py]); if (lw > w * .0035 && r() < .3) bolt(px, py, (r() - .5) * 1.7, len * .38, lw * .55); }
+        [['rgba(' + light + ',.85)', lw * 2.8], ['rgba(255,255,255,.95)', lw]].forEach(function (L) {
+          x.strokeStyle = L[0]; x.lineWidth = L[1]; x.beginPath(); pts.forEach(function (p, i) { i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.stroke();
+        });
+      }
+      if (bolts) [[.1, .1, .3], [.34, .3, -.35], [.66, .28, .35], [.9, .1, -.3], [.06, .5, .25], [.94, .48, -.25], [.4, .6, -.2], [.62, .58, .25]].forEach(function (b) { bolt(w * b[0], h * b[1], b[2], h * (.28 + r() * .26), w * .006); });
+      for (var s = 0, n = bolts ? 12 : 26; s < n; s++) {
+        var sx = w * (.05 + r() * .9), sy = h * (.05 + r() * .88), R = w * (.014 + r() * (bolts ? .026 : .04));
+        var sg = x.createRadialGradient(sx, sy, 0, sx, sy, R * 1.5);
+        sg.addColorStop(0, 'rgba(255,255,255,.75)'); sg.addColorStop(1, 'rgba(' + light + ',0)'); x.fillStyle = sg; x.fillRect(sx - R * 1.5, sy - R * 1.5, R * 3, R * 3);
+        x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(sx, sy - R);
+        var k = R * .12;
+        x.quadraticCurveTo(sx + k, sy - k, sx + R, sy); x.quadraticCurveTo(sx + k, sy + k, sx, sy + R);
+        x.quadraticCurveTo(sx - k, sy + k, sx - R, sy); x.quadraticCurveTo(sx - k, sy - k, sx, sy - R); x.fill();
+      }
+      x.restore();
+    };
+  }
+  function poster12(id, name, match, shirt, tagline, bg, title, tag, edge) {
+    function art(c, o) { var a = { fill: c, stroke: edge[0], shadow: edge[1] }; for (var k in o) a[k] = o[k]; return a; }
+    return { id: id, name: name, match: match, shirt: shirt, tagline: tagline, draw: glow.apply(null, bg),
+      art: art(title, { font: 'Playfair Display', weight: 900, sy: 1.5, sw: .024, depth: .065, sparkle: 1 }),
+      tagArt: art(tag, { font: 'Barlow Semi Condensed', weight: 800, skew: -.2, sw: .045, depth: .06 }) };
+  }
+  /* `match` picks the template for the selected product colour (first hit in FX.templateFor wins) */
   FX.templates = [
+    poster12('superstar', 'Superstar', /black|charcoal|washed|dark gr[ae]y/, '#2f3032', 'Little Superstar', ['#041026', '#0b4f9a', '60,190,255', 1], ['#c9f6ff', '#43c3f0', '#1766c2', '#0b3f94'], ['#d8f6ff', '#4bb2ee'], ['#06234f', '#020d24']),
+    poster12('blessing', 'Blessing', /cream|natural|ivory|bone|ecru|off.?white/, '#eee7db', 'Our Little Blessing', ['#f3c3b5', '#f7b9ae', '255,226,208', 0], ['#e9b184', '#d98079', '#c25f70', '#9c4054'], ['#d98f86', '#a84d5b'], ['#6d2b34', '#4f1c25']),
+    poster12('loved', 'Forever Loved', /green|olive|forest|emerald|sage/, '#285b40', 'Forever Loved', ['#3a3305', '#8f7a14', '255,224,96', 1], ['#fff4b8', '#e2bd47', '#b8891a', '#8a6207'], ['#fff5c2', '#e0bd4f'], ['#3c2d03', '#1f1701']),
+    poster12('shine', 'Born to Shine', /navy|midnight/, '#1d2b4a', 'Born to Shine', ['#3f1204', '#b7480e', '255,160,70', 0], ['#ffd29a', '#f98b37', '#dd4f12', '#a92d05'], ['#ffd8a8', '#f58a3a'], ['#46140a', '#210803']),
+    poster12('precious', 'Precious', /maroon|burgundy|wine|plum/, '#63242f', 'Our Precious One', ['#210d38', '#6c3f9e', '205,160,255', 1], ['#f2e4ff', '#c99af0', '#9360c9', '#66339a'], ['#f1e2ff', '#bd93e4'], ['#341251', '#1a0729']),
+    poster12('champ', 'Little Champ', /yellow|gold|mustard|honey/, '#d9a842', 'Little Champ', ['#05323b', '#0f7d8c', '110,225,230', 1], ['#9ff0ee', '#27b6c0', '#0d7887', '#07505e'], ['#b4f4f0', '#2eabb5'], ['#042f37', '#021b20']),
+    poster12('star', 'A Star is Born', /slate|steel|denim|indigo|light blue|sky/, '#5a7391', 'A Star is Born', ['#5b1726', '#d85a63', '255,160,150', 0], ['#ffc7b5', '#f98d82', '#e25560', '#b7323f'], ['#ffc5bb', '#f47d7d'], ['#571720', '#2c090e']),
+    poster12('treasure', 'Family Treasure', /sand|tan|beige|khaki|camel|brown|coffee|mocha/, '#cdb491', 'Family Treasure', ['#3b1704', '#9b5220', '240,165,100', 0], ['#eeb27a', '#c26d2d', '#954411', '#672b07'], ['#e5a169', '#a75216'], ['#3b1704', '#210c01']),
+    poster12('legend', 'Little Legend', /royal|cobalt|blue/, '#2b579f', 'Little Legend', ['#3d0636', '#b51e98', '255,110,225', 1], ['#ffc4f2', '#f267d4', '#d32aa8', '#99157c'], ['#ffc9f3', '#ee63cf'], ['#47083b', '#24031d']),
+    poster12('angel', 'Sweet Angel', /pink|rose|blush/, '#dbaaaa', 'Sweet Angel', ['#2e1538', '#80508f', '222,180,235', 0], ['#e7c5ef', '#ac72bc', '#7c428e', '#542463'], ['#e8cdee', '#9c64ab'], ['#361340', '#1d0823']),
+    poster12('world', 'Whole World', /terracotta|rust|clay|brick|orange|coral|peach/, '#c0694e', 'Our Whole World', ['#06343a', '#14828a', '130,230,225', 1], ['#c2f7f1', '#48c2c1', '#158a92', '#095860'], ['#c8f5ef', '#49b6b6'], ['#052f34', '#021b1e']),
+    poster12('hero', 'Little Hero', /gr[ae]y|heather|ash/, '#5b5d60', 'Little Hero', ['#032c24', '#0f8a5c', '120,245,150', 1], ['#d9fb63', '#5fdc62', '#19b59a', '#1976d2'], ['#d6f967', '#31c99b'], ['#04291f', '#021610']),
     { id: 'storm', match: /black/, name: 'Blue Storm', draw: poster('#0d0a26', '#4a2f8f', '168,132,255'), art: chrome(['#1c4f9f', '#4f98df', '#f2faff', '#1a58ad', '#62b0ee'], '#cfe8ff', '#0b2f6b') },
     { id: 'inferno', match: /red|burgundy|maroon/, name: 'Inferno', draw: poster('#1f0505', '#8f1c12', '255,128,72'), art: chrome(['#a3160b', '#f0702a', '#fff3c4', '#b7210c', '#f9a23b'], '#ffe3a8', '#4d0903') },
     { id: 'pink', match: /pink|rose/, name: 'Pink Haze', draw: poster('#240617', '#97286f', '255,120,210'), art: chrome(['#a81d72', '#f06bbd', '#fff0fa', '#b3247c', '#f794d2'], '#ffd9f0', '#510b36') },
@@ -185,7 +230,7 @@
     { id: 'vintage', match: /cream|natural|sand|beige/, shirt: '#e8dfd0', name: 'Vintage', draw: poster('#c9a983', '#e9d6b8', '150,82,42', '96,44,18'), art: chrome(['#6e2f12', '#b7672f', '#f7dfbd', '#7a3515', '#c97c3e'], '#3f1b0a', '#3a1707') }
   ];
   FX.templateFor = function (colour) {
-    var n = String(colour || '').toLowerCase(), order = ['smoke', 'pink', 'inferno', 'midnight', 'gold', 'emerald', 'vintage', 'snow', 'silver', 'storm'];
+    var n = String(colour || '').toLowerCase(), order = ['superstar', 'blessing', 'loved', 'shine', 'precious', 'champ', 'star', 'treasure', 'legend', 'angel', 'world', 'hero', 'smoke', 'inferno', 'snow', 'silver'];
     for (var i = 0; i < order.length; i++) { var t = tpl(order[i]); if (t.match.test(n)) return t.id; }
     return null;
   };
@@ -196,6 +241,12 @@
   FX.templateTitle = function (id, text) {
     return loadFonts().then(function () { return drawArt(tpl(id).art, text.toUpperCase(), Math.round(Math.min(260, 2500 / Math.max(5, text.length)))); });
   };
+  FX.templateTagline = function (id, text) {
+    var t = tpl(id), a = t.tagArt;
+    if (!a) a = { font: 'Barlow Semi Condensed', weight: 800, skew: -.2, sw: .045, depth: .06, fill: t.art.fill.slice(0, 3), stroke: t.art.stroke, shadow: t.art.shadow };
+    return loadFonts().then(function () { return drawArt(a, text.toUpperCase(), Math.round(Math.min(160, 2900 / Math.max(10, text.length)))); });
+  };
+  FX.templateDefaultTagline = function (id) { return tpl(id).tagline || ''; };
   FX.templateThumb = function (t) {
     return loadFonts().then(function () {
       var c = cv(240, 275), x = c.getContext('2d'); x.fillStyle = t.shirt || '#111'; x.fillRect(0, 0, 240, 275);
@@ -206,6 +257,7 @@
         x.beginPath(); x.ellipse(p[0], p[1] + p[2] * 2.7, p[2] * 1.8, p[2] * 1.65, 0, Math.PI, 0); x.fill();
       });
       var a = drawArt(t.art, 'NAME', 90), s = 220 / a.width; x.drawImage(a, 10, 10, 220, a.height * s);
+      if (t.tagline) { var g = drawArt(t.tagArt, t.tagline.toUpperCase(), 60), gs = Math.min(216 / g.width, 34 / g.height); x.drawImage(g, (240 - g.width * gs) / 2, 271 - g.height * gs, g.width * gs, g.height * gs); }
       return c.toDataURL('image/jpeg', .85);
     });
   };
