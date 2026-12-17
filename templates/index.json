@@ -501,6 +501,7 @@
         },
         "occasion_4": {
           "type": "occasion",
+          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "anniversary",
@@ -539,7 +540,6 @@
         },
         "occasion_7": {
           "type": "occasion",
-          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "friends-pets",
