@@ -97,23 +97,18 @@
     "color-hedings-text": "#ff9900",
     "always_mobile_navigation": false,
     "colors_solid_button_labels": "#d43c3c",
-    "sections": {
-      },
     "content_for_index": [],
     "blocks": {
-      "13791442132806306766": {
-        "type": "shopify://apps/customix-personalizer/blocks/app/d207e469-c2f9-4c9c-a8dc-25c6df211067",
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
+        "settings": {}
+      },
+      "12120936241911852800": {
+        "type": "shopify://apps/judge-me-reviews/blocks/reviews_tab/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": true,
         "settings": {
-          "hide_preview": false,
-          "show_preview_by_default": true,
-          "hide_preview_design_btn": false,
-          "show_close_button": false,
-          "border_radius": 10,
-          "save_thumbnail": true,
-          "show_thumbnail": true,
-          "form_selector": "",
-          "media_selector": ""
+          "position": "right"
         }
       }
     }
