@@ -41,8 +41,155 @@
         sel = [variant.option1, variant.option2, variant.option3].slice(0, p.options.length);
         pickArea(); el.title.textContent = p.title; renderOptions(); renderQuickColours(); setMock(); showPrice();
         var f0 = fixUrl(p.featured_image || (p.images && p.images[0])); el.inspo.hidden = !f0 || !(p.images && p.images.length); if (f0) el.inspothumb.src = f0 + (f0.indexOf('?') > -1 ? '&' : '?') + 'width=80';
-        fonts(); seedPresets(); renderEditorFonts(); renderLayers();
+        fonts(); seedPresets(); renderEditorFonts(); renderLayers(); loadOthers();
       }).catch(fail);
+  }
+
+  /* ---------- the same design on other products ---------- */
+  var others = [], othersAsked = false, master = null, derived = null, switching = false, prodT = null;
+  function getProduct(h) {
+    return fetch('/products/' + encodeURIComponent(h) + '.js', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  }
+  function loadOthers() {
+    if (othersAsked || !D.showProducts || !q('prodcard')) { drawProducts(); return; }
+    othersAsked = true;
+    fetch('/products.json?limit=250', { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        var hs = (j.products || []).filter(function (p) {
+          return kindFor({ handle: p.handle, type: p.product_type, title: p.title, tags: [].concat(p.tags || []) });
+        }).slice(0, 12).map(function (p) { return p.handle; });
+        return Promise.all(hs.map(function (h) { return getProduct(h).catch(function () { return null; }); }));
+      }).then(function (ps) { others = ps.filter(Boolean); drawProducts(); })
+      .catch(function () { othersAsked = false; });
+  }
+  /* run fn as if p were the current product (used to measure and draw other products) */
+  function withProduct(p, fn) { var keep = P; P = p; try { return fn(); } finally { P = keep; } }
+  function variantFor(p) {
+    if (variant && p.variants.some(function (v) { return v.id === variant.id; })) return variant;
+    var want = colourName(variant), s0 = idxOf(/size/i), size = s0 > -1 && variant ? variant['option' + (s0 + 1)] : null;
+    return withProduct(p, function () {
+      var ci = idxOf(/colou?r/i), si = idxOf(/size/i), pool = p.variants.filter(function (v) { return v.available; });
+      if (!pool.length) pool = p.variants;
+      if (ci > -1 && want) {
+        var rgb = rgbOf(hexForColour(want)), best = null, bd = 1e9;
+        (p.options[ci].values || []).forEach(function (c) {
+          if (!pool.some(function (v) { return v['option' + (ci + 1)] === c; })) return;
+          var x = rgbOf(hexForColour(c)), d = c.toLowerCase() === want.toLowerCase() ? -1 : Math.pow(x[0] - rgb[0], 2) + Math.pow(x[1] - rgb[1], 2) + Math.pow(x[2] - rgb[2], 2);
+          if (d < bd) { bd = d; best = c; }
+        });
+        if (best != null) pool = pool.filter(function (v) { return v['option' + (ci + 1)] === best; });
+      }
+      return (si > -1 && pool.filter(function (v) { return v['option' + (si + 1)] === size; })[0]) || pool[0];
+    });
+  }
+  function areasOf(p, v) {
+    return withProduct(p, function () {
+      var k_ = sampleKind(), c = colourName(v), a;
+      if (!blankFor(c) && k_) { a = SAMPLE_AREA[k_]; return { front: a.front, back: MOCKS[k_].back ? a.back : null, kind: k_ }; }
+      var keepA = area, keepH = H; pickArea(); a = area; area = keepA; H = keepH;
+      return { front: a, back: null, kind: null };
+    });
+  }
+  /* scale a design from one set of print areas to another, centred, never cropped */
+  function adapt(list, from, to) {
+    return list.map(function (o) {
+      var sd = o.side || 'front', a = from[sd] || from.front, b = to[sd] || from[sd] || to.front, c = {}, k_;
+      for (k_ in o) if (k_.charAt(0) !== '_') c[k_] = o[k_];
+      var h0 = W / a.ratio, h1 = W / b.ratio, s = Math.min(1, h1 / h0);
+      c.x = W / 2 + (o.x - W / 2) * s; c.y = h1 / 2 + (o.y - h0 / 2) * s;
+      if (o.type === 'text') { c.size = o.size * s; if (o.strokeW) c.strokeW = o.strokeW * s; if (o.spacing) c.spacing = o.spacing * s; }
+      else { c.w = o.w * s; c.h = o.h * s; }
+      return c;
+    });
+  }
+  /* the design as the customer last edited it, plus the print areas it was made for */
+  function source() {
+    var now = serial();
+    if (!master || now !== derived) { master = { objs: JSON.parse(now), areas: areasOf(P, variant) }; derived = now; }
+    return master;
+  }
+  function queueProducts() {
+    if (others.length < 2 || prodT) return;
+    prodT = setTimeout(function () { prodT = null; drawProducts(); }, 450);
+  }
+  function drawProducts() {
+    var card = q('prodcard'); if (!card || !P) return;
+    var list = others.slice();
+    if (!list.some(function (p) { return p.handle === P.handle; })) list.unshift(P);
+    card.hidden = !D.showProducts || list.length < 2; if (card.hidden) return;
+    var box = q('prods');
+    if (box.children.length !== list.length) {
+      box.innerHTML = '';
+      list.forEach(function (p) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-cz-prod', p.handle);
+        b.innerHTML = '<canvas width="240" height="240" aria-hidden="true"></canvas><b></b><span></span>';
+        b.querySelector('b').textContent = p.title;
+        b.addEventListener('click', function () { switchProduct(p.handle); });
+        box.appendChild(b);
+      });
+    }
+    var src = drag ? master : source();
+    list.forEach(function (p) {
+      var b = box.querySelector('[data-cz-prod="' + p.handle + '"]'); if (!b) return;
+      var on = p.handle === P.handle, v = on ? variant : variantFor(p);
+      b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on);
+      b.querySelector('span').textContent = money(v.price);
+      drawTile(b.querySelector('canvas'), p, v, src);
+    });
+  }
+  function drawTile(cv, p, v, src) {
+    var A_ = areasOf(p, v), tok = cv._tok = (cv._tok || 0) + 1;
+    var list = (src ? adapt(src.objs, src.areas, A_) : []).filter(function (o) { return (o.side || 'front') === 'front' && !o.hidden; });
+    function paint(draw, r, designed) {
+      if (cv._tok !== tok) return;
+      var x = cv.getContext('2d'), N = cv.width, w = r > 1 ? N : N * r, h = w / r, ox = (N - w) / 2, oy = (N - h) / 2;
+      x.clearRect(0, 0, N, N); x.save(); x.imageSmoothingQuality = 'high'; draw(x, ox, oy, w, h);
+      if (designed && list.length) {
+        var a = A_.front, sc = w * a.width / 100 / W, px = ox + w * a.left / 100, py = oy + h * a.top / 100;
+        x.beginPath(); x.rect(px, py, W * sc, W / a.ratio * sc); x.clip();
+        try { drawScene(x, list, sc, px, py); } catch (e) {}
+      }
+      x.restore();
+    }
+    var bl = withProduct(p, function () { return blankFor(colourName(v)); });
+    if (A_.kind) {
+      loadSample(A_.kind, 'front').then(function (S_) {
+        var col = withProduct(p, function () { return hexForColour(colourName(v)); });
+        paint(function (x, ox, oy, w, h) { x.drawImage(tinted(S_, col), ox, oy, w, h); }, S_.w / S_.h, true);
+      }, function () {});
+    } else {
+      var u = bl ? bl.url.replace(/width=1400/, 'width=480') : fixUrl(p.featured_image); if (!u) return;
+      loadImg(u).then(function (im) { paint(function (x, ox, oy, w, h) { x.drawImage(im, ox, oy, w, h); }, im.naturalWidth / im.naturalHeight, !!bl); }, function () {});
+    }
+  }
+  function switchProduct(h, vid) {
+    if (switching || busy || (P && P.handle === h)) return;
+    if (working) { say('One moment, your photo is still processing.'); return; }
+    switching = true;
+    var found = others.filter(function (p) { return p.handle === h; })[0];
+    qa('[data-cz-prod]').forEach(function (b) { b.disabled = true; });
+    (found ? Promise.resolve(found) : getProduct(h)).then(function (p) {
+      var src = source(), v = p.variants.filter(function (x) { return x.id === +vid; })[0] || variantFor(p);
+      var to = areasOf(p, v);
+      var load = to.kind ? Promise.all((MOCKS[to.kind].back ? ['front', 'back'] : ['front']).map(function (sd) { return loadSample(to.kind, sd); })).catch(function () {}) : Promise.resolve();
+      return load.then(function () {
+        P = p; variant = v; sel = [v.option1, v.option2, v.option3].slice(0, p.options.length);
+        objs = adapt(src.objs, src.areas, to);
+        var c = colourName(variant);
+        objs.forEach(function (o) { if (o.tpl === 'bg') o.forColour = c; });
+        derived = serial(); hist = [derived]; hi = 0; syncUndo();
+        selId = null; side = 'front'; qtys = {}; previews = {}; previewFile = null; coloursOpen = false;
+        if (to.kind) mockMode = 'sample';
+        pickArea(); el.title.textContent = p.title;
+        renderOptions(); renderQuickColours(); showPrice(); setMock(); applySide(); syncEditor(); renderLayers(); fit();
+        var f0 = fixUrl(p.featured_image || (p.images && p.images[0])); el.inspo.hidden = !f0 || !(p.images && p.images.length); if (f0) el.inspothumb.src = f0 + (f0.indexOf('?') > -1 ? '&' : '?') + 'width=80';
+        if (!hasBack() && D.noBack && objs.some(function (o) { return o.side === 'back' && !o.hidden; })) say(D.noBack);
+        if (!overlay) { var u = new URL(location.href); u.searchParams.set('product', p.handle); u.searchParams.set('variant', v.id); history.replaceState(null, '', u); }
+      });
+    }).catch(function () { say('We couldn\u2019t load that product. Please try again.'); }).then(function () {
+      switching = false; qa('[data-cz-prod]').forEach(function (b) { b.disabled = false; }); drawProducts();
+    });
   }
   function fail() { el.title.textContent = S.noProduct; el.add.disabled = true; var a = document.createElement('a'); a.href = D.shopUrl; a.textContent = 'Browse products'; a.style.cssText = 'margin-left:8px;color:var(--p2g-accent)'; el.title.parentNode.appendChild(a); }
   function pickArea() {
@@ -92,7 +239,8 @@
     try { var c = document.createElement('canvas'); c.width = 400; c.height = 500; drawBlank(c.getContext('2d'), 400, 500); return c.toDataURL('image/png'); } catch (e) { return ''; }
   }
   function colourValues() { var ci = idxOf(/colou?r/i); return ci > -1 ? (P.options[ci].values || []) : []; }
-  function kindOf() { var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(); return /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : 'tee'; }
+  function isFrame(p) { return /\bframe|\bposter|wall art|art print/.test((p.handle + ' ' + (p.type || '') + ' ' + p.title).toLowerCase()); }
+  function kindOf() { if (isFrame(P)) return 'frame'; var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(); return /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : 'tee'; }
   function fabric() { var n = colourName(variant), c = colours[n.toLowerCase()] || cssColor(n); return c === '#d4d4d8' ? '#2B2B2D' : c; }
   function rrect(p, x, y, w, h, r) { p.moveTo(x + r, y); p.arcTo(x + w, y, x + w, y + h, r); p.arcTo(x + w, y + h, x, y + h, r); p.arcTo(x, y + h, x, y, r); p.arcTo(x, y, x + w, y, r); p.closePath(); }
   function drawSil(c, w, h) {
@@ -115,10 +263,11 @@
 
   /* ---------- built-in blank product photos (recoloured to the selected colour) ---------- */
   var MOCKS = D.mocks || {}, mockMode = 'photo', samples = {}, mockTok = 0;
-  var SAMPLE_AREA = { tee: { front: { top: 26.94, left: 29.64, width: 40.02, ratio: .8744 }, back: { top: 23.5, left: 29.64, width: 40.02, ratio: .8744 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } } };
-  function sampleKind() {
-    if (!D.useSamples || !P) return null;
-    var h = (P.handle + ' ' + (P.type || '') + ' ' + P.title + ' ' + (P.tags || []).join(' ')).toLowerCase(), k = /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : /tee|t-shirt|tshirt|shirt/.test(h) ? 'tee' : null;
+  var SAMPLE_AREA = { tee: { front: { top: 26.94, left: 29.64, width: 40.02, ratio: .8744 }, back: { top: 23.5, left: 29.64, width: 40.02, ratio: .8744 } }, hoodie: { front: { top: 28.5, left: 31.7, width: 36.5, ratio: 1.15 }, back: { top: 26, left: 28, width: 44, ratio: .95 } }, blanket: { front: { top: 15, left: 23, width: 54, ratio: .8 } }, towel: { front: { top: 23, left: 33.7, width: 32.7, ratio: .65 } }, frame: { front: { top: 17.21, left: 25.43, width: 49.14, ratio: .7495 } } };
+  function sampleKind() { return D.useSamples && P ? kindFor(P) : null; }
+  function kindFor(p) {
+    if (isFrame(p)) return MOCKS.frame ? 'frame' : null;
+    var h = (p.handle + ' ' + (p.type || '') + ' ' + p.title + ' ' + (p.tags || []).join(' ')).toLowerCase(), k = /hood|sweat|jumper|crew/.test(h) ? 'hoodie' : /blanket|throw/.test(h) ? 'blanket' : /towel/.test(h) ? 'towel' : /tee|t-shirt|tshirt|shirt/.test(h) ? 'tee' : null;
     return k && MOCKS[k] && MOCKS[k].front ? k : null;
   }
   function hasBack() { var k = mockMode === 'sample' && sampleKind(); return !!(k && MOCKS[k].back); }
@@ -413,7 +562,7 @@
   }
   function render() {
     if (!area) return;
-    syncSides();
+    syncSides(); queueProducts();
     var cw = el.canvas.width, ch = el.canvas.height; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cw, ch);
     ctx.scale(dpr, dpr);
     ctx.save(); ctx.beginPath(); ctx.rect(ax, ay, W * k, H * k); ctx.clip();
@@ -1100,7 +1249,7 @@
   var tiers = String(D.tiers || '').split(',').map(function (t) { var m = t.split(':'); return { q: +m[0], p: +m[1] }; }).filter(function (t) { return t.q > 0 && t.p > 0; }).sort(function (a, b) { return a.q - b.q; });
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
   function money(c) { return fmtr.format(c / 100); }
-  function liveObjs() { return objs.filter(function (o) { return !o.hidden; }); }
+  function liveObjs() { return objs.filter(function (o) { return !o.hidden && ((o.side || 'front') !== 'back' || hasBack()); }); }
   function setStep(n) {
     step = n;
     qa('[data-cz-step]').forEach(function (x) { x.hidden = x.getAttribute('data-cz-step') !== n; });
@@ -1301,7 +1450,8 @@
   window.p2gCustomiser = {
     open: function (handle, vid) {
       root.hidden = false; document.body.classList.add('p2g-cz-open');
-      if (!P || P.handle !== handle) { loadProduct(handle, vid); }
+      if (P && P.handle !== handle && objs.length) { switchProduct(handle, vid); }
+      else if (!P || P.handle !== handle) { loadProduct(handle, vid); }
       else if (vid) { var v = P.variants.filter(function (x) { return x.id === +vid; })[0]; if (v) { variant = v; sel = [v.option1, v.option2, v.option3].slice(0, P.options.length); renderOptions(); showPrice(); setMock(); } }
       requestAnimationFrame(function () { fit(); setTimeout(fit, 80); });
     },

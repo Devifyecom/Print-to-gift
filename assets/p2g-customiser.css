@@ -79,6 +79,13 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__tpls img { display:block; width:100%; aspect-ratio:240/275; border-radius:10px; background:#111; }
 .p2g-cz__tpls span { font-size:12px; font-weight:600; line-height:1.2; text-align:center; }
 .p2g-cz__tplname { margin:18px 0 0; }
+.p2g-cz__prods { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 20px) / 3); gap:10px; overflow-x:auto; scrollbar-width:thin; scroll-snap-type:x proximity; }
+.p2g-cz .p2g-cz__prods button { display:flex; flex-direction:column; gap:5px; min-width:0; min-height:0; margin:0; padding:5px 5px 9px; border:2px solid #fff; border-radius:14px; background:#fff; color:var(--p2g-ink); font:inherit; letter-spacing:0; text-transform:none; box-shadow:none; scroll-snap-align:start; cursor:pointer; }
+.p2g-cz .p2g-cz__prods button.is-active { border-color:var(--p2g-accent); }
+.p2g-cz .p2g-cz__prods button:disabled { opacity:.55; cursor:default; }
+.p2g-cz__prods canvas { display:block; width:100%; height:auto; aspect-ratio:1; border-radius:10px; background:var(--p2g-soft); }
+.p2g-cz__prods b { font-size:12px; font-weight:600; line-height:1.25; text-align:center; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.p2g-cz__prods span { font-size:11.5px; color:var(--p2g-mute); text-align:center; }
 .p2g-cz__tplhint { margin-top:12px !important; font-size:12.5px; color:var(--p2g-mute); }
 
 .p2g-cz__tpls button.is-match { order:-1; }
