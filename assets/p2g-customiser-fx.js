@@ -149,19 +149,20 @@
   };
 
   /* ---------- poster templates (bootleg style): storm background + chrome title ---------- */
-  function poster(dark, mid, glow) {
+  function poster(dark, mid, glow, core) {
+    core = core || '255,255,255';
     return function (x, w, h, r) {
       x.fillStyle = grad(x, h, [dark, mid, mid, dark]); x.fillRect(0, 0, w, h);
       blobs(x, w, h, r, 30, glow, .2, .28);
       for (var s = 0; s < 7; s++) {
         var lx = w * (.08 + r() * .84), ly = h * (.08 + r() * .5), R = w * (.025 + r() * .035), g = x.createRadialGradient(lx, ly, 0, lx, ly, R);
-        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.25, 'rgba(' + glow + ',.5)'); g.addColorStop(1, 'rgba(' + glow + ',0)'); x.fillStyle = g; x.fillRect(lx - R, ly - R, R * 2, R * 2);
+        g.addColorStop(0, 'rgba(' + core + ',.95)'); g.addColorStop(.25, 'rgba(' + glow + ',.5)'); g.addColorStop(1, 'rgba(' + glow + ',0)'); x.fillStyle = g; x.fillRect(lx - R, ly - R, R * 2, R * 2);
       }
       x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = 'rgb(' + glow + ')'; x.shadowBlur = w * .035;
       function bolt(px, py, dir, len, lw) {
         var pts = [[px, py]], end = py + len;
         while (py < end) { px += (r() - .5 + dir) * w * .11; py += h * (.025 + r() * .045); pts.push([px, py]); if (lw > w * .0035 && r() < .28) bolt(px, py, (r() - .5) * 1.6, len * .35, lw * .55); }
-        [['rgba(' + glow + ',.8)', lw * 2.6], ['rgba(255,255,255,.95)', lw]].forEach(function (L) {
+        [['rgba(' + glow + ',.8)', lw * 2.6], ['rgba(' + core + ',.95)', lw]].forEach(function (L) {
           x.strokeStyle = L[0]; x.lineWidth = L[1]; x.beginPath(); pts.forEach(function (p, i) { i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); x.stroke();
         });
       }
@@ -170,12 +171,24 @@
     };
   }
   function chrome(fill, stroke, shadow) { return { font: 'Playfair Display', weight: 900, sy: 1.38, fill: fill, stroke: stroke, sw: .022, shadow: shadow, depth: .075, sparkle: 1 }; }
+  /* `match` picks the template suggested for the selected product colour (first hit in FX.templateFor wins) */
   FX.templates = [
-    { id: 'storm', name: 'Blue Storm', draw: poster('#0d0a26', '#4a2f8f', '168,132,255'), art: chrome(['#1c4f9f', '#4f98df', '#f2faff', '#1a58ad', '#62b0ee'], '#cfe8ff', '#0b2f6b') },
-    { id: 'inferno', name: 'Inferno', draw: poster('#1f0505', '#8f1c12', '255,128,72'), art: chrome(['#a3160b', '#f0702a', '#fff3c4', '#b7210c', '#f9a23b'], '#ffe3a8', '#4d0903') },
-    { id: 'pink', name: 'Pink Haze', draw: poster('#240617', '#97286f', '255,120,210'), art: chrome(['#a81d72', '#f06bbd', '#fff0fa', '#b3247c', '#f794d2'], '#ffd9f0', '#510b36') },
-    { id: 'silver', name: 'Silver Night', draw: poster('#08090c', '#3c434f', '190,210,235'), art: chrome(['#6d7580', '#c3cad3', '#ffffff', '#4f5864', '#d9dee5'], '#f1f5f9', '#1b1f26') }
+    { id: 'storm', match: /black/, name: 'Blue Storm', draw: poster('#0d0a26', '#4a2f8f', '168,132,255'), art: chrome(['#1c4f9f', '#4f98df', '#f2faff', '#1a58ad', '#62b0ee'], '#cfe8ff', '#0b2f6b') },
+    { id: 'inferno', match: /red|burgundy|maroon/, name: 'Inferno', draw: poster('#1f0505', '#8f1c12', '255,128,72'), art: chrome(['#a3160b', '#f0702a', '#fff3c4', '#b7210c', '#f9a23b'], '#ffe3a8', '#4d0903') },
+    { id: 'pink', match: /pink|rose/, name: 'Pink Haze', draw: poster('#240617', '#97286f', '255,120,210'), art: chrome(['#a81d72', '#f06bbd', '#fff0fa', '#b3247c', '#f794d2'], '#ffd9f0', '#510b36') },
+    { id: 'midnight', match: /navy|blue/, name: 'Midnight', draw: poster('#050b1f', '#173f8a', '96,190,255'), art: chrome(['#0b6f9e', '#38c6e8', '#efffff', '#0a5f9a', '#5ad8f2'], '#d5fbff', '#062c52') },
+    { id: 'gold', match: /yellow|gold|mustard|orange/, name: 'Gold Rush', draw: poster('#241702', '#9a6a08', '255,205,70'), art: chrome(['#8a5a00', '#e0a916', '#fff8cf', '#9a6500', '#f5cb45'], '#fff0a8', '#3f2900') },
+    { id: 'emerald', match: /green|olive|khaki/, name: 'Emerald', draw: poster('#03140c', '#14694a', '90,240,170'), art: chrome(['#0b6b46', '#2fc48a', '#effff7', '#0a5f3e', '#58dca6'], '#cffff0', '#043322') },
+    { id: 'smoke', match: /charcoal|dark gr/, name: 'Violet Smoke', draw: poster('#111114', '#4b3f5e', '214,150,255'), art: chrome(['#6b21a8', '#c084fc', '#fdf4ff', '#7e22ce', '#d8b4fe'], '#f3e8ff', '#2e0b4f') },
+    { id: 'silver', match: /gr[ae]y|silver/, name: 'Silver Night', draw: poster('#08090c', '#3c434f', '190,210,235'), art: chrome(['#6d7580', '#c3cad3', '#ffffff', '#4f5864', '#d9dee5'], '#f1f5f9', '#1b1f26') },
+    { id: 'snow', match: /white/, shirt: '#f1f1f1', name: 'Sky White', draw: poster('#a9cdf0', '#dcecfb', '70,130,220', '30,70,160'), art: chrome(['#0f3f8f', '#3b82d6', '#cfe6ff', '#0f4699', '#4b96e4'], '#0b2559', '#08214f') },
+    { id: 'vintage', match: /cream|natural|sand|beige/, shirt: '#e8dfd0', name: 'Vintage', draw: poster('#c9a983', '#e9d6b8', '150,82,42', '96,44,18'), art: chrome(['#6e2f12', '#b7672f', '#f7dfbd', '#7a3515', '#c97c3e'], '#3f1b0a', '#3a1707') }
   ];
+  FX.templateFor = function (colour) {
+    var n = String(colour || '').toLowerCase(), order = ['smoke', 'pink', 'inferno', 'midnight', 'gold', 'emerald', 'vintage', 'snow', 'silver', 'storm'];
+    for (var i = 0; i < order.length; i++) { var t = tpl(order[i]); if (t.match.test(n)) return t.id; }
+    return null;
+  };
   function tpl(id) { return FX.templates.filter(function (t) { return t.id === id; })[0] || FX.templates[0]; }
   FX.templateBackground = function (id, w, h) {
     var c = cv(w, h); tpl(id).draw(c.getContext('2d'), w, h, rng(5)); fadeEdges(c, .2); return c;
@@ -185,9 +198,9 @@
   };
   FX.templateThumb = function (t) {
     return loadFonts().then(function () {
-      var c = cv(240, 275), x = c.getContext('2d'); x.fillStyle = '#111'; x.fillRect(0, 0, 240, 275);
+      var c = cv(240, 275), x = c.getContext('2d'); x.fillStyle = t.shirt || '#111'; x.fillRect(0, 0, 240, 275);
       x.drawImage(FX.templateBackground(t.id, 240, 275), 0, 0);
-      x.fillStyle = 'rgba(255,255,255,.3)';
+      x.fillStyle = t.shirt ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.3)';
       [[55, 150, 24], [185, 150, 24], [120, 125, 34]].forEach(function (p) {
         x.beginPath(); x.arc(p[0], p[1], p[2], 0, 7); x.fill();
         x.beginPath(); x.ellipse(p[0], p[1] + p[2] * 2.7, p[2] * 1.8, p[2] * 1.65, 0, Math.PI, 0); x.fill();

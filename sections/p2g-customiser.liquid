@@ -50,6 +50,7 @@
       "sizeMap": {{ section.settings.size_map | json }},
       "areaLabel": {{ section.settings.print_area_label | json }},
       "bgRemove": {{ section.settings.bg_remove | json }},
+      "matchLabel": {{ section.settings.template_match | json }},
       "upsellLimit": {{ section.settings.upsell_limit }},
       "strings": {
         "needDesign": {{ section.settings.err_empty | json }},
@@ -86,6 +87,9 @@
         <p class="p2g-cz__working" data-cz="working" role="status" hidden><i></i><span>{{ section.settings.bg_working }}</span></p>
       </div>
       <button type="button" class="p2g-cz__inspo" data-cz="inspo" hidden><img data-cz="inspothumb" alt=""><span>{{ section.settings.inspiration_label }}</span></button>
+      {%- if section.settings.show_preview -%}
+      <button type="button" class="p2g-cz__float p2g-cz__pvbtn" data-cz="pvbtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>{{ section.settings.preview_label }}</span></button>
+      {%- endif -%}
       <button type="button" class="p2g-cz__float p2g-cz__areabtn" data-cz="areabtn" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>{{ section.settings.print_area_label }}</span></button>
       <div class="p2g-cz__float p2g-cz__zoom">
         <button type="button" data-cz="zoomout" aria-label="Zoom out" disabled><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m20 20-4.5-4.5M7.5 10.5h6"/></svg></button>
@@ -227,6 +231,18 @@
   <div class="p2g-cz__inspopanel" data-cz="inspopanel" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.inspiration_label | escape }}">
     <div class="p2g-cz__inspocard"><button type="button" class="p2g-cz__sbtn" data-cz="inspoclose" aria-label="Close">&times;</button><h2 class="p2g-cz__inspotitle">{{ section.settings.inspiration_title }}</h2><div class="p2g-cz__inspogrid" data-cz="inspogrid"></div></div>
   </div>
+  <div class="p2g-cz__pv" data-cz="pv" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.preview_label | escape }}">
+    <div class="p2g-cz__pvcard">
+      <header class="p2g-cz__pvhead"><h2>{{ section.settings.preview_title }}</h2><button type="button" class="p2g-cz__sbtn" data-cz="pvclose" aria-label="Close">&times;</button></header>
+      <div class="p2g-cz__pvmain"><img data-cz="pvimg" alt=""></div>
+      <div class="p2g-cz__pvthumbs" data-cz="pvthumbs"></div>
+      <div class="p2g-cz__pvcolours" data-cz="pvcolours"></div>
+      <div class="p2g-cz__pvfoot">
+        <button type="button" class="p2g-cz__pvghost" data-cz="pvedit">{{ section.settings.keep_editing_label }}</button>
+        <button type="button" class="p2g-cz__pvgo" data-cz="pvgo">{{ section.settings.cta_label }}</button>
+      </div>
+    </div>
+  </div>
   <div class="p2g-cz__sheetwrap" data-cz="sheet" hidden role="dialog" aria-modal="true" aria-label="Order">
     <div class="p2g-cz__sheet">
       <header class="p2g-cz__shead">
@@ -308,6 +324,10 @@
     { "type": "text", "id": "template_placeholder", "label": "Template name placeholder", "default": "e.g. THE SMITHS" },
     { "type": "text", "id": "template_upload", "label": "Template upload button", "default": "Add your photos" },
     { "type": "text", "id": "template_hint", "label": "Template hint", "default": "Add up to 6 photos. Your first photo is the big one in the middle. You can drag or resize anything afterwards." },
+    { "type": "checkbox", "id": "show_preview", "label": "Show the Preview button (mockups)", "default": true },
+    { "type": "text", "id": "preview_label", "label": "Preview button", "default": "Preview" },
+    { "type": "text", "id": "preview_title", "label": "Preview window title", "default": "Your design" },
+    { "type": "text", "id": "template_match", "label": "Template badge for the selected colour", "default": "Best match" },
     { "type": "checkbox", "id": "show_spice", "label": "Show stickers, masks and backgrounds", "default": true },
     { "type": "text", "id": "spice_title", "label": "Extras card title", "default": "Spice it up" },
     { "type": "text", "id": "stickers_title", "label": "Stickers title", "default": "Add Stickers" },

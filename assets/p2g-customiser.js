@@ -218,7 +218,7 @@
     sel[i] = val; var v = curVariant();
     if (!v) { var t = P.variants.filter(function (x) { return x['option' + (i + 1)] === val; })[0]; if (t) { variant = t; sel = [t.option1, t.option2, t.option3].slice(0, P.options.length); } }
     else variant = v;
-    renderOptions(); renderQuickColours(); showPrice(); setMock();
+    renderOptions(); renderQuickColours(); showPrice(); setMock(); syncTpl();
     if (!overlay) { var u = new URL(location.href); u.searchParams.set('variant', variant.id); history.replaceState(null, '', u); }
   }
   function renderOptions() {
@@ -616,7 +616,11 @@
   }
   function syncTpl() {
     var box = q('tpls'); if (!box) return;
-    var id = tplId();
+    var id = tplId(), best = P ? FX.templateFor(colourName(variant)) : null;
+    qa('[data-tpl]').forEach(function (b) {
+      var m = b.getAttribute('data-tpl') === best, tag = b.querySelector('em'); b.classList.toggle('is-match', m);
+      if (m && !tag && D.matchLabel) { tag = document.createElement('em'); tag.textContent = D.matchLabel; b.appendChild(tag); } else if (!m && tag) tag.remove();
+    });
     q('tplform').hidden = !id;
     qa('[data-tpl]').forEach(function (b) { var on = b.getAttribute('data-tpl') === id; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
     var inp = q('tpltext'), t = objs.filter(function (o) { return o.tpl === 'title' && onSide(o); })[0];
@@ -913,6 +917,99 @@
       im.onerror = function () { res(null); }; im.src = el.mock.src;
     });
   }
+  /* ---------- preview: the finished design as mockups ---------- */
+  var pv = { views: [], cur: 'front', tok: 0 };
+  function silhouette(S_) {
+    /* garment alpha = recolour mask with any enclosed holes (e.g. the neck label) filled in */
+    if (S_.sil) return S_.sil;
+    var w = S_.w, h = S_.h, n = w * h, out = new Uint8Array(n), st = new Int32Array(n), sp = 0, i;
+    function push(j) { if (!out[j] && S_.mask[j] < 128) { out[j] = 1; st[sp++] = j; } }
+    for (i = 0; i < w; i++) { push(i); push(n - w + i); }
+    for (i = 0; i < h; i++) { push(i * w); push(i * w + w - 1); }
+    while (sp) { var j = st[--sp], x = j % w; if (x) push(j - 1); if (x < w - 1) push(j + 1); if (j >= w) push(j - w); if (j < n - w) push(j + w); }
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var cx = c.getContext('2d'), id = cx.createImageData(w, h);
+    for (i = 0; i < n; i++) id.data[i * 4 + 3] = out[i] ? S_.mask[i] : 255;
+    cx.putImageData(id, 0, 0); S_.sil = c; return c;
+  }
+  function baseShot(sd) {
+    if (blankMode) return Promise.resolve(renderTo(1400, true, null, sd));
+    return loadImg(el.mock.src, true).then(function (im) { return renderTo(1400, true, im, sd); });
+  }
+  function closeUp(shot, sd) {
+    var ar = areaFor(sd) || area, aw = shot.width * ar.width / 100, ah = aw / ar.ratio, pad = aw * .1;
+    var c = document.createElement('canvas'); c.width = 1200; c.height = Math.round(1200 * (ah + pad * 2) / (aw + pad * 2));
+    var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+    x.drawImage(shot, shot.width * ar.left / 100 - pad, shot.height * ar.top / 100 - pad, aw + pad * 2, ah + pad * 2, 0, 0, c.width, c.height);
+    return c;
+  }
+  function scene(shot, S_, kind) {
+    var N = 1400, c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d'), i;
+    if (kind === 'wood') {
+      var r = 7, rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
+      for (i = 0; i < 7; i++) {
+        x.fillStyle = 'hsl(30,' + (30 + rnd() * 8) + '%,' + (66 + rnd() * 9) + '%)'; x.fillRect(i * N / 7, 0, N / 7 + 1, N);
+        for (var g = 0; g < 26; g++) {
+          var gx = i * N / 7 + rnd() * N / 7; x.strokeStyle = 'rgba(110,70,35,' + (.05 + rnd() * .1) + ')'; x.lineWidth = 1 + rnd() * 3; x.beginPath(); x.moveTo(gx, 0);
+          x.bezierCurveTo(gx + (rnd() - .5) * 60, N * .33, gx + (rnd() - .5) * 60, N * .66, gx + (rnd() - .5) * 30, N); x.stroke();
+        }
+        x.fillStyle = 'rgba(70,40,15,.28)'; x.fillRect(i * N / 7, 0, 3, N);
+      }
+    } else {
+      var bg = x.createLinearGradient(0, 0, 0, N); bg.addColorStop(0, '#d9d3ca'); bg.addColorStop(.72, '#eee9e2'); bg.addColorStop(.721, '#d5cdc1'); bg.addColorStop(1, '#e6dfd5'); x.fillStyle = bg; x.fillRect(0, 0, N, N);
+      var li = x.createRadialGradient(N * .3, N * .18, 0, N * .3, N * .18, N * .9); li.addColorStop(0, 'rgba(255,252,240,.75)'); li.addColorStop(1, 'rgba(255,252,240,0)'); x.fillStyle = li; x.fillRect(0, 0, N, N);
+    }
+    var cut = document.createElement('canvas'); cut.width = shot.width; cut.height = shot.height;
+    var cx = cut.getContext('2d'); cx.drawImage(shot, 0, 0); cx.globalCompositeOperation = 'destination-in'; cx.drawImage(silhouette(S_), 0, 0, cut.width, cut.height);
+    var s = N * .96 / Math.max(cut.width, cut.height), w = cut.width * s, h = cut.height * s;
+    x.save(); x.translate(N / 2, N / 2); if (kind === 'wood') x.rotate(-.075);
+    x.shadowColor = 'rgba(0,0,0,.38)'; x.shadowBlur = kind === 'wood' ? 38 : 70; x.shadowOffsetX = kind === 'wood' ? 16 : 34; x.shadowOffsetY = kind === 'wood' ? 24 : 42;
+    x.drawImage(cut, -w / 2, -h / 2, w, h); x.restore();
+    return c;
+  }
+  function toUrl(c) { return c.toDataURL('image/jpeg', .88); }
+  function pvShow(id) {
+    var v = pv.views.filter(function (x) { return x.id === id; })[0] || pv.views[0]; if (!v) return;
+    pv.cur = v.id; q('pvimg').src = v.url; q('pvimg').alt = v.name;
+    qa('[data-pv]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-pv') === v.id); });
+  }
+  function pvBuild() {
+    var tok = ++pv.tok, sides = designSides(); if (sides.indexOf('front') < 0) sides.unshift('front');
+    return Promise.all(sides.map(baseShot)).then(function (shots) {
+      if (tok !== pv.tok) return;
+      var views = [], main = shots[0], names = { front: 'Front', back: 'Back' };
+      var focus = designSides()[0];
+      shots.forEach(function (sh, i) { views.push({ id: sides[i], name: names[sides[i]], url: toUrl(sh) }); });
+      if (focus) views.push({ id: 'close', name: 'Close-up', url: toUrl(closeUp(shots[sides.indexOf(focus)], focus)) });
+      var kind = mockMode === 'sample' && sampleKind(), S_ = kind && samples[kind + '|front'];
+      if (S_) { views.push({ id: 'wood', name: 'Flat lay', url: toUrl(scene(main, S_, 'wood')) }); views.push({ id: 'studio', name: 'Studio', url: toUrl(scene(main, S_, 'studio')) }); }
+      pv.views = views;
+      var t = q('pvthumbs'); t.innerHTML = '';
+      views.forEach(function (v) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-pv', v.id);
+        var im = document.createElement('img'); im.alt = ''; im.src = v.url; var sp = document.createElement('span'); sp.textContent = v.name; b.appendChild(im); b.appendChild(sp);
+        b.addEventListener('click', function () { pvShow(v.id); }); t.appendChild(b);
+      });
+      pvShow(pv.cur);
+      var cb = q('pvcolours'), ci = idxOf(/colou?r/i); cb.innerHTML = '';
+      if (ci > -1 && kind && P.options[ci].values.length > 1) P.options[ci].values.forEach(function (name) {
+        var b = document.createElement('button'); b.type = 'button'; b.title = name; b.setAttribute('aria-label', name); b.className = name === sel[ci] ? 'is-active' : '';
+        var d = document.createElement('i'); d.style.background = hexForColour(name); b.appendChild(d);
+        b.addEventListener('click', function () { chooseOption(ci, name); pvBuild(); }); cb.appendChild(b);
+      });
+    }).catch(function (e) { if (window.console) console.warn('[p2g] preview failed', e); q('pv').hidden = true; say('We couldn\u2019t build the preview. You can still continue with your order.'); });
+  }
+  function pvClose() { q('pv').hidden = true; pv.tok++; }
+  if (q('pvbtn')) q('pvbtn').addEventListener('click', function () {
+    if (!P || working) return;
+    selId = null; syncEditor(); renderLayers(); render();
+    pv.cur = designSides()[0] || 'front'; q('pvimg').removeAttribute('src'); q('pvthumbs').innerHTML = ''; q('pvcolours').innerHTML = '';
+    q('pv').hidden = false; pvBuild();
+  });
+  q('pvclose').addEventListener('click', pvClose); q('pvedit').addEventListener('click', pvClose);
+  q('pv').addEventListener('click', function (e) { if (e.target === q('pv')) pvClose(); });
+  q('pvgo').addEventListener('click', function () { pvClose(); el.add.click(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !q('pv').hidden) pvClose(); });
+
   /* ---------- order steps: review -> colours & sizes -> done ---------- */
   function designSides() { return ['front', 'back'].filter(function (sd) { return liveObjs().some(function (o) { return (o.side || 'front') === sd; }); }); }
   var previews = {};
