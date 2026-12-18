@@ -44,7 +44,7 @@
         "shot_5": {
           "type": "shot",
           "settings": {
-            "image": "shopify://shop_images/6741766300019068695_2048.jpg",
+            "image": "shopify://shop_images/5055447575161340815_2048.jpg",
             "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
@@ -52,7 +52,7 @@
         "shot_6": {
           "type": "shot",
           "settings": {
-            "image": "shopify://shop_images/6259167195640487882_4096_gpu.jpg",
+            "image": "shopify://shop_images/2566341835435802751_4096_gpu.jpg",
             "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
