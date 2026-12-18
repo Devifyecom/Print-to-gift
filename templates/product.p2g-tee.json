@@ -183,6 +183,75 @@
         "tiers_title": "Buy more, save more. Mix designs and sizes."
       }
     },
+    "how": {
+      "type": "p2g-how",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Press Customise",
+            "text": "Opens the studio right on this product, in your colour."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Add photos and text",
+            "text": "Upload up to five photos, pick a template and make it yours."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Preview front and back",
+            "text": "See it on the real product, then switch it onto a hoodie, blanket or print."
+          }
+        },
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Backgrounds removed for you",
+            "text": "Upload a photo and we cut it out automatically."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Made to order",
+            "text": "Printed just for you and dispatched within 48 hours."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Buy more, save more",
+            "text": "Mix designs and sizes. Discounts apply automatically."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Design it in three easy steps",
+        "sub": "",
+        "cta": "",
+        "cta_link": "",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 40,
+        "pb": 40
+      }
+    },
     "reviews": {
       "type": "p2g-lookbook-reviews",
       "blocks": {
@@ -300,20 +369,6 @@
     },
     "17975326923b2004b7": {
       "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_hTxHka": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_hTxHka"
-      ],
       "settings": {
         "include_margins": true
       }
@@ -554,69 +609,6 @@
         "keep_editing_label": "Keep Editing",
         "new_design_label": "Start New Design",
         "back_url": "shopify://collections/all"
-      }
-    },
-    "how": {
-      "type": "p2g-how",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "title": "Press Customise",
-            "text": "Opens the studio right on this product, in your colour."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "title": "Add photos and text",
-            "text": "Upload up to five photos, pick a template and make it yours."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Preview front and back",
-            "text": "See it on the real product, then switch it onto a hoodie, blanket or print."
-          }
-        },
-        "point_1": {
-          "type": "point",
-          "settings": {
-            "title": "Backgrounds removed for you",
-            "text": "Upload a photo and we cut it out automatically."
-          }
-        },
-        "point_2": {
-          "type": "point",
-          "settings": {
-            "title": "Made to order",
-            "text": "Printed just for you and dispatched within 48 hours."
-          }
-        },
-        "point_3": {
-          "type": "point",
-          "settings": {
-            "title": "Buy more, save more",
-            "text": "Mix designs and sizes. Discounts apply automatically."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3",
-        "point_1",
-        "point_2",
-        "point_3"
-      ],
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "Design it in three easy steps",
-        "sub": "",
-        "cta": "",
-        "pt": 40,
-        "pb": 40
       }
     }
   },

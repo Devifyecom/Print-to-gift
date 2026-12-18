@@ -82,6 +82,83 @@
         "pb": 56
       }
     },
+    "how": {
+      "type": "p2g-how",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose your keepsake",
+            "text": "Pick a tee, hoodie, blanket or framed print, then your colour and size."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Add your photos",
+            "text": "Upload up to five favourites. We remove the backgrounds for you and drop them into a ready-made template."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Preview, then order",
+            "text": "See your design on the real product, front and back, before you pay. We print it and dispatch within 48 hours."
+          }
+        },
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Made for real moments",
+            "text": "Birthdays, new babies, weddings, grandparents, pets. Gifts that tell the story of the people you love."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Preview before you buy",
+            "text": "No guessing. You see exactly what we'll print, on the product, before checkout."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Premium, long-lasting prints",
+            "text": "Soft combed-cotton garments and prints made to survive wash after wash."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Save when you gift more",
+            "text": "Buy more, save more. Discounts apply automatically at checkout on packs of 2 or more."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From photo to keepsake in three steps",
+        "sub": "No design skills needed. If you can pick a photo, you can make a gift they'll keep for years.",
+        "cta": "Start creating",
+        "cta_link": "#p2g-choose-product",
+        "bg": "#faf8f5",
+        "card": "#ffffff",
+        "ink": "#18181b",
+        "border": "#e7e5e4",
+        "accent": "#ea580c",
+        "pt": 56,
+        "pb": 56
+      }
+    },
     "canvas_picker": {
       "type": "p2g-canvas-picker",
       "blocks": {
@@ -465,7 +542,7 @@
         "occasion_1": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "custom-portrait-collage-graphic-t-shirt",
             "handle": "newborn",
             "name": "Newborn",
             "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
@@ -477,7 +554,7 @@
         "occasion_2": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "custom-portrait-collage-graphic-t-shirt",
             "handle": "kids-birthdays",
             "name": "Kids' Birthdays",
             "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
@@ -541,7 +618,7 @@
         "occasion_7": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "custom-portrait-collage-graphic-t-shirt",
             "handle": "friends-pets",
             "name": "Friends' Birthdays",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
@@ -769,116 +846,6 @@
         "pb": 56
       }
     },
-    "1649160937e2665513": {
-      "type": "newsletter",
-      "blocks": {
-        "164916093728eec38a-0": {
-          "type": "heading",
-          "settings": {
-            "heading": "Get 20% off your first order",
-            "heading_disable_on_mobile": false,
-            "size_heading": 200,
-            "size_heading_mobile": 180
-          }
-        },
-        "164916093728eec38a-1": {
-          "type": "paragraph",
-          "settings": {
-            "paragraph": "<p>Join our email list for exclusive offers and the latest news.</p>",
-            "text_disable_on_mobile": false
-          }
-        },
-        "164916093728eec38a-2": {
-          "type": "email_form",
-          "settings": {
-            "button_select": "primary",
-            "button_label": ""
-          }
-        }
-      },
-      "block_order": [
-        "164916093728eec38a-0",
-        "164916093728eec38a-1",
-        "164916093728eec38a-2"
-      ],
-      "disabled": true,
-      "settings": {
-        "color-body-text": "#151515",
-        "background_color": "#FAF8F5",
-        "margin-top": 100,
-        "margin-bottom": 100
-      }
-    },
-    "how": {
-      "type": "p2g-how",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "title": "Choose your keepsake",
-            "text": "Pick a tee, hoodie, blanket or framed print, then your colour and size."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "title": "Add your photos",
-            "text": "Upload up to five favourites. We remove the backgrounds for you and drop them into a ready-made template."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Preview, then order",
-            "text": "See your design on the real product, front and back, before you pay. We print it and dispatch within 48 hours."
-          }
-        },
-        "point_1": {
-          "type": "point",
-          "settings": {
-            "title": "Made for real moments",
-            "text": "Birthdays, new babies, weddings, grandparents, pets. Gifts that tell the story of the people you love."
-          }
-        },
-        "point_2": {
-          "type": "point",
-          "settings": {
-            "title": "Preview before you buy",
-            "text": "No guessing. You see exactly what we'll print, on the product, before checkout."
-          }
-        },
-        "point_3": {
-          "type": "point",
-          "settings": {
-            "title": "Premium, long-lasting prints",
-            "text": "Soft combed-cotton garments and prints made to survive wash after wash."
-          }
-        },
-        "point_4": {
-          "type": "point",
-          "settings": {
-            "title": "Save when you gift more",
-            "text": "Buy more, save more. Discounts apply automatically at checkout on packs of 2 or more."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3",
-        "point_1",
-        "point_2",
-        "point_3",
-        "point_4"
-      ],
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "From photo to keepsake in three steps",
-        "sub": "No design skills needed. If you can pick a photo, you can make a gift they'll keep for years.",
-        "cta": "Start creating",
-        "cta_link": "#p2g-choose-product"
-      }
-    },
     "faq": {
       "type": "p2g-faq",
       "blocks": {
@@ -984,7 +951,49 @@
       "settings": {
         "heading": "Questions, answered",
         "sub": "Everything you need to know before you create.",
-        "accent": "#ea580c"
+        "accent": "#ea580c",
+        "pad_top": 40,
+        "pad_bottom": 40
+      }
+    },
+    "1649160937e2665513": {
+      "type": "newsletter",
+      "blocks": {
+        "164916093728eec38a-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Get 20% off your first order",
+            "heading_disable_on_mobile": false,
+            "size_heading": 200,
+            "size_heading_mobile": 180
+          }
+        },
+        "164916093728eec38a-1": {
+          "type": "paragraph",
+          "settings": {
+            "paragraph": "<p>Join our email list for exclusive offers and the latest news.</p>",
+            "text_disable_on_mobile": false
+          }
+        },
+        "164916093728eec38a-2": {
+          "type": "email_form",
+          "settings": {
+            "button_select": "primary",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "164916093728eec38a-0",
+        "164916093728eec38a-1",
+        "164916093728eec38a-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "color-body-text": "#151515",
+        "background_color": "#faf8f5",
+        "margin-top": 100,
+        "margin-bottom": 100
       }
     }
   },
