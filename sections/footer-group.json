@@ -16,6 +16,7 @@
       "blocks": {
         "menu_TyWCqJ": {
           "type": "menu",
+          "disabled": true,
           "settings": {
             "heading_links": "Categories",
             "links": ""
@@ -25,7 +26,7 @@
           "type": "menu",
           "settings": {
             "heading_links": "Customer Service",
-            "links": ""
+            "links": "footer"
           }
         },
         "menu_9YUhCX": {
