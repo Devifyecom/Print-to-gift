@@ -175,7 +175,7 @@
         "size_range": "XS to 4XL",
         "size_chart": "",
         "cta_label": "Customise",
-        "show_add_to_cart": true,
+        "show_add_to_cart": false,
         "add_label": "Buy plain, no customisation",
         "adding_label": "Adding…",
         "added_label": "Added to your bag.",
