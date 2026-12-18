@@ -54,11 +54,11 @@
     assign savings = cart.total_discount
 
     assign q1 = cfg.t1_qty | default: 3
-    assign p1 = cfg.t1_pct | default: 15
+    assign p1 = cfg.t1_pct | default: 10
     assign q2 = cfg.t2_qty | default: 6
-    assign p2 = cfg.t2_pct | default: 25
+    assign p2 = cfg.t2_pct | default: 15
     assign q3 = cfg.t3_qty | default: 10
-    assign p3 = cfg.t3_pct | default: 35
+    assign p3 = cfg.t3_pct | default: 25
     assign nudge_count = 0
     assign nudge_pct = 0
     if cart.item_count < q1

@@ -16,28 +16,28 @@
           "type": "tier",
           "settings": {
             "qty": 2,
-            "percent": 15
+            "percent": 5
           }
         },
         "tier_2": {
           "type": "tier",
           "settings": {
             "qty": 3,
-            "percent": 20
+            "percent": 10
           }
         },
         "tier_3": {
           "type": "tier",
           "settings": {
             "qty": 5,
-            "percent": 25
+            "percent": 15
           }
         },
         "tier_4": {
           "type": "tier",
           "settings": {
             "qty": 10,
-            "percent": 30
+            "percent": 25
           }
         },
         "usp_1": {
@@ -592,7 +592,7 @@
         "size_guide_label": "Size Guide",
         "size_guide": "",
         "sold_out_label": "Sold out",
-        "tiers": "2:15,3:20,5:25,10:30",
+        "tiers": "2:5,3:10,5:15,10:25",
         "tier_start": "Add {n} to Save {p}%",
         "tier_next": "Add {n} more to save {p}%",
         "tier_done": "You're saving {p}%",
