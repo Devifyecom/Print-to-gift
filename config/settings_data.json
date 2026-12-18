@@ -76,7 +76,7 @@
     "show_view_cart": false,
     "enable_cross_sells": true,
     "product_limit_cross_sells": 6,
-    "enable_free_shipping_bar": true,
+    "enable_free_shipping_bar": false,
     "currency_code_enabled": false,
     "iconset": "option_1",
     "enable-bag-icon": false,
@@ -97,21 +97,7 @@
     "color-hedings-text": "#ff9900",
     "always_mobile_navigation": false,
     "colors_solid_button_labels": "#d43c3c",
-    "content_for_index": [],
-    "blocks": {
-      "14060646107696862457": {
-        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-        "disabled": false,
-        "settings": {}
-      },
-      "12120936241911852800": {
-        "type": "shopify://apps/judge-me-reviews/blocks/reviews_tab/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-        "disabled": true,
-        "settings": {
-          "position": "right"
-        }
-      }
-    }
+    "content_for_index": []
   },
   "installed_preset_name": "Wonder",
   "presets": {
