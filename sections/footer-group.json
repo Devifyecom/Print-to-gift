@@ -14,6 +14,15 @@
     "footer": {
       "type": "page-footer",
       "blocks": {
+        "newsletter_NjgTaX": {
+          "type": "newsletter",
+          "settings": {
+            "heading_newsletter": "Sign up to our Newsletter",
+            "text_newsletter": "<p>Be the first to know the least relases, news, collaborations, exclusives and offers!</p>",
+            "button_type": "secondary",
+            "button_label": ""
+          }
+        },
         "menu_TyWCqJ": {
           "type": "menu",
           "settings": {
@@ -37,13 +46,15 @@
         },
         "text_DY7pny": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "heading_text": "About Us",
-            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from.   <a href=\"/pages/about-us\" title=\"About us\">More Info</a></p>"
+            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from. &nbsp; <a href=\"/pages/about-us\" title=\"About us\">More Info</a></p>"
           }
         }
       },
       "block_order": [
+        "newsletter_NjgTaX",
         "menu_TyWCqJ",
         "menu_DzCNd6",
         "menu_9YUhCX",
