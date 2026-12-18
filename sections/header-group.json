@@ -47,7 +47,7 @@
         "speed": 24,
         "bg": "#18181b",
         "fg": "#faf8f5",
-        "enhance_header": true,
+        "enhance_header": false,
         "bag_label": "Gift Bag",
         "accent": "#ea580c"
       }
