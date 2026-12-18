@@ -756,7 +756,7 @@
         "look_anchor": "p2g-lookbook",
         "look_eyebrow": "Lookbook",
         "look_heading": "Made to be worn, hugged and handed down",
-        "look_sub": "",
+        "look_sub": "Real moments, printed on pieces made to be loved. Get inspired, then make your own.",
         "show_rev": true,
         "rev_anchor": "p2g-reviews",
         "rev_heading": "What our customers say",
@@ -808,15 +808,195 @@
         "margin-top": 100,
         "margin-bottom": 100
       }
+    },
+    "how": {
+      "type": "p2g-how",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose your keepsake",
+            "text": "Pick a tee, hoodie, blanket or framed print, then your colour and size."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Add your photos",
+            "text": "Upload up to five favourites. We remove the backgrounds for you and drop them into a ready-made template."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Preview, then order",
+            "text": "See your design on the real product, front and back, before you pay. We print it and dispatch within 48 hours."
+          }
+        },
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Made for real moments",
+            "text": "Birthdays, new babies, weddings, grandparents, pets. Gifts that tell the story of the people you love."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Preview before you buy",
+            "text": "No guessing. You see exactly what we'll print, on the product, before checkout."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Premium, long-lasting prints",
+            "text": "Soft combed-cotton garments and prints made to survive wash after wash."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Save when you gift more",
+            "text": "Buy more, save more. Discounts apply automatically at checkout on packs of 2 or more."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From photo to keepsake in three steps",
+        "sub": "No design skills needed. If you can pick a photo, you can make a gift they'll keep for years.",
+        "cta": "Start creating",
+        "cta_link": "#p2g-choose-product"
+      }
+    },
+    "faq": {
+      "type": "p2g-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "How does customising work?",
+            "answer": "<p>Choose a product, open the customiser, upload your photos and pick a template. You can move, resize, add text and effects, then preview the result on the real product before you order.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "How many photos can I add?",
+            "answer": "<p>You can add up to five photos to our collage templates. If you want fewer, that works too. A single great photo looks fantastic.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to remove the background from my photos?",
+            "answer": "<p>No. When you upload a photo we remove the background automatically so your people pop out on the design. You can turn it off for any photo if you prefer to keep the original.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "What makes a good photo?",
+            "answer": "<p>Clear, well-lit photos where faces are easy to see. Larger images print sharper, so use the original from your phone or camera rather than a screenshot or a photo sent through a chat app.</p>"
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I see my design before I buy?",
+            "answer": "<p>Yes. You get a live preview on the actual product, front and back, and you can switch the same design onto a tee, hoodie, blanket or framed print.</p>"
+          }
+        },
+        "q6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I print on the back as well?",
+            "answer": "<p>Yes. Add a back design in the customiser, or keep the back blank. Adding a back design doesn't change the price.</p>"
+          }
+        },
+        "q7": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does it take to arrive?",
+            "answer": "<p>Every order is made to order and dispatched from our studio within 48 hours. Delivery time depends on where you are, and you'll see the options at checkout.</p>"
+          }
+        },
+        "q8": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer discounts for multiple items?",
+            "answer": "<p>Yes. The more you buy, the more you save, and the discount is applied automatically at checkout. You can mix designs and sizes within the same pack.</p>"
+          }
+        },
+        "q9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I buy a product without a custom design?",
+            "answer": "<p>Yes. On any product page you can choose to buy it plain, with no customisation.</p>"
+          }
+        },
+        "q10": {
+          "type": "faq",
+          "settings": {
+            "question": "What if there's a problem with my order?",
+            "answer": "<p>Because every item is made just for you, we can't accept change-of-mind returns on personalised products. If your order arrives damaged, faulty or not as designed, get in touch and we'll make it right.</p>"
+          }
+        },
+        "q11": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I design on my phone?",
+            "answer": "<p>Yes. The customiser works on phones and tablets as well as desktop.</p>"
+          }
+        },
+        "q12": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I take care of my print?",
+            "answer": "<p>Wash inside out in cool water, don't bleach, and tumble dry low or hang dry. Avoid ironing directly on the print.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10",
+        "q11",
+        "q12"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "sub": "Everything you need to know before you create.",
+        "accent": "#ea580c"
+      }
     }
   },
   "order": [
     "hero",
+    "how",
     "canvas_picker",
     "p2g_product_studio_GHGhDm",
     "occasions",
     "bundles",
     "lookbook_reviews",
+    "faq",
     "1649160937e2665513"
   ]
 }

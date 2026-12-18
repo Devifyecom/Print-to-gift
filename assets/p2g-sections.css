@@ -72,3 +72,13 @@
 .p2g-occ__card--link:hover { transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(24,24,27,.45); }
 .p2g-occ__cta--cover::after { content:""; position:absolute; inset:0; z-index:2; }
 .p2g-occ__card--link:focus-within { outline:3px solid var(--s-ink); outline-offset:2px; }
+
+/* p2g-how */
+.p2g-how__steps { list-style:none; margin:0 0 28px; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; counter-reset:none; }
+.p2g-how__step { background:var(--s-card); border:1px solid var(--s-border); border-radius:18px; padding:24px 22px; text-align:left; }
+.p2g-how__num { display:inline-flex; width:34px; height:34px; border-radius:50%; align-items:center; justify-content:center; background:var(--s-accent); color:#fff; font-weight:800; font-size:15px; margin-bottom:12px; }
+.p2g-how__step h3, .p2g-how__point h3 { margin:0 0 6px; font-size:17px; font-weight:800; text-transform:none; letter-spacing:0; font-family:inherit; }
+.p2g-how__step p, .p2g-how__point p { margin:0; font-size:15px; opacity:.78; }
+.p2g-how__points { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px 32px; }
+.p2g-how__point { border-top:2px solid var(--s-accent); padding-top:14px; }
+.p2g-how__cta { text-align:center; margin-top:30px; }
