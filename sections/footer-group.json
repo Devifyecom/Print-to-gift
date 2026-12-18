@@ -16,10 +16,9 @@
       "blocks": {
         "menu_TyWCqJ": {
           "type": "menu",
-          "disabled": true,
           "settings": {
             "heading_links": "Categories",
-            "links": ""
+            "links": "main-menu"
           }
         },
         "menu_DzCNd6": {
@@ -33,7 +32,7 @@
           "type": "menu",
           "settings": {
             "heading_links": "Information",
-            "links": "main-menu"
+            "links": "customer-account-main-menu"
           }
         },
         "text_DY7pny": {
