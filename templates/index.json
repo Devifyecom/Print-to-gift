@@ -88,7 +88,7 @@
         "canvas_4": {
           "type": "canvas",
           "settings": {
-            "product": "brooklyn-1898-new-york-graphic-hoodie",
+            "product": "custom-portrait-collage-graphic-t-shirt",
             "type": "towel",
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
@@ -99,7 +99,7 @@
         "canvas_1": {
           "type": "canvas",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "custom-photo-collage-hoodie",
             "type": "tee",
             "title": "Heavyweight Vintage T-Shirt",
             "spec": "240GSM Combed Cotton, Garment-Dyed",
@@ -110,7 +110,7 @@
         "canvas_3": {
           "type": "canvas",
           "settings": {
-            "product": "letter-print-hoodie-mens-womens-high-quality-hoodie",
+            "product": "custome-music-group-plush-fleece-blanket",
             "type": "hoodie",
             "title": "450GSM Oversized Hoodie",
             "spec": "Heavyweight Drop-Shoulder Fleece",
@@ -121,7 +121,7 @@
         "canvas_2": {
           "type": "canvas",
           "settings": {
-            "product": "love-tic-tac-toe-beach-towel",
+            "product": "custom-hip-hop-framed-canvas-wall-art",
             "type": "blanket",
             "title": "Plush Sherpa Memory Blanket",
             "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
