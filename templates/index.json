@@ -801,6 +801,7 @@
         "164916093728eec38a-1",
         "164916093728eec38a-2"
       ],
+      "disabled": true,
       "settings": {
         "color-body-text": "#151515",
         "background_color": "#FAF8F5",
