@@ -176,7 +176,7 @@
     switching = true;
     var found = others.filter(function (p) { return p.handle === h; })[0];
     qa('[data-cz-prod]').forEach(function (b) { b.disabled = true; });
-    (found ? Promise.resolve(found) : getProduct(h)).then(function (p) {
+    return (found ? Promise.resolve(found) : getProduct(h)).then(function (p) {
       var src = source(), v = p.variants.filter(function (x) { return x.id === +vid; })[0] || variantFor(p);
       var to = areasOf(p, v);
       var load = to.kind ? Promise.all((MOCKS[to.kind].back ? ['front', 'back'] : ['front']).map(function (sd) { return loadSample(to.kind, sd); })).catch(function () {}) : Promise.resolve();
@@ -1400,7 +1400,7 @@
       var sides = plain ? ['front'] : designSides();
       return Promise.all(sides.map(function (sd) {
         var pc = null; if (!plain) { try { pc = renderTo(2400, false, null, sd); } catch (e) { pc = null; } }
-        return Promise.all([pc ? blobOf(pc, 'p2g-print-' + sd + '.png') : null, previews[sd] ? Promise.resolve(previews[sd]) : exportPreview(sd)]).then(function (r) { return { sd: sd, print: r[0], prev: r[1] }; });
+        return Promise.all([pc ? blobOf(pc, 'p2g-print-' + sd + '.png') : null, previews[sd] ? Promise.resolve(previews[sd]) : exportPreview(sd)]).then(function (r) { if (r[1]) previews[sd] = r[1]; return { sd: sd, print: r[0], prev: r[1] }; });
       }));
     }
     firstDone = files().then(function (list) {
@@ -1438,14 +1438,51 @@
 
   function renderDone(lines) {
     var ul = q('doneitems'); ul.innerHTML = '';
-    var thumb = plain ? plainThumb() : (previewUrl || plainThumb());
+    var pf = !plain && previews[designSides()[0]], thumb = plain ? plainThumb() : (pf ? URL.createObjectURL(pf) : (previewUrl || plainThumb()));
     lines.forEach(function (ln) {
       var li = document.createElement('li');
       li.innerHTML = '<img alt="" src="' + esc(thumb) + '"><div><b>' + esc(P.title) + '</b><span>' + esc(ln.v.public_title || ln.v.title || '') + '</span></div><em>× ' + ln.q + '</em>';
       ul.appendChild(li);
     });
-    fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (c) { q('cartcount').textContent = c.item_count; }).catch(function () {});
-    loadUpsell();
+    var withDesign = !plain && liveObjs().length && others.filter(function (p) { return p.handle !== P.handle; }).length > 0;
+    fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (c) { q('cartcount').textContent = c.item_count; if (withDesign) upsNudge(c.item_count); }).catch(function () {});
+    if (withDesign) drawDesignUpsell(); else { restoreUpsellText(); loadUpsell(); }
+  }
+  /* "see your design on another product": every other product shown with the customer's own design, one tap to order it */
+  function restoreUpsellText() {
+    var box = q('upsell'), h = box.querySelector('h3'), hint = q('upshint'), n = q('upsnudge');
+    if (h.dataset.orig) h.textContent = h.dataset.orig; if (hint.dataset.orig) hint.textContent = hint.dataset.orig; n.hidden = true;
+  }
+  function upsNudge(n) {
+    var box = q('upsnudge'); if (!tiers.length || !S.upsDesign) { box.hidden = true; return; }
+    var next = tiers.filter(function (x) { return n < x.q; })[0], pct = 0; tiers.forEach(function (x) { if (n >= x.q) pct = x.p; });
+    var txt = !next ? S.tierDone.replace('{p}', pct) : (pct ? S.tierNext : S.tierStart).replace('{n}', next.q - n).replace('{p}', next.p);
+    box.innerHTML = txt.replace(/(\d+%?)/g, '<b>$1</b>'); box.hidden = false;
+  }
+  function drawDesignUpsell() {
+    var box = q('upsell'), ul = q('upslist'), more = q('upsmore'), h = box.querySelector('h3'), hint = q('upshint');
+    if (!h.dataset.orig) { h.dataset.orig = h.textContent; hint.dataset.orig = hint.textContent; }
+    if (S.upsHeading) h.textContent = S.upsHeading; if (S.upsDesign) hint.textContent = S.upsDesign;
+    ul.innerHTML = ''; more.hidden = true;
+    var list = others.filter(function (p) { return p.handle !== P.handle; }); box.hidden = !list.length; if (!list.length) return;
+    var src = source();
+    list.forEach(function (p) {
+      var v = variantFor(p), li = document.createElement('li');
+      li.innerHTML = '<canvas width="240" height="240" aria-hidden="true"></canvas><div><b></b><span></span></div><button type="button" class="p2g-cz__ghost p2g-cz__ups-add"></button>';
+      li.querySelector('b').textContent = p.title; li.querySelector('span').textContent = money(v.price);
+      var bt = li.querySelector('button'); bt.textContent = S.upsAdd || 'Add this design';
+      bt.addEventListener('click', function () { addDesignTo(p.handle, v.id, bt); });
+      ul.appendChild(li); drawTile(li.querySelector('canvas'), p, v, src);
+    });
+  }
+  function addDesignTo(h, vid, bt) {
+    if (busy || switching || working) return;
+    var old = bt.textContent; qa('.p2g-cz__ups-add').forEach(function (b) { b.disabled = true; }); bt.textContent = S.adding;
+    Promise.resolve(switchProduct(h, vid)).then(function () {
+      if (!P || P.handle !== h) return;
+      plain = false; previews = {}; previewFile = null; if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = ''; }
+      qtysInit(); renderOptionsStep(); setStep('options');
+    }).then(function () { qa('.p2g-cz__ups-add').forEach(function (b) { b.disabled = false; }); bt.textContent = old; });
   }
   function loadUpsell() {
     var box = q('upsell'); if (!D.upsellLimit || !P.id) return;

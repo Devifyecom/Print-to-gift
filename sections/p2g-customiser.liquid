@@ -72,7 +72,10 @@
         "emptyTitle": {{ section.settings.empty_title | json }},
         "soldOut": {{ section.settings.sold_out_label | json }},
         "moreProducts": {{ section.settings.more_products_label | json }},
-        "chooseOptions": {{ section.settings.choose_options_label | json }}
+        "chooseOptions": {{ section.settings.choose_options_label | json }},
+        "upsHeading": {{ section.settings.upsell_design_heading | json }},
+        "upsDesign": {{ section.settings.upsell_design_hint | json }},
+        "upsAdd": {{ section.settings.upsell_add_label | json }}
       }
     }
   </script>
@@ -325,7 +328,8 @@
         </div>
         <div data-cz="upsell" hidden>
           <h3>{{ section.settings.upsell_heading }}</h3>
-          <p class="p2g-cz__hint">{{ section.settings.upsell_hint }}</p>
+          <p class="p2g-cz__hint" data-cz="upshint">{{ section.settings.upsell_hint }}</p>
+          <p class="p2g-cz__nudge" data-cz="upsnudge" hidden></p>
           <ul class="p2g-cz__ups" data-cz="upslist"></ul>
           <button type="button" class="p2g-cz__slink" data-cz="upsmore" hidden></button>
         </div>
@@ -454,6 +458,9 @@
     { "type": "text", "id": "done_text", "label": "Added message", "default": "Your design's in the cart" },
     { "type": "text", "id": "upsell_heading", "label": "Extras heading", "default": "Side quests" },
     { "type": "text", "id": "upsell_hint", "label": "Extras hint", "default": "Optional: these aren't in your cart." },
+    { "type": "text", "id": "upsell_design_heading", "label": "Your design on other products: heading", "default": "Love it? Put it on more" },
+    { "type": "text", "id": "upsell_design_hint", "label": "Your design on other products: hint", "default": "Your design, already on each one. Tap to choose colour and size." },
+    { "type": "text", "id": "upsell_add_label", "label": "Your design on other products: button", "default": "Add this design" },
     { "type": "range", "id": "upsell_limit", "label": "Extras to load", "min": 0, "max": 8, "step": 1, "default": 4 },
     { "type": "text", "id": "choose_options_label", "label": "Extras button", "default": "Choose options" },
     { "type": "text", "id": "more_products_label", "label": "Show more text", "info": "Use {n} for the number.", "default": "Show {n} more" },
