@@ -322,6 +322,15 @@
         {%- if section.settings.size_guide != blank -%}<div class="p2g-cz__guide rte" data-cz="guide" hidden>{{ section.settings.size_guide }}</div>{%- endif -%}
         <div class="p2g-cz__colours" data-cz="colours"></div>
         <div class="p2g-cz__sizes" data-cz="sizes"></div>
+        {%- if section.settings.show_gift -%}
+        <div class="p2g-cz__gift">
+          <label class="p2g-cz__giftchk"><input type="checkbox" data-cz="giftchk"> <span aria-hidden="true">🎁</span> {{ section.settings.gift_label }}</label>
+          <div data-cz="giftbox" hidden>
+            <textarea data-cz="gifttext" maxlength="200" rows="3" placeholder="{{ section.settings.gift_placeholder | escape }}" aria-label="{{ section.settings.gift_label | escape }}"></textarea>
+            <p class="p2g-cz__giftmeta"><span>{{ section.settings.gift_note }}</span><span><b data-cz="giftcount">0</b>/200</span></p>
+          </div>
+        </div>
+        {%- endif -%}
         <p class="p2g-cz__err" data-cz="oerr" hidden></p>
         <div class="p2g-cz__sfoot">
           <div class="p2g-cz__tierbox" data-cz="tierbox"><p data-cz="tiertext"></p><div class="p2g-cz__tierbars" data-cz="tierbars"></div></div>
@@ -467,6 +476,11 @@
     { "type": "text", "id": "done_text", "label": "Added message", "default": "Your design's in the cart" },
     { "type": "text", "id": "upsell_heading", "label": "Extras heading", "default": "Side quests" },
     { "type": "text", "id": "upsell_hint", "label": "Extras hint", "default": "Optional: these aren't in your cart." },
+    { "type": "header", "content": "Gift message" },
+    { "type": "checkbox", "id": "show_gift", "label": "Offer a gift message", "default": true },
+    { "type": "text", "id": "gift_label", "label": "Gift checkbox text", "default": "This is a gift? Add a message" },
+    { "type": "text", "id": "gift_placeholder", "label": "Gift message placeholder", "default": "Write your message here" },
+    { "type": "text", "id": "gift_note", "label": "Gift note under the box", "default": "We'll add this message to your order as a gift note." },
     { "type": "header", "content": "Save my design" },
     { "type": "text", "id": "saved_label", "label": "Saved tick text", "default": "Design saved" },
     { "type": "text", "id": "resume_title", "label": "Welcome back heading", "default": "Welcome back" },

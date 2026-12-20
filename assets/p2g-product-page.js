@@ -18,7 +18,7 @@
     this.sel = [cur.option1, cur.option2, cur.option3].slice(0, this.p.options.length);
     this.fmt = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: this.data.currency });
     root.querySelectorAll('[data-sw]').forEach(function (el) { var n = el.getAttribute('data-sw'); el.style.setProperty('--sw', self.map[n.toLowerCase()] || cssColor(n)); });
-    this.bind(); this.sync(false); this.assure();
+    this.bind(); this.sync(false); this.assure(); this.gift();
     if (/[?&]customise=1/.test(location.search)) {
       var tries = 0, t = setInterval(function () { if (self.openCustomiser() || ++tries > 40) clearInterval(t); }, 150);
     }
@@ -69,6 +69,7 @@
     if (!v || !v.available) return;
     btn.disabled = true; label.textContent = this.S.adding;
     var fd = new FormData(); fd.append('id', v.id); fd.append('quantity', 1);
+    var gm = this.giftValue && this.giftValue(); if (gm) fd.append('properties[Gift message]', gm);
     var drawer = document.querySelector('cart-drawer');
     if (drawer && typeof drawer.getSectionsToRender === 'function') {
       fd.append('sections', drawer.getSectionsToRender().map(function (s) { return s.id; }).join(','));
@@ -98,6 +99,16 @@
       b.hidden = false;
       b.addEventListener('click', function () { try { sessionStorage.setItem('p2g_resume', '1'); } catch (e) {} if (!self.openCustomiser()) location.href = location.pathname + '?customise=1'; });
     }
+  };
+  /* gift message: sent with the plain-buy button and handed to the customiser */
+  Page.prototype.gift = function () {
+    var r = this.root, c = r.querySelector('[data-p2g-giftchk]'), t = r.querySelector('[data-p2g-gifttext]');
+    if (!c || !t) return;
+    function sync() { r.querySelector('[data-p2g-giftbox]').hidden = !c.checked; r.querySelector('[data-p2g-giftcount]').textContent = t.value.length; try { sessionStorage.setItem('p2g_gift', c.checked ? t.value : ''); } catch (e) {} }
+    c.addEventListener('change', function () { sync(); if (c.checked) t.focus(); }); t.addEventListener('input', sync);
+    var g = ''; try { g = sessionStorage.getItem('p2g_gift') || ''; } catch (e) {}
+    if (g) { t.value = g; c.checked = true; sync(); }
+    this.giftValue = function () { return c.checked ? t.value.trim().slice(0, 200) : ''; };
   };
   Page.prototype.openCustomiser = function () {
     var v = this.variant() || this.p.variants[0];

@@ -121,6 +121,15 @@
         <p class="p2g-pp__msg" data-p2g-msg role="status" hidden></p>
         <button type="button" class="p2g-pp__resume" data-p2g-resume hidden>↺ {{ section.settings.resume_label }}</button>
       </div>
+      {%- if section.settings.show_gift -%}
+        <div class="p2g-pp__gift" data-p2g-gift>
+          <label class="p2g-pp__giftchk"><input type="checkbox" data-p2g-giftchk> <span aria-hidden="true">🎁</span> {{ section.settings.gift_label }}</label>
+          <div data-p2g-giftbox hidden>
+            <textarea data-p2g-gifttext maxlength="200" rows="3" placeholder="{{ section.settings.gift_placeholder | escape }}" aria-label="{{ section.settings.gift_label | escape }}"></textarea>
+            <p class="p2g-pp__giftmeta"><span>{{ section.settings.gift_note }}</span><span><b data-p2g-giftcount>0</b>/200</span></p>
+          </div>
+        </div>
+      {%- endif -%}
       {%- if section.settings.show_trust_lines -%}
         <ul class="p2g-pp__assure" role="list">
           <li data-p2g-dispatch data-days="{{ section.settings.dispatch_days }}" data-tpl="{{ section.settings.trust_dispatch | escape }}">
@@ -255,6 +264,11 @@
     { "type": "richtext", "id": "size_chart", "label": "Size chart content", "info": "Shown in a pop-up. Leave empty to hide the link." },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "cta_label", "label": "Customise button text", "default": "Customise" },
+    { "type": "header", "content": "Gift message" },
+    { "type": "checkbox", "id": "show_gift", "label": "Offer a gift message", "default": true },
+    { "type": "text", "id": "gift_label", "label": "Gift checkbox text", "default": "This is a gift? Add a message" },
+    { "type": "text", "id": "gift_placeholder", "label": "Gift message placeholder", "default": "Write your message here" },
+    { "type": "text", "id": "gift_note", "label": "Gift note under the box", "default": "We'll add this message to your order as a gift note." },
     { "type": "header", "content": "Trust lines under the buttons" },
     { "type": "checkbox", "id": "show_trust_lines", "label": "Show trust lines", "default": true },
     { "type": "text", "id": "trust_dispatch", "label": "Dispatch line ({date} becomes the date)", "default": "Order today, dispatched by {date}" },
