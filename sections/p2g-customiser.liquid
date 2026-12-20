@@ -326,6 +326,7 @@
         <div class="p2g-cz__sfoot">
           <div class="p2g-cz__tierbox" data-cz="tierbox"><p data-cz="tiertext"></p><div class="p2g-cz__tierbars" data-cz="tierbars"></div></div>
           <dl class="p2g-cz__sum"><div><dt>Items:</dt><dd data-cz="sumitems">0</dd></div><div data-cz="sumdisc" hidden><dt>{{ section.settings.discount_label }}</dt><dd data-cz="sumdiscv"></dd></div><div class="is-total"><dt>Total:</dt><dd data-cz="sumtotal">$0.00</dd></div></dl>
+          {%- if section.settings.show_final_warning -%}<p class="p2g-cz__warn" data-cz="warnopt" role="note"><strong>{{ section.settings.warn_title }}</strong> {{ section.settings.warn_text }}</p>{%- endif -%}
           <button type="button" class="p2g-cz__sprimary" data-cz="sadd" disabled>{{ section.settings.cart_label }}</button>
         </div>
       </div>
@@ -343,6 +344,7 @@
           <button type="button" class="p2g-cz__slink" data-cz="upsmore" hidden></button>
         </div>
         <div class="p2g-cz__sfoot">
+          {%- if section.settings.show_final_warning -%}<p class="p2g-cz__warn" data-cz="warndone" role="note"><strong>{{ section.settings.warn_title }}</strong> {{ section.settings.warn_text }}</p>{%- endif -%}
           <a class="p2g-cz__sprimary" href="{{ routes.cart_url }}">{{ section.settings.done_cart }} <span class="p2g-cz__badge" data-cz="cartcount"></span></a>
           <div class="p2g-cz__sbtns"><button type="button" class="p2g-cz__slink" data-cz="sedit2">{{ section.settings.keep_editing_label }}</button><button type="button" class="p2g-cz__slink" data-cz="snew">{{ section.settings.new_design_label }}</button></div>
         </div>
@@ -467,6 +469,10 @@
     { "type": "text", "id": "done_text", "label": "Added message", "default": "Your design's in the cart" },
     { "type": "text", "id": "upsell_heading", "label": "Extras heading", "default": "Side quests" },
     { "type": "text", "id": "upsell_hint", "label": "Extras hint", "default": "Optional: these aren't in your cart." },
+    { "type": "header", "content": "Final warning (returns and exchanges)" },
+    { "type": "checkbox", "id": "show_final_warning", "label": "Show the final warning next to the order buttons", "default": true },
+    { "type": "text", "id": "warn_title", "label": "Warning heading", "default": "Final check before you order." },
+    { "type": "textarea", "id": "warn_text", "label": "Warning text", "default": "Personalised items are made just for you, so we can't accept returns or exchanges once they're ordered. Please double-check your design, colour and size. If your order arrives damaged or faulty, contact us and we'll make it right." },
     { "type": "header", "content": "Save my design" },
     { "type": "text", "id": "saved_label", "label": "Saved tick text", "default": "Design saved" },
     { "type": "text", "id": "resume_title", "label": "Welcome back heading", "default": "Welcome back" },

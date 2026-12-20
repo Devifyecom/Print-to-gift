@@ -1273,7 +1273,7 @@
   function money(c) { return fmtr.format(c / 100); }
   function liveObjs() { return objs.filter(function (o) { return !o.hidden && ((o.side || 'front') !== 'back' || hasBack()); }); }
   function setStep(n) {
-    step = n;
+    step = n; qa('[data-cz=warnopt],[data-cz=warndone]').forEach(function (w) { w.hidden = plain; });
     qa('[data-cz-step]').forEach(function (x) { x.hidden = x.getAttribute('data-cz-step') !== n; });
     var t = n === 'options' ? S.optionsTitle : n === 'done' ? S.doneTitle : (plain || !liveObjs().length ? S.emptyTitle : S.reviewTitle);
     q('stitle').textContent = t; q('sback').hidden = n !== 'options';

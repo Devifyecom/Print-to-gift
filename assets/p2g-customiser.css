@@ -347,3 +347,8 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__resume img { width:84px; height:84px; object-fit:contain; border-radius:10px; background:#fff; flex:0 0 auto; }
 .p2g-cz__resume img[hidden] { display:none; }
 .p2g-cz__resumetxt { flex:1; min-width:0; } .p2g-cz__resumetxt h2 { margin:0 0 4px; font-size:17px; } .p2g-cz__resumetxt p { margin:0 0 10px; font-size:14px; color:var(--p2g-mute); }
+
+/* final warning */
+.p2g-cz__warn { margin:0 0 12px; padding:11px 14px; border-radius:12px; background:#FEF3C7; border:1px solid #F5D77A; color:#5B4300; font-size:13.5px; line-height:1.45; }
+.p2g-cz__warn[hidden] { display:none; }
+.p2g-cz__warn strong { color:#3F2E00; }
