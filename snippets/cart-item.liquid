@@ -132,7 +132,7 @@
                       {{ property.last | split: '/' | last }}
                     </a>
                   {%- else -%}
-                    {%- if property.first == 'Gift message' -%}{{ property.last }}{%- else -%}{{ property.last | truncate: 40 }}{%- endif -%}
+                    {{ property.last | truncate: 40 }}
                   {%- endif -%}
                 </span>
               </div>

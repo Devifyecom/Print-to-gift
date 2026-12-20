@@ -129,10 +129,3 @@
 .p2g-pp__pay svg { width:38px; height:24px; }
 .p2g-pp__resume { background:none; border:0; padding:6px 0; font:inherit; font-weight:700; font-size:14px; color:var(--p2g-accent); cursor:pointer; text-align:center; text-decoration:underline; }
 .p2g-pp__resume[hidden] { display:none; }
-
-/* gift message */
-.p2g-pp__gift { margin:0 0 14px; padding:12px 14px; border:1px dashed var(--p2g-line); border-radius:10px; }
-.p2g-pp__giftchk { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; cursor:pointer; }
-.p2g-pp__giftchk input { width:18px; height:18px; accent-color:var(--p2g-accent); }
-.p2g-pp__gift textarea { width:100%; margin-top:10px; border:1px solid var(--p2g-line); border-radius:8px; padding:10px 12px; font:inherit; font-size:14px; resize:vertical; box-sizing:border-box; }
-.p2g-pp__giftmeta { display:flex; justify-content:space-between; gap:10px; margin:6px 0 0; font-size:12.5px; color:var(--p2g-mute); }

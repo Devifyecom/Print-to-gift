@@ -347,10 +347,3 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__resume img { width:84px; height:84px; object-fit:contain; border-radius:10px; background:#fff; flex:0 0 auto; }
 .p2g-cz__resume img[hidden] { display:none; }
 .p2g-cz__resumetxt { flex:1; min-width:0; } .p2g-cz__resumetxt h2 { margin:0 0 4px; font-size:17px; } .p2g-cz__resumetxt p { margin:0 0 10px; font-size:14px; color:var(--p2g-mute); }
-
-/* gift message */
-.p2g-cz__gift { margin:14px 0 4px; padding:12px 14px; border:1px dashed var(--p2g-line); border-radius:12px; }
-.p2g-cz__giftchk { display:flex; align-items:center; gap:10px; font-weight:700; cursor:pointer; }
-.p2g-cz__giftchk input { width:18px; height:18px; accent-color:var(--p2g-accent); }
-.p2g-cz__gift textarea { width:100%; margin-top:10px; border:1px solid var(--p2g-line); border-radius:10px; padding:10px 12px; font:inherit; resize:vertical; box-sizing:border-box; }
-.p2g-cz__giftmeta { display:flex; justify-content:space-between; gap:10px; margin:6px 0 0; font-size:13px; color:var(--p2g-mute); }
