@@ -140,10 +140,30 @@
           </li>
           {%- endif -%}
         </ul>
-        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        {%- if section.settings.show_payment_icons -%}
+          {%- assign pay_types = shop.enabled_payment_types -%}
+          {%- if section.settings.pay_manual -%}
+            {%- assign pay_list = '' -%}
+            {%- if section.settings.pay_visa -%}{%- assign pay_list = pay_list | append: 'visa,' -%}{%- endif -%}
+            {%- if section.settings.pay_master -%}{%- assign pay_list = pay_list | append: 'master,' -%}{%- endif -%}
+            {%- if section.settings.pay_amex -%}{%- assign pay_list = pay_list | append: 'american_express,' -%}{%- endif -%}
+            {%- if section.settings.pay_paypal -%}{%- assign pay_list = pay_list | append: 'paypal,' -%}{%- endif -%}
+            {%- if section.settings.pay_apple -%}{%- assign pay_list = pay_list | append: 'apple_pay,' -%}{%- endif -%}
+            {%- if section.settings.pay_google -%}{%- assign pay_list = pay_list | append: 'google_pay,' -%}{%- endif -%}
+            {%- if section.settings.pay_shop -%}{%- assign pay_list = pay_list | append: 'shopify_pay,' -%}{%- endif -%}
+            {%- if section.settings.pay_afterpay -%}{%- assign pay_list = pay_list | append: 'afterpay,' -%}{%- endif -%}
+            {%- if section.settings.pay_klarna -%}{%- assign pay_list = pay_list | append: 'klarna,' -%}{%- endif -%}
+            {%- if section.settings.pay_zip -%}{%- assign pay_list = pay_list | append: 'zip,' -%}{%- endif -%}
+            {%- if section.settings.pay_discover -%}{%- assign pay_list = pay_list | append: 'discover,' -%}{%- endif -%}
+            {%- if section.settings.pay_diners -%}{%- assign pay_list = pay_list | append: 'diners_club,' -%}{%- endif -%}
+            {%- if section.settings.pay_jcb -%}{%- assign pay_list = pay_list | append: 'jcb,' -%}{%- endif -%}
+            {%- assign pay_types = pay_list | split: ',' -%}
+          {%- endif -%}
+          {%- if pay_types.size > 0 -%}
           <ul class="p2g-pp__pay" role="list" aria-label="Accepted payments">
-            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>{%- endfor -%}
+            {%- for type in pay_types -%}<li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>{%- endfor -%}
           </ul>
+          {%- endif -%}
         {%- endif -%}
       {%- endif -%}
       {%- if section.settings.paylater != blank -%}<div class="p2g-pp__paylater">{{ section.settings.paylater }}</div>{%- endif -%}
@@ -263,6 +283,20 @@
     { "type": "text", "id": "trust_guarantee", "label": "Guarantee line", "default": "Not right? We'll make it right" },
     { "type": "text", "id": "trust_secure", "label": "Secure checkout line", "default": "Secure checkout" },
     { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "pay_manual", "label": "Choose the icons myself", "info": "Off: shows the methods turned on in Shopify payment settings. On: shows the ticked ones below. Only tick methods your checkout really accepts.", "default": true },
+    { "type": "checkbox", "id": "pay_visa", "label": "Visa", "default": true },
+    { "type": "checkbox", "id": "pay_master", "label": "Mastercard", "default": true },
+    { "type": "checkbox", "id": "pay_amex", "label": "American Express", "default": true },
+    { "type": "checkbox", "id": "pay_paypal", "label": "PayPal", "default": true },
+    { "type": "checkbox", "id": "pay_apple", "label": "Apple Pay", "default": true },
+    { "type": "checkbox", "id": "pay_google", "label": "Google Pay", "default": true },
+    { "type": "checkbox", "id": "pay_shop", "label": "Shop Pay", "default": true },
+    { "type": "checkbox", "id": "pay_afterpay", "label": "Afterpay", "default": false },
+    { "type": "checkbox", "id": "pay_klarna", "label": "Klarna", "default": false },
+    { "type": "checkbox", "id": "pay_zip", "label": "Zip", "default": false },
+    { "type": "checkbox", "id": "pay_discover", "label": "Discover", "default": false },
+    { "type": "checkbox", "id": "pay_diners", "label": "Diners Club", "default": false },
+    { "type": "checkbox", "id": "pay_jcb", "label": "JCB", "default": false },
     { "type": "text", "id": "resume_label", "label": "Saved design link", "default": "Continue your saved design" },
     { "type": "checkbox", "id": "show_add_to_cart", "label": "Also show a plain button (buy without customising)", "default": true },
     { "type": "text", "id": "add_label", "label": "Plain button text", "default": "Buy plain, no customisation" },
