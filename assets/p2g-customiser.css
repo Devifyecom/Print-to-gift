@@ -338,3 +338,12 @@ body.p2g-cz-open { overflow:hidden; }
 .p2g-cz__inspotile:hover { border-color:#a1a1aa; } .p2g-cz__inspotile.is-active { border-color:var(--p2g-accent); background:#fff; }
 .p2g-cz__inspopanel .p2g-cz__inspogrid { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); }
 
+
+/* save my design */
+.p2g-cz__saved { font-style:normal; font-size:12px; font-weight:700; color:#3A7D52; margin-left:8px; white-space:nowrap; }
+.p2g-cz__saved[hidden] { display:none; }
+.p2g-cz__resume { display:flex; gap:14px; align-items:center; border:2px solid var(--p2g-accent); background:color-mix(in srgb,var(--p2g-accent) 6%,#fff); }
+.p2g-cz__resume[hidden] { display:none; }
+.p2g-cz__resume img { width:84px; height:84px; object-fit:contain; border-radius:10px; background:#fff; flex:0 0 auto; }
+.p2g-cz__resume img[hidden] { display:none; }
+.p2g-cz__resumetxt { flex:1; min-width:0; } .p2g-cz__resumetxt h2 { margin:0 0 4px; font-size:17px; } .p2g-cz__resumetxt p { margin:0 0 10px; font-size:14px; color:var(--p2g-mute); }

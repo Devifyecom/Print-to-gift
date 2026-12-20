@@ -114,7 +114,7 @@
 
     <aside class="p2g-cz__side">
       <header class="p2g-cz__top">
-        <div class="p2g-cz__ttl"><strong data-cz="title">{{ section.settings.loading_label }}</strong><span data-cz="price"></span></div>
+        <div class="p2g-cz__ttl"><strong data-cz="title">{{ section.settings.loading_label }}</strong><span data-cz="price"></span><em class="p2g-cz__saved" data-cz="saved" role="status" hidden>✓ {{ section.settings.saved_label }}</em></div>
         <button type="button" class="p2g-cz__next" data-cz="add">{{ section.settings.next_label }}</button>
         <button type="button" class="p2g-cz__ib" data-cz="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
         <button type="button" class="p2g-cz__ib" data-cz="redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
@@ -122,6 +122,15 @@
       </header>
 
       <div class="p2g-cz__panel" data-cz="panel">
+        <section class="p2g-cz__card p2g-cz__resume" data-cz="resume" hidden>
+          <img data-cz="resumeimg" alt="" hidden>
+          <div class="p2g-cz__resumetxt">
+            <h2>{{ section.settings.resume_title }}</h2>
+            <p>{{ section.settings.resume_text }} <span data-cz="resumedate"></span></p>
+            <button type="button" class="p2g-cz__upbtn" data-cz="resumego">{{ section.settings.resume_continue }}</button>
+            <button type="button" class="p2g-cz__backalt" data-cz="resumeno">{{ section.settings.resume_fresh }}</button>
+          </div>
+        </section>
         <section class="p2g-cz__card p2g-cz__backcard" data-cz="backcard" hidden>
           <div data-cz="backgate">
             <div class="p2g-cz__cardhead"><h2>{{ section.settings.back_empty_title }}</h2></div>
@@ -458,6 +467,12 @@
     { "type": "text", "id": "done_text", "label": "Added message", "default": "Your design's in the cart" },
     { "type": "text", "id": "upsell_heading", "label": "Extras heading", "default": "Side quests" },
     { "type": "text", "id": "upsell_hint", "label": "Extras hint", "default": "Optional: these aren't in your cart." },
+    { "type": "header", "content": "Save my design" },
+    { "type": "text", "id": "saved_label", "label": "Saved tick text", "default": "Design saved" },
+    { "type": "text", "id": "resume_title", "label": "Welcome back heading", "default": "Welcome back" },
+    { "type": "text", "id": "resume_text", "label": "Welcome back text", "default": "Your last design is saved on this device. Last edited" },
+    { "type": "text", "id": "resume_continue", "label": "Continue button", "default": "Continue my design" },
+    { "type": "text", "id": "resume_fresh", "label": "Start fresh button", "default": "Start fresh" },
     { "type": "text", "id": "upsell_design_heading", "label": "Your design on other products: heading", "default": "Love it? Put it on more" },
     { "type": "text", "id": "upsell_design_hint", "label": "Your design on other products: hint", "default": "Your design, already on each one. Tap to choose colour and size." },
     { "type": "text", "id": "upsell_add_label", "label": "Your design on other products: button", "default": "Add this design" },

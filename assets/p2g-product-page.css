@@ -120,3 +120,12 @@
 
 .p2g-pp__app { margin:14px 0; }
 .p2g-pp__app:empty { display:none; }
+
+/* trust lines + saved design link */
+.p2g-pp__assure { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:8px; }
+.p2g-pp__assure li { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; }
+.p2g-pp__assure svg { color:var(--p2g-accent); flex:0 0 auto; }
+.p2g-pp__pay { list-style:none; margin:0 0 16px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.p2g-pp__pay svg { width:38px; height:24px; }
+.p2g-pp__resume { background:none; border:0; padding:6px 0; font:inherit; font-weight:700; font-size:14px; color:var(--p2g-accent); cursor:pointer; text-align:center; text-decoration:underline; }
+.p2g-pp__resume[hidden] { display:none; }

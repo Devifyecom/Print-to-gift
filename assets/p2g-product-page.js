@@ -18,7 +18,7 @@
     this.sel = [cur.option1, cur.option2, cur.option3].slice(0, this.p.options.length);
     this.fmt = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: this.data.currency });
     root.querySelectorAll('[data-sw]').forEach(function (el) { var n = el.getAttribute('data-sw'); el.style.setProperty('--sw', self.map[n.toLowerCase()] || cssColor(n)); });
-    this.bind(); this.sync(false);
+    this.bind(); this.sync(false); this.assure();
     if (/[?&]customise=1/.test(location.search)) {
       var tries = 0, t = setInterval(function () { if (self.openCustomiser() || ++tries > 40) clearInterval(t); }, 150);
     }
@@ -83,6 +83,21 @@
       })
       .catch(function (e) { msg.classList.add('is-error'); msg.textContent = e.message; msg.hidden = false; })
       .then(function () { btn.disabled = false; label.textContent = old; });
+  };
+  /* dispatch date from today, skipping weekends; link back to a design saved on this device */
+  Page.prototype.assure = function () {
+    var self = this, r = this.root, d = r.querySelector('[data-p2g-dispatch]');
+    if (d) {
+      var n = Math.max(1, parseInt(d.getAttribute('data-days'), 10) || 2), t = new Date(), tpl = d.getAttribute('data-tpl') || '';
+      while (n > 0) { t.setDate(t.getDate() + 1); if (t.getDay() !== 0 && t.getDay() !== 6) n--; }
+      if (tpl.indexOf('{date}') > -1) d.querySelector('span').textContent = tpl.replace('{date}', t.toLocaleDateString(document.documentElement.lang || undefined, { weekday: 'short', day: 'numeric', month: 'short' }));
+    }
+    var b = r.querySelector('[data-p2g-resume]'), m = null;
+    try { m = JSON.parse(localStorage.getItem('p2g_draft') || 'null'); } catch (e) {}
+    if (b && m && m.t && Date.now() - m.t < 30 * 864e5) {
+      b.hidden = false;
+      b.addEventListener('click', function () { try { sessionStorage.setItem('p2g_resume', '1'); } catch (e) {} if (!self.openCustomiser()) location.href = location.pathname + '?customise=1'; });
+    }
   };
   Page.prototype.openCustomiser = function () {
     var v = this.variant() || this.p.variants[0];
