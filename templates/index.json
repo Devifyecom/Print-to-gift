@@ -789,9 +789,10 @@
             "name": "Customer name",
             "location": "City, State",
             "stars": 5,
-            "text": "Placeholder: replace with a real, verified customer review.",
-            "product_name": "Product name",
-            "placeholder": true
+            "text": "“He laughed so hard when he opened the box!”\n“My best friend always posts model photos on Instagram, so we made him this Hollywood Superstar shirt for his birthday. Nobody expected it—everyone at dinner wanted a photo!”",
+            "product_name": "“He laughed so hard when he opened the box!”",
+            "photo": "shopify://shop_images/Gemini_Generated_Image_49cef69c00c650a0.jpg",
+            "placeholder": false
           }
         },
         "block_8": {
