@@ -786,11 +786,11 @@
         "block_7": {
           "type": "review",
           "settings": {
-            "name": "Customer name",
-            "location": "City, State",
+            "name": "Jason & Chloe T.",
+            "location": "Melbourne, VIC",
             "stars": 5,
             "text": "“He laughed so hard when he opened the box!”\n“My best friend always posts model photos on Instagram, so we made him this Hollywood Superstar shirt for his birthday. Nobody expected it—everyone at dinner wanted a photo!”",
-            "product_name": "“He laughed so hard when he opened the box!”",
+            "product_name": "",
             "photo": "shopify://shop_images/Gemini_Generated_Image_49cef69c00c650a0.jpg",
             "placeholder": false
           }
@@ -798,23 +798,25 @@
         "block_8": {
           "type": "review",
           "settings": {
-            "name": "Customer name",
-            "location": "City, State",
+            "name": "Rajesh & Anita P.",
+            "location": "Sydney, NSW",
             "stars": 5,
-            "text": "Placeholder: replace with a real, verified customer review.",
-            "product_name": "Product name",
-            "placeholder": true
+            "text": "“Grandma cried happy tears on her birthday!”\n“We put all 5 grandkids on the Sherpa blanket for Grandma. The blanket is super soft and warm, and the photos look bright and clear. Fast delivery to Sydney in 3 days!”",
+            "product_name": "",
+            "photo": "shopify://shop_images/5055447575161340815_2048.jpg",
+            "placeholder": false
           }
         },
         "block_9": {
           "type": "review",
           "settings": {
-            "name": "Customer name",
-            "location": "City, State",
+            "name": "Mei Lin W. •",
+            "location": "Brisbane, QLD",
             "stars": 5,
-            "text": "Placeholder: replace with a real, verified customer review.",
-            "product_name": "Product name",
-            "placeholder": true
+            "text": "“My husband wears his anniversary shirt everywhere!”\n“I wanted something more meaningful than a normal gift card for our anniversary. I put 5 of our favorite couple photos on this vintage tee and he loved it so much!”",
+            "product_name": "",
+            "photo": "shopify://shop_images/f8fc5d45-e48d-4abd-83a4-52ca78f365f5.webp",
+            "placeholder": false
           }
         }
       },
