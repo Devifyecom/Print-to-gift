@@ -830,6 +830,7 @@
         "block_8",
         "block_9"
       ],
+      "disabled": true,
       "settings": {
         "show_look": true,
         "look_anchor": "p2g-lookbook",
