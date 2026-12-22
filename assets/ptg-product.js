@@ -105,18 +105,40 @@
     }).join('');
     fillProductThumbs();
   }
-  /** Product cards follow the chosen moment: the T-shirt shows its cover picture, the others the studio mockup with that moment's sample design. */
+  /** Product cards show the chosen moment's artwork, the same as its button: the T-shirt uses that picture, the other products get the print from the cover photo on their own mockup. */
+  const PRINT = { x: 232, y: 325, w: 436, h: 567 }; // where the print sits on the 900 x 1200 cover photos
+  const coverImgs = {};
+  const loadCover = (url) => coverImgs[url] || (coverImgs[url] = new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = url; }));
+  /** The print cut out of a cover photo, with soft edges so no shirt fabric shows as a hard box. */
+  function printArt(img) {
+    const c = document.createElement('canvas'); c.width = PRINT.w; c.height = PRINT.h;
+    const x = c.getContext('2d'), W = c.width, H = c.height, f = 22;
+    x.drawImage(img, PRINT.x, PRINT.y, W, H, 0, 0, W, H);
+    x.globalCompositeOperation = 'destination-in';
+    [[0, 0, W, 0, f / W], [0, 0, 0, H, f / H]].forEach(([x0, y0, x1, y1, s]) => {
+      const g = x.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(s, '#000'); g.addColorStop(1 - s, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+    });
+    return c;
+  }
   function fillProductThumbs() {
     if (!PTG.render) return;
-    const occ = PTG.occasion(S.occasion), cover = ((PTG.catalog.assets || {}).momentCovers || {})[occ.id];
-    const faces = PTG.render.momentFaces(occ.id);
+    const occ = PTG.occasion(S.occasion), assets = PTG.catalog.assets || {};
+    const cover = (assets.momentCovers || {})[occ.id], button = (assets.momentPhotos || {})[occ.id];
+    if (!cover) return;
     $$('[data-pthumb]').forEach((el) => {
       const kind = el.dataset.pthumb;
-      if (kind === 'tee' && cover) { const im = new Image(); im.src = cover; im.alt = ''; el.replaceChildren(im); return; }
-      const c = document.createElement('canvas'); c.width = 200; c.height = 225;
-      PTG.render.preview(c, { kind, occasion: occ.id, headline: occ.headline, subtitle: occ.subtitle, glow: PTG.glow(occ.glow).hex, bg: S.bg || 1, colorHex: '#1c1b1a', sample: true,
-        photos: faces.map((im) => (im ? { img: im, zoom: 100, x: 0, y: 0 } : null)) }, 'full');
-      el.replaceChildren(c);
+      if (kind === 'tee' && button) { const im = new Image(); im.src = button; im.alt = ''; el.replaceChildren(im); return; }
+      loadCover(cover).then((img) => {
+        if (!img || PTG.occasion(S.occasion).id !== occ.id) return;
+        const c = document.createElement('canvas'); c.width = 200; c.height = 225;
+        // blank product first (an empty design), then the print where the design goes
+        const r = PTG.render.preview(c, { kind, occasion: occ.id, glow: PTG.glow(occ.glow).hex, colorHex: '#1c1b1a', free: { layers: [] } }, 'full').artRect;
+        const art = printArt(img), k = Math.min(r.w / art.width, r.h / art.height);
+        c.getContext('2d').drawImage(art, r.x + (r.w - art.width * k) / 2, r.y + (r.h - art.height * k) / 2, art.width * k, art.height * k);
+        el.replaceChildren(c);
+      });
     });
   }
   function renderMoments() {
