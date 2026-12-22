@@ -215,6 +215,16 @@
     const glow = design.glow || '#F4C84A';
     const occ = PTG.occasion ? PTG.occasion(design.occasion) : { layout: 'hero' };
 
+    // moment cover artwork: the template shown on the product until the customer makes their own design (never used for the print file)
+    const cover = design.cover && !design.free && assets.art[design.occasion];
+    if (cover) {
+      c._bare = true;
+      if (design.kind !== 'tee' && design.kind !== 'hoodie') { ctx.fillStyle = '#2b2a29'; ctx.fillRect(0, 0, W, H); }
+      const k = Math.min(W / cover.naturalWidth, H / cover.naturalHeight), w = cover.naturalWidth * k, h = cover.naturalHeight * k;
+      ctx.drawImage(cover, (W - w) / 2, (H - h) / 2, w, h);
+      return c;
+    }
+
     // background panel
     ctx.save();
     // on garments the chosen template prints straight onto the shirt/hoodie: no dark box behind it (transparent PNG)
@@ -408,7 +418,7 @@
   const BLACK = '#1c1b1a', MK = 800 / 900, MOY = 50; // photo is drawn 800x800 centred in the 800x900 design space
   // print areas in photo pixels
   const PHOTO_AREA = { tee: { x: 290, y: 228, w: 330 }, hoodie: { x: 319, y: 282, w: 262 }, blanket: { cx: 450, cy: 437, w: 555, maxH: 740 }, frame: { x: 143, y: 205, w: 614, h: 490 } };
-  const assets = { mock: {}, faces: [null, null, null, null, null], ready: null, bg: {} };
+  const assets = { mock: {}, faces: [null, null, null, null, null], ready: null, bg: {}, art: {} };
   /** Backdrop art n (1-based, from catalog assets.backgrounds). Loads on first use; returns the image once ready, else null (a redraw is triggered when it arrives). */
   function bgImage(n) {
     const list = (PTG.catalog && PTG.catalog.assets && PTG.catalog.assets.backgrounds) || [];
@@ -427,6 +437,7 @@
       const a = (PTG.catalog && PTG.catalog.assets) || {};
       const jobs = Object.keys(a.mockups || {}).map((k) => loadImg(a.mockups[k]).then((i) => { assets.mock[k] = i; }));
       (a.faces || []).slice(0, 22).forEach((u, n) => jobs.push(loadImg(u).then((i) => { assets.faces[n] = i; })));
+      Object.keys(a.momentArt || {}).forEach((k) => jobs.push(loadImg(a.momentArt[k]).then((i) => { assets.art[k] = i; })));
       assets.ready = Promise.all(jobs).then(() => PTG.emit && PTG.emit('ptg:assets'));
     }
     return assets.ready;
@@ -606,6 +617,7 @@
       c.setAttribute('aria-hidden', 'true'); el.replaceChildren(c);
     });
   }
-  PTG.render = { freeBox, FREE_FONTS, momentFaces, momentThumb, fillMomentThumbs, art, preview, mount, production, thumbnail, slotRects, hitOrder, activeSlots, hasHeart, slotCount, aspectFor, fontsReady, assetsReady, bgReady, faces: () => assets.faces, KINDS, BASE_W, BASE_H };
+  const coverArt = (occId) => assets.art[occId] || null;
+  PTG.render = { coverArt, freeBox, FREE_FONTS, momentFaces, momentThumb, fillMomentThumbs, art, preview, mount, production, thumbnail, slotRects, hitOrder, activeSlots, hasHeart, slotCount, aspectFor, fontsReady, assetsReady, bgReady, faces: () => assets.faces, KINDS, BASE_W, BASE_H };
   assetsReady();
 })();

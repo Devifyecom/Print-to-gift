@@ -146,17 +146,13 @@
       }
       addSampleNow();
     }
-    function addSampleNow() { // a ready-made look: heading on top, a cluster of photos filling the print area, a line of text below
-      if (layers.length + 7 > MAX_LAYERS || nImg() + 5 > MAX_IMAGES) return say('Remove a few items first — the sample needs room.');
-      const faces = (R.momentFaces ? R.momentFaces(o.occasion) : []).filter(Boolean);
-      if (faces.length < 5) return say('Samples are still loading — try again in a second.');
-      const rects = R.slotRects('hero', aspect, null);
-      [1, 2, 3, 4, 0].forEach((i) => { const r = rects[i]; if (!r) return;
-        layers.push(mk({ k: 'img', img: faces[i], objectUrl: faces[i].src, name: 'Sample photo', sample: true, remoteUrl: null, originalFile: null, busy: false, flip: false, w: r.w, x: r.x + r.w / 2, y: r.y + r.h / 2 })); });
-      layers.push(mk({ k: 'text', sample: true, text: 'CUSTOM', size: 0.17, color: '#f4c84a', font: 'display', outline: true, y: 0.1 }));
-      layers.push(mk({ k: 'text', sample: true, text: 'YOUR TEXT HERE', size: 0.085, color: '#ffffff', font: 'classic', outline: true, y: 0.93 }));
-      if (bgs.length && !st.bg) { st.prevBg = st.bg; st.bg = 1; st.sampleBg = true; R.bgReady({ bg: 1 }).then(redraw); } // a backdrop covering the whole print area
-      st.sel = layers.length - 1; say('This is only a sample — replace the photos and text with your own.'); touch(); refresh();
+    function addSampleNow() { // the chosen moment's cover artwork, filling the print area
+      if (layers.length >= MAX_LAYERS || nImg() >= MAX_IMAGES) return say('Remove a few items first — the sample needs room.');
+      const im = R.coverArt && R.coverArt(o.occasion);
+      if (!im) return say('Samples are still loading — try again in a second.');
+      const ar = im.naturalHeight / im.naturalWidth, w = Math.min(1, 1 / (ar * aspect));
+      layers.push(mk({ k: 'img', img: im, objectUrl: im.src, name: 'Sample artwork', sample: true, remoteUrl: null, originalFile: null, busy: false, flip: false, w, x: 0.5, y: 0.5 }));
+      st.sel = layers.length - 1; say('This is only a sample — replace it with your own photos and text.'); touch(); refresh();
     }
     function addText() {
       if (layers.length >= MAX_LAYERS) return say('That’s the most we can fit — remove something to add more.');

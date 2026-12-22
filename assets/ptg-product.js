@@ -77,9 +77,9 @@
         : Object.assign({ Occasion: occ.name, 'Glow colour': glow.name }, S.bg ? { Background: 'Background ' + S.bg } : {}),
       toDesign(withSamples) {
         if (free) return { kind: S.kind, sizeLabel: S.size || v.title, occasion: S.occasion, glow: glow.hex, bg: free.bg, colorHex: PTG.colorHex(S.color), free: { layers: free.layers } }; // sample faces only ever fill EMPTY slots in the on-screen preview, never the print file
-        const faces = withSamples && !photos.some((p) => p.img) ? PTG.render.momentFaces(S.occasion) : []; // samples only until the customer adds a photo
+        const cover = !!withSamples && !photos.some((p) => p.img); // on screen only: the moment's cover artwork until the customer makes their own design
         return { kind: S.kind, sizeLabel: S.size || v.title, occasion: S.occasion, headline: S.headline.trim(), subtitle: S.subtitle.trim(), glow: glow.hex, bg: S.bg,
-          colorHex: PTG.colorHex(S.color), photos: photos.map((p, i) => (p.img ? { img: p.img, zoom: p.zoom, x: p.x, y: p.y } : (faces[i] ? { img: faces[i], zoom: 100, x: 0, y: 0 } : null))) };
+          colorHex: PTG.colorHex(S.color), cover, photos: photos.map((p) => (p.img ? { img: p.img, zoom: p.zoom, x: p.x, y: p.y } : null)) };
       },
       toConfig() {
         if (free) return { version: 2, mode: 'free', designId: S.id, product: { handle: prod().handle, variantId: v.id, color: S.color, size: S.size }, background: free.bg || null, printAspect: PTG.render.aspectFor(S.kind, S.size), createdAt: new Date().toISOString(), photos: [],
