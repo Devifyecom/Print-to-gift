@@ -24,22 +24,36 @@
 .p2g-occ__cta:hover { text-decoration:underline; }
 @media (min-width:750px) { .p2g-occ { grid-template-columns:repeat(4,1fr); gap:19.2px; } }
 /* bundles */
-.p2g-bun { display:grid; gap:16px; }
-.p2g-bun__card { position:relative; display:flex; flex-direction:column; gap:9.6px; background:var(--s-card); border:2px solid var(--s-border); border-radius:20px; padding:24px 20px 20px; }
-.p2g-bun__card--hl { border-color:var(--s-accent); box-shadow:0 18px 36px -22px var(--s-accent); }
-.p2g-bun__badge { position:absolute; top:-12.8px; left:50%; transform:translateX(-50%); background:var(--s-accent); color:#fff; font-size:11.52px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:4.8px 12.8px; border-radius:999px; white-space:nowrap; }
-.p2g-bun__qty { font-size:13.12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
-.p2g-bun__pct { margin:0; font-family:Fraunces,'Playfair Display',Georgia,serif; font-weight:700; font-size:38.4px; line-height:1; color:var(--s-accent); }
-.p2g-bun__name { margin:0; font-weight:800; font-size:16.8px; }
-.p2g-bun__list { margin:3.2px 0 0; padding:0; list-style:none; display:grid; gap:4.8px; font-size:14.08px; }
-.p2g-bun__list li { display:flex; gap:8px; }
-.p2g-bun__list li::before { content:"\2713"; color:var(--s-accent); font-weight:800; }
-.p2g-bun__price { margin-top:6.4px; padding-top:12.8px; border-top:1px dashed var(--s-border); font-size:13.76px; display:grid; gap:1.6px; }
-.p2g-bun__price strong { font-size:20.8px; }
-.p2g-bun__price s { opacity:.55; }
-.p2g-bun__card .p2g-btn { margin-top:auto; }
-.p2g-bun__note { text-align:center; margin:20px 0 0; font-size:12.8px; opacity:.65; }
-@media (min-width:750px) { .p2g-bun { grid-template-columns:repeat(3,1fr); gap:22.4px; align-items:stretch; } .p2g-bun__card--hl { transform:translateY(-8px); } }
+.p2g-bundles .p2g-sec__wrap { max-width:1110px; }
+.p2g-bun__head { text-align:center; margin-bottom:40px; }
+.p2g-bundles .p2g-bun__eyebrow { display:inline-block; margin:0 0 2px; padding:7px 15px; border-radius:999px; background:var(--s-accent); color:#fff; font-size:11px; line-height:17px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.p2g-bundles .p2g-bun__title { margin:0; color:var(--s-ink); font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(30px,3.2vw,44px); line-height:1.15; letter-spacing:-.01em; text-transform:none; }
+.p2g-bundles .p2g-bun__sub { margin:9px auto 0; max-width:none; color:var(--s-ink); font-size:13px; line-height:20px; }
+.p2g-bun__sub strong { color:inherit; font-weight:800; }
+.p2g-bun { display:grid; gap:20px; max-width:400px; margin:0 auto; }
+.p2g-bun__card { --c-text:var(--s-ink); --c-muted:#a5a19d; --c-line:#34312f; --c-save:#72d6a1; --c-gold:#e9c46a; --c-check:var(--s-accent); display:flex; flex-direction:column; min-width:0; padding:22px; background:var(--s-card); color:var(--c-text); border:1px solid var(--s-border); border-radius:25px; }
+.p2g-bun__card--hl { --c-text:#191716; --c-muted:#74706d; --c-line:#ebe9e7; --c-save:#469672; --c-gold:var(--s-accent); padding:29px 22px 28px; background:#fff; border:2px solid var(--s-accent); box-shadow:0 18px 48px -10px rgba(219,100,44,.32); }
+.p2g-bun__top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.p2g-bun__badge { padding:0 11px; border-radius:999px; background:#362b19; color:var(--c-gold); font-size:10px; line-height:20px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; }
+.p2g-bun__card--hl .p2g-bun__badge { background:var(--s-accent); color:#fff; }
+.p2g-bun__save { margin-left:auto; color:var(--c-save); font-size:11.5px; font-weight:800; }
+.p2g-bundles .p2g-bun__name { margin:15px 0 0; color:var(--c-text); font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:27px; line-height:30px; letter-spacing:.01em; text-transform:none; }
+.p2g-bundles .p2g-bun__tag { margin:8px 0 0; color:var(--c-muted); font-size:12.5px; line-height:18px; }
+.p2g-bun__price { margin-top:15px; border-top:1px solid var(--c-line); padding-top:11px; }
+.p2g-bundles .p2g-bun__total { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px; margin:0; font-family:'Playfair Display',Georgia,serif; line-height:1.1; }
+.p2g-bun__total strong { color:var(--c-text); font-size:38px; font-weight:700; }
+.p2g-bun__total s { color:var(--c-muted); font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:12.5px; }
+.p2g-bundles .p2g-bun__each { margin:4px 0 0; font-size:12.5px; line-height:18px; }
+.p2g-bun__each b { color:var(--c-gold); font-weight:800; }
+.p2g-bundles .p2g-bun__list { list-style:none; margin:17px 0 0; padding:0; display:grid; gap:9.6px; font-size:12.5px; line-height:18px; }
+.p2g-bun__list li { display:flex; gap:12px; margin:0; }
+.p2g-bun__list li::before { content:"\2714"; color:var(--c-check); font-size:10px; font-weight:800; width:11px; flex:none; }
+.p2g-bundles .p2g-bun__btn { display:flex; align-items:center; justify-content:center; gap:5px; min-height:38px; margin-top:19px; padding:8px 12px; border-radius:11px; background:#fff; color:#191716; font-size:12px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; text-decoration:none; text-align:center; transition:transform .15s ease,filter .15s ease; }
+.p2g-bundles .p2g-bun__card--hl .p2g-bun__btn { background:var(--s-accent); color:#fff; box-shadow:0 10px 20px -8px rgba(219,100,44,.6); }
+.p2g-bundles .p2g-bun__btn:hover { transform:translateY(-1px); filter:brightness(.95); }
+.p2g-bundles .p2g-bun__btn:focus-visible { outline:3px solid var(--s-accent); outline-offset:3px; }
+.p2g-bun__note { text-align:center; margin:20px 0 0; font-size:12.8px; color:var(--s-ink); opacity:.65; }
+@media (min-width:900px) { .p2g-bun { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none; align-items:end; } }
 /* lookbook + reviews */
 .p2g-look { display:flex; gap:14.4px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
 .p2g-look__item { flex:0 0 72%; scroll-snap-align:center; margin:0; position:relative; border-radius:16px; overflow:hidden; background:#EFEAE3; }
