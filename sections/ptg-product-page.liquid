@@ -116,6 +116,9 @@
             <div class="ptg-pdp__trow"><span>Total Price ({{ cart.currency.iso_code }})</span><span data-pdp-ship></span></div>
             <div class="ptg-pdp__price"><s data-pdp-compare hidden></s><strong data-pdp-price></strong><em data-pdp-save hidden></em></div>
           </div>
+          {%- if section.settings.show_final_warning -%}
+            <p class="ptg-warn" data-pdp-warn role="note"><strong>{{ section.settings.warn_title | escape }}</strong> {{ section.settings.warn_text | escape }}</p>
+          {%- endif -%}
                     <div class="ptg-pdp__customstate ptg-pdp__customstate--lt" data-pdp-customstate hidden><b data-pdp-customlabel></b><button type="button" data-pdp-customedit>Edit my design</button><button type="button" data-pdp-customadd>Add to bag</button></div>
           <button type="button" class="ptg-pdp__cta" data-pdp-add><span data-pdp-addlabel>Customise</span></button>
           <p class="ptg-pdp__err" data-pdp-error role="alert" hidden></p>
@@ -221,13 +224,13 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "5-PHOTO STUDIO \u00b7 CUSTOM KEEPSAKE"
+      "default": "5-PHOTO STUDIO · CUSTOM KEEPSAKE"
     },
     {
       "type": "textarea",
       "id": "tagline",
       "label": "Tagline",
-      "default": "Wear the people you love most. Turn your favorite memories into an heirloom vintage tee \u2014 hand-blended to look like a 90s original."
+      "default": "Wear the people you love most. Turn your favorite memories into an heirloom vintage tee — hand-blended to look like a 90s original."
     },
     {
       "type": "text",
@@ -257,7 +260,7 @@
       "type": "text",
       "id": "dispatch_note",
       "label": "Note under the button",
-      "default": "Dispatched fresh from Australia \u00b7 30-day print quality guarantee"
+      "default": "Dispatched fresh from Australia · 30-day print quality guarantee"
     },
     {
       "type": "text",
@@ -390,6 +393,28 @@
       "id": "ptg_test_mode",
       "label": "Test mode (orders without print files)",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Final warning (returns and exchanges)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_final_warning",
+      "label": "Show the final warning next to the order buttons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "warn_title",
+      "label": "Warning heading",
+      "default": "Final check before you order."
+    },
+    {
+      "type": "textarea",
+      "id": "warn_text",
+      "label": "Warning text",
+      "default": "Personalised items are made just for you, so we can't accept returns or exchanges once they're ordered. Please double-check your design, colour and size. If your order arrives damaged or faulty, contact us and we'll make it right."
     }
   ],
   "blocks": [

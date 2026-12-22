@@ -231,3 +231,7 @@ body.ptg-lock { overflow: hidden; }
 :where(.ptg-pdp, .ptg-ff, .ptg-cf) :is(a, button) { text-transform: none; letter-spacing: normal; }
 /* this theme centres button content; the moment cards are left aligned on the source page */
 .ptg-pdp .ptg-pdp__moments button { justify-content: flex-start; }
+
+/* no returns warning next to the order buttons */
+.ptg-warn { margin: 0 0 12px; padding: 11px 14px; border-radius: 12px; background: #FEF3C7; border: 1px solid #F5D77A; color: #5B4300; font-size: 13.5px; line-height: 1.45; text-align: left; }
+.ptg-warn strong { color: #3F2E00; }

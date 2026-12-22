@@ -402,6 +402,8 @@
       h += '</div><div class="ptg-cf__foot">';
       if (step === 2) { const t = totals(); h += '<div class="ptg-cf__sum"><span>Items: ' + units() + '</span><span>' + (t.discount ? '<s>' + PTG.money(t.subtotal) + '</s> ' : '') + '<b>Total: ' + PTG.money(t.total) + '</b></span></div>' + (t.discount ? '<p class="ptg-cf__save">You save ' + PTG.money(t.discount) + ' (' + t.pct + '% off)</p>' : ''); }
       if (msg) h += '<p class="ptg-cf__err" role="alert">' + esc(msg) + '</p>';
+      const warn = root.querySelector('[data-pdp-warn]'); // same warning beside every order button
+      if (warn) h += '<p class="ptg-warn">' + warn.innerHTML + '</p>';
       if (step === 1) h += '<button type="button" class="ptg-cf__go" data-cf="next" disabled>Continue</button><button type="button" class="ptg-cf__ln" data-cf="edit">Go back and edit</button>';
       else if (step === 2) h += '<button type="button" class="ptg-cf__go" data-cf="add"' + (S.busy || !units() ? ' disabled' : '') + '>' + (S.busy ? 'Working…' : 'Add to bag') + '</button>';
       else h += '<a class="ptg-cf__go" href="' + esc(PTG.catalog.routes.cart) + '">View bag</a><div class="ptg-cf__two"><button type="button" class="ptg-cf__ln" data-cf="edit">Keep editing</button><button type="button" class="ptg-cf__ln" data-cf="new">Start a new design</button></div>';
