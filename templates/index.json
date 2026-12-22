@@ -565,7 +565,6 @@
         },
         "occasion_3": {
           "type": "occasion",
-          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "grandparents",
@@ -578,7 +577,6 @@
         },
         "occasion_4": {
           "type": "occasion",
-          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "anniversary",
@@ -591,7 +589,6 @@
         },
         "occasion_5": {
           "type": "occasion",
-          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "maternity",
@@ -604,7 +601,6 @@
         },
         "occasion_6": {
           "type": "occasion",
-          "disabled": true,
           "settings": {
             "product": "it-s-a-new-day-rise-n-shine-t-shirt",
             "handle": "newlyweds",
@@ -716,6 +712,9 @@
         "heading": "Order Together & Save Up to 35% Off",
         "sub": "Planning a birthday party, family gathering, or wedding trip? Every pack includes <strong>Free Express Shipping</strong> anywhere in Australia.",
         "cta": "Select [qty]-gift pack",
+        "save_label": "Save",
+        "each_prefix": "Only",
+        "each_suffix": "for each gift",
         "anchor": "p2g-bundles",
         "note": "",
         "example_product": "custom-portrait-collage-graphic-t-shirt",
@@ -726,10 +725,7 @@
         "border": "#2b2826",
         "accent": "#db642c",
         "pt": 38,
-        "pb": 50,
-        "save_label": "Save",
-        "each_prefix": "Only",
-        "each_suffix": "for each gift"
+        "pb": 50
       }
     },
     "lookbook_reviews": {
