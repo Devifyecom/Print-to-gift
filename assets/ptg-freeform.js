@@ -195,7 +195,7 @@
           l.size = clamp(0.1 * (width * k) / (R.freeBox(l, 1000, 1000).w / 1000), 0.02, 0.3); // as wide as on the cover
           layers.push(l);
         });
-        st.sel = PIECES.length - 1; say('Tap any photo or line to change it. Use “Replace with my photo” to swap in your own.'); touch(); refresh();
+        st.sel = -1; say('Tap any photo or line to change it. Use “Replace with my photo” to swap in your own.'); touch(); refresh();
       } catch (e) { console.error('PTG sample failed', e); say('The sample could not load. Please try again.'); }
       finally { sampling = false; }
     }
