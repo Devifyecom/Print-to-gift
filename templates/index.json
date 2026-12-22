@@ -546,8 +546,9 @@
             "handle": "newborn",
             "name": "Newborn Superstar",
             "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
-            "alt": "Newborn Superstar custom shirt design",
-            "asset": "p2g-moment-newborn.jpg"
+            "asset": "p2g-moment-newborn.jpg",
+            "image_url": "",
+            "alt": "Newborn Superstar custom shirt design"
           }
         },
         "occasion_2": {
@@ -557,8 +558,9 @@
             "handle": "friends-pets",
             "name": "Best Friend Star",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
-            "alt": "Best Friend Star custom shirt design",
-            "asset": "p2g-moment-best-friend.jpg"
+            "asset": "p2g-moment-best-friend.jpg",
+            "image_url": "",
+            "alt": "Best Friend Star custom shirt design"
           }
         },
         "occasion_3": {
@@ -568,8 +570,9 @@
             "handle": "anniversary",
             "name": "Couple Anniversary",
             "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
-            "alt": "Couple Anniversary custom shirt design",
-            "asset": "p2g-moment-anniversary.jpg"
+            "asset": "p2g-moment-anniversary.jpg",
+            "image_url": "",
+            "alt": "Couple Anniversary custom shirt design"
           }
         },
         "occasion_4": {
@@ -579,8 +582,9 @@
             "handle": "kids-birthdays",
             "name": "Kids’ Birthday Star",
             "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
-            "alt": "Kids’ Birthday Star custom shirt design",
-            "asset": "p2g-moment-kids-birthday.jpg"
+            "asset": "p2g-moment-kids-birthday.jpg",
+            "image_url": "",
+            "alt": "Kids’ Birthday Star custom shirt design"
           }
         },
         "occasion_5": {
@@ -590,8 +594,9 @@
             "handle": "newlyweds",
             "name": "Wedding & Engagement",
             "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
-            "alt": "Wedding & Engagement custom shirt design",
-            "asset": "p2g-moment-wedding.jpg"
+            "asset": "p2g-moment-wedding.jpg",
+            "image_url": "",
+            "alt": "Wedding & Engagement custom shirt design"
           }
         },
         "occasion_6": {
@@ -601,8 +606,9 @@
             "handle": "maternity",
             "name": "Maternity & Expecting",
             "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
-            "alt": "Maternity & Expecting custom shirt design",
-            "asset": "p2g-moment-maternity.jpg"
+            "asset": "p2g-moment-maternity.jpg",
+            "image_url": "",
+            "alt": "Maternity & Expecting custom shirt design"
           }
         },
         "occasion_7": {
@@ -612,8 +618,9 @@
             "handle": "grandparents",
             "name": "Grandparents Tribute",
             "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
-            "alt": "Grandparents Tribute custom shirt design",
-            "asset": "p2g-moment-grandparents.jpg"
+            "asset": "p2g-moment-grandparents.jpg",
+            "image_url": "",
+            "alt": "Grandparents Tribute custom shirt design"
           }
         },
         "occasion_8": {
@@ -621,9 +628,10 @@
           "settings": {
             "product": "custom-portrait-collage-graphic-t-shirt",
             "handle": "partner",
-            "caption": "Show off the person who owns your heart every single day. Put 5 of your cutest selfies together on a shirt they will never stop wearing.",
             "name": "Romantic Partner",
+            "caption": "Show off the person who owns your heart every single day. Put 5 of your cutest selfies together on a shirt they will never stop wearing.",
             "asset": "p2g-moment-partner.jpg",
+            "image_url": "",
             "alt": "Romantic Partner custom shirt design"
           }
         },
@@ -634,8 +642,9 @@
             "handle": "friends-pets",
             "name": "Beloved Pets",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
-            "alt": "Beloved Pets custom shirt design",
-            "asset": "p2g-moment-pets.jpg"
+            "asset": "p2g-moment-pets.jpg",
+            "image_url": "",
+            "alt": "Beloved Pets custom shirt design"
           }
         },
         "occasion_10": {
@@ -643,9 +652,10 @@
           "settings": {
             "product": "custom-portrait-collage-graphic-t-shirt",
             "handle": "family",
-            "caption": "Mum, dad and the kids on one lightning-bolt keepsake. Put the whole family together on a shirt, hoodie or blanket that says everything without a word.",
             "name": "Family Portrait",
+            "caption": "Mum, dad and the kids on one lightning-bolt keepsake. Put the whole family together on a shirt, hoodie or blanket that says everything without a word.",
             "asset": "p2g-moment-family.jpg",
+            "image_url": "",
             "alt": "Family Portrait custom shirt design"
           }
         }
