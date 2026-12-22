@@ -372,7 +372,7 @@
     if (!PTG.uploader.configured() && !PTG.catalog.storage.testMode) return err('Photo storage isn’t set up on this store yet, so we can’t save your photos for printing. Please contact us to order.');
     if (!S.freeOn || !S.free.layers.length) return openDesigner('Add a photo or some text first, then tap Add to bag.');
     if (S.free.layers.some((l) => l.busy)) return err('Background removal is still running in the designer. Open it and wait a moment, then try again.');
-    if (S.free.layers.some((l) => l.sample && l.k === 'img')) return openDesigner('Your design still has the sample photos. Remove the sample (or replace the photos with your own), then tap Add to bag.');
+    if (S.free.layers.some((l) => l.sample && (l.k === 'img' || l.placeholder))) return openDesigner('Your design still has sample photos or words. Replace or delete them, then tap Add to bag.');
     openConfirm();
   }
   function openConfirm() {

@@ -9,12 +9,30 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const COLORS = ['#ffffff', '#111111', '#f4c84a', '#eb5a08', '#e0245e', '#2f7de1', '#169b72', '#8a4fff'];
-  const FONTS = [['display', 'Fancy'], ['classic', 'Classic'], ['serif', 'Elegant'], ['sans', 'Modern']];
+  const FONTS = [['display', 'Fancy'], ['classic', 'Classic'], ['serif', 'Elegant'], ['sans', 'Modern'], ['poster', 'Poster']];
+  const METAL_SW = [['chrome', 'Chrome', 'linear-gradient(#8fc3dc,#fff 45%,#8d3b47 55%,#f7d2c8)'], ['gold', 'Gold', 'linear-gradient(#fff8e2,#c99a55 62%,#f6e2b4)']];
+  /* The sample look, in the pixel space of the cover artwork (about 450 x 566): five photo areas (back to front) and the words. */
+  const PIECES = [[0, 136, 182, 188], [268, 136, 182, 188], [0, 298, 188, 210], [262, 298, 188, 210], [82, 138, 286, 370]];
+  const WORDS = { base: [['CUSTOM', 68, 436, 'chrome', true], ['YOUR TEXT MESSAGE', 536, 440, 'gold', true]],
+    grandparents: [['GRANDPARENTS', 58, 438, 'chrome'], ['FOREVER LOVE', 122, 228, 'chrome'], ['OUR FAVORITE LOVE STORY', 516, 440, 'gold'], ['LOVE ALWAYS, YOUR GRANDKIDS', 552, 350, '#ffffff']] };
+  /** A crop of the artwork with soft edges, as its own image, so it can be moved or swapped like any photo. */
+  function piece(src, r) {
+    const c = document.createElement('canvas'); c.width = r[2]; c.height = r[3];
+    const x = c.getContext('2d'); x.drawImage(src, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+    x.globalCompositeOperation = 'destination-out';
+    const fx = r[2] * 0.12, fy = r[3] * 0.12;
+    [[0, 0, fx, 0], [r[2], 0, r[2] - fx, 0], [0, 0, 0, fy], [0, r[3], 0, r[3] - fy]].forEach((g) => {
+      const fade = x.createLinearGradient(g[0], g[1], g[2], g[3]); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = fade; x.fillRect(0, 0, r[2], r[3]);
+    });
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = c.toDataURL('image/png'); });
+  }
 
   function open(o) {
     if (document.querySelector('.ptg-ff')) return;
     const R = PTG.render, startBg = o.bg || 0;
     const layers = (o.layers || []).map((l) => Object.assign({}, l));
+    let replacing = null; // the photo layer the file picker is about to replace
     const st = { view: 'product', sel: layers.length ? layers.length - 1 : -1, bg: startBg, msg: '', dirty: false, raf: 0, uid: layers.reduce((m, l) => Math.max(m, l.id || 0), 0) };
     const bgs = (PTG.catalog && PTG.catalog.assets && PTG.catalog.assets.backgrounds) || [];
     const aspect = R.aspectFor(o.kind, o.sizeLabel);
@@ -88,7 +106,7 @@
       let h = '<div class="ptg-ff__sec"><p class="ptg-ff__k">' + (l.k === 'text' ? 'Edit text' : 'Edit photo') + '</p>';
       if (l.k === 'text') {
         h += '<textarea class="ptg-ff__ta" rows="2" maxlength="80" data-f="text" aria-label="Your text">' + esc(l.text) + '</textarea>' +
-          '<div class="ptg-ff__row"><div class="ptg-ff__sw">' + COLORS.map((c) => '<button type="button" class="ptg-ff__c' + (l.color === c ? ' is-on' : '') + '" style="background:' + c + '" data-color="' + c + '" aria-label="Colour ' + c + '"></button>').join('') + '<label class="ptg-ff__c ptg-ff__c--pick" title="Any colour"><input type="color" value="' + (/^#[0-9a-f]{6}$/i.test(l.color) ? l.color : '#ffffff') + '" data-f="colorpick" aria-label="Pick a colour"></label></div></div>' +
+          '<div class="ptg-ff__row"><div class="ptg-ff__sw">' + COLORS.map((c) => '<button type="button" class="ptg-ff__c' + (l.color === c ? ' is-on' : '') + '" style="background:' + c + '" data-color="' + c + '" aria-label="Colour ' + c + '"></button>').join('') + METAL_SW.map((m) => '<button type="button" class="ptg-ff__c' + (l.color === m[0] ? ' is-on' : '') + '" style="background:' + m[2] + '" data-color="' + m[0] + '" title="' + m[1] + '" aria-label="' + m[1] + ' lettering"></button>').join('') + '<label class="ptg-ff__c ptg-ff__c--pick" title="Any colour"><input type="color" value="' + (/^#[0-9a-f]{6}$/i.test(l.color) ? l.color : '#ffffff') + '" data-f="colorpick" aria-label="Pick a colour"></label></div></div>' +
           '<div class="ptg-ff__row"><select class="ptg-ff__font" data-f="font" aria-label="Font">' + FONTS.map((f) => '<option value="' + f[0] + '"' + (l.font === f[0] ? ' selected' : '') + '>' + f[1] + '</option>').join('') + '</select>' +
           '<label class="ptg-ff__chk"><input type="checkbox" data-f="outline"' + (l.outline ? ' checked' : '') + '> Outline</label></div>';
       }
@@ -96,12 +114,12 @@
         '<label class="ptg-ff__rng">Rotate <input type="range" min="-180" max="180" value="' + Math.round(l.rot || 0) + '" data-f="rot"></label>' +
         '<div class="ptg-ff__tools">';
       if (l.k === 'img') {
-        h += '<button type="button" data-ff="flip">Flip</button>' + (l.originalFile ? '<button type="button" data-ff="restore">Restore background</button>' : '<button type="button" data-ff="cut"' + (l.busy ? ' disabled' : '') + '>' + (l.busy ? 'Removing…' : 'Remove background') + '</button>');
+        h += '<button type="button" data-ff="replace"' + (l.busy ? ' disabled' : '') + '>Replace with my photo</button><button type="button" data-ff="flip">Flip</button>' + (l.originalFile ? '<button type="button" data-ff="restore">Restore background</button>' : '<button type="button" data-ff="cut"' + (l.busy ? ' disabled' : '') + '>' + (l.busy ? 'Removing…' : 'Remove background') + '</button>');
       }
       h += '<button type="button" data-ff="up">Bring forward</button><button type="button" data-ff="down">Send back</button><button type="button" data-ff="dup">Duplicate</button><button type="button" class="ptg-ff__del" data-ff="del">Delete</button></div></div>';
       box.innerHTML = h;
     }
-    const refresh = () => { const sb = $('[data-ff="sample"]'); if (sb) sb.textContent = layers.some((x) => x.sample) ? 'Remove the sample' : 'Try a sample photo to see how it looks'; renderLayers(); renderCtl(); renderBgs(); redraw(); };
+    const refresh = () => { const sb = $('[data-ff="sample"]'); if (sb) sb.textContent = layers.some((x) => x.sample) ? 'Remove the sample items' : 'Try a sample photo to see how it looks'; renderLayers(); renderCtl(); renderBgs(); redraw(); };
 
     /* ---------- adding things ---------- */
     const mk = (extra) => Object.assign({ id: ++st.uid, x: 0.5, y: 0.45, rot: 0 }, extra);
@@ -119,6 +137,17 @@
         layers.push(l); st.sel = layers.length - 1; say(''); touch(); refresh();
         if (o.auto && o.auto() && o.cut) cutLayer(l, true);
       }
+    }
+    async function replacePhoto(l, f) {
+      if (!f) return;
+      const bad = PTG.uploader.validate(f); if (bad) return say(bad);
+      let dec; try { dec = await PTG.uploader.decode(f); } catch (e) { return say(e.message); }
+      if (!layers.includes(l)) return;
+      const box = R.freeBox(l, cv.width, cv.height), w = Math.min(box.w, box.h * (dec.width / dec.height)) / cv.width; // fits the space the old photo used
+      if (l.objectUrl) URL.revokeObjectURL(l.objectUrl);
+      Object.assign(l, { img: dec.img, objectUrl: dec.objectUrl, file: f, name: f.name, remoteUrl: null, originalFile: null, sample: false, flip: false, w });
+      st.sel = layers.indexOf(l); say(''); touch(); refresh();
+      if (o.auto && o.auto() && o.cut) cutLayer(l, true);
     }
     async function cutLayer(l, auto) {
       if (!o.cut || l.busy) return;
@@ -146,13 +175,29 @@
       }
       addSampleNow();
     }
-    function addSampleNow() { // the chosen moment's cover artwork, filling the print area
-      if (layers.length >= MAX_LAYERS || nImg() >= MAX_IMAGES) return say('Remove a few items first — the sample needs room.');
-      const im = R.coverArt && R.coverArt(o.occasion);
-      if (!im) return say('Samples are still loading — try again in a second.');
-      const ar = im.naturalHeight / im.naturalWidth, w = Math.min(1, 1 / (ar * aspect));
-      layers.push(mk({ k: 'img', img: im, objectUrl: im.src, name: 'Sample artwork', sample: true, remoteUrl: null, originalFile: null, busy: false, flip: false, w, x: 0.5, y: 0.5 }));
-      st.sel = layers.length - 1; say('This is only a sample — replace it with your own photos and text.'); touch(); refresh();
+    let sampling = false;
+    async function addSampleNow() { // the chosen moment's look, built from separate photos and words so each one can be edited
+      const words = WORDS[o.occasion] || WORDS.base;
+      if (sampling) return;
+      if (layers.length + PIECES.length + words.length > MAX_LAYERS || nImg() + PIECES.length > MAX_IMAGES) return say('Remove a few items first — the sample needs room.');
+      const art = R.coverArt && R.coverArt(o.occasion);
+      if (!art) return say('Samples are still loading — try again in a second.');
+      sampling = true;
+      try {
+        await R.fontsReady();
+        const imgs = await Promise.all(PIECES.map((r) => piece(art, r)));
+        const H = 1 / aspect, k = Math.min(1 / art.naturalWidth, H / art.naturalHeight); // artwork pixels -> fractions of the print width
+        const ox = (1 - art.naturalWidth * k) / 2, oy = (H - art.naturalHeight * k) / 2;
+        imgs.forEach((im, i) => { const r = PIECES[i];
+          layers.push(mk({ k: 'img', img: im, objectUrl: im.src, name: 'Sample photo ' + (i + 1), sample: true, remoteUrl: null, originalFile: null, busy: false, flip: false, w: r[2] * k, x: ox + (r[0] + r[2] / 2) * k, y: (oy + (r[1] + r[3] / 2) * k) / H })); });
+        words.forEach(([text, cy, width, color, placeholder]) => {
+          const l = mk({ k: 'text', sample: true, placeholder: !!placeholder, text, size: 0.1, color, font: 'poster', outline: true, y: (oy + cy * k) / H });
+          l.size = clamp(0.1 * (width * k) / (R.freeBox(l, 1000, 1000).w / 1000), 0.02, 0.3); // as wide as on the cover
+          layers.push(l);
+        });
+        st.sel = PIECES.length - 1; say('Tap any photo or line to change it. Use “Replace with my photo” to swap in your own.'); touch(); refresh();
+      } catch (e) { console.error('PTG sample failed', e); say('The sample could not load. Please try again.'); }
+      finally { sampling = false; }
     }
     function addText() {
       if (layers.length >= MAX_LAYERS) return say('That’s the most we can fit — remove something to add more.');
@@ -209,13 +254,15 @@
       else if (a === 'done') close(true);
       else if (a === 'bag') {
         if (!layers.length) return say('Add a photo or some text first.');
-        if (layers.some((x) => x.sample && x.k === 'img')) return say('Please delete the sample photo and add your own before adding to the bag.');
+        if (layers.some((x) => x.sample && x.k === 'img')) return say('Please replace or delete the sample photos before adding to the bag.');
+        if (layers.some((x) => x.sample && x.placeholder)) return say('Please change or delete the sample words before adding to the bag.');
         if (layers.some((x) => x.busy)) return say('Please wait for the background removal to finish.');
         close(true); if (o.onBag) o.onBag();
       }
-      else if (a === 'photo') { fileIn.value = ''; fileIn.click(); }
+      else if (a === 'photo') { replacing = null; fileIn.multiple = true; fileIn.value = ''; fileIn.click(); }
       else if (a === 'text') addText();
       else if (!l) return;
+      else if (a === 'replace') { replacing = l; fileIn.multiple = false; fileIn.value = ''; fileIn.click(); }
       else if (a === 'flip') { l.flip = !l.flip; touch(); }
       else if (a === 'cut') cutLayer(l, false);
       else if (a === 'restore') restore(l);
@@ -237,7 +284,7 @@
       if (f === 'font') l.font = e.target.value; else if (f === 'outline') l.outline = e.target.checked; else return;
       touch();
     });
-    fileIn.addEventListener('change', () => addFiles(fileIn.files));
+    fileIn.addEventListener('change', () => { const l = replacing; replacing = null; if (l) replacePhoto(l, fileIn.files[0]); else addFiles(fileIn.files); });
     ['dragover', 'drop'].forEach((ev) => stage.addEventListener(ev, (e) => { e.preventDefault(); if (ev === 'drop' && e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); }));
     function onKey(e) {
       if (e.key === 'Escape') { close(false); return; }

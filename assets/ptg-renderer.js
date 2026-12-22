@@ -173,30 +173,45 @@
    */
   /* ---------- free-form ("Customise") layers: { k:'img', img, x, y, w, rot, flip } and { k:'text', text, x, y, size, rot, color, font, outline }.
      x is a fraction of the art width, y a fraction of its height (both the layer's centre), w / size fractions of the width, rot in degrees. ---------- */
-  const FREE_FONTS = { display: '"Cinzel Decorative", Georgia, serif', classic: '"Cinzel", Georgia, serif', serif: '"Playfair Display", Georgia, serif', sans: '"Plus Jakarta Sans", Arial, sans-serif' };
-  const freeFont = (l, px) => (l.font === 'sans' ? '800 ' : l.font === 'serif' ? '700 ' : '900 ') + px + 'px ' + (FREE_FONTS[l.font] || FREE_FONTS.display);
+  const FREE_FONTS = { display: '"Cinzel Decorative", Georgia, serif', classic: '"Cinzel", Georgia, serif', serif: '"Playfair Display", Georgia, serif', poster: '"Playfair Display", Georgia, serif', sans: '"Plus Jakarta Sans", Arial, sans-serif' };
+  const freeFont = (l, px) => (l.font === 'sans' || l.font === 'poster' ? '800 ' : l.font === 'serif' ? '700 ' : '900 ') + px + 'px ' + (FREE_FONTS[l.font] || FREE_FONTS.display);
   let measureCtx;
+  /** "Poster" lettering (the look on the moment covers) is Playfair drawn tall and narrow. */
+  const squeeze = (l) => (l.font === 'poster' ? { x: 0.72, y: 1.2 } : { x: 1, y: 1 });
+  /** Metallic lettering styles, offered beside the flat colours. */
+  const METALS = {
+    chrome: { edge: '#3a1620', stops: [[0, '#8fc3dc'], [0.34, '#f4fbff'], [0.5, '#d9e9f2'], [0.53, '#8d3b47'], [0.78, '#d98a86'], [1, '#f7d2c8']] },
+    gold: { edge: '#2a1c0c', stops: [[0, '#fff8e2'], [0.45, '#f1d9a0'], [0.62, '#c99a55'], [1, '#f6e2b4']] },
+  };
   function freeBox(l, W, H) {
     if (l.k === 'text') {
       measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
       const px = Math.max(4, l.size * W); measureCtx.font = freeFont(l, px);
       const lines = String(l.text || ' ').split('\n'), w = Math.max.apply(null, lines.map((t) => measureCtx.measureText(t).width)) + px * 0.3;
-      return { cx: l.x * W, cy: l.y * H, w, h: px * 1.2 * lines.length + px * 0.2, rot: l.rot || 0, px, lines };
+      const sq = squeeze(l);
+      return { cx: l.x * W, cy: l.y * H, w: w * sq.x, h: (px * 1.2 * lines.length + px * 0.2) * sq.y, rot: l.rot || 0, px, lines };
     }
     const iw = (l.img && (l.img.naturalWidth || l.img.width)) || 1, ih = (l.img && (l.img.naturalHeight || l.img.height)) || 1, w = Math.max(4, l.w * W);
     return { cx: l.x * W, cy: l.y * H, w, h: w * ih / iw, rot: l.rot || 0 };
   }
   function drawFree(ctx, W, H, free) {
     (free.layers || []).forEach((l) => {
+      const sq = squeeze(l);
       if (l.k !== 'text' && !(l.img && (l.img.complete !== false))) return;
       const b = freeBox(l, W, H);
       ctx.save(); ctx.translate(b.cx, b.cy); ctx.rotate((b.rot * Math.PI) / 180);
       if (l.k === 'text') {
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = freeFont(l, b.px); ctx.lineJoin = 'round';
+        const metal = METALS[l.color];
+        ctx.scale(sq.x, sq.y);
         b.lines.forEach((t, i) => {
           const y = (i - (b.lines.length - 1) / 2) * b.px * 1.2;
-          if (l.outline) { ctx.lineWidth = b.px * 0.16; ctx.strokeStyle = l.outline === true ? '#111' : l.outline; ctx.strokeText(t, 0, y); }
-          ctx.fillStyle = l.color || '#ffffff'; ctx.fillText(t, 0, y);
+          if (l.outline) { ctx.lineWidth = b.px * (metal ? 0.1 : 0.16); ctx.strokeStyle = metal ? metal.edge : l.outline === true ? '#111' : l.outline; ctx.strokeText(t, 0, y); }
+          if (metal) {
+            const g = ctx.createLinearGradient(0, y - b.px * 0.45, 0, y + b.px * 0.4); metal.stops.forEach((s) => g.addColorStop(s[0], s[1]));
+            ctx.fillStyle = g;
+          } else ctx.fillStyle = l.color || '#ffffff';
+          ctx.fillText(t, 0, y);
         });
       } else {
         if (l.flip) ctx.scale(-1, 1);
@@ -572,7 +587,7 @@
     if (!fontsPromise) {
       const f = document.fonts;
       fontsPromise = f && f.load
-        ? Promise.all(['900 40px "Cinzel Decorative"', '900 40px "Cinzel"', '700 20px "Plus Jakarta Sans"', '700 20px "Playfair Display"'].map((x) => f.load(x).catch(() => null))).then(() => f.ready)
+        ? Promise.all(['900 40px "Cinzel Decorative"', '900 40px "Cinzel"', '700 20px "Plus Jakarta Sans"', '700 20px "Playfair Display"', '800 40px "Playfair Display"'].map((x) => f.load(x).catch(() => null))).then(() => f.ready)
         : Promise.resolve();
     }
     return fontsPromise;
