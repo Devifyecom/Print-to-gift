@@ -1,0 +1,468 @@
+{{ 'ptg-base.css' | asset_url | stylesheet_tag }}
+{{ 'ptg-product.css' | asset_url | stylesheet_tag }}
+{{ 'ptg-freeform.css' | asset_url | stylesheet_tag }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&display=swap">
+{%- liquid
+  assign product_obj = product
+  assign first_v = product_obj.selected_or_first_available_variant
+  assign compare = first_v.compare_at_price
+  if compare <= first_v.price
+    assign compare = 0
+  endif
+-%}
+
+<section class="ptg-pdp" id="ptg-pdp-{{ section.id }}" data-ptg-pdp {{ section.shopify_attributes }}>
+  <div class="ptg-container">
+    <nav class="ptg-pdp__crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span>/</span><a href="{{ section.settings.crumb_url | default: routes.all_products_collection_url }}">{{ section.settings.crumb_label | escape }}</a><span>/</span><b>{{ product_obj.title | escape }}</b>
+    </nav>
+
+    <div class="ptg-pdp__grid">
+      <!-- ============ LEFT: live preview ============ -->
+      <div class="ptg-pdp__media">
+        <div class="ptg-pdp__card ptg-pdp__stagecard">
+          <div class="ptg-pdp__tabs" role="tablist" aria-label="Preview view">
+            <button type="button" role="tab" class="is-on" aria-selected="true" data-pdp-tab="full">Full Product View</button>
+            <button type="button" role="tab" aria-selected="false" data-pdp-tab="close">Close-Up Print</button>
+            <button type="button" role="tab" aria-selected="false" data-pdp-tab="box">Luxury Gift Box</button>
+            <button type="button" role="tab" aria-selected="false" data-pdp-tab="photos">Real Product Photos</button>
+          </div>
+          <span class="ptg-pdp__chip" data-pdp-tag></span>
+          <div class="ptg-pdp__stage">
+            <canvas width="1200" height="1350" data-pdp-canvas aria-label="Live preview of your custom design"></canvas>
+            <div class="ptg-pdp__gallery" data-pdp-gallery hidden></div>
+            <p class="ptg-pdp__hint" data-pdp-hint>Tip: drag a photo on the preview to reposition it.</p>
+          </div>
+          <div class="ptg-pdp__fabric" data-pdp-colorstep>
+            <p class="ptg-pdp__k">Choose fabric color</p>
+            <h3 class="ptg-pdp__colorname" data-pdp-colorname></h3>
+            <div class="ptg-pdp__swatches" data-pdp-swatches role="radiogroup" aria-label="Fabric colour"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ RIGHT: builder ============ -->
+      <div class="ptg-pdp__buy">
+        <div class="ptg-pdp__head">
+          <p class="ptg-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          <h1 class="ptg-pdp__title" data-pdp-title>{{ product_obj.title | escape }}</h1>
+          {%- if section.settings.rating != blank and section.settings.review_count != blank -%}
+          <p class="ptg-pdp__rating"><span aria-hidden="true">★★★★★</span> <b>{{ section.settings.rating | escape }}/5</b> <a href="#ptg-pdp-reviews-{{ section.id }}">({{ section.settings.review_count | escape }} verified reviews)</a></p>
+          {%- endif -%}
+        </div>
+
+        <section class="ptg-pdp__card" data-pdp-prodstep>
+          <p class="ptg-pdp__k">Step 1 · Choose your keepsake</p>
+          <h2 class="ptg-pdp__h">Pick a Product</h2>
+          <div class="ptg-pdp__prods" data-pdp-products role="radiogroup" aria-label="Product"></div>
+        </section>
+
+        <section class="ptg-pdp__card">
+          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">1-click gift moments</p><h2 class="ptg-pdp__h">Choose From 10 Special Life Moments</h2></div><span class="ptg-pdp__pillmini">Moments Only</span></div>
+          <div class="ptg-pdp__moments" data-pdp-moments></div>
+        </section>
+
+        <div hidden data-pdp-legacy><!-- template-based photo/background/words controls: superseded by the Customise designer, kept hidden so the shared scripts keep working -->
+        <section class="ptg-pdp__card">
+          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">Add 1 to 5 photos · your layout adapts</p><h2 class="ptg-pdp__h">Upload &amp; Adjust Each Photo</h2></div><button type="button" class="ptg-pdp__link" data-pdp-resetall>Reset Position</button></div>
+          <div class="ptg-pdp__slots" data-pdp-slots></div>
+          <div class="ptg-pdp__editor">
+            <div class="ptg-pdp__edtop">
+              <div class="ptg-pdp__edname"><b class="ptg-pdp__tag" data-pdp-edlabel>Photo #1</b><span data-pdp-edrole></span></div>
+              <button type="button" class="ptg-pdp__dark" data-pdp-upload>Upload Photo</button>
+            </div>
+            <label class="ptg-pdp__auto"><input type="checkbox" data-pdp-auto checked> Remove background automatically when I upload a photo</label>
+            <div class="ptg-pdp__edbtns">
+              <button type="button" class="ptg-pdp__ghost" data-pdp-removebg hidden>Remove Background</button>
+              <button type="button" class="ptg-pdp__ghost" data-pdp-restore hidden>Restore Original</button>
+              <button type="button" class="ptg-pdp__ghost" data-pdp-remove hidden>Remove Photo</button>
+            </div>
+            <p class="ptg-pdp__edhint">Backgrounds are removed automatically (busy photos take a few seconds). Use Restore Original to undo.</p>
+            <div class="ptg-pdp__drop" data-pdp-drop>or drag &amp; drop a photo here (JPG, PNG, WEBP)</div>
+            <p class="ptg-pdp__msg" data-pdp-photomsg role="status" hidden></p>
+            <div class="ptg-pdp__sliders">
+              <label><span>Zoom Size <output data-pdp-out="zoom">100%</output></span><input type="range" min="100" max="300" step="1" value="100" data-pdp-adjust="zoom"></label>
+              <label><span>Move Left/Right <output data-pdp-out="x">0</output></span><input type="range" min="-100" max="100" step="1" value="0" data-pdp-adjust="x"></label>
+              <label><span>Move Up/Down <output data-pdp-out="y">0</output></span><input type="range" min="-100" max="100" step="1" value="0" data-pdp-adjust="y"></label>
+            </div>
+          </div>
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-pdp-file>
+        </section>
+
+        <section class="ptg-pdp__card">
+          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">Backdrop</p><h2 class="ptg-pdp__h">Choose a Background</h2></div></div>
+          <div class="ptg-bgs" data-pdp-bgs role="radiogroup" aria-label="Background"></div>
+        </section>
+
+        <section class="ptg-pdp__card">
+          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">Glow color &amp; words</p><h2 class="ptg-pdp__h">Write Your Heartfelt Message</h2></div><div class="ptg-pdp__glows" data-pdp-glow role="radiogroup" aria-label="Glow colour"></div></div>
+          <div class="ptg-pdp__texts">
+            <label><span>Top Headline</span><input type="text" maxlength="28" data-pdp-top value="{{ section.settings.default_top | escape }}" autocomplete="off"><small data-pdp-topcount></small></label>
+            <label><span>Bottom Subtitle</span><input type="text" maxlength="28" data-pdp-bottom value="{{ section.settings.default_bottom | escape }}" autocomplete="off"><small data-pdp-botcount></small></label>
+          </div>
+        </section>
+        </div>
+
+        <section class="ptg-pdp__card">
+          <div data-pdp-sizestep>
+            <p class="ptg-pdp__k">Choose size</p>
+            <div class="ptg-pdp__sizes" data-pdp-sizes role="radiogroup" aria-label="Size"></div>
+          </div>
+          <p class="ptg-pdp__k ptg-pdp__k--gap">Buy more &amp; save money <i class="ptg-pdp__inst">Instant Discount</i></p>
+          <div class="ptg-pdp__bundles" data-pdp-bundles role="radiogroup" aria-label="Bundle size"></div>
+          <div class="ptg-pdp__totals">
+            <div class="ptg-pdp__trow"><span>Total Price ({{ cart.currency.iso_code }})</span><span data-pdp-ship></span></div>
+            <div class="ptg-pdp__price"><s data-pdp-compare hidden></s><strong data-pdp-price></strong><em data-pdp-save hidden></em></div>
+          </div>
+                    <div class="ptg-pdp__customstate ptg-pdp__customstate--lt" data-pdp-customstate hidden><b data-pdp-customlabel></b><button type="button" data-pdp-customedit>Edit my design</button><button type="button" data-pdp-customadd>Add to bag</button></div>
+          <button type="button" class="ptg-pdp__cta" data-pdp-add><span data-pdp-addlabel>Customise</span></button>
+          <p class="ptg-pdp__err" data-pdp-error role="alert" hidden></p>
+          <p class="ptg-pdp__prog" data-pdp-progress role="status" hidden></p>
+          <p class="ptg-pdp__note">{{ section.settings.dispatch_note | escape }}</p>
+        </section>
+      </div>
+    </div>
+
+    <ul class="ptg-pdp__trust">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'trust' -%}
+          <li {{ block.shopify_attributes }}><span class="ptg-pdp__ico" aria-hidden="true">✓</span><div><b>{{ block.settings.title | escape }}</b><small>{{ block.settings.text | escape }}</small></div></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    <div class="ptg-pdp__how">
+      <p class="ptg-eyebrow" style="text-align:center">{{ section.settings.how_eyebrow | escape }}</p>
+      <h2 class="ptg-h2" style="text-align:center">{{ section.settings.how_heading | escape }}</h2>
+      <div class="ptg-pdp__steps">
+        {%- assign step_n = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            {%- assign step_n = step_n | plus: 1 -%}
+            <div class="ptg-pdp__stepcard" {{ block.shopify_attributes }}><span>{{ step_n }}</span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- assign has_reviews = false -%}
+    {%- for block in section.blocks -%}{%- if block.type == 'review' and block.settings.text != blank -%}{%- assign has_reviews = true -%}{%- endif -%}{%- endfor -%}
+    {%- if has_reviews -%}
+    <div class="ptg-pdp__reviews" id="ptg-pdp-reviews-{{ section.id }}">
+      <p class="ptg-eyebrow" style="text-align:center">{{ section.settings.rev_eyebrow | escape }}</p>
+      <h2 class="ptg-h2" style="text-align:center">{{ section.settings.rev_heading | escape }}</h2>
+      <div class="ptg-pdp__revgrid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' and block.settings.text != blank -%}
+            <figure class="ptg-pdp__rev" {{ block.shopify_attributes }}>
+              <div aria-label="5 stars">★★★★★</div>
+              <blockquote>“{{ block.settings.text | escape }}”</blockquote>
+              <figcaption><b>{{ block.settings.name | escape }}</b><small>{{ block.settings.place | escape }}</small>{% if block.settings.verified %}<i>Verified buyer</i>{% endif %}</figcaption>
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- endif -%}
+  </div>
+
+  <button type="button" class="ptg-pdp__mini" data-pdp-mini hidden aria-label="Back to your live preview"><canvas width="168" height="189" data-pdp-minicanvas></canvas><span>Preview</span></button>
+
+  <div class="ptg-pdp__sticky" data-pdp-sticky hidden>
+    <div><small>{{ product_obj.title | escape }}</small><b data-pdp-sticky-total>{{ first_v.price | money }}</b></div>
+    <button type="button" data-pdp-sticky-add>Customise</button>
+  </div>
+
+  <script type="application/json" data-pdp-data>
+    {
+      "id": {{ product_obj.id }},
+      "title": {{ product_obj.title | json }},
+      "handle": {{ product_obj.handle | json }},
+      "options": {{ product_obj.options | json }},
+      "images": [{%- for img in product_obj.images limit: 8 -%}{{ img | image_url: width: 900 | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+      "defaultVariant": {{ first_v.id | json }},
+      "variants": [
+        {%- for v in product_obj.variants -%}
+          { "id": {{ v.id }}, "title": {{ v.title | json }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }}, "available": {{ v.available }}, "options": {{ v.options | json }}, "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 900 | json }}{% else %}null{% endif %} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</section>
+
+{% render 'ptg-catalog', s: section.settings %}
+<script src="{{ 'ptg-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-renderer.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-uploader.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-cutout.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-freeform.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-product.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "PTG Product page",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "crumb_label",
+      "label": "Breadcrumb label",
+      "default": "Custom Studio"
+    },
+    {
+      "type": "url",
+      "id": "crumb_url",
+      "label": "Breadcrumb link"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "5-PHOTO STUDIO \u00b7 CUSTOM KEEPSAKE"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Wear the people you love most. Turn your favorite memories into an heirloom vintage tee \u2014 hand-blended to look like a 90s original."
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "info": "Only enter figures from real customer reviews. Leave empty to hide."
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "info": "Only enter figures from real customer reviews. Leave empty to hide."
+    },
+    {
+      "type": "text",
+      "id": "default_top",
+      "label": "Default top text",
+      "default": "NO MORE BORING GIFTS"
+    },
+    {
+      "type": "text",
+      "id": "default_bottom",
+      "label": "Default bottom text",
+      "default": "BEST FRIEND SUPERSTAR"
+    },
+    {
+      "type": "text",
+      "id": "dispatch_note",
+      "label": "Note under the button",
+      "default": "Dispatched fresh from Australia \u00b7 30-day print quality guarantee"
+    },
+    {
+      "type": "text",
+      "id": "how_eyebrow",
+      "label": "How it works eyebrow",
+      "default": "EFFORTLESS CUSTOM STUDIO"
+    },
+    {
+      "type": "text",
+      "id": "how_heading",
+      "label": "How it works heading",
+      "default": "How It Works"
+    },
+    {
+      "type": "text",
+      "id": "rev_eyebrow",
+      "label": "Reviews eyebrow",
+      "default": "VERIFIED BUYERS"
+    },
+    {
+      "type": "text",
+      "id": "rev_heading",
+      "label": "Reviews heading",
+      "default": "Loved Across Australia"
+    },
+    {
+      "type": "header",
+      "content": "Keepsake products"
+    },
+    {
+      "type": "product",
+      "id": "ptg_product_tee",
+      "label": "T-shirt"
+    },
+    {
+      "type": "product",
+      "id": "ptg_product_blanket",
+      "label": "Blanket"
+    },
+    {
+      "type": "product",
+      "id": "ptg_product_hoodie",
+      "label": "Hoodie"
+    },
+    {
+      "type": "product",
+      "id": "ptg_product_towel",
+      "label": "Towel"
+    },
+    {
+      "type": "product",
+      "id": "ptg_product_frame",
+      "label": "Framed wall art"
+    },
+    {
+      "type": "header",
+      "content": "Bundle discounts (display only)"
+    },
+    {
+      "type": "range",
+      "id": "ptg_tier3_pct",
+      "label": "3 gifts",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "ptg_tier6_pct",
+      "label": "6 gifts",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "ptg_tier10_pct",
+      "label": "10 gifts",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "ptg_free_ship_threshold",
+      "label": "Free shipping threshold",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 75
+    },
+    {
+      "type": "header",
+      "content": "Photo storage"
+    },
+    {
+      "type": "text",
+      "id": "ptg_upload_endpoint",
+      "label": "Upload endpoint URL",
+      "info": "Without it, photos and print files are not saved."
+    },
+    {
+      "type": "range",
+      "id": "ptg_max_file_mb",
+      "label": "Max photo size (MB)",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "ptg_removebg_endpoint",
+      "label": "Background removal endpoint (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "ptg_removebg_auto",
+      "label": "Remove backgrounds automatically",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "ptg_test_mode",
+      "label": "Test mode (orders without print files)",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust badge",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free AU Shipping $100+"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Tracked express delivery"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "How it works step",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Upload Photos"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Pick up to 5 favorite selfies, couple shots, pet photos, or family portraits right from your phone."
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "Location"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer (only if this customer really ordered)",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PTG Product page"
+    }
+  ]
+}
+{% endschema %}

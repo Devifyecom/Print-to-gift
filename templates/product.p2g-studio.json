@@ -9,78 +9,77 @@
  */
 {
   "sections": {
-    "hero": {
-      "type": "p2g-hero",
+    "main": {
+      "type": "ptg-product-page",
       "blocks": {
-        "badge_1": {
-          "type": "badge",
+        "trust-1": {
+          "type": "trust",
           "settings": {
-            "icon": "star",
-            "text": "4.9★ Verified Reviews"
+            "title": "Free AU Shipping $100+",
+            "text": "Tracked express delivery"
           }
         },
-        "badge_2": {
-          "type": "badge",
+        "trust-2": {
+          "type": "trust",
           "settings": {
-            "icon": "layers",
-            "text": "5-Photo Superstar Collage Engine"
+            "title": "300 DPI HD Print",
+            "text": "Vibrant vintage colours"
           }
         },
-        "badge_3": {
-          "type": "badge",
+        "trust-3": {
+          "type": "trust",
           "settings": {
-            "icon": "eye",
-            "text": "Preview Before You Buy"
+            "title": "Seamless Feathered Cutouts",
+            "text": "No ugly square borders"
           }
         },
-        "shot_4": {
-          "type": "shot",
+        "trust-4": {
+          "type": "trust",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "alt": "Customer collage on a vintage photo tee"
+            "title": "Fast Dispatch",
+            "text": "Printed within 48 hours"
           }
         },
-        "shot_5": {
-          "type": "shot",
+        "step-1": {
+          "type": "step",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "alt": "Customer collage on a vintage photo tee"
+            "title": "Upload Photos",
+            "text": "Pick up to 5 favorite selfies, couple shots, pet photos, or family portraits right from your phone."
           }
         },
-        "shot_6": {
-          "type": "shot",
+        "step-2": {
+          "type": "step",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
-            "alt": "Customer collage on a vintage photo tee"
+            "title": "Live Preview",
+            "text": "See your chrome-styled name, tagline, and feathered 90s smoke overlay blend onto your garment colour instantly."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Printed & Delivered",
+            "text": "We print fresh at 300 DPI and ship directly to your door anywhere in Australia."
           }
         }
       },
       "block_order": [
-        "badge_1",
-        "badge_2",
-        "badge_3",
-        "shot_4",
-        "shot_5",
-        "shot_6"
+        "trust-1",
+        "trust-2",
+        "trust-3",
+        "trust-4",
+        "step-1",
+        "step-2",
+        "step-3"
       ],
-      "disabled": true,
       "settings": {
-        "eyebrow": "Personalised keepsakes, made to be unwrapped",
-        "title": "Turn fleeting moments into wearable heirlooms.",
-        "sub": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it.",
-        "cta1": "Start Creating Your Gift",
-        "cta1_target": "p2g-studio",
-        "cta2": "Explore Bundle Savings",
-        "cta2_target": "p2g-bundles",
-        "cta1_link": "",
-        "bg": "#faf8f5",
-        "ink": "#18181b",
-        "accent": "#ea580c",
-        "pt": 48,
-        "pb": 56
+        "ptg_product_tee": "custom-portrait-collage-graphic-t-shirt",
+        "ptg_product_blanket": "custome-music-group-plush-fleece-blanket",
+        "ptg_product_hoodie": "custom-photo-collage-hoodie",
+        "ptg_product_frame": "custom-hip-hop-framed-canvas-wall-art",
+        "ptg_upload_endpoint": "https://jdsqptpfimxuhqpxuzbp.supabase.co/functions/v1/ptg-upload"
       }
     },
-    "main": {
+    "studio_old": {
       "type": "p2g-product-studio",
       "blocks": {
         "canvas_1": {
@@ -383,6 +382,78 @@
         "accent": "#ea580c",
         "pt": 40,
         "pb": 56
+      },
+      "disabled": true
+    },
+    "hero": {
+      "type": "p2g-hero",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "star",
+            "text": "4.9★ Verified Reviews"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "layers",
+            "text": "5-Photo Superstar Collage Engine"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "eye",
+            "text": "Preview Before You Buy"
+          }
+        },
+        "shot_4": {
+          "type": "shot",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        },
+        "shot_5": {
+          "type": "shot",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        },
+        "shot_6": {
+          "type": "shot",
+          "settings": {
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "alt": "Customer collage on a vintage photo tee"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "shot_4",
+        "shot_5",
+        "shot_6"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Personalised keepsakes, made to be unwrapped",
+        "title": "Turn fleeting moments into wearable heirlooms.",
+        "sub": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it.",
+        "cta1": "Start Creating Your Gift",
+        "cta1_target": "p2g-studio",
+        "cta2": "Explore Bundle Savings",
+        "cta2_target": "p2g-bundles",
+        "cta1_link": "",
+        "bg": "#faf8f5",
+        "ink": "#18181b",
+        "accent": "#ea580c",
+        "pt": 48,
+        "pb": 56
       }
     },
     "occasions": {
@@ -493,7 +564,8 @@
         "accent": "#ea580c",
         "pt": 56,
         "pb": 56
-      }
+      },
+      "disabled": true
     },
     "bundles": {
       "type": "p2g-bundles",
@@ -559,7 +631,8 @@
         "save_label": "Save",
         "each_prefix": "Only",
         "each_suffix": "for each gift"
-      }
+      },
+      "disabled": true
     },
     "lookbook_reviews": {
       "type": "p2g-lookbook-reviews",
@@ -673,12 +746,14 @@
         "accent": "#ea580c",
         "pt": 56,
         "pb": 56
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
-    "hero",
     "main",
+    "studio_old",
+    "hero",
     "occasions",
     "bundles",
     "lookbook_reviews"
