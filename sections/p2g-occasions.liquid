@@ -26,6 +26,8 @@
           <div class="p2g-occ__media">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: block.settings.alt, loading: 'lazy' }}
+            {%- elsif block.settings.asset != blank -%}
+              <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.alt | escape }}" width="900" height="1200" loading="lazy">
             {%- elsif block.settings.image_url != blank -%}
               <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt | escape }}" width="700" height="875" loading="lazy">
             {%- endif -%}
@@ -175,6 +177,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Theme image file name",
+          "info": "Used when no image is picked above."
         },
         {
           "type": "text",
