@@ -10,7 +10,10 @@
       <h2 class="p2g-sec__title">{{ s.heading }}</h2>
       {%- if s.sub != blank -%}<p class="p2g-sec__sub">{{ s.sub }}</p>{%- endif -%}
     </header>
-    <ul class="p2g-occ" style="list-style:none;margin:0;padding:0">
+    {%- comment -%} never more columns than cards, so no empty space is left at the side {%- endcomment -%}
+    {%- assign cols = s.per_row | at_most: section.blocks.size -%}
+    {%- assign cols_md = cols | at_most: 4 -%}
+    <ul class="p2g-occ p2g-occ--fit" style="list-style:none;margin:0;padding:0;--cols:{{ cols }};--cols-md:{{ cols_md }}">
       {%- for block in section.blocks -%}
         {%- assign prod = block.settings.product -%}
         <li class="p2g-occ__card p2g-occ__card--link" {{ block.shopify_attributes }}>
@@ -118,6 +121,16 @@
     {
       "type": "header",
       "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "per_row",
+      "label": "Cards per row (desktop)",
+      "info": "With fewer cards than this, they widen to fill the row. Phones show 2.",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "step": 1
     },
     {
       "type": "range",
