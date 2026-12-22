@@ -99,15 +99,31 @@
     const step = $('[data-pdp-prodstep]'); step.hidden = KINDS.length < 2;
     $('[data-pdp-products]').innerHTML = KINDS.map((k) => {
       const p = prodOf(k), on = k === S.kind, from = Math.min.apply(null, (p.variants.filter((v) => v.available).length ? p.variants.filter((v) => v.available) : p.variants).map((v) => v.price));
-      const img = (p.images && p.images[0]) ? '<img src="' + esc(p.images[0].replace('width=900', 'width=160')) + '" alt="" width="64" height="64" loading="lazy">' : '';
+      const img = '<span class="ptg-pthumb" data-pthumb="' + k + '" aria-hidden="true"></span>';
       return '<button type="button" role="radio" aria-checked="' + on + '" class="ptg-pdp__prod' + (on ? ' is-on' : '') + '" data-kind="' + k + '">' + img +
         '<span><b>' + esc(p.title.replace(/^Custom\s+/i, '')) + '</b><small>From ' + PTG.money(from) + '</small></span></button>';
     }).join('');
+    fillProductThumbs();
+  }
+  /** Product cards follow the chosen moment: the T-shirt shows its cover picture, the others the studio mockup with that moment's sample design. */
+  function fillProductThumbs() {
+    if (!PTG.render) return;
+    const occ = PTG.occasion(S.occasion), cover = ((PTG.catalog.assets || {}).momentCovers || {})[occ.id];
+    const faces = PTG.render.momentFaces(occ.id);
+    $$('[data-pthumb]').forEach((el) => {
+      const kind = el.dataset.pthumb;
+      if (kind === 'tee' && cover) { const im = new Image(); im.src = cover; im.alt = ''; el.replaceChildren(im); return; }
+      const c = document.createElement('canvas'); c.width = 200; c.height = 225;
+      PTG.render.preview(c, { kind, occasion: occ.id, headline: occ.headline, subtitle: occ.subtitle, glow: PTG.glow(occ.glow).hex, bg: S.bg || 1, colorHex: '#1c1b1a', sample: true,
+        photos: faces.map((im) => (im ? { img: im, zoom: 100, x: 0, y: 0 } : null)) }, 'full');
+      el.replaceChildren(c);
+    });
   }
   function renderMoments() {
     $('[data-pdp-moments]').innerHTML = PTG.OCCASIONS.map((o, i) =>
       '<button type="button" class="ptg-pdp__moment' + (o.id === S.occasion ? ' is-on' : '') + '" data-moment="' + o.id + '" aria-pressed="' + (o.id === S.occasion) + '"><span class="ptg-mthumb" data-mthumb="' + o.id + '"></span><span class="ptg-mname">' + (i + 1) + '. ' + esc(o.name) + '</span></button>').join('');
     PTG.render.fillMomentThumbs($('[data-pdp-moments]'), S.bg);
+    fillProductThumbs();
   }
   function renderColors() {
     const p = prod(), colors = colorsOf(p);
@@ -206,7 +222,7 @@
   /* ---------- preview + drag to reposition ---------- */
   const canvas = $('[data-pdp-canvas]');
   let lastArt = null, raf = 0;
-  document.addEventListener('ptg:assets', () => { PTG.render.fillMomentThumbs($('[data-pdp-moments]'), S.bg); renderSlots(); draw(); });
+  document.addEventListener('ptg:assets', () => { fillProductThumbs(); PTG.render.fillMomentThumbs($('[data-pdp-moments]'), S.bg); renderSlots(); draw(); });
   function draw() {
     if (S.tab === 'photos' || raf || !PTG.render) return;
     raf = requestAnimationFrame(() => {

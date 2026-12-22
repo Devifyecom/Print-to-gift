@@ -54,7 +54,8 @@
 /* product picker + moments */
 .ptg-pdp__prods { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .ptg-pdp__prod { display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 1px solid var(--ptg-border); border-radius: 16px; padding: 8px 12px 8px 8px; cursor: pointer; color: var(--ptg-text); }
-.ptg-pdp__prod img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: none; }
+.ptg-pdp__prod .ptg-pthumb { display: block; width: 48px; height: 48px; flex: none; }
+.ptg-pdp__prod .ptg-pthumb img, .ptg-pdp__prod .ptg-pthumb canvas { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; display: block; }
 .ptg-pdp__prod span { display: grid; min-width: 0; }
 .ptg-pdp__prod b { font-size: 14px; font-weight: 700; line-height: 1.2; }
 .ptg-pdp__prod small { font-size: 12px; color: var(--ptg-muted); }
