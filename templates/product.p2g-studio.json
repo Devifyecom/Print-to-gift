@@ -75,7 +75,7 @@
         "ptg_product_tee": "photo-collage-t-shirt",
         "ptg_product_blanket": "photo-collage-blanket",
         "ptg_product_hoodie": "custom-photo-collage-hoodie",
-        "ptg_product_frame": "custom-hip-hop-framed-canvas-wall-art",
+        "ptg_product_frame": "photo-canvas-print",
         "ptg_upload_endpoint": "https://jdsqptpfimxuhqpxuzbp.supabase.co/functions/v1/ptg-upload"
       }
     },
