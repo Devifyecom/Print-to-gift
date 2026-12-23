@@ -165,7 +165,7 @@
         "canvas_4": {
           "type": "canvas",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "type": "towel",
             "title": "Oversized Resort Beach Towel",
             "spec": "Sand-Free Quick-Dry Velour Microfiber",
@@ -542,7 +542,7 @@
         "occasion_1": {
           "type": "occasion",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "newborn",
             "name": "Newborn Superstar",
             "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
@@ -554,7 +554,7 @@
         "occasion_2": {
           "type": "occasion",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "friends-pets",
             "name": "Best Friend Star",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
@@ -578,7 +578,7 @@
         "occasion_4": {
           "type": "occasion",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "kids-birthdays",
             "name": "Kids’ Birthday Star",
             "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
@@ -626,7 +626,7 @@
         "occasion_8": {
           "type": "occasion",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "partner",
             "name": "Romantic Partner",
             "caption": "Show off the person who owns your heart every single day. Put 5 of your cutest selfies together on a shirt they will never stop wearing.",
@@ -638,7 +638,7 @@
         "occasion_9": {
           "type": "occasion",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "friends-pets",
             "name": "Beloved Pets",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
@@ -650,7 +650,7 @@
         "occasion_10": {
           "type": "occasion",
           "settings": {
-            "product": "custom-portrait-collage-graphic-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "family",
             "name": "Family Portrait",
             "caption": "Mum, dad and the kids on one lightning-bolt keepsake. Put the whole family together on a shirt, hoodie or blanket that says everything without a word.",
@@ -743,8 +743,8 @@
         "each_suffix": "for each gift",
         "anchor": "p2g-bundles",
         "note": "",
-        "example_product": "custom-portrait-collage-graphic-t-shirt",
-        "studio_product": "custom-portrait-collage-graphic-t-shirt",
+        "example_product": "photo-collage-t-shirt",
+        "studio_product": "photo-collage-t-shirt",
         "bg": "#181717",
         "card": "#1c1a19",
         "ink": "#ffffff",
