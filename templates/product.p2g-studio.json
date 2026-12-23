@@ -72,15 +72,15 @@
         "step-3"
       ],
       "settings": {
-        "ptg_product_tee": "photo-collage-t-shirt",
+        "dispatch_note": "$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days.",
+        "ptg_product_tee": "custom-bootleg-t-shirt",
         "ptg_product_blanket": "photo-collage-blanket",
         "ptg_product_hoodie": "custom-photo-collage-hoodie",
         "ptg_product_frame": "photo-canvas-print",
-        "ptg_upload_endpoint": "https:\/\/jdsqptpfimxuhqpxuzbp.supabase.co\/functions\/v1\/ptg-upload",
         "ptg_tier2_pct": 5,
         "ptg_tier4_pct": 10,
         "ptg_free_ship_threshold": 99,
-        "dispatch_note": "$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days."
+        "ptg_upload_endpoint": "https://jdsqptpfimxuhqpxuzbp.supabase.co/functions/v1/ptg-upload"
       }
     },
     "studio_old": {
@@ -103,7 +103,7 @@
             "print_left": 32,
             "print_width": 36,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody>\n<tr>\n<td>S<\/td>\n<td>51<\/td>\n<td>69<\/td>\n<\/tr>\n<tr>\n<td>M<\/td>\n<td>54<\/td>\n<td>71<\/td>\n<\/tr>\n<tr>\n<td>L<\/td>\n<td>57<\/td>\n<td>74<\/td>\n<\/tr>\n<tr>\n<td>XL<\/td>\n<td>60<\/td>\n<td>76<\/td>\n<\/tr>\n<tr>\n<td>2XL<\/td>\n<td>63<\/td>\n<td>78<\/td>\n<\/tr>\n<\/tbody>\n<\/table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>S</td>\n<td>51</td>\n<td>69</td>\n</tr>\n<tr>\n<td>M</td>\n<td>54</td>\n<td>71</td>\n</tr>\n<tr>\n<td>L</td>\n<td>57</td>\n<td>74</td>\n</tr>\n<tr>\n<td>XL</td>\n<td>60</td>\n<td>76</td>\n</tr>\n<tr>\n<td>2XL</td>\n<td>63</td>\n<td>78</td>\n</tr>\n</tbody>\n</table>"
           }
         },
         "canvas_2": {
@@ -123,7 +123,7 @@
             "print_left": 18,
             "print_width": 64,
             "print_ratio": "1",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody><tr>\n<td>Standard<\/td>\n<td>150<\/td>\n<td>200<\/td>\n<\/tr><\/tbody>\n<\/table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody><tr>\n<td>Standard</td>\n<td>150</td>\n<td>200</td>\n</tr></tbody>\n</table>"
           }
         },
         "canvas_3": {
@@ -143,7 +143,7 @@
             "print_left": 33,
             "print_width": 34,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody>\n<tr>\n<td>S<\/td>\n<td>58<\/td>\n<td>68<\/td>\n<\/tr>\n<tr>\n<td>M<\/td>\n<td>61<\/td>\n<td>70<\/td>\n<\/tr>\n<tr>\n<td>L<\/td>\n<td>64<\/td>\n<td>72<\/td>\n<\/tr>\n<tr>\n<td>XL<\/td>\n<td>67<\/td>\n<td>74<\/td>\n<\/tr>\n<tr>\n<td>2XL<\/td>\n<td>70<\/td>\n<td>76<\/td>\n<\/tr>\n<\/tbody>\n<\/table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>S</td>\n<td>58</td>\n<td>68</td>\n</tr>\n<tr>\n<td>M</td>\n<td>61</td>\n<td>70</td>\n</tr>\n<tr>\n<td>L</td>\n<td>64</td>\n<td>72</td>\n</tr>\n<tr>\n<td>XL</td>\n<td>67</td>\n<td>74</td>\n</tr>\n<tr>\n<td>2XL</td>\n<td>70</td>\n<td>76</td>\n</tr>\n</tbody>\n</table>"
           }
         },
         "canvas_4": {
@@ -163,7 +163,7 @@
             "print_left": 20,
             "print_width": 60,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody><tr>\n<td>Standard<\/td>\n<td>100<\/td>\n<td>180<\/td>\n<\/tr><\/tbody>\n<\/table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody><tr>\n<td>Standard</td>\n<td>100</td>\n<td>180</td>\n</tr></tbody>\n</table>"
           }
         },
         "occasion_5": {
@@ -177,11 +177,11 @@
             "subtitle_alt": "FOREVER MY FAVOURITE PERSON",
             "tagline": "MY PERSON, MY HOME",
             "glow": "#ff3ea5",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_6": {
@@ -195,11 +195,11 @@
             "subtitle_alt": "",
             "tagline": "EST. 2026",
             "glow": "#38bdf8",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_7": {
@@ -213,11 +213,11 @@
             "subtitle_alt": "",
             "tagline": "LEVEL UNLOCKED",
             "glow": "#facc15",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_8": {
@@ -231,11 +231,11 @@
             "subtitle_alt": "",
             "tagline": "WORLD'S GREATEST HUGS",
             "glow": "#fb923c",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_9": {
@@ -249,11 +249,11 @@
             "subtitle_alt": "",
             "tagline": "STILL CHOOSING YOU",
             "glow": "#f43f5e",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_10": {
@@ -267,11 +267,11 @@
             "subtitle_alt": "",
             "tagline": "BABY LOADING",
             "glow": "#a78bfa",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_11": {
@@ -285,11 +285,11 @@
             "subtitle_alt": "",
             "tagline": "THE BEST DAY EVER",
             "glow": "#facc15",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_12": {
@@ -303,11 +303,11 @@
             "subtitle_alt": "",
             "tagline": "NO REGRETS, JUST MEMORIES",
             "glow": "#a3e635",
-            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
           }
         }
       },
@@ -343,7 +343,7 @@
         "subtitle_max": 40,
         "free_ship": 75,
         "price_locale": "en-AU",
-        "heic_src": "https:\/\/cdn.jsdelivr.net\/npm\/heic2any@0.0.4\/dist\/heic2any.min.js",
+        "heic_src": "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
         "tier1_qty": 3,
         "tier1_pct": 15,
         "tier1_name": "3-Pack",
@@ -416,21 +416,21 @@
         "shot_4": {
           "type": "shot",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
         },
         "shot_5": {
           "type": "shot",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
         },
         "shot_6": {
           "type": "shot",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
         }
@@ -469,7 +469,7 @@
             "handle": "newborn",
             "name": "Newborn",
             "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
             "alt": "Newborn keepsake example"
           }
         },
@@ -479,7 +479,7 @@
             "handle": "kids-birthdays",
             "name": "Kids' Birthdays",
             "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
             "alt": "Kids' Birthdays keepsake example"
           }
         },
@@ -489,7 +489,7 @@
             "handle": "grandparents",
             "name": "Grandparents",
             "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "alt": "Grandparents keepsake example"
           }
         },
@@ -499,7 +499,7 @@
             "handle": "anniversary",
             "name": "Anniversaries",
             "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
             "alt": "Anniversaries keepsake example"
           }
         },
@@ -509,7 +509,7 @@
             "handle": "maternity",
             "name": "Maternity Couples",
             "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "alt": "Maternity Couples keepsake example"
           }
         },
@@ -519,7 +519,7 @@
             "handle": "newlyweds",
             "name": "Newlyweds",
             "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
             "alt": "Newlyweds keepsake example"
           }
         },
@@ -529,7 +529,7 @@
             "handle": "friends-pets",
             "name": "Friends' Birthdays",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
             "alt": "Friends' Birthdays keepsake example"
           }
         },
@@ -539,7 +539,7 @@
             "handle": "friends-pets",
             "name": "Pets & Passions",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
-            "image_url": "https:\/\/images.unsplash.com\/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
             "alt": "Pets & Passions keepsake example"
           }
         }
@@ -620,7 +620,7 @@
       "settings": {
         "eyebrow": "Family & party group packs",
         "heading": "Order Together & Save Up to 35% Off",
-        "sub": "Planning a birthday party, family gathering, or wedding trip? Every pack includes <strong>Free Express Shipping<\/strong> anywhere in Australia.",
+        "sub": "Planning a birthday party, family gathering, or wedding trip? Every pack includes <strong>Free Express Shipping</strong> anywhere in Australia.",
         "cta": "Select [qty]-gift pack",
         "save_label": "Save",
         "each_prefix": "Only",
@@ -644,7 +644,7 @@
         "block_1": {
           "type": "look",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -652,7 +652,7 @@
         "block_2": {
           "type": "look",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -660,7 +660,7 @@
         "block_3": {
           "type": "look",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -668,7 +668,7 @@
         "block_4": {
           "type": "look",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -676,7 +676,7 @@
         "block_5": {
           "type": "look",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -684,7 +684,7 @@
         "block_6": {
           "type": "look",
           "settings": {
-            "image_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -763,4 +763,3 @@
     "lookbook_reviews"
   ]
 }
-
