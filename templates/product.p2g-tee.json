@@ -22,22 +22,8 @@
         "tier_2": {
           "type": "tier",
           "settings": {
-            "qty": 3,
+            "qty": 4,
             "percent": 10
-          }
-        },
-        "tier_3": {
-          "type": "tier",
-          "settings": {
-            "qty": 5,
-            "percent": 15
-          }
-        },
-        "tier_4": {
-          "type": "tier",
-          "settings": {
-            "qty": 10,
-            "percent": 25
           }
         },
         "usp_1": {
@@ -107,43 +93,41 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & returns",
-            "content": "<p><strong>Made to order.</strong> Every piece is printed just for you and dispatched from our studio within 48 hours. Delivery options and times are shown at checkout.</p><p><strong>Returns.</strong> Because personalised items are made specifically for you, we can't accept change-of-mind returns. If your order arrives damaged, faulty or not as you designed it, contact us and we'll make it right.</p>"
+            "content": "<p>$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days.<\/p><p>Tell us and send a photo. If your item is faulty, damaged, or not what you ordered, we’ll put it right with a repair, replacement or refund, as the law requires.<\/p><p>Because each gift is made just for you, we can’t take it back if you change your mind or choose the wrong size. Please check your design, size and colour before you order.<\/p>"
           }
         },
         "acc_2": {
           "type": "accordion",
           "settings": {
             "title": "Care instructions",
-            "content": "<p>Wash inside out in cool water with similar colours. Don't bleach. Tumble dry low or hang dry. Iron inside out, never directly on the print. Following this keeps your design looking its best for years.</p>"
+            "content": "<p>Wash inside out in cool water with similar colours. Don't bleach. Tumble dry low or hang dry. Iron inside out, never directly on the print. Following this keeps your design looking its best for years.<\/p>"
           }
         },
         "acc_3": {
           "type": "accordion",
           "settings": {
             "title": "Print quality",
-            "content": "<p>Your design is printed straight onto the garment so it feels soft, not stiff, and is made to hold its colour wash after wash. Larger, sharper photos give the best result, and the preview shows you exactly how it will look.</p>"
+            "content": "<p>Your design is printed straight onto the garment so it feels soft, not stiff, and is made to hold its colour wash after wash. Larger, sharper photos give the best result, and the preview shows you exactly how it will look.<\/p>"
           }
         },
         "acc_4": {
           "type": "accordion",
           "settings": {
             "title": "Fit & fabric",
-            "content": "<p>Relaxed unisex fit in a 200 GSM combed cotton that's pre-shrunk and gets softer every wash. If you're between sizes, go up for a roomier look. Check the size chart above for measurements.</p>"
+            "content": "<p>Relaxed unisex fit in a 200 GSM combed cotton that's pre-shrunk and gets softer every wash. If you're between sizes, go up for a roomier look. Check the size chart above for measurements.<\/p>"
           }
         },
         "acc_5": {
           "type": "accordion",
           "settings": {
             "title": "How personalising works",
-            "content": "<p>Press Customise to open the studio. Upload up to five photos, pick a template and colour, add text, then preview the front and back on the product. Not feeling creative? Buy it plain with no customisation.</p>"
+            "content": "<p>Press Customise to open the studio. Upload up to five photos, pick a template and colour, add text, then preview the front and back on the product. Not feeling creative? Buy it plain with no customisation.<\/p>"
           }
         }
       },
       "block_order": [
         "tier_1",
         "tier_2",
-        "tier_3",
-        "tier_4",
         "usp_1",
         "usp_2",
         "usp_3",
@@ -204,7 +188,7 @@
           "type": "step",
           "settings": {
             "title": "Preview front and back",
-            "text": "See it on the real product, then switch it onto a hoodie, blanket or print."
+            "text": "See it on the real product, then switch it onto a hoodie or blanket."
           }
         },
         "point_1": {
@@ -218,7 +202,7 @@
           "type": "point",
           "settings": {
             "title": "Made to order",
-            "text": "Printed just for you and dispatched within 48 hours."
+            "text": "Printed just for you in Australia."
           }
         },
         "point_3": {
@@ -258,7 +242,7 @@
         "block_1": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -266,7 +250,7 @@
         "block_2": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -274,7 +258,7 @@
         "block_3": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -282,7 +266,7 @@
         "block_4": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -290,7 +274,7 @@
         "block_5": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -298,7 +282,7 @@
         "block_6": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -380,84 +364,77 @@
           "type": "faq",
           "settings": {
             "question": "How do I customise this product?",
-            "answer": "<p>Press Customise, upload your photos, choose a template and colour, and add any text. You'll see a live preview on the product before you order.</p>"
+            "answer": "<p>Press Customise, upload your photos, choose a template and colour, and add any text. You'll see a live preview on the product before you order.<\/p>"
           }
         },
         "q2": {
           "type": "faq",
           "settings": {
             "question": "Can I design on my phone?",
-            "answer": "<p>Yes. The customiser works on phones and tablets as well as desktop.</p>"
+            "answer": "<p>Yes. The customiser works on phones and tablets as well as desktop.<\/p>"
           }
         },
         "q3": {
           "type": "faq",
           "settings": {
             "question": "What's the print quality like?",
-            "answer": "<p>Your design is printed directly onto the garment so it feels soft and holds its colour wash after wash. Sharper, higher-resolution photos give the crispest result.</p>"
+            "answer": "<p>Your design is printed directly onto the garment so it feels soft and holds its colour wash after wash. Sharper, higher-resolution photos give the crispest result.<\/p>"
           }
         },
         "q4": {
           "type": "faq",
           "settings": {
             "question": "Will the background be removed from my photo?",
-            "answer": "<p>Yes, automatically. When you upload a photo we cut out the background so your people stand out on the design. You can switch it off per photo.</p>"
-          }
-        },
-        "q5": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I put a design on the front and the back?",
-            "answer": "<p>Yes. Use the Front and Back switch in the customiser. A back design is optional and doesn't change the price.</p>"
+            "answer": "<p>Yes, automatically. When you upload a photo we cut out the background so your people stand out on the design. You can switch it off per photo.<\/p>"
           }
         },
         "q6": {
           "type": "faq",
           "settings": {
             "question": "Can I see my design on other products?",
-            "answer": "<p>Yes. Once your design is ready, switch between the tee, hoodie, blanket and framed print to preview the same design on each.</p>"
+            "answer": "<p>Yes. Once your design is ready, switch between the tee, hoodie and blanket to preview the same design on each.<\/p>"
           }
         },
         "q7": {
           "type": "faq",
           "settings": {
             "question": "Can I order multiple sizes or colours?",
-            "answer": "<p>Yes. You can mix sizes and colours when you add to your bag from the customiser. The more you buy, the more you save, and the discount is applied automatically.</p>"
+            "answer": "<p>Yes. You can mix sizes and colours when you add to your bag from the customiser. The more you buy, the more you save, and the discount is applied automatically.<\/p>"
           }
         },
         "q8": {
           "type": "faq",
           "settings": {
             "question": "What file types and photo sizes work best?",
-            "answer": "<p>JPG, PNG and HEIC photos all work. Use the original photo from your phone or camera, not a screenshot, for the sharpest print.</p>"
+            "answer": "<p>JPG, PNG and HEIC photos all work. Use the original photo from your phone or camera, not a screenshot, for the sharpest print.<\/p>"
           }
         },
         "q9": {
           "type": "faq",
           "settings": {
             "question": "Can I buy it without a custom design?",
-            "answer": "<p>Yes. Use the plain buy option on this page to purchase it without any customisation.</p>"
+            "answer": "<p>Yes. Use the plain buy option on this page to purchase it without any customisation.<\/p>"
           }
         },
         "q10": {
           "type": "faq",
           "settings": {
             "question": "How long will it take to arrive?",
-            "answer": "<p>Each item is made to order and dispatched within 48 hours. Delivery time depends on your location and is shown at checkout.</p>"
+            "answer": "<p>Every gift is made to order. Most orders arrive in 5 to 10 business days. We’ll email tracking when yours is sent. If you need it for a date, email us before you order.<\/p>"
           }
         },
         "q11": {
           "type": "faq",
           "settings": {
             "question": "Can I return it if I change my mind?",
-            "answer": "<p>Personalised items are made just for you, so we can't accept change-of-mind returns. If something arrives damaged, faulty or not as you designed it, get in touch and we'll sort it out.</p>"
+            "answer": "<p>Tell us and send a photo. If your item is faulty, damaged, or not what you ordered, we’ll put it right with a repair, replacement or refund, as the law requires.<\/p><p>Because each gift is made just for you, we can’t take it back if you change your mind or choose the wrong size. Please check your design, size and colour before you order.<\/p>"
           }
         },
         "q12": {
           "type": "faq",
           "settings": {
             "question": "How should I wash it?",
-            "answer": "<p>Wash inside out in cool water, don't bleach, and tumble dry low or hang dry. Avoid ironing directly on the print.</p>"
+            "answer": "<p>Wash inside out in cool water, don't bleach, and tumble dry low or hang dry. Avoid ironing directly on the print.<\/p>"
           }
         }
       },
@@ -466,7 +443,6 @@
         "q2",
         "q3",
         "q4",
-        "q5",
         "q6",
         "q7",
         "q8",
@@ -592,7 +568,7 @@
         "size_guide_label": "Size Guide",
         "size_guide": "",
         "sold_out_label": "Sold out",
-        "tiers": "2:5,3:10,5:15,10:25",
+        "tiers": "2:5,4:10",
         "tier_start": "Add {n} to Save {p}%",
         "tier_next": "Add {n} more to save {p}%",
         "tier_done": "You're saving {p}%",
@@ -608,7 +584,7 @@
         "done_cart": "View Cart",
         "keep_editing_label": "Keep Editing",
         "new_design_label": "Start New Design",
-        "back_url": "shopify://collections/all"
+        "back_url": "shopify:\/\/collections\/all"
       }
     }
   },

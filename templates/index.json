@@ -15,28 +15,28 @@
         "badge_1": {
           "type": "badge",
           "settings": {
-            "icon": "star",
-            "text": "4.9★ Verified Reviews"
+            "icon": "layers",
+            "text": "Up to 5 photos"
           }
         },
         "badge_2": {
           "type": "badge",
           "settings": {
-            "icon": "layers",
-            "text": "5-Photo Superstar Collage Engine"
+            "icon": "eye",
+            "text": "See it before you buy"
           }
         },
         "badge_3": {
           "type": "badge",
           "settings": {
-            "icon": "eye",
-            "text": "Preview Before You Buy"
+            "icon": "heart",
+            "text": "Printed in Australia"
           }
         },
         "shot_4": {
           "type": "shot",
           "settings": {
-            "image": "shopify://shop_images/ffcd421d-e87b-4cf3-aeab-aab69156b1b1.webp",
+            "image": "shopify:\/\/shop_images\/ffcd421d-e87b-4cf3-aeab-aab69156b1b1.webp",
             "image_url": "",
             "alt": "Customer collage on a vintage photo tee"
           }
@@ -44,16 +44,16 @@
         "shot_5": {
           "type": "shot",
           "settings": {
-            "image": "shopify://shop_images/5055447575161340815_2048.jpg",
-            "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "image": "shopify:\/\/shop_images\/5055447575161340815_2048.jpg",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
         },
         "shot_6": {
           "type": "shot",
           "settings": {
-            "image": "shopify://shop_images/2566341835435802751_4096_gpu.jpg",
-            "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "image": "shopify:\/\/shop_images\/2566341835435802751_4096_gpu.jpg",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
             "alt": "Customer collage on a vintage photo tee"
           }
         }
@@ -68,9 +68,9 @@
       ],
       "settings": {
         "eyebrow": "Personalised keepsakes, made to be unwrapped",
-        "title": "Turn fleeting moments into wearable heirlooms.",
-        "sub": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it.",
-        "cta1": "Start Creating Your Gift",
+        "title": "Turn your favourite photos into a gift they’ll keep.",
+        "sub": "Add up to five photos, see your design on the product, then order. Every gift is made to order in Australia.",
+        "cta1": "Start their gift",
         "cta1_target": "p2g-choose-product",
         "cta2": "",
         "cta2_target": "",
@@ -89,21 +89,21 @@
           "type": "step",
           "settings": {
             "title": "Choose your keepsake",
-            "text": "Pick a tee, hoodie, blanket or framed print, then your colour and size."
+            "text": "Pick a tee, hoodie or blanket, then your colour and size."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "title": "Add your photos",
-            "text": "Upload up to five favourites. We remove the backgrounds for you and drop them into a ready-made template."
+            "text": "Upload up to five favourites. We remove the backgrounds for you, and you can move, resize and add your own words."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "title": "Preview, then order",
-            "text": "See your design on the real product, front and back, before you pay. We print it and dispatch within 48 hours."
+            "text": "See your design on the product before you pay. Every gift is made to order in Australia."
           }
         },
         "point_1": {
@@ -123,15 +123,15 @@
         "point_3": {
           "type": "point",
           "settings": {
-            "title": "Premium, long-lasting prints",
-            "text": "Soft combed-cotton garments and prints made to survive wash after wash."
+            "title": "Made to order",
+            "text": "Each gift is printed in Australia just for you."
           }
         },
         "point_4": {
           "type": "point",
           "settings": {
             "title": "Save when you gift more",
-            "text": "Buy more, save more. Discounts apply automatically at checkout on packs of 2 or more."
+            "text": "Save 5% on two gifts and 10% on four or more. The discount comes off in your cart."
           }
         }
       },
@@ -166,10 +166,10 @@
           "type": "canvas",
           "settings": {
             "product": "custom-portrait-collage-graphic-t-shirt",
-            "type": "towel",
-            "title": "Oversized Resort Beach Towel",
-            "spec": "Sand-Free Quick-Dry Velour Microfiber",
-            "price_label": "From $59.95 AUD",
+            "type": "tee",
+            "title": "T-shirt",
+            "spec": "Soft ring-spun cotton, sizes XS to 5XL",
+            "price_label": "",
             "image_url": ""
           }
         },
@@ -177,10 +177,10 @@
           "type": "canvas",
           "settings": {
             "product": "custom-photo-collage-hoodie",
-            "type": "tee",
-            "title": "Heavyweight Vintage T-Shirt",
-            "spec": "240GSM Combed Cotton, Garment-Dyed",
-            "price_label": "From $44.95 AUD",
+            "type": "hoodie",
+            "title": "Hoodie",
+            "spec": "Warm cotton and polyester blend, sizes S to 5XL",
+            "price_label": "",
             "image_url": ""
           }
         },
@@ -188,21 +188,10 @@
           "type": "canvas",
           "settings": {
             "product": "custome-music-group-plush-fleece-blanket",
-            "type": "hoodie",
-            "title": "450GSM Oversized Hoodie",
-            "spec": "Heavyweight Drop-Shoulder Fleece",
-            "price_label": "From $74.95 AUD",
-            "image_url": ""
-          }
-        },
-        "canvas_2": {
-          "type": "canvas",
-          "settings": {
-            "product": "custom-hip-hop-framed-canvas-wall-art",
             "type": "blanket",
-            "title": "Plush Sherpa Memory Blanket",
-            "spec": "Ultra-Soft Fleece & Sherpa Backing, 150×200cm",
-            "price_label": "From $69.95 AUD",
+            "title": "Blanket",
+            "spec": "Plush fleece, printed on one side, three sizes",
+            "price_label": "",
             "image_url": ""
           }
         }
@@ -210,8 +199,7 @@
       "block_order": [
         "canvas_4",
         "canvas_1",
-        "canvas_3",
-        "canvas_2"
+        "canvas_3"
       ],
       "settings": {
         "eyebrow": "Step 1",
@@ -249,7 +237,7 @@
             "print_left": 28,
             "print_width": 44,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>S</td>\n<td>51</td>\n<td>69</td>\n</tr>\n<tr>\n<td>M</td>\n<td>54</td>\n<td>71</td>\n</tr>\n<tr>\n<td>L</td>\n<td>57</td>\n<td>74</td>\n</tr>\n<tr>\n<td>XL</td>\n<td>60</td>\n<td>76</td>\n</tr>\n<tr>\n<td>2XL</td>\n<td>63</td>\n<td>78</td>\n</tr>\n</tbody>\n</table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody>\n<tr>\n<td>S<\/td>\n<td>51<\/td>\n<td>69<\/td>\n<\/tr>\n<tr>\n<td>M<\/td>\n<td>54<\/td>\n<td>71<\/td>\n<\/tr>\n<tr>\n<td>L<\/td>\n<td>57<\/td>\n<td>74<\/td>\n<\/tr>\n<tr>\n<td>XL<\/td>\n<td>60<\/td>\n<td>76<\/td>\n<\/tr>\n<tr>\n<td>2XL<\/td>\n<td>63<\/td>\n<td>78<\/td>\n<\/tr>\n<\/tbody>\n<\/table>"
           }
         },
         "canvas_UawGJ8": {
@@ -269,7 +257,7 @@
             "print_left": 12,
             "print_width": 76,
             "print_ratio": "1",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody><tr>\n<td>Standard</td>\n<td>150</td>\n<td>200</td>\n</tr></tbody>\n</table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody><tr>\n<td>Standard<\/td>\n<td>150<\/td>\n<td>200<\/td>\n<\/tr><\/tbody>\n<\/table>"
           }
         },
         "canvas_rapnVC": {
@@ -289,7 +277,7 @@
             "print_left": 30,
             "print_width": 40,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>S</td>\n<td>58</td>\n<td>68</td>\n</tr>\n<tr>\n<td>M</td>\n<td>61</td>\n<td>70</td>\n</tr>\n<tr>\n<td>L</td>\n<td>64</td>\n<td>72</td>\n</tr>\n<tr>\n<td>XL</td>\n<td>67</td>\n<td>74</td>\n</tr>\n<tr>\n<td>2XL</td>\n<td>70</td>\n<td>76</td>\n</tr>\n</tbody>\n</table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody>\n<tr>\n<td>S<\/td>\n<td>58<\/td>\n<td>68<\/td>\n<\/tr>\n<tr>\n<td>M<\/td>\n<td>61<\/td>\n<td>70<\/td>\n<\/tr>\n<tr>\n<td>L<\/td>\n<td>64<\/td>\n<td>72<\/td>\n<\/tr>\n<tr>\n<td>XL<\/td>\n<td>67<\/td>\n<td>74<\/td>\n<\/tr>\n<tr>\n<td>2XL<\/td>\n<td>70<\/td>\n<td>76<\/td>\n<\/tr>\n<\/tbody>\n<\/table>"
           }
         },
         "canvas_PLfiQE": {
@@ -309,7 +297,7 @@
             "print_left": 18,
             "print_width": 64,
             "print_ratio": "0.8",
-            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.</p><table>\n<thead><tr>\n<th>Size</th>\n<th>Width (cm)</th>\n<th>Length (cm)</th>\n</tr></thead>\n<tbody><tr>\n<td>Standard</td>\n<td>100</td>\n<td>180</td>\n</tr></tbody>\n</table>"
+            "size_guide": "<p>Approximate flat measurements. Please edit to match your supplier's chart.<\/p><table>\n<thead><tr>\n<th>Size<\/th>\n<th>Width (cm)<\/th>\n<th>Length (cm)<\/th>\n<\/tr><\/thead>\n<tbody><tr>\n<td>Standard<\/td>\n<td>100<\/td>\n<td>180<\/td>\n<\/tr><\/tbody>\n<\/table>"
           }
         },
         "occasion_HxKFKd": {
@@ -323,11 +311,11 @@
             "subtitle_alt": "FOREVER MY FAVOURITE PERSON",
             "tagline": "",
             "glow": "#ff3ea5",
-            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_ricJDi": {
@@ -341,11 +329,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#38bdf8",
-            "photo_1_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_pYQy4P": {
@@ -359,11 +347,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#facc15",
-            "photo_1_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1503454537195-1dcabb73ffb9?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1523301343968-6a6ebf63c672?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_MQfjr4": {
@@ -377,11 +365,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#fb923c",
-            "photo_1_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1552058544-f2b08422138a?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_UjgmmG": {
@@ -395,11 +383,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#f43f5e",
-            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_LjrfkW": {
@@ -413,11 +401,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#a78bfa",
-            "photo_1_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1488426862026-3ee34a7d66df?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_VNxELm": {
@@ -431,11 +419,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#facc15",
-            "photo_1_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1519741497674-611481863552?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop"
           }
         },
         "occasion_hkiYGf": {
@@ -449,11 +437,11 @@
             "subtitle_alt": "",
             "tagline": "",
             "glow": "#a3e635",
-            "photo_1_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
-            "photo_2_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "photo_3_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
-            "photo_4_url": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
-            "photo_5_url": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
+            "photo_1_url": "https:\/\/images.unsplash.com\/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
+            "photo_2_url": "https:\/\/images.unsplash.com\/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
+            "photo_3_url": "https:\/\/images.unsplash.com\/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
+            "photo_4_url": "https:\/\/images.unsplash.com\/photo-1583511655857-d19b40a7a54e?w=800&q=80&auto=format&fit=crop",
+            "photo_5_url": "https:\/\/images.unsplash.com\/photo-1514888286974-6c03e2ca1dba?w=800&q=80&auto=format&fit=crop"
           }
         }
       },
@@ -490,7 +478,7 @@
         "subtitle_max": 40,
         "free_ship": 75,
         "price_locale": "en-AU",
-        "heic_src": "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
+        "heic_src": "https:\/\/cdn.jsdelivr.net\/npm\/heic2any@0.0.4\/dist\/heic2any.min.js",
         "tier1_qty": 3,
         "tier1_pct": 15,
         "tier1_name": "3-Pack",
@@ -694,55 +682,40 @@
         "tier_1": {
           "type": "tier",
           "settings": {
-            "qty": 3,
-            "pct": 15,
-            "name": "Family & Couple Trio",
-            "tag": "Great for couples, parents, or keeping one for yourself while gifting two.",
-            "features": "3 Custom Photo Gifts\nSave 15% Right Away\nFREE Express Shipping\n3 Luxury Gift Boxes",
-            "highlight": false,
-            "badge": ""
+            "qty": 2,
+            "pct": 5,
+            "name": "Set of two",
+            "tag": "Two gifts, matching or mixed.",
+            "features": "",
+            "highlight": false
           }
         },
         "tier_2": {
           "type": "tier",
           "settings": {
-            "qty": 6,
-            "pct": 25,
-            "name": "Birthday & Bridal Group Pack",
-            "tag": "Our #1 pack for big birthday parties, family holidays, and wedding trips.",
-            "features": "6 Custom Photo Gifts\nSave 25% Right Away\nFREE Priority Express Shipping\n6 Luxury Gift Boxes",
-            "highlight": true,
-            "badge": "Most Popular"
-          }
-        },
-        "tier_3": {
-          "type": "tier",
-          "settings": {
-            "qty": 10,
-            "pct": 35,
-            "name": "Whole Family Reunion Pack",
-            "tag": "Dress the whole family or party group at our lowest studio price per gift.",
-            "features": "10 Custom Photo Gifts\nSave 35% Right Away\nFREE Priority Express Shipping\n10 Luxury Gift Boxes",
-            "highlight": false,
-            "badge": "Biggest Savings"
+            "qty": 4,
+            "pct": 10,
+            "name": "Set of four or more",
+            "tag": "For families and groups. Mix designs, colours and sizes.",
+            "features": "",
+            "highlight": true
           }
         }
       },
       "block_order": [
         "tier_1",
-        "tier_2",
-        "tier_3"
+        "tier_2"
       ],
       "settings": {
-        "eyebrow": "Family & party group packs",
-        "heading": "Order Together & Save Up to 35% Off",
-        "sub": "Planning a birthday party, family gathering, or wedding trip? Every pack includes <strong>Free Express Shipping</strong> anywhere in Australia.",
-        "cta": "Select [qty]-gift pack",
+        "eyebrow": "Matching sets",
+        "heading": "Make it a matching set",
+        "sub": "Order two and save 5%. Order four or more and save 10%. The discount comes off in your cart.",
+        "cta": "Start your set",
         "save_label": "Save",
         "each_prefix": "Only",
         "each_suffix": "for each gift",
         "anchor": "p2g-bundles",
-        "note": "",
+        "note": "Ordering for a bigger group? <a href=\"\/pages\/contact\">Email us for a quote.<\/a>",
         "example_product": "custom-portrait-collage-graphic-t-shirt",
         "studio_product": "custom-portrait-collage-graphic-t-shirt",
         "bg": "#181717",
@@ -760,7 +733,7 @@
         "block_1": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -768,7 +741,7 @@
         "block_2": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -776,7 +749,7 @@
         "block_3": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1492562080023-ab3db95bfbce?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -784,7 +757,7 @@
         "block_4": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1522529599102-193c0d76b5b6?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -792,7 +765,7 @@
         "block_5": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1544005313-94ddf0286df2?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -800,7 +773,7 @@
         "block_6": {
           "type": "look",
           "settings": {
-            "image_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1534528741775-53994a69daeb?w=800&q=80&auto=format&fit=crop",
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
@@ -813,7 +786,7 @@
             "stars": 5,
             "text": "“He laughed so hard when he opened the box!”\n“My best friend always posts model photos on Instagram, so we made him this Hollywood Superstar shirt for his birthday. Nobody expected it—everyone at dinner wanted a photo!”",
             "product_name": "",
-            "photo": "shopify://shop_images/Gemini_Generated_Image_49cef69c00c650a0.jpg",
+            "photo": "shopify:\/\/shop_images\/Gemini_Generated_Image_49cef69c00c650a0.jpg",
             "placeholder": false
           }
         },
@@ -825,7 +798,7 @@
             "stars": 5,
             "text": "“Grandma cried happy tears on her birthday!”\n“We put all 5 grandkids on the Sherpa blanket for Grandma. The blanket is super soft and warm, and the photos look bright and clear. Fast delivery to Sydney in 3 days!”",
             "product_name": "",
-            "photo": "shopify://shop_images/5055447575161340815_2048.jpg",
+            "photo": "shopify:\/\/shop_images\/5055447575161340815_2048.jpg",
             "placeholder": false
           }
         },
@@ -837,7 +810,7 @@
             "stars": 5,
             "text": "“My husband wears his anniversary shirt everywhere!”\n“I wanted something more meaningful than a normal gift card for our anniversary. I put 5 of our favorite couple photos on this vintage tee and he loved it so much!”",
             "product_name": "",
-            "photo": "shopify://shop_images/f8fc5d45-e48d-4abd-83a4-52ca78f365f5.webp",
+            "photo": "shopify:\/\/shop_images\/f8fc5d45-e48d-4abd-83a4-52ca78f365f5.webp",
             "placeholder": false
           }
         }
@@ -879,84 +852,70 @@
           "type": "faq",
           "settings": {
             "question": "How does customising work?",
-            "answer": "<p>Choose a product, open the customiser, upload your photos and pick a template. You can move, resize, add text and effects, then preview the result on the real product before you order.</p>"
+            "answer": "<p>Choose a product, tap Customise, add your photos and words, then move and resize them. You see your design on the product before you order.<\/p>"
           }
         },
         "q2": {
           "type": "faq",
           "settings": {
             "question": "How many photos can I add?",
-            "answer": "<p>You can add up to five photos to our collage templates. If you want fewer, that works too. A single great photo looks fantastic.</p>"
+            "answer": "<p>Up to five photos looks great, and a single great photo works too.<\/p>"
           }
         },
         "q3": {
           "type": "faq",
           "settings": {
             "question": "Do I need to remove the background from my photos?",
-            "answer": "<p>No. When you upload a photo we remove the background automatically so your people pop out on the design. You can turn it off for any photo if you prefer to keep the original.</p>"
+            "answer": "<p>No. When you upload a photo we remove the background automatically so your people pop out on the design. You can turn it off for any photo if you prefer to keep the original.<\/p>"
           }
         },
         "q4": {
           "type": "faq",
           "settings": {
             "question": "What makes a good photo?",
-            "answer": "<p>Clear, well-lit photos where faces are easy to see. Larger images print sharper, so use the original from your phone or camera rather than a screenshot or a photo sent through a chat app.</p>"
+            "answer": "<p>Clear, well-lit photos where faces are easy to see. Larger images print sharper, so use the original from your phone or camera rather than a screenshot or a photo sent through a chat app.<\/p>"
           }
         },
         "q5": {
           "type": "faq",
           "settings": {
             "question": "Can I see my design before I buy?",
-            "answer": "<p>Yes. You get a live preview on the actual product, front and back, and you can switch the same design onto a tee, hoodie, blanket or framed print.</p>"
-          }
-        },
-        "q6": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I print on the back as well?",
-            "answer": "<p>Yes. Add a back design in the customiser, or keep the back blank. Adding a back design doesn't change the price.</p>"
+            "answer": "<p>Yes. You see a live preview on the product before you order.<\/p>"
           }
         },
         "q7": {
           "type": "faq",
           "settings": {
             "question": "How long does it take to arrive?",
-            "answer": "<p>Every order is made to order and dispatched from our studio within 48 hours. Delivery time depends on where you are, and you'll see the options at checkout.</p>"
+            "answer": "<p>Every gift is made to order. Most orders arrive in 5 to 10 business days. We’ll email tracking when yours is sent. If you need it for a date, email us before you order.<\/p>"
           }
         },
         "q8": {
           "type": "faq",
           "settings": {
-            "question": "Do you offer discounts for multiple items?",
-            "answer": "<p>Yes. The more you buy, the more you save, and the discount is applied automatically at checkout. You can mix designs and sizes within the same pack.</p>"
-          }
-        },
-        "q9": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I buy a product without a custom design?",
-            "answer": "<p>Yes. On any product page you can choose to buy it plain, with no customisation.</p>"
+            "question": "Do you offer discounts for more than one item?",
+            "answer": "<p>Yes. Save 5% when you buy two and 10% when you buy four or more. You can mix designs, colours and sizes.<\/p>"
           }
         },
         "q10": {
           "type": "faq",
           "settings": {
-            "question": "What if there's a problem with my order?",
-            "answer": "<p>Because every item is made just for you, we can't accept change-of-mind returns on personalised products. If your order arrives damaged, faulty or not as designed, get in touch and we'll make it right.</p>"
+            "question": "What if something is wrong with my order?",
+            "answer": "<p>Tell us and send a photo. If your item is faulty, damaged, or not what you ordered, we’ll put it right with a repair, replacement or refund, as the law requires.<\/p><p>Because each gift is made just for you, we can’t take it back if you change your mind or choose the wrong size. Please check your design, size and colour before you order.<\/p>"
           }
         },
         "q11": {
           "type": "faq",
           "settings": {
             "question": "Can I design on my phone?",
-            "answer": "<p>Yes. The customiser works on phones and tablets as well as desktop.</p>"
+            "answer": "<p>Yes. The customiser works on phones and tablets as well as desktop.<\/p>"
           }
         },
         "q12": {
           "type": "faq",
           "settings": {
             "question": "How do I take care of my print?",
-            "answer": "<p>Wash inside out in cool water, don't bleach, and tumble dry low or hang dry. Avoid ironing directly on the print.</p>"
+            "answer": "<p>Wash inside out in cool water, don't bleach, and tumble dry low or hang dry. Avoid ironing directly on the print.<\/p>"
           }
         }
       },
@@ -966,10 +925,8 @@
         "q3",
         "q4",
         "q5",
-        "q6",
         "q7",
         "q8",
-        "q9",
         "q10",
         "q11",
         "q12"
@@ -997,7 +954,7 @@
         "164916093728eec38a-1": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Join our email list for exclusive offers and the latest news.</p>",
+            "paragraph": "<p>Join our email list for exclusive offers and the latest news.<\/p>",
             "text_disable_on_mobile": false
           }
         },

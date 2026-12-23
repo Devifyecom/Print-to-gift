@@ -15,7 +15,7 @@
   let PAGE;
   try { PAGE = JSON.parse($('[data-pdp-data]').textContent); } catch (e) { console.error('PTG pdp: bad product data', e); return; }
 
-  const BUNDLES = [[1, 'Single Item'], [3, 'Family Trio'], [6, 'Best Value'], [10, 'Big Party Pack']];
+  const BUNDLES = [[1, 'Single Item'], [2, 'Matching Pair'], [4, 'Matching Set']];
 
   /* ---------- products: fetched from the store catalog (theme settings), falling back to this page's own product ---------- */
   function buildProducts() {
@@ -188,7 +188,7 @@
     $('[data-pdp-price]').textContent = PTG.money(pr.total) + ' ' + (PTG.catalog.currency || 'AUD');
     cmp.hidden = save.hidden = !pr.discount;
     if (pr.discount) { cmp.textContent = PTG.money(pr.subtotal); save.textContent = 'You save ' + PTG.money(pr.discount) + ' (' + pr.pct + '% off)'; }
-    $('[data-pdp-ship]').textContent = pr.freeShip ? '✓ Free Express Shipping included' : 'Add ' + PTG.money(pr.shipGap) + ' for Free Express';
+    $('[data-pdp-ship]').textContent = pr.freeShip ? '✓ Free standard shipping' : 'Add ' + PTG.money(pr.shipGap) + ' for free standard shipping';
     $('[data-pdp-sticky-total]').textContent = PTG.money(pr.total);
     const label = !v.available ? 'Sold out' : (S.busy ? 'Working…' : 'Customise');
     $('[data-pdp-addlabel]').textContent = label;
@@ -210,7 +210,8 @@
       '<div class="ptg-pdp__thumbs" role="group" aria-label="Product photos">' + imgs.map((u, i) =>
         '<button type="button" data-gal="' + i + '" class="' + (i === S.gal ? 'is-on' : '') + '" aria-label="Show photo ' + (i + 1) + '"><img src="' + esc(u.replace('width=900', 'width=160')) + '" alt="" width="64" height="64" loading="lazy"></button>').join('') + '</div>';
   }
-  function renderAll() { renderProducts(); renderMoments(); renderColors(); renderSizes(); renderSlots(); renderEditor(); renderText(); renderBundles(); renderPrice(); renderTabs(); draw(); }
+  function renderDesc() { $$('[data-pdp-desc]').forEach((el) => { el.hidden = el.dataset.pdpDesc !== S.kind; }); }
+  function renderAll() { renderDesc(); renderProducts(); renderMoments(); renderColors(); renderSizes(); renderSlots(); renderEditor(); renderText(); renderBundles(); renderPrice(); renderTabs(); draw(); }
 
   /* ---------- preview + drag to reposition ---------- */
   const canvas = $('[data-pdp-canvas]');
@@ -380,7 +381,7 @@
     const qty = {}; // 'color|size' -> quantity
     let step = 1, colorSel = S.color, msg = '', done = null;
     const p = prod(), colors = colorsOf(p).filter((c) => match(p, c, null).some((v) => v.available)), sizes = sizesOf(p);
-    qty[S.color + '|' + S.size] = 1;
+    if (!sizes.length) qty[S.color + '|' + S.size] = 1; // every size starts at zero; the customer chooses
     const key = (c, z) => c + '|' + z;
     const lineVariant = (c, z) => { const l = match(p, c, z); return l.find((v) => v.available) || null; };
     const lines = () => Object.keys(qty).filter((k) => qty[k] > 0).map((k) => { const [c, z] = k.split('|'); const v = lineVariant(c, z); return v ? { c, z, v, q: qty[k] } : null; }).filter(Boolean);
@@ -410,6 +411,8 @@
       }
       h += '</div><div class="ptg-cf__foot">';
       if (step === 2) { const t = totals(); h += '<div class="ptg-cf__sum"><span>Items: ' + units() + '</span><span>' + (t.discount ? '<s>' + PTG.money(t.subtotal) + '</s> ' : '') + '<b>Total: ' + PTG.money(t.total) + '</b></span></div>' + (t.discount ? '<p class="ptg-cf__save">You save ' + PTG.money(t.discount) + ' (' + t.pct + '% off)</p>' : ''); }
+      if (step === 2 && !units()) h += '<p class="ptg-cf__err">Choose at least one size to continue.</p>';
+      if (step === 2 && PTG.freeform.isSoft(S.free.layers, S.kind, lines().map((l) => l.z))) h += '<p class="ptg-cf__err">' + PTG.freeform.SOFT_MSG + '</p>';
       if (msg) h += '<p class="ptg-cf__err" role="alert">' + esc(msg) + '</p>';
       const warn = root.querySelector('[data-pdp-warn]'); // same warning beside every order button
       if (warn) h += '<p class="ptg-warn">' + warn.innerHTML + '</p>';

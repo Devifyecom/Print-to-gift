@@ -17,30 +17,13 @@
         "message_1": {
           "type": "message",
           "settings": {
-            "text": "Free  Shipping Over Australia",
-            "link": ""
-          }
-        },
-        "message_2": {
-          "type": "message",
-          "settings": {
-            "text": "Bundle & Save Up to 25% Off",
-            "link": ""
-          }
-        },
-        "message_3": {
-          "type": "message",
-          "disabled": true,
-          "settings": {
-            "text": "Fast 48hr Dispatch",
+            "text": "Printed in Australia · Free standard shipping over $99",
             "link": ""
           }
         }
       },
       "block_order": [
-        "message_1",
-        "message_2",
-        "message_3"
+        "message_1"
       ],
       "settings": {
         "marquee": true,
@@ -129,7 +112,7 @@
         "header_always_blurred": false,
         "show_line_separator": true,
         "show_shadow": false,
-        "logo": "shopify://shop_images/Gemini_Generated_Image_d9sfs8d9sfs8d9sf.png",
+        "logo": "shopify:\/\/shop_images\/print-to-gift-logo.png",
         "large_screen_logo_width": 150,
         "mobile_screen_logo_width": 120,
         "menu": "main-menu",
@@ -178,7 +161,7 @@
         "paragraph_RW4bNP": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Be the first to know about new collections and exclusive offers.</p>",
+            "paragraph": "<p>Be the first to know about new collections and exclusive offers.<\/p>",
             "text_disable_on_mobile": false
           }
         },
@@ -212,20 +195,20 @@
       "type": "p2g-cart-drawer",
       "settings": {
         "enabled": true,
-        "threshold": 75,
-        "ship_text": "You're ||amount|| away from Free Express Shipping",
-        "ship_done": "🎉 You've unlocked Free Express Shipping",
+        "threshold": 99,
+        "ship_text": "You're ||amount|| away from free standard shipping",
+        "ship_done": "🎉 You've unlocked free standard shipping",
         "savings_label": "Bundle savings",
         "nudge": "Add ||count|| more to save ||percent||%",
         "nudge_done": "You've unlocked our biggest bundle saving!",
-        "t1_qty": 3,
-        "t1_pct": 10,
-        "t2_qty": 6,
-        "t2_pct": 15,
-        "t3_qty": 10,
-        "t3_pct": 25,
+        "t1_qty": 2,
+        "t1_pct": 5,
+        "t2_qty": 4,
+        "t2_pct": 10,
+        "t3_qty": 4,
+        "t3_pct": 10,
         "upsell_product": "",
-        "upsell_title": "Add Matching Sherpa Blanket",
+        "upsell_title": "Add a matching blanket",
         "upsell_sub": "Same design, wrapped in softness.",
         "upsell_btn": "Add",
         "upsell_added": "Added to your Gift Bag",
@@ -243,3 +226,4 @@
     "p2g-cart-drawer"
   ]
 }
+

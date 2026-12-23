@@ -5,7 +5,7 @@
   const PTG = (window.PTG = window.PTG || {});
 
   /* ---------- catalog (from theme settings via snippets/ptg-catalog.liquid) ---------- */
-  let catalog = { products: {}, rules: { tiers: [], freeShipThreshold: 7500 }, storage: {}, routes: {}, currency: 'AUD', locale: 'en-AU' };
+  let catalog = { products: {}, rules: { tiers: [], freeShipThreshold: 9900 }, storage: {}, routes: {}, currency: 'AUD', locale: 'en-AU' };
   try {
     const el = document.getElementById('ptg-catalog');
     if (el) catalog = JSON.parse(el.textContent);

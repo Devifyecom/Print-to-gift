@@ -28,6 +28,19 @@
     return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = c.toDataURL('image/png'); });
   }
 
+  /* ---------- soft-print check: pixels per printed inch, from the size the photo is placed at ---------- */
+  const SOFT_MSG = 'This photo may look soft at this size. Try the original from your phone, or make it smaller.';
+  function printInches(kind, sizeLabel) { // width of the printed area
+    if (kind === 'blanket' || kind === 'frame') { const m = String(sizeLabel || '').match(/\d+(\.\d+)?/); if (m) return +m[0]; }
+    return kind === 'hoodie' ? 12 : 14;
+  }
+  const minPpi = (kind) => (kind === 'blanket' ? 100 : 150); // a blanket is looked at from further away
+  function softLayer(l, kind, sizeLabel) {
+    if (l.k !== 'img' || l.sample || !l.img) return false;
+    return (l.img.naturalWidth || l.img.width) / (l.w * printInches(kind, sizeLabel)) < minPpi(kind);
+  }
+  const isSoft = (layers, kind, sizeLabels) => sizeLabels.some((z) => layers.some((l) => softLayer(l, kind, z)));
+
   function open(o) {
     if (document.querySelector('.ptg-ff')) return;
     const R = PTG.render, startBg = o.bg || 0;
@@ -110,6 +123,7 @@
           '<div class="ptg-ff__row"><select class="ptg-ff__font" data-f="font" aria-label="Font">' + FONTS.map((f) => '<option value="' + f[0] + '"' + (l.font === f[0] ? ' selected' : '') + '>' + f[1] + '</option>').join('') + '</select>' +
           '<label class="ptg-ff__chk"><input type="checkbox" data-f="outline"' + (l.outline ? ' checked' : '') + '> Outline</label></div>';
       }
+      if (softLayer(l, o.kind, o.sizeLabel)) h += '<p class="ptg-ff__msg" role="status">' + SOFT_MSG + '</p>';
       h += '<label class="ptg-ff__rng">Size <input type="range" min="' + (l.k === 'text' ? 20 : 5) + '" max="' + (l.k === 'text' ? 300 : 250) + '" value="' + size + '" data-f="size"></label>' +
         '<label class="ptg-ff__rng">Rotate <input type="range" min="-180" max="180" value="' + Math.round(l.rot || 0) + '" data-f="rot"></label>' +
         '<div class="ptg-ff__tools">';
@@ -283,6 +297,7 @@
     });
     el.addEventListener('change', (e) => {
       const l = cur(), f = e.target.dataset && e.target.dataset.f; if (!l || !f) return;
+      if (f === 'size') return renderCtl(); // slider released: refresh the soft-photo warning
       if (f === 'font') l.font = e.target.value; else if (f === 'outline') l.outline = e.target.checked; else return;
       touch();
     });
@@ -313,5 +328,5 @@
     else if (!layers.length) say('Start by adding a photo' + (o.auto && o.auto() ? ' — we’ll remove its background for you.' : '.'));
   }
 
-  PTG.freeform = { open, MAX_IMAGES, MAX_LAYERS };
+  PTG.freeform = { open, isSoft, SOFT_MSG, MAX_IMAGES, MAX_LAYERS };
 })();

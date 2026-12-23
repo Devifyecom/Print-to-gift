@@ -427,11 +427,7 @@
         </a>
       {%- endif -%}
 
-      {%- if request.page_type == 'index' -%}
-        <h1 itemscope itemtype="http://schema.org/Organization" class="wt-header__logo">
-      {% else %}
-        <div itemscope itemtype="http://schema.org/Organization" class="wt-header__logo">
-      {% endif %}
+      <div itemscope itemtype="http://schema.org/Organization" class="wt-header__logo">
 
       <a
         href="{{ routes.root_url }}"
@@ -491,11 +487,7 @@
         {%- endif -%}
       </a>
 
-      {%- if request.page_type == 'index' -%}
-        </h1>
-      {% else %}
-        </div>
-      {% endif %}
+      </div>
     </div>
 
     <ul class="wt-header__panel wt-header__panel--no-labels">

@@ -10,11 +10,10 @@
     "routes": { "cartAdd": {{ routes.cart_add_url | json }}, "cart": {{ routes.cart_url | json }} },
     "rules": {
       "tiers": [
-        { "min": 10, "pct": {{ s.ptg_tier10_pct | default: 35 }} },
-        { "min": 6, "pct": {{ s.ptg_tier6_pct | default: 25 }} },
-        { "min": 3, "pct": {{ s.ptg_tier3_pct | default: 15 }} }
+        { "min": 4, "pct": {{ s.ptg_tier4_pct | default: 10 }} },
+        { "min": 2, "pct": {{ s.ptg_tier2_pct | default: 5 }} }
       ],
-      "freeShipThreshold": {{ s.ptg_free_ship_threshold | default: 75 | times: 100 | round }}
+      "freeShipThreshold": {{ s.ptg_free_ship_threshold | default: 99 | times: 100 | round }}
     },
     "storage": {
       "endpoint": {{ s.ptg_upload_endpoint | json }},

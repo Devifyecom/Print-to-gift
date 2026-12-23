@@ -12,7 +12,7 @@
 -%}
 {%- if on and cart != empty -%}
   {%- liquid
-    assign threshold = cfg.threshold | default: 75
+    assign threshold = cfg.threshold | default: 99
     assign goal = threshold | times: 100
     assign total = cart.total_price
     assign remaining = goal | minus: total
@@ -24,8 +24,8 @@
       assign pct = 100
     endif
     assign remaining_money = remaining | money
-    assign ship_text = cfg.ship_text | default: "You're ||amount|| away from Free Express Shipping"
-    assign ship_done = cfg.ship_done | default: "🎉 You've unlocked Free Express Shipping"
+    assign ship_text = cfg.ship_text | default: "You're ||amount|| away from free standard shipping"
+    assign ship_done = cfg.ship_done | default: "🎉 You've unlocked free standard shipping"
     assign ship_text = ship_text | replace: '||amount||', remaining_money
 
     comment

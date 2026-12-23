@@ -18,7 +18,7 @@
           "type": "newsletter",
           "settings": {
             "heading_newsletter": "Sign up to our Newsletter",
-            "text_newsletter": "<p>Be the first to know the least relases, news, collaborations, exclusives and offers!</p>",
+            "text_newsletter": "<p>Be first to see new designs and order-by dates for the big occasions.<\/p>",
             "button_type": "secondary",
             "button_label": ""
           }
@@ -49,7 +49,7 @@
           "disabled": true,
           "settings": {
             "heading_text": "About Us",
-            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from. &nbsp; <a href=\"/pages/about-us\" title=\"About us\">More Info</a></p>"
+            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from. &nbsp; <a href=\"\/pages\/about-us\" title=\"About us\">More Info<\/a><\/p>"
           }
         }
       },

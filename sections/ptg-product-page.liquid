@@ -127,6 +127,15 @@
       </div>
     </div>
 
+    {%- assign desc_keys = 'tee,blanket,hoodie,towel,frame' | split: ',' -%}
+    {%- for key in desc_keys -%}
+      {%- assign desc_setting = 'ptg_product_' | append: key -%}
+      {%- assign desc_p = section.settings[desc_setting] -%}
+      {%- if desc_p != blank and desc_p.description != blank -%}
+        <div class="ptg-pdp__card rte" data-pdp-desc="{{ key }}"{% unless desc_p.handle == product_obj.handle %} hidden{% endunless %}>{{ desc_p.description }}</div>
+      {%- endif -%}
+    {%- endfor -%}
+
     <ul class="ptg-pdp__trust">
       {%- for block in section.blocks -%}
         {%- if block.type == 'trust' -%}
@@ -176,6 +185,8 @@
     <div><small>{{ product_obj.title | escape }}</small><b data-pdp-sticky-total>{{ first_v.price | money }}</b></div>
     <button type="button" data-pdp-sticky-add>Customise</button>
   </div>
+
+  <script type="application/ld+json">{{ product_obj | structured_data }}</script>
 
   <script type="application/json" data-pdp-data>
     {
@@ -259,7 +270,7 @@
       "type": "text",
       "id": "dispatch_note",
       "label": "Note under the button",
-      "default": "Dispatched fresh from Australia · 30-day print quality guarantee"
+      "default": "$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days."
     },
     {
       "type": "text",
@@ -320,42 +331,32 @@
     },
     {
       "type": "range",
-      "id": "ptg_tier3_pct",
-      "label": "3 gifts",
+      "id": "ptg_tier2_pct",
+      "label": "2 or 3 gifts",
       "min": 0,
       "max": 60,
       "step": 1,
       "unit": "%",
-      "default": 15
+      "default": 5
     },
     {
       "type": "range",
-      "id": "ptg_tier6_pct",
-      "label": "6 gifts",
+      "id": "ptg_tier4_pct",
+      "label": "4 or more gifts",
       "min": 0,
       "max": 60,
       "step": 1,
       "unit": "%",
-      "default": 25
-    },
-    {
-      "type": "range",
-      "id": "ptg_tier10_pct",
-      "label": "10 gifts",
-      "min": 0,
-      "max": 60,
-      "step": 1,
-      "unit": "%",
-      "default": 35
+      "default": 10
     },
     {
       "type": "range",
       "id": "ptg_free_ship_threshold",
       "label": "Free shipping threshold",
-      "min": 0,
-      "max": 300,
-      "step": 5,
-      "default": 75
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "default": 99
     },
     {
       "type": "header",
@@ -407,13 +408,13 @@
       "type": "text",
       "id": "warn_title",
       "label": "Warning heading",
-      "default": "Final check before you order."
+      "default": "Final check."
     },
     {
       "type": "textarea",
       "id": "warn_text",
       "label": "Warning text",
-      "default": "Personalised items are made just for you, so we can't accept returns or exchanges once they're ordered. Please double-check your design, colour and size. If your order arrives damaged or faulty, contact us and we'll make it right."
+      "default": "Look closely at the faces, spelling, size and colour. We can’t change a design once printing starts, or take it back for a change of mind. If it arrives faulty or wrong, we’ll fix it."
     }
   ],
   "blocks": [
@@ -426,13 +427,13 @@
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Free AU Shipping $100+"
+          "default": "Free standard shipping over $99"
         },
         {
           "type": "text",
           "id": "text",
           "label": "Text",
-          "default": "Tracked express delivery"
+          "default": "$9.95 under $99"
         }
       ]
     },
