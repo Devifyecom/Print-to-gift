@@ -72,8 +72,8 @@
         "step-3"
       ],
       "settings": {
-        "ptg_product_tee": "custom-portrait-collage-graphic-t-shirt",
-        "ptg_product_blanket": "custome-music-group-plush-fleece-blanket",
+        "ptg_product_tee": "photo-collage-t-shirt",
+        "ptg_product_blanket": "photo-collage-blanket",
         "ptg_product_hoodie": "custom-photo-collage-hoodie",
         "ptg_upload_endpoint": "https:\/\/jdsqptpfimxuhqpxuzbp.supabase.co\/functions\/v1\/ptg-upload",
         "ptg_tier2_pct": 5,
@@ -324,6 +324,7 @@
         "occasion_11",
         "occasion_12"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Step into the studio",
         "heading": "Design a gift they'll never forget",
@@ -385,8 +386,7 @@
         "accent": "#ea580c",
         "pt": 40,
         "pb": 56
-      },
-      "disabled": true
+      }
     },
     "hero": {
       "type": "p2g-hero",
@@ -553,6 +553,7 @@
         "occasion_7",
         "occasion_8"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Gift occasions",
         "heading": "Every moment deserves to be worn",
@@ -567,8 +568,7 @@
         "accent": "#ea580c",
         "pt": 56,
         "pb": 56
-      },
-      "disabled": true
+      }
     },
     "bundles": {
       "type": "p2g-bundles",
@@ -615,11 +615,15 @@
         "tier_2",
         "tier_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Family & party group packs",
         "heading": "Order Together & Save Up to 35% Off",
         "sub": "Planning a birthday party, family gathering, or wedding trip? Every pack includes <strong>Free Express Shipping<\/strong> anywhere in Australia.",
         "cta": "Select [qty]-gift pack",
+        "save_label": "Save",
+        "each_prefix": "Only",
+        "each_suffix": "for each gift",
         "anchor": "p2g-bundles",
         "note": "",
         "example_product": "",
@@ -630,12 +634,8 @@
         "border": "#2b2826",
         "accent": "#db642c",
         "pt": 38,
-        "pb": 50,
-        "save_label": "Save",
-        "each_prefix": "Only",
-        "each_suffix": "for each gift"
-      },
-      "disabled": true
+        "pb": 50
+      }
     },
     "lookbook_reviews": {
       "type": "p2g-lookbook-reviews",
@@ -733,6 +733,7 @@
         "block_8",
         "block_9"
       ],
+      "disabled": true,
       "settings": {
         "show_look": true,
         "look_anchor": "p2g-lookbook",
@@ -749,8 +750,7 @@
         "accent": "#ea580c",
         "pt": 56,
         "pb": 56
-      },
-      "disabled": true
+      }
     }
   },
   "order": [
