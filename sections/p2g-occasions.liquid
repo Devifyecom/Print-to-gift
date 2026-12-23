@@ -17,6 +17,10 @@
           assign linked = false
           if block.settings.product != blank
             assign href = block.settings.product.url
+            if block.settings.asset contains 'p2g-moment-'
+              assign moment = block.settings.asset | remove: 'p2g-moment-' | remove: '.jpg'
+              assign href = href | append: '?moment=' | append: moment
+            endif
             assign linked = true
           elsif s.studio_product != blank
             assign href = s.studio_product.url | append: '?preset=' | append: block.settings.handle | append: '#p2g-studio'

@@ -89,7 +89,7 @@
           "type": "step",
           "settings": {
             "title": "Choose your keepsake",
-            "text": "Pick a tee, hoodie or blanket, then your colour and size."
+            "text": "Pick a tee, hoodie, blanket or framed wall art, then your colour and size."
           }
         },
         "step_2": {
@@ -194,12 +194,24 @@
             "price_label": "",
             "image_url": ""
           }
+        },
+        "canvas_2": {
+          "type": "canvas",
+          "settings": {
+            "product": "photo-canvas-print",
+            "type": "blanket",
+            "title": "Framed wall art",
+            "spec": "Framed canvas in a range of sizes and frame colours",
+            "price_label": "",
+            "image_url": ""
+          }
         }
       },
       "block_order": [
         "canvas_4",
         "canvas_1",
-        "canvas_3"
+        "canvas_3",
+        "canvas_2"
       ],
       "settings": {
         "eyebrow": "Step 1",
@@ -554,7 +566,7 @@
         "occasion_3": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "anniversary",
             "name": "Couple Anniversary",
             "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
@@ -578,7 +590,7 @@
         "occasion_5": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "newlyweds",
             "name": "Wedding & Engagement",
             "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
@@ -590,7 +602,7 @@
         "occasion_6": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "maternity",
             "name": "Maternity & Expecting",
             "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
@@ -602,7 +614,7 @@
         "occasion_7": {
           "type": "occasion",
           "settings": {
-            "product": "it-s-a-new-day-rise-n-shine-t-shirt",
+            "product": "photo-collage-t-shirt",
             "handle": "grandparents",
             "name": "Grandparents Tribute",
             "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
