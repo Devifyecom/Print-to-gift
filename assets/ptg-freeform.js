@@ -211,6 +211,9 @@
       if (w <= 0 || h <= 0) return;
       const sw = Math.min(w, (h * 8) / 9);
       stage.style.width = sw + 'px'; stage.style.height = (sw * 9) / 8 + 'px';
+      // the gap around the card, so the buttons sit on its corners
+      wrap.style.setProperty('--ff-side', Math.max(0, (wrap.clientWidth - sw) / 2) + 'px');
+      wrap.style.setProperty('--ff-under', Math.max(0, (wrap.clientHeight - (sw * 9) / 8) / 2) + 'px');
     }
     const ro = 'ResizeObserver' in window ? new ResizeObserver(fit) : null;
     if (ro) ro.observe(wrap); else window.addEventListener('resize', fit);

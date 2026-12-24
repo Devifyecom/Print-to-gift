@@ -114,7 +114,7 @@
   if (history.state && history.state.ptg) history.replaceState(null, ''); // left over from before a refresh
 
   /* ---------- the studio ---------- */
-  let dismissStudio = null;
+  let dismissStudio = null, loading = true, loadError = '';
   const autoCut = () => !(PTG.catalog.storage && PTG.catalog.storage.removeBgAuto === false);
   async function cutBlob(blob) {
     const url = (PTG.catalog.storage && PTG.catalog.storage.removeBgEndpoint) || '';
@@ -149,11 +149,12 @@
     close: () => { if (dismissStudio) dismissStudio(); else closeStudio(); },
   };
   function closeStudio() { dismissStudio = null; if (!studio) return; studio.destroy(); studio = null; writeSaved(); renderPage(); window.scrollTo(0, 0); }
-  /** byCustomer: opened with a button, so Back should close it again. Opened on arrival, Back leaves the page as usual. */
-  function openStudio(byCustomer) {
-    if (studio) return;
+  /** Opened with the Customise button; Back closes it again and returns to the product page. */
+  function openStudio() {
+    if (studio || loading) return;
     studio = PTG.studio.open(host);
-    if (byCustomer) dismissStudio = layer(closeStudio);
+    dismissStudio = layer(closeStudio);
+    if (loadError) studio.say(loadError);
   }
 
   /* ---------- the page under the studio ---------- */
@@ -345,7 +346,7 @@
   /* ---------- page events ---------- */
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.matches('[data-pdp-open]')) openStudio(true);
+    if (t.matches('[data-pdp-open]')) openStudio();
     else if (t.dataset.gal != null) { gal = +t.dataset.gal; renderGallery(); }
   });
   document.addEventListener('ptg:assets', drawDesign);
@@ -369,17 +370,16 @@
     setProduct(same ? saved.kind : pageKind, (saved && (saved.color || saved.wanted)) || (dv && colorIdx(PRODUCTS[pageKind]) >= 0 ? dv.options[colorIdx(PRODUCTS[pageKind])] : null));
     Object.assign(D, shapeNow());
     renderPage();
-    openStudio(false);
-    studio.say('Loading your design…');
     try {
       if (saved && saved.layers.length) await restore(saved); else await freshDesign();
       if (wanted && wanted !== S.occasion) await host.setMoment(wanted);
-      if (studio) { studio.say(''); studio.refresh(); }
       renderPage(); save();
     } catch (e) {
       console.error('PTG: could not load the design', e);
-      if (studio) { studio.say(e.message || 'The sample could not load. Add your own photo to start.'); studio.refresh(); }
+      loadError = e.message || 'The sample could not load. Add your own photo to start.';
     }
+    loading = false; // the studio only opens once the design is ready
+    $$('[data-pdp-open]').forEach((b) => { b.disabled = false; });
   }
   // the catalog / renderer scripts can load after this one: wait for them
   (function wait() { if (PTG.render && PTG.uploader && PTG.cart && PTG.studio && PTG.offer && PTG.gallery && PTG.catalog && PTG.occasion) start(); else setTimeout(wait, 50); })();

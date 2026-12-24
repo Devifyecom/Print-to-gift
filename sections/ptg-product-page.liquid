@@ -24,7 +24,7 @@
       <div class="ptg-pdp__media">
         <div class="ptg-pdp__card ptg-pdp__stagecard">
           <div class="ptg-pdp__stage"><canvas width="1000" height="1125" data-pdp-canvas aria-label="Preview of your design"></canvas></div>
-          <button type="button" class="ptg-pdp__cta ptg-pdp__cta--gap" data-pdp-open>Open the design studio</button>
+          <button type="button" class="ptg-pdp__cta ptg-pdp__cta--gap" data-pdp-open disabled>Customise</button>
         </div>
       </div>
 
@@ -118,7 +118,7 @@
 
   <div class="ptg-pdp__sticky" data-pdp-sticky hidden>
     <div><small>{{ product_obj.title | escape }}</small><b data-pdp-sticky-total>{{ first_v.price | money }}</b></div>
-    <button type="button" data-pdp-open>Open studio</button>
+    <button type="button" data-pdp-open disabled>Customise</button>
   </div>
 
   <script type="application/ld+json">{{ product_obj | structured_data }}</script>

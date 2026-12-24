@@ -198,3 +198,5 @@
 .ptg-cf .ptg-off__info button:disabled { opacity: .4; cursor: not-allowed; }
 /* the theme styles buttons as spaced capitals */
 .ptg-gal button, .ptg-off button, .ptg-ff__zoom { text-transform: none; letter-spacing: normal; min-height: 0; min-width: 0; line-height: 1.3; }
+.ptg-ff .ptg-ff__zoom { right: calc(var(--ff-side, 0px) + 8px); bottom: calc(var(--ff-under, 0px) + 8px); }
+.ptg-ff .ptg-ff__more { left: calc(var(--ff-side, 0px) + 8px); right: auto; }
