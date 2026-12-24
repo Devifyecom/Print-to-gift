@@ -37,14 +37,39 @@
           {%- endif -%}
         </div>
 
+        <section class="ptg-pdp__card" data-pdp-prodstep>
+          <p class="ptg-pdp__k">Step 1 · Choose your keepsake</p>
+          <h2 class="ptg-pdp__h">Pick a Product</h2>
+          <div class="ptg-pdp__prods" data-pdp-products role="radiogroup" aria-label="Product"></div>
+        </section>
+
         <section class="ptg-pdp__card">
-          <p class="ptg-pdp__k">Price</p>
-          <p class="ptg-pdp__price"><strong data-pdp-price>{{ product_obj.price_min | money }}</strong></p>
-          {%- if section.settings.ptg_tier2_pct > 0 -%}
-            <p class="ptg-pdp__deal">Buy 2 or more and save {{ section.settings.ptg_tier2_pct }}%, or 4 or more and save {{ section.settings.ptg_tier4_pct }}%.</p>
+          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">1-click gift moments</p><h2 class="ptg-pdp__h">Choose From 10 Special Life Moments</h2></div><span class="ptg-pdp__pillmini">Moments Only</span></div>
+          <div class="ptg-pdp__moments" data-pdp-moments></div>
+        </section>
+
+        <section class="ptg-pdp__card">
+          <div data-pdp-colorstep>
+            <p class="ptg-pdp__k">Choose fabric colour</p>
+            <h3 class="ptg-pdp__colorname" data-pdp-colorname></h3>
+            <div class="ptg-pdp__swatches" data-pdp-swatches role="radiogroup" aria-label="Fabric colour"></div>
+          </div>
+          <div data-pdp-sizestep>
+            <p class="ptg-pdp__k ptg-pdp__k--top">Choose size</p>
+            <div class="ptg-pdp__sizes" data-pdp-sizes role="radiogroup" aria-label="Size"></div>
+          </div>
+          <p class="ptg-pdp__k ptg-pdp__k--gap">Buy more &amp; save money <i class="ptg-pdp__inst">Instant Discount</i></p>
+          <div class="ptg-pdp__bundles" data-pdp-bundles role="radiogroup" aria-label="Bundle size"></div>
+          <div class="ptg-pdp__totals">
+            <div class="ptg-pdp__trow"><span>Total Price ({{ cart.currency.iso_code }})</span><span data-pdp-ship></span></div>
+            <div class="ptg-pdp__price"><s data-pdp-compare hidden></s><strong data-pdp-price>{{ product_obj.price_min | money }}</strong><em data-pdp-save hidden></em></div>
+          </div>
+          {%- if section.settings.show_final_warning -%}
+            <p class="ptg-warn" data-pdp-warn role="note"><strong>{{ section.settings.warn_title | escape }}</strong> {{ section.settings.warn_text | escape }}</p>
           {%- endif -%}
-          <p class="ptg-pdp__k ptg-pdp__k--gap">Delivery</p>
-          <p class="ptg-pdp__deal">{{ section.settings.dispatch_note | escape }}</p>
+          <button type="button" class="ptg-pdp__cta" data-pdp-open disabled>Customise</button>
+          <p class="ptg-pdp__err" data-pdp-error role="alert" hidden></p>
+          <p class="ptg-pdp__note">{{ section.settings.dispatch_note | escape }}</p>
         </section>
 
         {%- assign desc_keys = 'tee,hoodie,blanket,frame,towel' | split: ',' -%}
@@ -63,9 +88,6 @@
 
         <details class="ptg-pdp__card ptg-pdp__fold">
           <summary>Returns and faults</summary>
-          {%- if section.settings.show_final_warning -%}
-            <p class="ptg-warn" data-pdp-warn role="note"><strong>{{ section.settings.warn_title | escape }}</strong> {{ section.settings.warn_text | escape }}</p>
-          {%- endif -%}
           {%- if shop.refund_policy.body != blank -%}<p><a href="{{ shop.refund_policy.url }}">Read the full refund policy</a></p>{%- endif -%}
         </details>
 
@@ -115,6 +137,8 @@
     </div>
     {%- endif -%}
   </div>
+
+  <button type="button" class="ptg-pdp__mini" data-pdp-mini hidden aria-label="Back to your preview"><canvas width="168" height="189" data-pdp-minicanvas></canvas><span>Preview</span></button>
 
   <div class="ptg-pdp__sticky" data-pdp-sticky hidden>
     <div><small>{{ product_obj.title | escape }}</small><b data-pdp-sticky-total>{{ first_v.price | money }}</b></div>

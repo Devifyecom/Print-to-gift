@@ -205,3 +205,6 @@
 .ptg-pdp__fold[open] summary { margin-bottom: 12px; }
 .ptg-pdp__fold table { width: 100%; border-collapse: collapse; }
 .ptg-pdp__fold th, .ptg-pdp__fold td { border: 1px solid var(--ptg-border); padding: 6px 8px; text-align: left; }
+.ptg-pdp__k--top { margin-top: 18px; }
+.ptg-pdp__buy .ptg-pdp__colorname { margin-top: 2px; }
+.ptg-pthumb:empty { background: #17110e; border-radius: 10px; }

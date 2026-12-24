@@ -1,6 +1,5 @@
-/* PrintToGift product page controller. A product opens straight into the design studio (assets/ptg-freeform.js) with the
-   sample loaded; this page underneath holds the price, delivery, description, size guide and returns. This file keeps the
-   chosen product / colour / gift moment, saves the design on the device, and runs the sizes step before the bag. */
+/* PrintToGift product page controller. The page holds the choices (product, gift moment, colour, size, how many); Customise
+   opens the design studio (assets/ptg-freeform.js) over it. This file keeps those choices, saves the design on the device, and runs the sizes step before the bag. */
 (function () {
   'use strict';
   const PTG = (window.PTG = window.PTG || {});
@@ -13,8 +12,9 @@
   let PAGE;
   try { PAGE = JSON.parse($('[data-pdp-data]').textContent); } catch (e) { console.error('PTG pdp: bad product data', e); return; }
 
-  let PRODUCTS = {}, KINDS = [], S = null, studio = null, gal = 0;
+  let PRODUCTS = {}, KINDS = [], S = null, studio = null, gal = 0, momentSeq = 0;
   const D = { layers: [], bg: 0, aspect: 0.885, inset: 0, fade: true, sampleBg: true }; // changed in place: the studio holds on to this object
+  const BUNDLES = [[1, 'Single Item'], [2, 'Matching Pair'], [4, 'Matching Set']];
   const NAMES = { tee: 'T-shirt', hoodie: 'Hoodie', blanket: 'Blanket', frame: 'Wall art', towel: 'Towel' };
 
   /* ---------- products: from the store catalog (theme settings), falling back to this page's own product ---------- */
@@ -131,15 +131,17 @@
     get D() { return D; },
     view: () => ({ kind: S.kind, sizeLabel: sizeLabel(), occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, colorName: S.color, colorHex: PTG.colorHex(S.color), price: priceLabel(), ...shapeNow() }),
     products: () => KINDS.map((k) => ({ id: k, name: NAMES[k] })),
-    setKind(k) { if (!PRODUCTS[k] || k === S.kind) return; setProduct(k, S.wanted); save(); studio.refresh(); renderPage(); },
+    setKind(k) { if (!PRODUCTS[k] || k === S.kind) return; setProduct(k, S.wanted); save(); if (studio) studio.refresh(); renderPage(); },
     async setMoment(id) {
       const next = Object.assign({}, D, { layers: D.layers.map((l) => Object.assign({}, l)) });
+      const n = ++momentSeq;
       await PTG.studio.loadSample(next, id); // only swapped in if the sample loaded
+      if (n !== momentSeq) return; // a later choice won
       Object.assign(D, next); S.occasion = id; save(); renderPage();
     },
     async sample() { await freshDesign(); save(); },
     colors: () => colorsOf(prod()),
-    setColor(c) { S.color = c; setProduct(S.kind, c); save(); studio.refresh(); renderPage(); },
+    setColor(c) { S.color = c; setProduct(S.kind, c); save(); if (studio) studio.refresh(); renderPage(); },
     changed: save,
     auto: autoCut,
     cut: cutBlob,
@@ -161,8 +163,7 @@
   function renderPage() {
     const p = prod();
     $('[data-pdp-title]').textContent = p.title;
-    $('[data-pdp-price]').textContent = priceLabel() + ' ' + (PTG.catalog.currency || 'AUD');
-    $('[data-pdp-sticky-total]').textContent = priceLabel();
+    renderProducts(); renderMoments(); renderColors(); renderSizes(); renderBundles(); renderTotal();
     $$('[data-pdp-desc]').forEach((el) => { el.hidden = el.dataset.pdpDesc !== S.kind; });
     $$('[data-pdp-guide]').forEach((el) => { el.hidden = el.dataset.pdpGuide !== S.kind; });
     renderGallery();
@@ -170,7 +171,68 @@
   }
   function drawDesign() {
     const cv = $('[data-pdp-canvas]'); if (!cv || studio || !D.layers.length) return;
-    try { PTG.render.preview(cv, toDesign(S.color, sizeLabel()), 'full'); } catch (e) { console.error('PTG preview failed', e); }
+    try { PTG.render.preview(cv, toDesign(S.color, sizeLabel()), 'full'); drawMini(); } catch (e) { console.error('PTG preview failed', e); }
+  }
+  /** Phones: a small floating copy of the preview while the main one is scrolled away, so each choice stays visible. */
+  function drawMini() {
+    const mini = $('[data-pdp-mini]'), cv = $('[data-pdp-canvas]'); if (!mini || mini.hidden || !cv) return;
+    const small = $('[data-pdp-minicanvas]'), c = small.getContext('2d');
+    c.clearRect(0, 0, small.width, small.height); c.drawImage(cv, 0, 0, small.width, small.height);
+  }
+
+  /* ---------- the choices on the page: product, moment, colour, size, how many ---------- */
+  function renderProducts() {
+    $('[data-pdp-prodstep]').hidden = KINDS.length < 2;
+    $('[data-pdp-products]').innerHTML = KINDS.map((k) => {
+      const p = PRODUCTS[k], on = k === S.kind, live = p.variants.filter((v) => v.available);
+      const from = Math.min.apply(null, (live.length ? live : p.variants).map((v) => v.price));
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="ptg-pdp__prod' + (on ? ' is-on' : '') + '" data-kind="' + k + '"><span class="ptg-pthumb" aria-hidden="true"></span><span><b>' + esc(p.title.replace(/^Custom\s+/i, '')) + '</b><small>From ' + PTG.money(from) + '</small></span></button>';
+    }).join('');
+    const src = ((PTG.catalog.assets || {}).momentPhotos || {})[S.occasion]; // each card shows the chosen moment
+    if (src) $$('.ptg-pthumb').forEach((el) => { const im = new Image(); im.src = src; im.alt = ''; el.replaceChildren(im); });
+  }
+  function renderMoments() {
+    const box = $('[data-pdp-moments]');
+    if (!box.children.length) {
+      box.innerHTML = PTG.OCCASIONS.map((o, i) => '<button type="button" class="ptg-pdp__moment" data-moment="' + o.id + '"><span class="ptg-mthumb" data-mthumb="' + o.id + '"></span><span class="ptg-mname">' + (i + 1) + '. ' + esc(o.name) + '</span></button>').join('');
+      PTG.render.fillMomentThumbs(box, 1);
+    }
+    $$('[data-moment]').forEach((b) => { const on = b.dataset.moment === S.occasion; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+  }
+  function renderColors() {
+    const colors = colorsOf(prod());
+    $('[data-pdp-colorstep]').hidden = !colors.length;
+    $('[data-pdp-colorname]').textContent = S.color || '';
+    $('[data-pdp-swatches]').innerHTML = colors.map((c) => '<button type="button" role="radio" aria-checked="' + (c === S.color) + '" aria-label="' + esc(c) + '" title="' + esc(c) + '" class="ptg-pdp__sw' + (c === S.color ? ' is-on' : '') + '" style="--sw:' + PTG.colorHex(c) + '" data-color="' + esc(c) + '"></button>').join('');
+  }
+  function renderSizes() {
+    const p = prod(), sizes = sizesOf(p);
+    $('[data-pdp-sizestep]').hidden = !sizes.length;
+    $('[data-pdp-sizes]').innerHTML = sizes.map((z) => {
+      const ok = match(p, S.color, z).some((v) => v.available), on = z === S.size;
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="ptg-pdp__size' + (on ? ' is-on' : '') + '" data-size="' + esc(z) + '"' + (ok ? '' : ' disabled title="Sold out"') + '>' + esc(String(z).replace(/\s*\((horizontal|vertical)\)/i, '')) + '</button>';
+    }).join('');
+  }
+  function renderBundles() {
+    $('[data-pdp-bundles]').innerHTML = BUNDLES.map(([n, label]) => {
+      const pct = PTG.tierPct(n), on = n === S.bundle;
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="ptg-pdp__bundle' + (on ? ' is-on' : '') + '" data-bundle="' + n + '">' + (pct ? '<span class="ptg-pdp__off">' + pct + '% OFF</span>' : '') + '<b>' + n + ' Gift' + (n > 1 ? 's' : '') + '</b><small>' + label + '</small></button>';
+    }).join('');
+  }
+  function renderTotal() {
+    const t = PTG.pricing(Array.from({ length: S.bundle }, () => variant().price));
+    $('[data-pdp-price]').textContent = PTG.money(t.total) + ' ' + (PTG.catalog.currency || 'AUD');
+    const was = $('[data-pdp-compare]'), save = $('[data-pdp-save]');
+    was.hidden = save.hidden = !t.discount;
+    if (t.discount) { was.textContent = PTG.money(t.subtotal); save.textContent = 'You save ' + PTG.money(t.discount) + ' (' + t.pct + '% off)'; }
+    $('[data-pdp-ship]').textContent = t.freeShip ? '✓ Free standard shipping' : 'Add ' + PTG.money(t.shipGap) + ' for free standard shipping';
+    $('[data-pdp-sticky-total]').textContent = PTG.money(t.total);
+  }
+  async function pickMoment(id) {
+    const err = $('[data-pdp-error]'); err.hidden = true;
+    S.occasion = id; renderMoments(); // show the choice at once; the sample follows
+    try { await host.setMoment(id); }
+    catch (e) { console.error('PTG: could not load the moment', e); err.textContent = e.message || 'That sample could not load. Please try again.'; err.hidden = false; }
   }
   function renderGallery() {
     const wrap = $('[data-pdp-gallery]'), p = prod(), v = variant();
@@ -253,7 +315,8 @@
     const extras = {}; extraIdx(p).forEach((i) => { extras[i] = variant().options[i]; });
     let step = 1, picking = false, busy = false, msg = '', done = null;
     const key = (c, z) => JSON.stringify([c, z, extras]);
-    if (!sizes.length) qty[key(S.color, null)] = 1; // nothing to choose; every real size starts at zero
+    let seeded = key(S.color, sizes.length ? S.size : null); // what was chosen on the product page, until the customer changes a count
+    qty[seeded] = S.bundle;
     const lineVariant = (c, z, ex) => match(p, c, z, ex || extras).find((v) => v.available) || null;
     const lines = () => Object.keys(qty).filter((k) => qty[k] > 0).map((k) => { const [c, z, ex] = JSON.parse(k), v = lineVariant(c, z, ex); return v ? { id: v.id, v, qty: qty[k], color: c, size: z || v.title, ex } : null; }).filter(Boolean);
     const units = () => lines().reduce((a, l) => a + l.qty, 0);
@@ -319,11 +382,17 @@
     el.addEventListener('click', async (e) => {
       const t = e.target.closest('button'); if (!t || busy) return;
       const colour = t.dataset.cfCol || null, size = (z) => (z === '' ? null : z);
+      if (t.dataset.cfInc != null || t.dataset.cfDec != null) seeded = null;
       if (t.dataset.cfInc != null) { const k = key(colour, size(t.dataset.cfInc)); qty[k] = Math.min(99, (qty[k] || 0) + 1); msg = ''; return paint(); }
       if (t.dataset.cfDec != null) { const k = key(colour, size(t.dataset.cfDec)); qty[k] = Math.max(0, (qty[k] || 0) - 1); msg = ''; return paint(); }
       if (t.dataset.cfAdd != null) { groups.push(t.dataset.cfAdd); picking = false; return paint(); }
       if (t.dataset.cfDrop != null) { const c = t.dataset.cfDrop; groups.splice(groups.indexOf(c), 1); Object.keys(qty).forEach((k) => { if (JSON.parse(k)[0] === c) delete qty[k]; }); return paint(); }
-      if (t.dataset.cfOpt != null) { extras[t.dataset.cfOpt] = t.dataset.val; return paint(); }
+      if (t.dataset.cfOpt != null) {
+        const n = seeded ? qty[seeded] : 0; if (n) delete qty[seeded]; // the pre-filled gift follows the new option, never hides behind it
+        extras[t.dataset.cfOpt] = t.dataset.val;
+        if (n) { seeded = key(S.color, sizes.length ? S.size : null); qty[seeded] = n; }
+        return paint();
+      }
       const a = t.dataset.cf;
       if (a === 'close') dismiss();
       else if (a === 'another') { picking = true; paint(); }
@@ -348,11 +417,22 @@
     const t = e.target.closest('button'); if (!t) return;
     if (t.matches('[data-pdp-open]')) openStudio();
     else if (t.dataset.gal != null) { gal = +t.dataset.gal; renderGallery(); }
+    else if (t.matches('[data-pdp-mini]')) $('.ptg-pdp__media').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else if (loading) return; // the first design is still loading
+    else if (t.dataset.kind) host.setKind(t.dataset.kind);
+    else if (t.dataset.moment) pickMoment(t.dataset.moment);
+    else if (t.dataset.color != null) host.setColor(t.dataset.color);
+    else if (t.dataset.size != null) { S.size = t.dataset.size; save(); renderPage(); }
+    else if (t.dataset.bundle) { S.bundle = +t.dataset.bundle; renderBundles(); renderTotal(); }
   });
   document.addEventListener('ptg:assets', drawDesign);
 
   const sticky = $('[data-pdp-sticky]');
-  if (sticky && 'IntersectionObserver' in window) new IntersectionObserver((en) => { sticky.hidden = en[0].isIntersecting; }, { threshold: 0 }).observe($('[data-pdp-open]'));
+  if ('IntersectionObserver' in window) {
+    if (sticky) new IntersectionObserver((en) => { sticky.hidden = en[0].isIntersecting; }, { threshold: 0 }).observe($('[data-pdp-open]'));
+    const mini = $('[data-pdp-mini]');
+    if (mini) new IntersectionObserver((en) => { mini.hidden = en[0].isIntersecting; drawMini(); }, { threshold: 0.05 }).observe($('.ptg-pdp__stage'));
+  }
 
   /* ---------- start ---------- */
   async function start() {
@@ -361,7 +441,7 @@
     const momentParam = new URLSearchParams(location.search).get('moment'); // set by the homepage Moments cards
     const wanted = PTG.OCCASIONS.some((o) => o.id === momentParam) ? momentParam : null;
     const saved = await readSaved();
-    S = { kind: pageKind, color: null, size: null, occasion: (saved && saved.occasion) || wanted || 'best-friend', id: (saved && saved.id) || PTG.uid() };
+    S = { kind: pageKind, color: null, size: null, occasion: (saved && saved.occasion) || wanted || 'best-friend', id: (saved && saved.id) || PTG.uid(), bundle: 1 };
     const dv = PRODUCTS[pageKind].variants.find((v) => v.id === PAGE.defaultVariant);
     // back on the same product page: same product and colour. A different product page: that product, same design.
     const same = saved && saved.page === PAGE.handle && PRODUCTS[saved.kind];
