@@ -14,7 +14,7 @@
   try { PAGE = JSON.parse($('[data-pdp-data]').textContent); } catch (e) { console.error('PTG pdp: bad product data', e); return; }
 
   let PRODUCTS = {}, KINDS = [], S = null, studio = null, gal = 0;
-  const D = { layers: [], bg: 0, aspect: 0.8, sampleBg: true }; // changed in place: the studio holds on to this object
+  const D = { layers: [], bg: 0, aspect: 0.885, inset: 0, fade: true, sampleBg: true }; // changed in place: the studio holds on to this object
   const NAMES = { tee: 'T-shirt', hoodie: 'Hoodie', blanket: 'Blanket', frame: 'Wall art', towel: 'Towel' };
 
   /* ---------- products: from the store catalog (theme settings), falling back to this page's own product ---------- */
@@ -45,7 +45,7 @@
   const prod = () => PRODUCTS[S.kind];
   const variant = () => { const p = prod(); let l = match(p, S.color, S.size); if (!l.length) l = match(p, S.color, null); if (!l.length) l = p.variants; return l.find((v) => v.available) || l[0]; };
   const sizeLabel = () => S.size || variant().title;
-  const aspectNow = () => PTG.render.aspectFor(S.kind, sizeLabel());
+  const shapeNow = () => PTG.render.shapeFor(S.kind, sizeLabel());
   const fromPrice = () => { const l = prod().variants.filter((v) => v.available); return Math.min.apply(null, (l.length ? l : prod().variants).map((v) => v.price)); };
   const priceLabel = () => { const all = new Set(prod().variants.map((v) => v.price)); return (all.size > 1 ? 'From ' : '') + PTG.money(fromPrice()); };
 
@@ -76,7 +76,7 @@
     clearTimeout(saveTimer); saveTimer = 0;
     const d = await db(); if (!d || !S) return;
     const layers = D.layers.map((l) => { const c = Object.assign({}, l); delete c.img; delete c.objectUrl; delete c.busy; return c; });
-    try { d.transaction(STORE, 'readwrite').objectStore(STORE).put({ v: 1, ts: Date.now(), page: PAGE.handle, kind: S.kind, color: S.color, wanted: S.wanted, size: S.size, occasion: S.occasion, id: S.id, bg: D.bg, aspect: D.aspect, sampleBg: D.sampleBg, layers }, 'current'); }
+    try { d.transaction(STORE, 'readwrite').objectStore(STORE).put({ v: 1, ts: Date.now(), page: PAGE.handle, kind: S.kind, color: S.color, wanted: S.wanted, size: S.size, occasion: S.occasion, id: S.id, bg: D.bg, aspect: D.aspect, inset: D.inset, fade: D.fade, sampleBg: D.sampleBg, layers }, 'current'); }
     catch (e) { console.warn('PTG: could not save the design', e); }
   }
   const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(writeSaved, 400); };
@@ -88,19 +88,19 @@
     const layers = [];
     // sample pictures are not stored: rebuild the moment's sample and take the pieces from it
     let sample = null;
-    if (saved.layers.some((l) => l.sample && l.k === 'img')) { sample = { layers: [], bg: 0, aspect: saved.aspect, sampleBg: false }; await PTG.studio.loadSample(sample, saved.occasion, saved.aspect, false); }
+    if (saved.layers.some((l) => l.sample && l.k === 'img')) { sample = { layers: [], bg: 0, aspect: saved.aspect, sampleBg: false }; await PTG.studio.loadSample(sample, saved.occasion); }
     for (const l of saved.layers) {
       if (l.k === 'text') { layers.push(Object.assign({}, l)); continue; }
       if (l.sample) { const s = sample.layers.find((x) => x.k === 'img' && x.slot === l.slot); if (s) layers.push(Object.assign({}, l, { img: s.img, objectUrl: s.img.src })); continue; }
       const got = l.file && (await fileImage(l.file));
       if (got) layers.push(Object.assign({}, l, got, { busy: false }));
     }
-    Object.assign(D, { layers, bg: saved.bg, aspect: saved.aspect, sampleBg: saved.sampleBg });
+    Object.assign(D, { layers, bg: saved.bg, aspect: saved.aspect, inset: saved.inset || 0, fade: saved.fade !== false, sampleBg: saved.sampleBg });
     if (D.bg) await PTG.render.bgReady({ bg: D.bg });
   }
   async function freshDesign() {
-    Object.assign(D, { layers: [], bg: 0, aspect: aspectNow(), sampleBg: true });
-    await PTG.studio.loadSample(D, S.occasion, aspectNow(), false); // D is empty: builds the sample, but keeps anything added while it loads
+    Object.assign(D, { layers: [], bg: 0, fade: true, sampleBg: true }, shapeNow());
+    await PTG.studio.loadSample(D, S.occasion); // D is empty: builds the sample, but keeps anything added while it loads
   }
 
   /* ---------- Back button: each screen the customer opens can be closed with Back ---------- */
@@ -129,12 +129,12 @@
   }
   const host = {
     get D() { return D; },
-    view: () => ({ kind: S.kind, sizeLabel: sizeLabel(), occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, colorName: S.color, colorHex: PTG.colorHex(S.color), aspect: aspectNow(), price: priceLabel() }),
+    view: () => ({ kind: S.kind, sizeLabel: sizeLabel(), occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, colorName: S.color, colorHex: PTG.colorHex(S.color), price: priceLabel(), ...shapeNow() }),
     products: () => KINDS.map((k) => ({ id: k, name: NAMES[k] })),
     setKind(k) { if (!PRODUCTS[k] || k === S.kind) return; setProduct(k, S.wanted); save(); studio.refresh(); renderPage(); },
     async setMoment(id) {
-      const next = { layers: D.layers.map((l) => Object.assign({}, l)), bg: D.bg, aspect: D.aspect, sampleBg: D.sampleBg };
-      await PTG.studio.loadSample(next, id, aspectNow(), false); // only swapped in if the sample loaded
+      const next = Object.assign({}, D, { layers: D.layers.map((l) => Object.assign({}, l)) });
+      await PTG.studio.loadSample(next, id); // only swapped in if the sample loaded
       Object.assign(D, next); S.occasion = id; save(); renderPage();
     },
     async sample() { await freshDesign(); save(); },
@@ -183,8 +183,7 @@
 
   /* ---------- what the cart needs: the same layers, shaped for one product colour and size ---------- */
   function toDesign(color, size) {
-    const a = PTG.render.aspectFor(S.kind, size);
-    return { kind: S.kind, sizeLabel: size, occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, bg: D.bg, colorHex: PTG.colorHex(color), free: { layers: PTG.render.refit(D.layers, D.aspect, a) } };
+    return { kind: S.kind, sizeLabel: size, occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, bg: D.bg, colorHex: PTG.colorHex(color), free: { fade: D.fade !== false, layers: PTG.render.refit(D.layers, D, PTG.render.shapeFor(S.kind, size)) } };
   }
   function order(lines) {
     return {
@@ -196,7 +195,7 @@
       config(line, all) {
         const d = toDesign(line.color, line.size);
         return { version: 2, mode: 'free', designId: S.id, product: { handle: prod().handle, variantId: line.id, color: line.color, size: line.size }, lines: all.map((l) => ({ variantId: l.id, color: l.color, size: l.size, qty: l.qty })),
-          background: D.bg || null, printAspect: PTG.render.aspectFor(S.kind, line.size), createdAt: new Date().toISOString(), photos: [],
+          background: D.bg || null, softFade: D.fade !== false, printAspect: PTG.render.aspectFor(S.kind, line.size), createdAt: new Date().toISOString(), photos: [],
           layers: d.free.layers.map((l) => (l.k === 'text' ? { type: 'text', text: l.text, x: l.x, y: l.y, size: l.size, rot: l.rot || 0, color: l.color, font: l.font, outline: !!l.outline } : { type: 'image', url: l.remoteUrl, name: l.name, x: l.x, y: l.y, w: l.w, fit: l.fit || null, rot: l.rot || 0, flip: !!l.flip })) };
       },
     };
@@ -331,7 +330,7 @@
     S.size = same ? saved.size : null;
     S.wanted = saved && saved.wanted;
     setProduct(same ? saved.kind : pageKind, (saved && (saved.color || saved.wanted)) || (dv && colorIdx(PRODUCTS[pageKind]) >= 0 ? dv.options[colorIdx(PRODUCTS[pageKind])] : null));
-    D.aspect = aspectNow();
+    Object.assign(D, shapeNow());
     renderPage();
     openStudio(false);
     studio.say('Loading your design…');

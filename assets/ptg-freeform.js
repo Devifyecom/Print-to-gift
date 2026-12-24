@@ -43,15 +43,18 @@
 
   const nextId = (layers) => layers.reduce((m, l) => Math.max(m, l.id || 0), 0) + 1;
 
-  /** Put a moment's sample into the design. fresh: build it from nothing. Otherwise only items that are still sample items change,
-      in place, so the customer's own photos, words and layer order are kept. */
-  async function loadSample(D, moment, aspect, fresh) {
+  /** Put a moment's sample into the design. It is laid out in the tee's shape (the other products re-fit from there). Only items that
+      are still sample items change, in place, so the customer's own photos, words and layer order are kept. */
+  async function loadSample(D, moment) {
     const R = PTG.render;
     const art = await R.loadArt(moment);
     if (!art) throw new Error('The sample could not load. Check your connection.');
     await R.fontsReady();
     const imgs = await Promise.all(PIECES.map((r) => piece(art, r)));
-    if (fresh || !D.layers.length) { D.layers = []; D.aspect = aspect; D.bg = 0; D.sampleBg = true; }
+    const tee = R.shapeFor('tee');
+    R.refit(D.layers, D, tee).forEach((moved, i) => Object.assign(D.layers[i], moved));
+    Object.assign(D, tee);
+    if (!D.layers.length) { D.bg = 0; D.sampleBg = true; }
     const A = D.aspect, H = 1 / A, k = Math.min(1 / art.naturalWidth, H / art.naturalHeight); // artwork pixels -> fractions of the print width
     const ox = (1 - art.naturalWidth * k) / 2, oy = (H - art.naturalHeight * k) / 2;
     const empty = !D.layers.length;
@@ -86,7 +89,7 @@
   const SOFT_MSG = 'This photo may look soft at this size. Try the original from your phone, or make it smaller.';
   function printInches(kind, sizeLabel) { // width of the printed area
     if (kind === 'blanket' || kind === 'frame') { const m = String(sizeLabel || '').match(/\d+(\.\d+)?/); if (m) return +m[0]; }
-    return kind === 'hoodie' ? 12 : 14;
+    return kind === 'hoodie' ? 15 : 15.6;
   }
   const minPpi = (kind) => (kind === 'blanket' ? 100 : 150); // a blanket is looked at from further away
   function softLayer(l, kind, sizeLabel) {
@@ -104,7 +107,7 @@
     if (design.kind !== 'tee' && design.kind !== 'hoodie') return false; // other products print their own dark backing
     const texts = design.free.layers.filter((l) => l.k === 'text' && l.text);
     if (!texts.length) return false;
-    const under = PTG.render.art(Object.assign({}, design, { free: { layers: design.free.layers.filter((l) => l.k !== 'text') } }), 240);
+    const under = PTG.render.art(Object.assign({}, design, { free: { fade: design.free.fade, layers: design.free.layers.filter((l) => l.k !== 'text') } }), 240);
     const c = document.createElement('canvas'); c.width = under.width; c.height = under.height;
     const x = c.getContext('2d', { willReadFrequently: true });
     x.fillStyle = design.colorHex; x.fillRect(0, 0, c.width, c.height); x.drawImage(under, 0, 0);
@@ -123,7 +126,7 @@
   /* ---------- the studio screen ---------- */
   function open(host) {
     const R = PTG.render, D = host.D;
-    let layers = [], aspect = 0.8, sel = -1, view = 'product', raf = 0, ar = null, replacing = null, drag = null, tapped = null, compare = null, warnTimer = 0, gone = false;
+    let layers = [], aspect = 0.885, inset = 0, sel = -1, view = 'product', raf = 0, ar = null, replacing = null, drag = null, tapped = null, compare = null, warnTimer = 0, gone = false;
     const cv = { width: 900, height: 1125 };
     const prevOverflow = document.documentElement.style.overflow;
 
@@ -139,7 +142,7 @@
           '<div class="ptg-ff__stagewrap" data-ff-wrap><div class="ptg-ff__stage" data-ff-stage><canvas data-ff-pvcanvas width="1000" height="1125" aria-label="Preview of your design"></canvas>' +
             '<div class="ptg-ff__area" data-ff-area hidden></div><div class="ptg-ff__sel" data-ff-sel hidden><i data-h="rot" class="ptg-ff__h ptg-ff__h--rot" aria-label="Rotate"></i><i data-h="size" class="ptg-ff__h ptg-ff__h--size" aria-label="Resize"></i></div>' +
             '<button type="button" class="ptg-ff__replace" data-ff="replace" hidden>Replace</button></div>' +
-            '<button type="button" class="ptg-ff__zoom" data-ff="view" aria-pressed="false">Close-up</button></div>' +
+            '<span class="ptg-ff__scale" data-ff-scale></span><button type="button" class="ptg-ff__zoom" data-ff="view" aria-pressed="false">Close-up</button></div>' +
           '<div class="ptg-ff__colors" data-ff-colorbar><div class="ptg-ff__colorhead"><span data-ff-colorname></span><button type="button" data-ff="compare">Compare colours</button></div><div class="ptg-ff__swatches" data-ff-swatches role="radiogroup" aria-label="Colour"></div></div>' +
           '<p class="ptg-ff__warn" data-ff-warn role="status" hidden>Some text may be hard to read on this colour. Try another colour, or change the text colour.</p>' +
           '<div class="ptg-ff__price"><b data-ff-price></b><button type="button" data-ff="details">Price, delivery &amp; details</button></div>' +
@@ -150,6 +153,7 @@
           '<div data-ff-ctl></div>' +
           '<div class="ptg-ff__add"><button type="button" data-ff="photo">＋ Add photo</button><button type="button" data-ff="text">＋ Add text</button></div>' +
           '<button type="button" class="ptg-ff__sample" data-ff="sample" hidden>Show the sample design</button>' +
+          '<label class="ptg-ff__fade"><input type="checkbox" data-ff-fade> <span><b>Soft fade</b> blends photo edges into the garment</span></label>' +
           '<div class="ptg-ff__sec"><p class="ptg-ff__k">Layers</p><div class="ptg-ff__layers" data-ff-layers></div></div>' +
           '<div class="ptg-ff__sec" data-ff-bgsec><p class="ptg-ff__k">Background</p><div class="ptg-ff__bgs" data-ff-bgs></div></div>' +
         '</div>' +
@@ -166,17 +170,17 @@
     /** The layers shaped for the product on screen (the stored design is only re-shaped once the customer edits it). */
     function sync() {
       const v = host.view(), chosen = layers[sel] && layers[sel].id;
-      aspect = v.aspect; cv.height = Math.round(cv.width / aspect);
-      layers = R.refit(D.layers, D.aspect, aspect);
+      aspect = v.aspect; inset = v.inset; cv.height = Math.round(cv.width / aspect);
+      layers = R.refit(D.layers, D, v);
       sel = layers.findIndex((l) => l.id === chosen);
     }
-    const commit = () => { D.layers = layers; D.aspect = aspect; host.changed(); };
+    const commit = () => { Object.assign(D, { layers, aspect, inset }); host.changed(); };
     const touch = () => { commit(); redraw(); };
 
     /* ---------- drawing ---------- */
     function design(colorHex) {
       const v = host.view();
-      return { kind: v.kind, sizeLabel: v.sizeLabel, occasion: v.occasion, glow: v.glow, bg: D.bg, colorHex: colorHex || v.colorHex, sample: false, free: { layers } };
+      return { kind: v.kind, sizeLabel: v.sizeLabel, occasion: v.occasion, glow: v.glow, bg: D.bg, colorHex: colorHex || v.colorHex, sample: false, free: { layers, fade: D.fade !== false } };
     }
     function redraw() {
       if (raf || gone) return;
@@ -218,6 +222,8 @@
       $('[data-ff-product]').innerHTML = host.products().map((p) => '<option value="' + p.id + '"' + (p.id === v.kind ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('');
       $('[data-ff-moment]').innerHTML = PTG.OCCASIONS.map((o) => '<option value="' + o.id + '"' + (o.id === v.occasion ? ' selected' : '') + '>' + esc(o.name) + '</option>').join('');
       $('[data-ff-price]').textContent = v.price;
+      $('[data-ff-fade]').checked = D.fade !== false;
+      $('[data-ff-scale]').textContent = v.kind === 'tee' || v.kind === 'hoodie' ? 'Shown to scale on size L' : '';
     }
     function renderColors() {
       const v = host.view(), colors = host.colors();
@@ -472,6 +478,7 @@
     el.addEventListener('change', (e) => {
       const t = e.target, f = t.dataset && t.dataset.f;
       if (t.matches('[data-ff-product]')) return host.setKind(t.value);
+      if (t.matches('[data-ff-fade]')) { D.fade = t.checked; host.changed(); redraw(); return; }
       if (t.matches('[data-ff-moment]')) { say('Loading…'); return host.setMoment(t.value).then(() => { say(''); refresh(); }, (er) => { say(er.message); refresh(); }); }
       const l = cur(); if (!l || !f) return;
       if (f === 'size') return renderCtl(); // slider released: refresh the soft-photo warning

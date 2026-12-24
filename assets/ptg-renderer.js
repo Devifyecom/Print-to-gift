@@ -7,9 +7,12 @@
   const BASE_W = 800, BASE_H = 900; // mockup design space
 
   /* ---------- per-keepsake print specs ---------- */
+  /* Tee and hoodie shapes are the exact Printify print areas (The Print Bar, 300 DPI): Gildan 64000 = 4682 x 5291 px (15.6 x 17.6 in),
+     Gildan 18500 = 4500 x 3000 px (15 x 10 in, above the pocket). The print file has that same shape, so it fills the area exactly. */
+  const MAX_PIXELS = 16700000; // the largest canvas an iPhone will draw
   const KINDS = {
-    tee: { aspect: 0.8, prodWidthPx: 3600, label: 'T-Shirt' },
-    hoodie: { aspect: 0.8, prodWidthPx: 3600, label: 'Hoodie' },
+    tee: { aspect: 4682 / 5291, prodWidthPx: 3840, label: 'T-Shirt' },
+    hoodie: { aspect: 4500 / 3000, prodWidthPx: 4500, label: 'Hoodie' },
     blanket: { aspect: 0.75, prodWidthPx: 3600, label: 'Blanket' },
     towel: { aspect: 0.6, prodWidthPx: 3000, label: 'Beach Towel' },
     frame: { aspect: 1.25, prodWidthPx: 3600, label: 'Framed Wall Art' },
@@ -25,6 +28,10 @@
     }
     return (KINDS[kind] || KINDS.tee).aspect;
   }
+
+  /** The shape a design is laid out in: the print area's aspect, plus the margin (fraction of width) kept clear of trimmed or wrapped edges. */
+  const INSET = { blanket: 0.045, frame: 0.05 };
+  const shapeFor = (kind, sizeLabel) => ({ aspect: aspectFor(kind, sizeLabel), inset: INSET[kind] || 0 });
 
   /* ---------- collage layouts: [x,y,w,h] in collage-local units; heart = {cx,cy,s} ---------- */
   const LAYOUTS = {
@@ -205,11 +212,53 @@
     const w = Math.min(iw, ih / l.fit), h = w * l.fit;
     return { x: (iw - w) / 2, y: (ih - h) * 0.2, w, h };
   }
-  /** Re-fit a design made for one print shape into another (same layout, scaled to fit and centred). aspect = width / height. */
+  /* ---------- the same design on a differently shaped print area ---------- */
+  const inner = (s) => { const m = s.inset || 0; return { m, w: 1 - 2 * m, h: 1 / s.aspect - 2 * m }; }; // in print-width units
+  /** Scale factors from box f to box t. Into a much wider area (hoodie, horizontal wall art) the photos spread sideways and the words grow. */
+  function factors(f, t) {
+    const wider = (t.w / t.h) / (f.w / f.h);
+    if (wider < 1 / 1.2) { const r = factors(t, f); return { x: 1 / r.x, y: 1 / r.y, img: 1 / r.img, text: 1 / r.text }; } // exactly undoes the spread
+    const k = Math.min(t.w / f.w, t.h / f.h);
+    const room = wider > 1.2 ? t.w / f.w / k : 1;
+    return { x: k * Math.min(room, 1.6), y: k, img: k * Math.min(room, 1.25), text: k * Math.min(room, 1.35) };
+  }
+  /** from / to = { aspect, inset }. Returns the same array when the shape is unchanged. */
   function refit(layers, from, to) {
-    if (!from || Math.abs(from - to) < 0.001) return layers;
-    const hf = 1 / from, ht = 1 / to, k = Math.min(1, ht / hf), ox = (1 - k) / 2, oy = (ht - hf * k) / 2;
-    return layers.map((l) => Object.assign({}, l, { x: ox + l.x * k, y: (oy + l.y * hf * k) / ht }, l.k === 'text' ? { size: l.size * k } : { w: l.w * k }));
+    if (!from.aspect || (Math.abs(from.aspect - to.aspect) < 0.001 && (from.inset || 0) === (to.inset || 0))) return layers;
+    const f = inner(from), t = inner(to), k = factors(f, t);
+    return layers.map((l) => {
+      const px = l.x - f.m - f.w / 2, py = l.y / from.aspect - f.m - f.h / 2;
+      return Object.assign({}, l, { x: t.m + t.w / 2 + px * k.x, y: (t.m + t.h / 2 + py * k.y) * to.aspect }, l.k === 'text' ? { size: l.size * k.text } : { w: l.w * k.img });
+    });
+  }
+
+  /* ---------- soft fade: every photo melts into the garment, most at the bottom. No box, halo or hard line. ---------- */
+  const ease = (v) => { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); };
+  let fadeMask, scratch;
+  /** The see-through map, made once and stretched over each photo: rounded feather at the sides and top (about 18% and 14%),
+      and the lowest 25% running out to nothing. The middle, where faces are, stays solid. */
+  function mask() {
+    if (fadeMask) return fadeMask;
+    const N = 256, c = document.createElement('canvas'); c.width = c.height = N;
+    const x = c.getContext('2d'), d = x.createImageData(N, N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = Math.abs((i / (N - 1)) * 2 - 1), y = j / (N - 1);
+      const top = Math.max(0, (1 - 2 * y - 0.22) / 0.78);
+      d.data[(j * N + i) * 4 + 3] = Math.round(255 * ease((1 - Math.pow(u * u * u + top * top * top, 1 / 3)) / 0.36) * ease((1 - y) / 0.25));
+    }
+    x.putImageData(d, 0, 0);
+    return (fadeMask = c);
+  }
+  function faded(l, src, w, h) {
+    const tw = Math.max(1, Math.round(Math.min(w, src.w, 2600))), th = Math.max(1, Math.round((tw * h) / w));
+    scratch = scratch || document.createElement('canvas'); scratch.width = tw; scratch.height = th;
+    const x = scratch.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(l.img, src.x, src.y, src.w, src.h, 0, 0, tw, th);
+    x.globalCompositeOperation = 'destination-in';
+    x.drawImage(mask(), 0, 0, tw, th);
+    x.globalCompositeOperation = 'source-over';
+    return scratch;
   }
   function drawFree(ctx, W, H, free) {
     (free.layers || []).forEach((l) => {
@@ -233,7 +282,8 @@
       } else {
         if (l.flip) ctx.scale(-1, 1);
         const src = sourceRect(l);
-        ctx.drawImage(l.img, src.x, src.y, src.w, src.h, -b.w / 2, -b.h / 2, b.w, b.h);
+        if (free.fade === false) ctx.drawImage(l.img, src.x, src.y, src.w, src.h, -b.w / 2, -b.h / 2, b.w, b.h);
+        else ctx.drawImage(faded(l, src, b.w, b.h), -b.w / 2, -b.h / 2, b.w, b.h);
       }
       ctx.restore();
     });
@@ -463,7 +513,9 @@
   /* ---------- real blank-product photos (900x900 JPGs from the theme) and sample face cut-outs ---------- */
   const BLACK = '#1c1b1a', MK = 800 / 900, MOY = 50; // photo is drawn 800x800 centred in the 800x900 design space
   // print areas in photo pixels
-  const PHOTO_AREA = { tee: { x: 290, y: 228, w: 330 }, hoodie: { x: 319, y: 282, w: 262 }, blanket: { cx: 450, cy: 437, w: 555, maxH: 740 }, frame: { x: 143, y: 205, w: 614, h: 490 } };
+  /* Tee and hoodie are to scale for size L. w = print width, top = 2 in below the collar seam, stretch = widens the photo to L proportions
+     (22 x 30 in; the blank tee photo is narrower than that). Measured on the photos: tee 22.8 px per inch, hoodie 19 px per inch. */
+  const PHOTO_AREA = { tee: { cx: 450, top: 254, w: 356, stretch: 1.25 }, hoodie: { cx: 450, top: 293, w: 285, stretch: 1 }, blanket: { cx: 450, cy: 437, w: 555, maxH: 740 }, frame: { x: 143, y: 205, w: 614, h: 490 } };
   const assets = { mock: {}, faces: [null, null, null, null, null], ready: null, bg: {}, art: {} };
   /** Backdrop art n (1-based, from catalog assets.backgrounds). Loads on first use; returns the image once ready, else null (a redraw is triggered when it arrives). */
   function bgImage(n) {
@@ -520,13 +572,14 @@
     if (!img || !A) return null;
     const hex = d.colorHex || BLACK, isBlack = hex === BLACK;
     let r;
-    if (d.kind === 'tee' || d.kind === 'hoodie') { r = { x: A.x, y: A.y, w: A.w, h: A.w / aspect }; }
+    if (d.kind === 'tee' || d.kind === 'hoodie') { r = { x: A.cx - A.w / 2, y: A.top, w: A.w, h: A.w / aspect }; }
     else if (d.kind === 'blanket') { let w = A.w, h = w / aspect; if (h > A.maxH) { h = A.maxH; w = h * aspect; } r = { x: A.cx - w / 2, y: A.cy - h / 2, w, h }; }
     else if (d.kind === 'frame') { if (Math.abs(aspect - A.w / A.h) > 0.12) return null; r = A; }
     else return null;
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, BASE_W, BASE_H);
     const shown = d.kind === 'blanket' || isBlack || !/^#[0-9a-f]{6}$/i.test(hex) ? img : tintedMock(d.kind, img, hex);
-    ctx.drawImage(shown, 0, MOY, BASE_W, BASE_W);
+    const sx = A.stretch || 1;
+    ctx.drawImage(shown, (BASE_W - BASE_W * sx) / 2, MOY, BASE_W * sx, BASE_W);
     return { x: r.x * MK, y: r.y * MK + MOY, w: r.w * MK, h: r.h * MK, r: 3 };
   }
 
@@ -603,7 +656,7 @@
   /** High-resolution production artwork (PNG blob). Falls back to a smaller size if the device can't allocate it. */
   async function production(design) {
     await fontsReady(); await bgReady(design);
-    const base = (KINDS[design.kind] || KINDS.tee).prodWidthPx;
+    const base = Math.min((KINDS[design.kind] || KINDS.tee).prodWidthPx, Math.floor(Math.sqrt(MAX_PIXELS * aspectFor(design.kind, design.sizeLabel))));
     for (const w of [base, Math.round(base * 0.67), Math.round(base * 0.45)]) {
       try {
         const c = art(Object.assign({}, design, { sample: false }), w);
@@ -671,6 +724,6 @@
     });
   }
   const coverArt = (occId) => assets.art[occId] || null;
-  PTG.render = { coverArt, loadArt, refit, sourceRect, freeBox, FREE_FONTS, momentFaces, momentThumb, fillMomentThumbs, art, preview, mount, production, thumbnail, slotRects, hitOrder, activeSlots, hasHeart, slotCount, aspectFor, fontsReady, assetsReady, bgReady, faces: () => assets.faces, KINDS, BASE_W, BASE_H };
+  PTG.render = { coverArt, loadArt, refit, shapeFor, sourceRect, freeBox, FREE_FONTS, momentFaces, momentThumb, fillMomentThumbs, art, preview, mount, production, thumbnail, slotRects, hitOrder, activeSlots, hasHeart, slotCount, aspectFor, fontsReady, assetsReady, bgReady, faces: () => assets.faces, KINDS, BASE_W, BASE_H };
   assetsReady();
 })();
