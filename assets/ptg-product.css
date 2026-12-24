@@ -197,3 +197,11 @@
 .ptg-mthumb { flex: 0 0 auto; display: block; width: 52px; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: #17110e; }
 .ptg-mthumb canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 .ptg-mname { min-width: 0; line-height: 1.25; }
+
+/* details page under the studio */
+.ptg-pdp__cta--gap { margin-top: 14px; }
+.ptg-pdp__deal { margin: 0 0 6px; color: var(--ptg-muted); font-size: 14px; }
+.ptg-pdp__fold summary { cursor: pointer; font: 700 20px var(--ptg-serif); }
+.ptg-pdp__fold[open] summary { margin-bottom: 12px; }
+.ptg-pdp__fold table { width: 100%; border-collapse: collapse; }
+.ptg-pdp__fold th, .ptg-pdp__fold td { border: 1px solid var(--ptg-border); padding: 6px 8px; text-align: left; }

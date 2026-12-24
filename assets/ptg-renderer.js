@@ -20,7 +20,7 @@
       if (m) { const w = +m[1], h = +m[2]; const r = Math.max(w, h) / Math.min(w, h); return /vertical|portrait/i.test(sizeLabel) ? 1 / r : (w >= h ? r : 1 / r); }
     }
     if (kind === 'blanket') {
-      const m = String(sizeLabel || '').match(/(\d{2,3})\s*[x×]\s*(\d{2,3})/i);
+      const m = String(sizeLabel || '').match(/(\d{2,3})\D{0,3}?[x×]\s*(\d{2,3})/i); // e.g. 50″ × 60″
       if (m) { const w = +m[1], h = +m[2]; return Math.min(w, h) / Math.max(w, h); }
     }
     return (KINDS[kind] || KINDS.tee).aspect;
@@ -173,8 +173,10 @@
    */
   /* ---------- free-form ("Customise") layers: { k:'img', img, x, y, w, rot, flip } and { k:'text', text, x, y, size, rot, color, font, outline }.
      x is a fraction of the art width, y a fraction of its height (both the layer's centre), w / size fractions of the width, rot in degrees. ---------- */
-  const FREE_FONTS = { display: '"Cinzel Decorative", Georgia, serif', classic: '"Cinzel", Georgia, serif', serif: '"Playfair Display", Georgia, serif', poster: '"Playfair Display", Georgia, serif', sans: '"Plus Jakarta Sans", Arial, sans-serif' };
-  const freeFont = (l, px) => (l.font === 'sans' || l.font === 'poster' ? '800 ' : l.font === 'serif' ? '700 ' : '900 ') + px + 'px ' + (FREE_FONTS[l.font] || FREE_FONTS.display);
+  const FREE_FONTS = { display: '"Cinzel Decorative", Georgia, serif', classic: '"Cinzel", Georgia, serif', serif: '"Playfair Display", Georgia, serif', poster: '"Playfair Display", Georgia, serif', sans: '"Plus Jakarta Sans", Arial, sans-serif', slab: '"Alfa Slab One", "Playfair Display", Georgia, serif', condensed: '"Oswald", "Arial Narrow", Arial, sans-serif' };
+  const FREE_WEIGHT = { display: '900', classic: '900', serif: '700', poster: '800', sans: '800', slab: '400', condensed: '600' }; // all Google Fonts under the SIL Open Font License
+  const TEXT_MAX_W = 0.96; // longest a line may be, as a fraction of the print width: longer text shrinks to fit
+  const freeFont = (l, px) => (FREE_WEIGHT[l.font] || '900') + ' ' + px + 'px ' + (FREE_FONTS[l.font] || FREE_FONTS.display);
   let measureCtx;
   /** "Poster" lettering (the look on the moment covers) is Playfair drawn tall and narrow. */
   const squeeze = (l) => (l.font === 'poster' ? { x: 0.72, y: 1.2 } : { x: 1, y: 1 });
@@ -186,13 +188,28 @@
   function freeBox(l, W, H) {
     if (l.k === 'text') {
       measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
-      const px = Math.max(4, l.size * W); measureCtx.font = freeFont(l, px);
-      const lines = String(l.text || ' ').split('\n'), w = Math.max.apply(null, lines.map((t) => measureCtx.measureText(t).width)) + px * 0.3;
-      const sq = squeeze(l);
+      let px = Math.max(4, l.size * W); measureCtx.font = freeFont(l, px);
+      const lines = String(l.text || ' ').split('\n'), sq = squeeze(l);
+      let w = Math.max.apply(null, lines.map((t) => measureCtx.measureText(t).width)) + px * 0.3;
+      const k = Math.min(1, (TEXT_MAX_W * W) / (w * sq.x)); px *= k; w *= k;
       return { cx: l.x * W, cy: l.y * H, w: w * sq.x, h: (px * 1.2 * lines.length + px * 0.2) * sq.y, rot: l.rot || 0, px, lines };
     }
     const iw = (l.img && (l.img.naturalWidth || l.img.width)) || 1, ih = (l.img && (l.img.naturalHeight || l.img.height)) || 1, w = Math.max(4, l.w * W);
-    return { cx: l.x * W, cy: l.y * H, w, h: w * ih / iw, rot: l.rot || 0 };
+    // l.fit = height / width of a frame the photo fills (set when a photo replaces another, so size and position stay put)
+    return { cx: l.x * W, cy: l.y * H, w, h: w * (l.fit || ih / iw), rot: l.rot || 0 };
+  }
+  /** The part of the picture shown in a layer: all of it, or a cover crop when the layer has a fixed frame (crop favours the top, where faces are). */
+  function sourceRect(l) {
+    const iw = l.img.naturalWidth || l.img.width, ih = l.img.naturalHeight || l.img.height;
+    if (!l.fit) return { x: 0, y: 0, w: iw, h: ih };
+    const w = Math.min(iw, ih / l.fit), h = w * l.fit;
+    return { x: (iw - w) / 2, y: (ih - h) * 0.2, w, h };
+  }
+  /** Re-fit a design made for one print shape into another (same layout, scaled to fit and centred). aspect = width / height. */
+  function refit(layers, from, to) {
+    if (!from || Math.abs(from - to) < 0.001) return layers;
+    const hf = 1 / from, ht = 1 / to, k = Math.min(1, ht / hf), ox = (1 - k) / 2, oy = (ht - hf * k) / 2;
+    return layers.map((l) => Object.assign({}, l, { x: ox + l.x * k, y: (oy + l.y * hf * k) / ht }, l.k === 'text' ? { size: l.size * k } : { w: l.w * k }));
   }
   function drawFree(ctx, W, H, free) {
     (free.layers || []).forEach((l) => {
@@ -215,10 +232,23 @@
         });
       } else {
         if (l.flip) ctx.scale(-1, 1);
-        ctx.drawImage(l.img, -b.w / 2, -b.h / 2, b.w, b.h);
+        const src = sourceRect(l);
+        ctx.drawImage(l.img, src.x, src.y, src.w, src.h, -b.w / 2, -b.h / 2, b.w, b.h);
       }
       ctx.restore();
     });
+  }
+
+  /** Painted on its own canvas, then faded out in an oval so a backdrop never prints as a box on a garment. */
+  function softEdged(W, H, paint) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); paint(x);
+    x.globalCompositeOperation = 'destination-in';
+    x.translate(W / 2, H / 2); x.scale(W / 2, H / 2);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    [[0, 1], [0.55, 1], [0.66, 0.85], [0.76, 0.57], [0.86, 0.28], [0.94, 0.08], [1, 0]].forEach((s) => g.addColorStop(s[0], 'rgba(0,0,0,' + s[1] + ')'));
+    x.fillStyle = g; x.fillRect(-1, -1, 2, 2);
+    return c;
   }
 
   function art(design, widthPx) {
@@ -257,7 +287,8 @@
     const bgImg = design.bg ? bgImage(design.bg) : null;
     if (bgImg) {
       const k = Math.max(W / bgImg.width, H / bgImg.height);
-      ctx.drawImage(bgImg, (W - bgImg.width * k) / 2, (H - bgImg.height * k) / 2, bgImg.width * k, bgImg.height * k);
+      const paint = (c) => c.drawImage(bgImg, (W - bgImg.width * k) / 2, (H - bgImg.height * k) / 2, bgImg.width * k, bgImg.height * k);
+      if (bare && design.free) ctx.drawImage(softEdged(W, H, paint), 0, 0); else paint(ctx);
     }
 
     // free-form design ("Customise"): the customer's own images + text replace the collage and headline
@@ -447,15 +478,22 @@
     return new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; // keeps the canvas exportable when assets come from another domain
       i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
   }
+  /** Blank-product photos. Sample artwork is loaded one moment at a time with loadArt(). */
   function assetsReady() {
     if (!assets.ready) {
       const a = (PTG.catalog && PTG.catalog.assets) || {};
       const jobs = Object.keys(a.mockups || {}).map((k) => loadImg(a.mockups[k]).then((i) => { assets.mock[k] = i; }));
-      (a.faces || []).slice(0, 22).forEach((u, n) => jobs.push(loadImg(u).then((i) => { assets.faces[n] = i; })));
-      Object.keys(a.momentArt || {}).forEach((k) => jobs.push(loadImg(a.momentArt[k]).then((i) => { assets.art[k] = i; })));
       assets.ready = Promise.all(jobs).then(() => PTG.emit && PTG.emit('ptg:assets'));
     }
     return assets.ready;
+  }
+  const artJobs = {};
+  /** One moment's sample artwork; resolves to the image, or null if it could not load. */
+  function loadArt(occId) {
+    const url = (((PTG.catalog && PTG.catalog.assets) || {}).momentArt || {})[occId];
+    if (!url) return Promise.resolve(null);
+    if (!artJobs[occId]) artJobs[occId] = loadImg(url).then((i) => { if (i) assets.art[occId] = i; else delete artJobs[occId]; return i; });
+    return artJobs[occId];
   }
   /** The real (black) blank-product photo recoloured to `hex`, keeping its folds, edges and shadows. Cached per product + colour. */
   const tintCache = {};
@@ -587,7 +625,7 @@
     if (!fontsPromise) {
       const f = document.fonts;
       fontsPromise = f && f.load
-        ? Promise.all(['900 40px "Cinzel Decorative"', '900 40px "Cinzel"', '700 20px "Plus Jakarta Sans"', '700 20px "Playfair Display"', '800 40px "Playfair Display"'].map((x) => f.load(x).catch(() => null))).then(() => f.ready)
+        ? Promise.all(['900 40px "Cinzel Decorative"', '900 40px "Cinzel"', '700 20px "Plus Jakarta Sans"', '700 20px "Playfair Display"', '800 40px "Playfair Display"', '400 40px "Alfa Slab One"', '600 40px "Oswald"'].map((x) => f.load(x).catch(() => null))).then(() => f.ready)
         : Promise.resolve();
     }
     return fontsPromise;
@@ -633,6 +671,6 @@
     });
   }
   const coverArt = (occId) => assets.art[occId] || null;
-  PTG.render = { coverArt, freeBox, FREE_FONTS, momentFaces, momentThumb, fillMomentThumbs, art, preview, mount, production, thumbnail, slotRects, hitOrder, activeSlots, hasHeart, slotCount, aspectFor, fontsReady, assetsReady, bgReady, faces: () => assets.faces, KINDS, BASE_W, BASE_H };
+  PTG.render = { coverArt, loadArt, refit, sourceRect, freeBox, FREE_FONTS, momentFaces, momentThumb, fillMomentThumbs, art, preview, mount, production, thumbnail, slotRects, hitOrder, activeSlots, hasHeart, slotCount, aspectFor, fontsReady, assetsReady, bgReady, faces: () => assets.faces, KINDS, BASE_W, BASE_H };
   assetsReady();
 })();

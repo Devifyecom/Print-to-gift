@@ -6,69 +6,6 @@
 
   function say(cb, msg) { if (cb) cb(msg); }
 
-  /** Persist everything fulfilment needs for one gift. Returns hidden property values. */
-  async function prepareGift(g, idx, total, progress) {
-    const tag = total > 1 ? 'gift ' + (idx + 1) + ' of ' + total : 'your gift';
-    const props = {};
-    if (!PTG.uploader.configured()) { props._storage = 'NONE (test mode - no print files)'; return props; }
-
-    // 1) any photo not yet stored. A free-form ("Customise") design keeps its images as layers instead (up to 10).
-    const imgs = g.free ? g.free.layers.filter((l) => l.k === 'img').map((l) => [l, l]) : null;
-    if (imgs) for (let i = 0; i < imgs.length; i++) {
-      const l = imgs[i][0];
-      if (!l.remoteUrl) { say(progress, 'Saving photo ' + (i + 1) + ' for ' + tag + '…'); l.remoteUrl = await PTG.uploader.upload(l.file, 'photo', g.id, l.name); }
-      props['_photo_' + (i + 1)] = l.remoteUrl;
-    }
-    for (let i = 0; i < (imgs ? 0 : 5); i++) {
-      const p = g.photos[i];
-      if (!p || !p.img) continue; // only the photos the customer actually added (1 to 5)
-      if (!p.remoteUrl) {
-        say(progress, 'Saving photo ' + (i + 1) + ' for ' + tag + '…');
-        p.remoteUrl = await PTG.uploader.upload(p.file, 'photo', g.id, p.name);
-      }
-      props['_photo_' + (i + 1)] = p.remoteUrl;
-    }
-    const design = g.toDesign();
-    // 2) print-ready artwork
-    say(progress, 'Creating print file for ' + tag + '…');
-    const prod = await PTG.render.production(design);
-    props._artwork = await PTG.uploader.upload(prod.blob, 'artwork', g.id, 'artwork-' + prod.width + 'x' + prod.height + '.png');
-    props._artwork_px = prod.width + 'x' + prod.height;
-    // 3) cart thumbnail
-    const thumb = await PTG.render.thumbnail(design, 600);
-    props._preview = await PTG.uploader.upload(thumb, 'preview', g.id, 'preview.jpg');
-    // 4) reproducible design config
-    const cfg = g.toConfig();
-    props._config = await PTG.uploader.upload(new Blob([JSON.stringify(cfg)], { type: 'application/json' }), 'config', g.id, 'design.json');
-    props._adjust = JSON.stringify(cfg.photos.map((p) => [p.zoom, p.x, p.y]));
-    // this theme's cart shows _Preview as the line image with a "View Design" button; 'Print file' stays visible at checkout and on the order
-    props._Preview = props._preview;
-    delete props._preview;
-    props['Print file'] = props._artwork;
-    return props;
-  }
-
-  async function addGifts(gifts, progress) {
-    const n = gifts.length, pct = PTG.tierPct(n);
-    const items = [];
-    for (let i = 0; i < n; i++) {
-      const g = gifts[i];
-      const hidden = await prepareGift(g, i, n, progress);
-      const properties = Object.assign({
-        Occasion: PTG.occasion(g.occasion).name,
-        Headline: g.headline,
-        Subtitle: g.subtitle,
-        'Glow colour': PTG.glow(g.glow).name,
-      }, g.bg ? { Background: 'Background ' + g.bg } : {}, hidden, {
-        _design_id: g.id,
-        _gift_no: (i + 1) + '/' + n,
-        _bundle: n + '-gifts-' + pct + 'pct',
-      });
-      items.push({ id: g.variant.id, quantity: 1, properties });
-    }
-    return post(items, progress);
-  }
-
   /** POST line items to the Ajax Cart API and refresh this theme's cart drawer. */
   async function post(items, progress) {
     say(progress, 'Adding to your bag…');
@@ -94,23 +31,46 @@
     return data;
   }
 
-  /** Product page: one design added as a single line with a quantity (bundle discounts count units). */
-  async function addPack(g, qty, progress) {
-    const hidden = await prepareGift(g, 0, 1, progress);
-    const pct = PTG.tierPct(qty);
-    const properties = Object.assign({}, g.extraProps || {}, {
-      Headline: g.headline, Subtitle: g.subtitle,
-    }, hidden, { _design_id: g.id, _bundle: qty + '-pack-' + pct + 'pct' });
-    return post([{ id: g.variant.id, quantity: qty, properties }], progress);
-  }
-
-  /** Free-form design: one design, several colour / size lines (lines: [{ id: variantId, qty }]); bundle savings count all units together. */
-  async function addMulti(g, lines, progress) {
-    const hidden = await prepareGift(g, 0, 1, progress);
-    const total = lines.reduce((a, l) => a + l.qty, 0), pct = PTG.tierPct(total);
-    const items = lines.map((l) => ({ id: l.id, quantity: l.qty, properties: Object.assign({}, g.extraProps || {}, { Headline: g.headline, Subtitle: g.subtitle }, hidden, { _design_id: g.id, _bundle: total + '-pack-' + pct + 'pct' }) }));
+  /**
+   * One design, several colour / size lines (lines: [{ id, qty, color, size }]); bundle savings count all units together.
+   * Photos are saved once, a print file is made for each print shape ordered, and a cart picture for each colour.
+   */
+  async function addDesign(o, lines, progress) {
+    const total = lines.reduce((a, l) => a + l.qty, 0), pct = PTG.tierPct(total), saved = PTG.uploader.configured();
+    const photos = {}, prints = {}, previews = {};
+    if (saved) {
+      const imgs = o.layers.filter((l) => l.k === 'img');
+      for (let i = 0; i < imgs.length; i++) {
+        const l = imgs[i];
+        if (!l.remoteUrl) { say(progress, 'Saving photo ' + (i + 1) + '…'); l.remoteUrl = await PTG.uploader.upload(l.file, 'photo', o.id, l.name); }
+        photos['_photo_' + (i + 1)] = l.remoteUrl;
+      }
+    }
+    const items = [];
+    for (const line of lines) {
+      let hidden;
+      if (!saved) hidden = { _storage: 'NONE (test mode - no print files)' };
+      else {
+        const shape = o.aspectFor(line.size).toFixed(3), look = shape + '|' + line.color;
+        if (!prints[shape]) {
+          say(progress, 'Creating your print file…');
+          const prod = await PTG.render.production(o.design(line.color, line.size));
+          const art = await PTG.uploader.upload(prod.blob, 'artwork', o.id, 'artwork-' + prod.width + 'x' + prod.height + '.png');
+          const config = await PTG.uploader.upload(new Blob([JSON.stringify(o.config(line, lines))], { type: 'application/json' }), 'config', o.id, 'design.json');
+          prints[shape] = { art, config, px: prod.width + 'x' + prod.height };
+        }
+        if (!previews[look]) {
+          say(progress, 'Making your cart picture…');
+          previews[look] = await PTG.uploader.upload(await PTG.render.thumbnail(o.design(line.color, line.size), 600), 'preview', o.id, 'preview.jpg');
+        }
+        const print = prints[shape];
+        // this theme's cart shows _Preview as the line image with a "View Design" button; 'Print file' stays visible at checkout and on the order
+        hidden = Object.assign({}, photos, { _artwork: print.art, _artwork_px: print.px, _config: print.config, _adjust: '[]', _Preview: previews[look], 'Print file': print.art });
+      }
+      items.push({ id: line.id, quantity: line.qty, properties: Object.assign({}, o.extraProps, hidden, { _design_id: o.id, _bundle: total + '-pack-' + pct + 'pct' }) });
+    }
     return post(items, progress);
   }
 
-  PTG.cart = { addGifts, addPack, addMulti };
+  PTG.cart = { addDesign };
 })();

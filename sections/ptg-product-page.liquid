@@ -3,7 +3,7 @@
 {{ 'ptg-freeform.css' | asset_url | stylesheet_tag }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Alfa+Slab+One&family=Oswald:wght@600&display=swap">
 {%- liquid
   assign product_obj = product
   assign first_v = product_obj.selected_or_first_available_variant
@@ -20,29 +20,14 @@
     </nav>
 
     <div class="ptg-pdp__grid">
-      <!-- ============ LEFT: live preview ============ -->
+      <!-- the customer's design. The studio opens over this page when it loads; this is what Close and Back return to. -->
       <div class="ptg-pdp__media">
         <div class="ptg-pdp__card ptg-pdp__stagecard">
-          <div class="ptg-pdp__tabs" role="tablist" aria-label="Preview view">
-            <button type="button" role="tab" class="is-on" aria-selected="true" data-pdp-tab="full">Full Product View</button>
-            <button type="button" role="tab" aria-selected="false" data-pdp-tab="close">Close-Up Print</button>
-            <button type="button" role="tab" aria-selected="false" data-pdp-tab="photos">Real Product Photos</button>
-          </div>
-          <span class="ptg-pdp__chip" data-pdp-tag></span>
-          <div class="ptg-pdp__stage">
-            <canvas width="1200" height="1350" data-pdp-canvas aria-label="Live preview of your custom design"></canvas>
-            <div class="ptg-pdp__gallery" data-pdp-gallery hidden></div>
-            <p class="ptg-pdp__hint" data-pdp-hint>Sample artwork. Tap Customise to add your own photos and words.</p>
-          </div>
-          <div class="ptg-pdp__fabric" data-pdp-colorstep>
-            <p class="ptg-pdp__k">Choose fabric color</p>
-            <h3 class="ptg-pdp__colorname" data-pdp-colorname></h3>
-            <div class="ptg-pdp__swatches" data-pdp-swatches role="radiogroup" aria-label="Fabric colour"></div>
-          </div>
+          <div class="ptg-pdp__stage"><canvas width="1000" height="1125" data-pdp-canvas aria-label="Preview of your design"></canvas></div>
+          <button type="button" class="ptg-pdp__cta ptg-pdp__cta--gap" data-pdp-open>Open the design studio</button>
         </div>
       </div>
 
-      <!-- ============ RIGHT: builder ============ -->
       <div class="ptg-pdp__buy">
         <div class="ptg-pdp__head">
           <p class="ptg-eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -52,89 +37,41 @@
           {%- endif -%}
         </div>
 
-        <section class="ptg-pdp__card" data-pdp-prodstep>
-          <p class="ptg-pdp__k">Step 1 · Choose your keepsake</p>
-          <h2 class="ptg-pdp__h">Pick a Product</h2>
-          <div class="ptg-pdp__prods" data-pdp-products role="radiogroup" aria-label="Product"></div>
+        <section class="ptg-pdp__card">
+          <p class="ptg-pdp__k">Price</p>
+          <p class="ptg-pdp__price"><strong data-pdp-price>{{ product_obj.price_min | money }}</strong></p>
+          {%- if section.settings.ptg_tier2_pct > 0 -%}
+            <p class="ptg-pdp__deal">Buy 2 or more and save {{ section.settings.ptg_tier2_pct }}%, or 4 or more and save {{ section.settings.ptg_tier4_pct }}%.</p>
+          {%- endif -%}
+          <p class="ptg-pdp__k ptg-pdp__k--gap">Delivery</p>
+          <p class="ptg-pdp__deal">{{ section.settings.dispatch_note | escape }}</p>
         </section>
 
-        <section class="ptg-pdp__card">
-          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">1-click gift moments</p><h2 class="ptg-pdp__h">Choose From 10 Special Life Moments</h2></div><span class="ptg-pdp__pillmini">Moments Only</span></div>
-          <div class="ptg-pdp__moments" data-pdp-moments></div>
-        </section>
+        {%- assign desc_keys = 'tee,hoodie,blanket,frame,towel' | split: ',' -%}
+        {%- for key in desc_keys -%}
+          {%- assign desc_setting = 'ptg_product_' | append: key -%}
+          {%- assign desc_p = section.settings[desc_setting] -%}
+          {%- if desc_p != blank and desc_p.description != blank -%}
+            <div class="ptg-pdp__card rte" data-pdp-desc="{{ key }}"{% unless desc_p.handle == product_obj.handle %} hidden{% endunless %}>{{ desc_p.description }}</div>
+          {%- endif -%}
+          {%- assign guide_setting = 'size_guide_' | append: key -%}
+          {%- assign guide = section.settings[guide_setting] -%}
+          {%- if guide != blank -%}
+            <details class="ptg-pdp__card ptg-pdp__fold rte" data-pdp-guide="{{ key }}"{% unless desc_p.handle == product_obj.handle %} hidden{% endunless %}><summary>Size guide</summary>{{ guide }}</details>
+          {%- endif -%}
+        {%- endfor -%}
 
-        <div hidden data-pdp-legacy><!-- template-based photo/background/words controls: superseded by the Customise designer, kept hidden so the shared scripts keep working -->
-        <section class="ptg-pdp__card">
-          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">Add 1 to 5 photos · your layout adapts</p><h2 class="ptg-pdp__h">Upload &amp; Adjust Each Photo</h2></div><button type="button" class="ptg-pdp__link" data-pdp-resetall>Reset Position</button></div>
-          <div class="ptg-pdp__slots" data-pdp-slots></div>
-          <div class="ptg-pdp__editor">
-            <div class="ptg-pdp__edtop">
-              <div class="ptg-pdp__edname"><b class="ptg-pdp__tag" data-pdp-edlabel>Photo #1</b><span data-pdp-edrole></span></div>
-              <button type="button" class="ptg-pdp__dark" data-pdp-upload>Upload Photo</button>
-            </div>
-            <label class="ptg-pdp__auto"><input type="checkbox" data-pdp-auto checked> Remove background automatically when I upload a photo</label>
-            <div class="ptg-pdp__edbtns">
-              <button type="button" class="ptg-pdp__ghost" data-pdp-removebg hidden>Remove Background</button>
-              <button type="button" class="ptg-pdp__ghost" data-pdp-restore hidden>Restore Original</button>
-              <button type="button" class="ptg-pdp__ghost" data-pdp-remove hidden>Remove Photo</button>
-            </div>
-            <p class="ptg-pdp__edhint">Backgrounds are removed automatically (busy photos take a few seconds). Use Restore Original to undo.</p>
-            <div class="ptg-pdp__drop" data-pdp-drop>or drag &amp; drop a photo here (JPG, PNG, WEBP)</div>
-            <p class="ptg-pdp__msg" data-pdp-photomsg role="status" hidden></p>
-            <div class="ptg-pdp__sliders">
-              <label><span>Zoom Size <output data-pdp-out="zoom">100%</output></span><input type="range" min="100" max="300" step="1" value="100" data-pdp-adjust="zoom"></label>
-              <label><span>Move Left/Right <output data-pdp-out="x">0</output></span><input type="range" min="-100" max="100" step="1" value="0" data-pdp-adjust="x"></label>
-              <label><span>Move Up/Down <output data-pdp-out="y">0</output></span><input type="range" min="-100" max="100" step="1" value="0" data-pdp-adjust="y"></label>
-            </div>
-          </div>
-          <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-pdp-file>
-        </section>
-
-        <section class="ptg-pdp__card">
-          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">Backdrop</p><h2 class="ptg-pdp__h">Choose a Background</h2></div></div>
-          <div class="ptg-bgs" data-pdp-bgs role="radiogroup" aria-label="Background"></div>
-        </section>
-
-        <section class="ptg-pdp__card">
-          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">Glow color &amp; words</p><h2 class="ptg-pdp__h">Write Your Heartfelt Message</h2></div><div class="ptg-pdp__glows" data-pdp-glow role="radiogroup" aria-label="Glow colour"></div></div>
-          <div class="ptg-pdp__texts">
-            <label><span>Top Headline</span><input type="text" maxlength="28" data-pdp-top value="{{ section.settings.default_top | escape }}" autocomplete="off"><small data-pdp-topcount></small></label>
-            <label><span>Bottom Subtitle</span><input type="text" maxlength="28" data-pdp-bottom value="{{ section.settings.default_bottom | escape }}" autocomplete="off"><small data-pdp-botcount></small></label>
-          </div>
-        </section>
-        </div>
-
-        <section class="ptg-pdp__card">
-          <div data-pdp-sizestep>
-            <p class="ptg-pdp__k">Choose size</p>
-            <div class="ptg-pdp__sizes" data-pdp-sizes role="radiogroup" aria-label="Size"></div>
-          </div>
-          <p class="ptg-pdp__k ptg-pdp__k--gap">Buy more &amp; save money <i class="ptg-pdp__inst">Instant Discount</i></p>
-          <div class="ptg-pdp__bundles" data-pdp-bundles role="radiogroup" aria-label="Bundle size"></div>
-          <div class="ptg-pdp__totals">
-            <div class="ptg-pdp__trow"><span>Total Price ({{ cart.currency.iso_code }})</span><span data-pdp-ship></span></div>
-            <div class="ptg-pdp__price"><s data-pdp-compare hidden></s><strong data-pdp-price></strong><em data-pdp-save hidden></em></div>
-          </div>
+        <details class="ptg-pdp__card ptg-pdp__fold">
+          <summary>Returns and faults</summary>
           {%- if section.settings.show_final_warning -%}
             <p class="ptg-warn" data-pdp-warn role="note"><strong>{{ section.settings.warn_title | escape }}</strong> {{ section.settings.warn_text | escape }}</p>
           {%- endif -%}
-                    <div class="ptg-pdp__customstate ptg-pdp__customstate--lt" data-pdp-customstate hidden><b data-pdp-customlabel></b><button type="button" data-pdp-customedit>Edit my design</button><button type="button" data-pdp-customadd>Add to bag</button></div>
-          <button type="button" class="ptg-pdp__cta" data-pdp-add><span data-pdp-addlabel>Customise</span></button>
-          <p class="ptg-pdp__err" data-pdp-error role="alert" hidden></p>
-          <p class="ptg-pdp__prog" data-pdp-progress role="status" hidden></p>
-          <p class="ptg-pdp__note">{{ section.settings.dispatch_note | escape }}</p>
-        </section>
+          {%- if shop.refund_policy.body != blank -%}<p><a href="{{ shop.refund_policy.url }}">Read the full refund policy</a></p>{%- endif -%}
+        </details>
+
+        <div class="ptg-pdp__gallery" data-pdp-gallery></div>
       </div>
     </div>
-
-    {%- assign desc_keys = 'tee,blanket,hoodie,towel,frame' | split: ',' -%}
-    {%- for key in desc_keys -%}
-      {%- assign desc_setting = 'ptg_product_' | append: key -%}
-      {%- assign desc_p = section.settings[desc_setting] -%}
-      {%- if desc_p != blank and desc_p.description != blank -%}
-        <div class="ptg-pdp__card rte" data-pdp-desc="{{ key }}"{% unless desc_p.handle == product_obj.handle %} hidden{% endunless %}>{{ desc_p.description }}</div>
-      {%- endif -%}
-    {%- endfor -%}
 
     <ul class="ptg-pdp__trust">
       {%- for block in section.blocks -%}
@@ -179,11 +116,9 @@
     {%- endif -%}
   </div>
 
-  <button type="button" class="ptg-pdp__mini" data-pdp-mini hidden aria-label="Back to your live preview"><canvas width="168" height="189" data-pdp-minicanvas></canvas><span>Preview</span></button>
-
   <div class="ptg-pdp__sticky" data-pdp-sticky hidden>
     <div><small>{{ product_obj.title | escape }}</small><b data-pdp-sticky-total>{{ first_v.price | money }}</b></div>
-    <button type="button" data-pdp-sticky-add>Customise</button>
+    <button type="button" data-pdp-open>Open studio</button>
   </div>
 
   <script type="application/ld+json">{{ product_obj | structured_data }}</script>
@@ -256,18 +191,6 @@
     },
     {
       "type": "text",
-      "id": "default_top",
-      "label": "Default top text",
-      "default": "NO MORE BORING GIFTS"
-    },
-    {
-      "type": "text",
-      "id": "default_bottom",
-      "label": "Default bottom text",
-      "default": "BEST FRIEND SUPERSTAR"
-    },
-    {
-      "type": "text",
       "id": "dispatch_note",
       "label": "Note under the button",
       "default": "$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days."
@@ -296,6 +219,15 @@
       "label": "Reviews heading",
       "default": "Loved Across Australia"
     },
+    {
+      "type": "header",
+      "content": "Size guides",
+      "info": "Only enter your supplier's real measurements. Leave empty to hide."
+    },
+    { "type": "richtext", "id": "size_guide_tee", "label": "T-shirt size guide" },
+    { "type": "richtext", "id": "size_guide_hoodie", "label": "Hoodie size guide" },
+    { "type": "richtext", "id": "size_guide_blanket", "label": "Blanket size guide" },
+    { "type": "richtext", "id": "size_guide_frame", "label": "Wall art size guide" },
     {
       "type": "header",
       "content": "Keepsake products"

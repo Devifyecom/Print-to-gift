@@ -45,14 +45,23 @@
   PTG.glow = (id) => PTG.GLOWS.find((g) => g.id === id) || PTG.GLOWS[0];
 
   /* ---------- colours ---------- */
+  /* The store's own colour names first (approximate garment colours), then general words for anything new.
+     Order matters: "Heather Navy" must be found before the plain "heather" rule. */
+  const COLOR_NAMES = {
+    black: '#1c1b1a', white: '#f5f3ee', charcoal: '#56565a', 'dark heather': '#3d3f43', 'sport grey': '#a8a9ad', 'ice grey': '#d6dadc', ash: '#d9d9d6',
+    red: '#c1121f', 'cardinal red': '#8a1f2d', 'cherry red': '#a80f35', maroon: '#561c2a', 'dark chocolate': '#382a25',
+    'heather navy': '#3a4362', navy: '#1f2a44', royal: '#21509f', 'light blue': '#a9c5e2', 'heather military green': '#5d6049',
+    'forest green': '#1f3b2c', 'light pink': '#efc8d1', sand: '#d6c6a5',
+  };
   const COLOR_MAP = [
-    [/espresso/, '#3b2a22'], [/dark heather/, '#45454a'], [/heather|ash/, '#aeaeb2'], [/royal/, '#2b4fa3'],
-    [/black|charcoal/, '#1c1b1a'], [/white|ivory/, '#f5f3ee'], [/navy|midnight/, '#1f2a5c'], [/forest|green|olive|sage/, '#1f4d34'],
-    [/beige|cream|sand|natural|oat|stone|tan/, '#e6dccb'], [/pink|rose|blush/, '#dba9b2'], [/grey|gray|slate/, '#8e8e8e'],
-    [/red|burgundy|maroon/, '#8a2430'], [/blue|sky|denim/, '#4a6fa5'], [/brown|chocolate|coffee/, '#5b4032'], [/yellow|mustard/, '#d9b13a'], [/orange|rust/, '#c4622d'], [/purple|lilac|lavender/, '#7b62a6'],
+    [/espresso/, '#3b2a22'], [/navy|midnight/, '#1f2a44'], [/green|olive|sage|forest/, '#1f4d34'], [/pink|rose|blush/, '#dba9b2'],
+    [/royal/, '#21509f'], [/red|cardinal|cherry/, '#b01a2b'], [/burgundy|maroon/, '#561c2a'], [/blue|sky|denim/, '#4a6fa5'],
+    [/black/, '#1c1b1a'], [/charcoal/, '#56565a'], [/white|ivory/, '#f5f3ee'], [/heather|ash/, '#aeaeb2'], [/grey|gray|slate/, '#8e8e8e'],
+    [/beige|cream|sand|natural|oat|stone|tan/, '#e6dccb'], [/brown|chocolate|coffee/, '#5b4032'], [/yellow|mustard/, '#d9b13a'], [/orange|rust/, '#c4622d'], [/purple|lilac|lavender/, '#7b62a6'],
   ];
   PTG.colorHex = function (name) {
-    const n = String(name || '').toLowerCase();
+    const n = String(name || '').trim().toLowerCase();
+    if (COLOR_NAMES[n]) return COLOR_NAMES[n];
     for (const [re, hex] of COLOR_MAP) if (re.test(n)) return hex;
     return '#cfcac2';
   };
