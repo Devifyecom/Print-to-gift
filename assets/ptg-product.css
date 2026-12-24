@@ -31,7 +31,7 @@
 .ptg-pdp__tabs button.is-on { background: var(--ptg-dark); color: #fff; }
 .ptg-pdp__chip { display: inline-block; margin: 14px 0 12px; background: #fff; border: 1px solid var(--ptg-border); border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600; }
 .ptg-pdp__stage { position: relative; background: #ecebe8; border-radius: 22px; padding: 12px 12px 34px; overflow: hidden; }
-.ptg-pdp__stage canvas { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 300px); min-height: 340px; aspect-ratio: 8 / 9; margin-inline: auto; border-radius: 14px; touch-action: pan-y; }
+.ptg-pdp__stage canvas { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 400px); min-height: 300px; aspect-ratio: 8 / 9; margin-inline: auto; border-radius: 14px; touch-action: pan-y; }
 .ptg-pdp__stage canvas.is-drag { cursor: grabbing; touch-action: none; }
 .ptg-pdp__stage canvas[hidden] { display: none; }
 .ptg-pdp__hint { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; font-size: 11px; color: var(--ptg-muted); }
