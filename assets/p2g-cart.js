@@ -36,25 +36,31 @@
   });
 })();
 
-/* p2g: "View Design" lightbox for cart lines that carry a design preview */
+/* p2g: "View your design" pop-up, for cart lines and the added-to-bag screen */
 (function () {
   'use strict';
   if (window.__p2gViewDesign) return; window.__p2gViewDesign = true;
-  function close() { var o = document.querySelector('.p2g-vd'); if (o) o.remove(); }
+  var opener = null;
+  function close() { var o = document.querySelector('.p2g-vd'); if (!o) return; o.remove(); if (opener && opener.isConnected) opener.focus(); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; if (tag === 'button') n.type = 'button'; return n; }
+  function figure(src, label) {
+    var f = el('figure', 'p2g-vd__fig'), pic = el('div', 'p2g-vd__pic'), img = el('img');
+    img.alt = 'Your design, ' + label.toLowerCase(); img.src = src;
+    pic.appendChild(img); f.appendChild(pic); f.appendChild(el('figcaption', '', label)); return f;
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-p2g-viewdesign]');
     if (!b) { if (e.target.classList && e.target.classList.contains('p2g-vd')) close(); return; }
-    e.preventDefault(); close();
-    var o = document.createElement('div'); o.className = 'p2g-vd'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
-    var card = document.createElement('div'); card.className = 'p2g-vd__card';
-    var x = document.createElement('button'); x.type = 'button'; x.className = 'p2g-vd__x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;'; x.addEventListener('click', close);
-    var img = document.createElement('img'); img.alt = 'Your design'; img.src = b.getAttribute('data-p2g-viewdesign');
-    card.appendChild(x); card.appendChild(img);
-    var p2 = b.getAttribute('data-p2g-preview2');
-    if (p2) { var img2 = document.createElement('img'); img2.alt = 'Your design (back)'; img2.src = p2; card.appendChild(img2); }
-    var print = b.getAttribute('data-p2g-print');
-    if (print) { var a = document.createElement('a'); a.href = print; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open print file'; card.appendChild(a); }
-    o.appendChild(card); document.body.appendChild(o);
+    e.preventDefault(); close(); opener = b;
+    var o = el('div', 'p2g-vd'), card = el('div', 'p2g-vd__card'), head = el('div', 'p2g-vd__head'), x = el('button', 'p2g-vd__x', '\u00d7'), done = el('button', 'p2g-vd__close', 'Close');
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Your design');
+    x.setAttribute('aria-label', 'Close'); x.addEventListener('click', close); done.addEventListener('click', close);
+    head.appendChild(el('h2', '', 'Your design')); head.appendChild(x); card.appendChild(head);
+    card.appendChild(figure(b.getAttribute('data-p2g-viewdesign'), 'Front'));
+    var back = b.getAttribute('data-p2g-preview2');
+    if (back) card.appendChild(figure(back, 'Back'));
+    var foot = el('div', 'p2g-vd__foot'); foot.appendChild(done); card.appendChild(foot);
+    o.appendChild(card); document.body.appendChild(o); x.focus();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
