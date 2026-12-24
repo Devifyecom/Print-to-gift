@@ -670,7 +670,7 @@
     await fontsReady(); await assetsReady(); await bgReady(design);
     const c = document.createElement('canvas'); c.width = w || 600; c.height = Math.round((w || 600) * 1.1);
     preview(c, Object.assign({}, design, { sample: false }), 'full');
-    const x = c.getContext('2d'); x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.restore(); // JPEG has no transparency: rounded corners would turn black
+    const x = c.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.restore(); // JPEG has no transparency: rounded corners would turn black
     return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.86));
   }
 
