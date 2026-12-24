@@ -139,7 +139,7 @@
             {%- endif -%}
           {%- endfor -%}
           {%- if p2g_has_design -%}
-            <button type="button" class="p2g-viewdesign" data-p2g-viewdesign="{{ item.properties._Preview }}" data-p2g-print="{{ item.properties['Print file'] }}" data-p2g-preview2="{{ item.properties._PreviewBack }}"><span class="p2g-viewdesign__pic"><img src="{{ item.properties._Preview }}" alt="" width="64" height="70" loading="lazy"></span><span class="p2g-viewdesign__text">View your design</span></button>
+            <button type="button" class="p2g-viewdesign" data-p2g-viewdesign="{{ item.properties._Preview }}" data-p2g-preview2="{{ item.properties._PreviewBack }}"><span class="p2g-viewdesign__pic"><img src="{{ item.properties._Preview }}" alt="" width="64" height="70" loading="lazy"></span><span class="p2g-viewdesign__text">View your design</span></button>
           {%- endif -%}
           <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
         {% endif %}

@@ -64,8 +64,8 @@
           previews[look] = await PTG.uploader.upload(await PTG.render.thumbnail(o.design(line.color, line.size), 600), 'preview', o.id, 'preview-' + o.kind + '.jpg');
         }
         const print = prints[shape];
-        // this theme's cart shows _Preview as the line image with a "View Design" button; 'Print file' stays visible at checkout and on the order
-        hidden = Object.assign({}, photos, { _artwork: print.art, _artwork_px: print.px, _config: print.config, _adjust: '[]', _Preview: previews[look], 'Print file': print.art });
+        // the cart shows _Preview with "View your design". Keys starting with _ are hidden at checkout and from the customer, but stay on the order in admin
+        hidden = Object.assign({}, photos, { _artwork: print.art, _artwork_px: print.px, _config: print.config, _adjust: '[]', _Preview: previews[look], '_Print file': print.art });
       }
       items.push({ id: line.id, quantity: line.qty, properties: Object.assign({}, o.extraProps, hidden, { _design_id: o.id, _bundle: total + '-pack-' + pct + 'pct' }) });
     }
