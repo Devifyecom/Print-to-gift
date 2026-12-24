@@ -3,7 +3,6 @@
 .ptg-ff *, .ptg-ff *::before, .ptg-ff *::after { box-sizing: border-box; }
 .ptg-ff button, .ptg-ff input, .ptg-ff select { font-family: inherit; font-size: inherit; letter-spacing: 0; }
 .ptg-ff button { color: #171717; }
-.ptg-ff button:hover { background-color: revert-layer; }
 
 /* top bar */
 .ptg-ff__bar { flex: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 6px; align-items: center; padding: calc(6px + env(safe-area-inset-top)) 8px 6px; background: #fff; border-bottom: 1px solid #e7e4df; }
