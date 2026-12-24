@@ -55,13 +55,13 @@
         if (!prints[shape]) {
           say(progress, 'Creating your print file…');
           const prod = await PTG.render.production(o.design(line.color, line.size));
-          const art = await PTG.uploader.upload(prod.blob, 'artwork', o.id, 'artwork-' + prod.width + 'x' + prod.height + '.png');
-          const config = await PTG.uploader.upload(new Blob([JSON.stringify(o.config(line, lines))], { type: 'application/json' }), 'config', o.id, 'design.json');
+          const art = await PTG.uploader.upload(prod.blob, 'artwork', o.id, 'artwork-' + o.kind + '-' + prod.width + 'x' + prod.height + '.png');
+          const config = await PTG.uploader.upload(new Blob([JSON.stringify(o.config(line, lines))], { type: 'application/json' }), 'config', o.id, 'design-' + o.kind + '-' + shape + '.json');
           prints[shape] = { art, config, px: prod.width + 'x' + prod.height };
         }
         if (!previews[look]) {
           say(progress, 'Making your cart picture…');
-          previews[look] = await PTG.uploader.upload(await PTG.render.thumbnail(o.design(line.color, line.size), 600), 'preview', o.id, 'preview.jpg');
+          previews[look] = await PTG.uploader.upload(await PTG.render.thumbnail(o.design(line.color, line.size), 600), 'preview', o.id, 'preview-' + o.kind + '.jpg');
         }
         const print = prints[shape];
         // this theme's cart shows _Preview as the line image with a "View Design" button; 'Print file' stays visible at checkout and on the order

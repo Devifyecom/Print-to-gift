@@ -144,6 +144,7 @@
     auto: autoCut,
     cut: cutBlob,
     layer,
+    gallery: () => PTG.gallery.open({ kind: S.kind, colorName: S.color, design: toDesign(S.color, sizeLabel()), layer }),
     bag: () => startOrder(),
     close: () => { if (dismissStudio) dismissStudio(); else closeStudio(); },
   };
@@ -182,23 +183,58 @@
   }
 
   /* ---------- what the cart needs: the same layers, shaped for one product colour and size ---------- */
-  function toDesign(color, size) {
-    return { kind: S.kind, sizeLabel: size, occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, bg: D.bg, colorHex: PTG.colorHex(color), free: { fade: D.fade !== false, layers: PTG.render.refit(D.layers, D, PTG.render.shapeFor(S.kind, size)) } };
+  function toDesign(color, size, kind = S.kind) {
+    return { kind, sizeLabel: size, occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, bg: D.bg, colorHex: PTG.colorHex(color), free: { fade: D.fade !== false, layers: PTG.render.refit(D.layers, D, PTG.render.shapeFor(kind, size)) } };
   }
-  function order(lines) {
+  function order(lines, kind = S.kind) {
     return {
       id: S.id,
+      kind,
       layers: D.layers,
       extraProps: Object.assign({ Design: 'Customised by the customer' }, D.bg ? { Background: 'Background ' + D.bg } : {}),
-      aspectFor: (size) => PTG.render.aspectFor(S.kind, size),
-      design: (color, size) => toDesign(color, size),
+      aspectFor: (size) => PTG.render.aspectFor(kind, size),
+      design: (color, size) => toDesign(color, size, kind),
       config(line, all) {
-        const d = toDesign(line.color, line.size);
-        return { version: 2, mode: 'free', designId: S.id, product: { handle: prod().handle, variantId: line.id, color: line.color, size: line.size }, lines: all.map((l) => ({ variantId: l.id, color: l.color, size: l.size, qty: l.qty })),
-          background: D.bg || null, softFade: D.fade !== false, printAspect: PTG.render.aspectFor(S.kind, line.size), createdAt: new Date().toISOString(), photos: [],
+        const d = toDesign(line.color, line.size, kind);
+        return { version: 2, mode: 'free', designId: S.id, product: { handle: PRODUCTS[kind].handle, variantId: line.id, color: line.color, size: line.size }, lines: all.map((l) => ({ variantId: l.id, color: l.color, size: l.size, qty: l.qty })),
+          background: D.bg || null, softFade: D.fade !== false, printAspect: PTG.render.aspectFor(kind, line.size), createdAt: new Date().toISOString(), photos: [],
           layers: d.free.layers.map((l) => (l.k === 'text' ? { type: 'text', text: l.text, x: l.x, y: l.y, size: l.size, rot: l.rot || 0, color: l.color, font: l.font, outline: !!l.outline } : { type: 'image', url: l.remoteUrl, name: l.name, x: l.x, y: l.y, w: l.w, fit: l.fit || null, rot: l.rot || 0, flip: !!l.flip })) };
       },
     };
+  }
+
+  /* ---------- after the bag: the same design on the other products ---------- */
+  function offerItem(kind) {
+    const p = PRODUCTS[kind], ci = colorIdx(p), si = sizeIdx(p), options = [], start = {};
+    if (ci >= 0) { const colors = colorsOf(p); options.push({ key: 'color', label: 'Colour', values: colors }); start.color = colors.includes(S.wanted || S.color) ? (S.wanted || S.color) : colors.includes(S.color) ? S.color : defColor(p); }
+    if (si >= 0) { const sizes = sizesOf(p); options.push({ key: 'size', label: 'Size', values: sizes, ask: sizes.length > 1 }); if (sizes.length === 1) start.size = sizes[0]; }
+    extraIdx(p).forEach((i) => { const values = uniq(p, i); options.push({ key: 'o' + i, label: optName(p.options[i]), values }); start['o' + i] = values[0]; });
+    return { kind, name: NAMES[kind], options, start };
+  }
+  function offerLine(kind, pick) {
+    const p = PRODUCTS[kind], extras = {}; extraIdx(p).forEach((i) => { extras[i] = pick['o' + i]; });
+    const list = match(p, pick.color || null, pick.size || null, extras), v = list.find((x) => x.available) || list[0];
+    if (!v) return null;
+    return { v, id: v.id, qty: 1, color: pick.color || null, size: pick.size || (sizesOf(p).includes('L') ? 'L' : sizesOf(p)[0]) || v.title };
+  }
+  function offerPreview(kind, pick) {
+    const line = offerLine(kind, pick), cv = document.createElement('canvas'); cv.width = 260; cv.height = 293;
+    PTG.render.preview(cv, toDesign(line.color, line.size, kind), 'full');
+    return cv;
+  }
+  function showOffer(box) {
+    const first = S.kind, others = KINDS.filter((k) => k !== first && k !== 'towel' && PRODUCTS[k].variants.some((v) => v.available));
+    const wanted = first === 'tee' ? others : others.filter((k) => k !== 'tee').concat(others.filter((k) => k === 'tee'));
+    if (!wanted.length) return;
+    PTG.offer.render(box, {
+      first,
+      items: wanted.map(offerItem),
+      variant: (kind, pick) => { const l = offerLine(kind, pick); return l && l.v; },
+      from: (kind) => { const l = PRODUCTS[kind].variants.filter((v) => v.available); return l.length ? Math.min.apply(null, l.map((v) => v.price)) : null; },
+      preview: offerPreview,
+      soft: (kind, pick) => { const l = offerLine(kind, pick); return !!l && PTG.studio.isSoft(toDesign(l.color, l.size, kind).free.layers, kind, [l.size]); },
+      add: async (kind, pick, progress) => { const l = offerLine(kind, pick); await PTG.cart.addDesign(order([l], kind), [l], progress); save(); },
+    });
   }
 
   /* ---------- before the bag: 1 review + rights, 2 sizes + quantities (colour comes from the studio), 3 added ---------- */
@@ -256,7 +292,7 @@
           : '<button type="button" class="ptg-cf__ln" data-cf="another">+ Add another colour (group orders)</button>';
         h += '<div class="ptg-cf__pics" data-cf-pics></div>';
       } else {
-        h += '<div class="ptg-cf__ok"><span class="ptg-cf__tick">✓</span><div><b>Your design is in the bag</b><div class="ptg-cf__row"><span class="ptg-cf__thumb" data-cf-pic></span><span><strong>' + esc(p.title) + '</strong><small>' + done.map((l) => [l.color, l.size].filter(Boolean).map(esc).join(' / ') + ' × ' + l.qty).join('<br>') + '</small></span></div></div></div>';
+        h += '<div class="ptg-cf__ok"><span class="ptg-cf__tick">✓</span><div><b>Your design is in the bag</b><div class="ptg-cf__row"><span class="ptg-cf__thumb" data-cf-pic></span><span><strong>' + esc(p.title) + '</strong><small>' + done.map((l) => [l.color, l.size].filter(Boolean).map(esc).join(' / ') + ' × ' + l.qty).join('<br>') + '</small></span></div></div></div>' + (root.querySelector('[data-pdp-warn]') ? '<p class="ptg-warn">' + root.querySelector('[data-pdp-warn]').innerHTML + '</p>' : '') + '<div class="ptg-off" data-cf-offer></div>';
       }
       h += '</div><div class="ptg-cf__foot">';
       if (step === 2) {
@@ -267,13 +303,14 @@
       }
       if (msg) h += '<p class="ptg-cf__err" role="alert">' + esc(msg) + '</p>';
       const warn = root.querySelector('[data-pdp-warn]'); // same warning beside every order button
-      if (warn) h += '<p class="ptg-warn">' + warn.innerHTML + '</p>';
+      if (warn && step !== 3) h += '<p class="ptg-warn">' + warn.innerHTML + '</p>';
       if (step === 1) h += '<button type="button" class="ptg-cf__go" data-cf="next" disabled>Continue</button><button type="button" class="ptg-cf__ln" data-cf="close">Go back and edit</button>';
       else if (step === 2) h += '<button type="button" class="ptg-cf__go" data-cf="add"' + (busy || !units() ? ' disabled' : '') + '>' + (busy ? 'Working…' : 'Add to bag') + '</button>';
-      else h += '<a class="ptg-cf__go" href="' + esc(PTG.catalog.routes.cart) + '">View bag</a><div class="ptg-cf__two"><button type="button" class="ptg-cf__ln" data-cf="close">Keep editing</button><button type="button" class="ptg-cf__ln" data-cf="new">Start a new design</button></div>';
+      else h += '<a class="ptg-cf__go" data-cf-checkout href="' + esc((PTG.catalog.routes.root || '/').replace(/\/$/, '') + '/checkout') + '">No thanks, continue to checkout</a><div class="ptg-cf__two"><a class="ptg-cf__ln" href="' + esc(PTG.catalog.routes.cart) + '">View bag</a><button type="button" class="ptg-cf__ln" data-cf="close">Keep editing</button><button type="button" class="ptg-cf__ln" data-cf="new">Start a new design</button></div>';
       el.innerHTML = h + '</div></div>';
       el.querySelector('.ptg-cf__body').scrollTop = top;
       const pic = el.querySelector('[data-cf-pic]'); if (pic) pic.appendChild(preview(S.color, sizeLabel(), step === 3 ? 160 : 520));
+      const offerBox = el.querySelector('[data-cf-offer]'); if (offerBox) showOffer(offerBox);
       const pics = el.querySelector('[data-cf-pics]');
       if (pics) shapes().forEach((l) => { const box = document.createElement('div'); box.className = 'ptg-cf__pic'; box.appendChild(preview(l.color, l.size, 320)); pics.appendChild(box); });
     }
@@ -345,5 +382,5 @@
     }
   }
   // the catalog / renderer scripts can load after this one: wait for them
-  (function wait() { if (PTG.render && PTG.uploader && PTG.cart && PTG.studio && PTG.catalog && PTG.occasion) start(); else setTimeout(wait, 50); })();
+  (function wait() { if (PTG.render && PTG.uploader && PTG.cart && PTG.studio && PTG.offer && PTG.gallery && PTG.catalog && PTG.occasion) start(); else setTimeout(wait, 50); })();
 })();

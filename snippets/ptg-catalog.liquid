@@ -7,7 +7,11 @@
   {
     "currency": {{ cart.currency.iso_code | json }},
     "locale": {{ request.locale.iso_code | json }},
-    "routes": { "cartAdd": {{ routes.cart_add_url | json }}, "cart": {{ routes.cart_url | json }} },
+    "routes": { "root": {{ routes.root_url | json }}, "cartAdd": {{ routes.cart_add_url | json }}, "cart": {{ routes.cart_url | json }} },
+    {%- comment -%} the end time is read in the store's time zone (Sydney) {%- endcomment -%}
+    {%- assign offer_ends = 0 -%}
+    {%- if s.ptg_offer_ends != blank -%}{%- assign offer_ends = s.ptg_offer_ends | date: '%s' | plus: 0 -%}{%- endif -%}
+    "offer": { "code": {{ s.ptg_offer_code | default: '' | strip | upcase | json }}, "pct": {{ s.ptg_offer_pct | default: 0 }}, "ends": {{ offer_ends }} },
     "rules": {
       "tiers": [
         { "min": 4, "pct": {{ s.ptg_tier4_pct | default: 10 }} },

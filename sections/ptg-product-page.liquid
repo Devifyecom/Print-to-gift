@@ -141,11 +141,28 @@
 </section>
 
 {% render 'ptg-catalog', s: section.settings %}
+<script type="application/json" data-pdp-views>
+  [
+    {%- assign view_n = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'view_photo' and block.settings.image != blank -%}
+        {%- if view_n > 0 -%},{%- endif -%}
+        {%- assign view_n = view_n | plus: 1 -%}
+        { "kind": {{ block.settings.kind | json }}, "view": {{ block.settings.view | json }}, "color": {{ block.settings.color | json }},
+          "image": {{ block.settings.image | image_url: width: 1200 | json }},
+          "mask": {% if block.settings.mask != blank %}{{ block.settings.mask | image_url: width: 1200, format: 'png' | json }}{% else %}null{% endif %},
+          "x": {{ block.settings.x }}, "y": {{ block.settings.y }}, "w": {{ block.settings.w }}, "rot": {{ block.settings.rot }} }
+      {%- endif -%}
+    {%- endfor -%}
+  ]
+</script>
 <script src="{{ 'ptg-core.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-renderer.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-uploader.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-cutout.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-offer.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'ptg-gallery.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-freeform.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'ptg-product.js' | asset_url }}" defer="defer"></script>
 
@@ -224,10 +241,26 @@
       "content": "Size guides",
       "info": "Only enter your supplier's real measurements. Leave empty to hide."
     },
-    { "type": "richtext", "id": "size_guide_tee", "label": "T-shirt size guide" },
-    { "type": "richtext", "id": "size_guide_hoodie", "label": "Hoodie size guide" },
-    { "type": "richtext", "id": "size_guide_blanket", "label": "Blanket size guide" },
-    { "type": "richtext", "id": "size_guide_frame", "label": "Wall art size guide" },
+    {
+      "type": "richtext",
+      "id": "size_guide_tee",
+      "label": "T-shirt size guide"
+    },
+    {
+      "type": "richtext",
+      "id": "size_guide_hoodie",
+      "label": "Hoodie size guide"
+    },
+    {
+      "type": "richtext",
+      "id": "size_guide_blanket",
+      "label": "Blanket size guide"
+    },
+    {
+      "type": "richtext",
+      "id": "size_guide_frame",
+      "label": "Wall art size guide"
+    },
     {
       "type": "header",
       "content": "Keepsake products"
@@ -347,6 +380,32 @@
       "id": "warn_text",
       "label": "Warning text",
       "default": "Look closely at the faces, spelling, size and colour. We can’t change a design once printing starts, or take it back for a change of mind. If it arrives faulty or wrong, we’ll fix it."
+    },
+    {
+      "type": "header",
+      "content": "Offer after Add to bag",
+      "info": "Needs a matching Shopify discount code for each product (CODE-TEE, CODE-HOODIE, CODE-BLANKET, CODE-FRAME) with the same end time. Leave the code empty to show no discount."
+    },
+    {
+      "type": "text",
+      "id": "ptg_offer_code",
+      "label": "Discount code prefix"
+    },
+    {
+      "type": "range",
+      "id": "ptg_offer_pct",
+      "label": "Percent off the second product",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 10,
+      "unit": "%"
+    },
+    {
+      "type": "text",
+      "id": "ptg_offer_ends",
+      "label": "Offer ends (Sydney time)",
+      "info": "Year-month-day hour:minute, for example 2027-01-10 23:59"
     }
   ],
   "blocks": [
@@ -412,6 +471,122 @@
           "id": "verified",
           "label": "Verified buyer (only if this customer really ordered)",
           "default": false
+        }
+      ]
+    },
+    {
+      "type": "view_photo",
+      "name": "Gallery photo",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Blank garment photo",
+          "info": "Use only photos you have the right to use, of the garment you sell."
+        },
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Product",
+          "default": "tee",
+          "options": [
+            {
+              "value": "tee",
+              "label": "T-shirt"
+            },
+            {
+              "value": "hoodie",
+              "label": "Hoodie"
+            },
+            {
+              "value": "blanket",
+              "label": "Blanket"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "view",
+          "label": "View",
+          "default": "standing",
+          "options": [
+            {
+              "value": "standing",
+              "label": "Person standing"
+            },
+            {
+              "value": "sitting",
+              "label": "Person sitting"
+            },
+            {
+              "value": "folded",
+              "label": "Folded"
+            },
+            {
+              "value": "flat",
+              "label": "Flat front"
+            },
+            {
+              "value": "close",
+              "label": "Close-up"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "color",
+          "label": "Garment colour in this photo",
+          "info": "The colour name exactly as in the store. Leave empty for a white garment with a mask, which is recoloured for every colour."
+        },
+        {
+          "type": "image_picker",
+          "id": "mask",
+          "label": "Garment mask (optional)",
+          "info": "Same size as the photo: white where the garment is, black elsewhere."
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Print centre, across",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Print top, down",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 30,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "w",
+          "label": "Print width",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "default": 30,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "rot",
+          "label": "Print tilt",
+          "min": -30,
+          "max": 30,
+          "step": 1,
+          "default": 0,
+          "unit": "°"
         }
       ]
     }
