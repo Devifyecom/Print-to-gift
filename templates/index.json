@@ -75,14 +75,23 @@
         "cta2": "Make One for Me",
         "cta2_target": "p2g-choose-product",
         "cta1_link": "",
+        "price_product": "custom-bootleg-t-shirt",
+        "price_label": "T-shirts from",
+        "caption": "Your photos. Their big star moment.",
         "bg": "#faf9f6",
         "ink": "#141414",
         "accent": "#c83e2b",
         "pt": 48,
-        "pb": 56,
-        "price_product": "custom-bootleg-t-shirt",
-        "price_label": "T-shirts from",
-        "caption": "Your photos. Their big star moment."
+        "pb": 56
+      }
+    },
+    "boring": {
+      "type": "p2g-band",
+      "settings": {
+        "heading": "Stop Giving Boring Gifts",
+        "text": "Flowers fade and chocolates disappear. Give them their <strong>favourite memories</strong>, something that says you <strong>really know</strong> them.",
+        "cta": "Make Their Special Gift",
+        "link": "#p2g-choose-product"
       }
     },
     "how": {
@@ -172,21 +181,9 @@
             "type": "tee",
             "title": "The Superstar Tee",
             "spec": "Do not just give a tee. Give them their <strong>favourite faces</strong> and watch them feel like a <strong>star</strong> the moment they <strong>see</strong> it.",
+            "cta": "Make This Tee",
             "price_label": "",
-            "image_url": "",
-            "cta": "Make This Tee"
-          }
-        },
-        "canvas_1": {
-          "type": "canvas",
-          "settings": {
-            "product": "custom-bootleg-hoodie",
-            "type": "hoodie",
-            "title": "The Superstar Hoodie",
-            "spec": "For cold mornings and <strong>missing you</strong> days, keep the people they <strong>love</strong> right over their <strong>heart</strong>.",
-            "price_label": "",
-            "image_url": "",
-            "cta": "Make This Hoodie"
+            "image_url": ""
           }
         },
         "canvas_3": {
@@ -196,9 +193,21 @@
             "type": "blanket",
             "title": "The Big Hug Blanket",
             "spec": "You cannot be there every night. This <strong>warm hug</strong> of <strong>memories</strong> can keep them <strong>close</strong> to you.",
+            "cta": "Make This Blanket",
             "price_label": "",
-            "image_url": "",
-            "cta": "Make This Blanket"
+            "image_url": ""
+          }
+        },
+        "canvas_1": {
+          "type": "canvas",
+          "settings": {
+            "product": "custom-bootleg-hoodie",
+            "type": "hoodie",
+            "title": "The Superstar Hoodie",
+            "spec": "For cold mornings and <strong>missing you</strong> days, keep the people they <strong>love</strong> right over their <strong>heart</strong>.",
+            "cta": "Make This Hoodie",
+            "price_label": "",
+            "image_url": ""
           }
         },
         "canvas_2": {
@@ -208,9 +217,9 @@
             "type": "blanket",
             "title": "The Star Wall Frame",
             "spec": "Some moments are too <strong>precious</strong> to stay on a phone. Put them where they can <strong>smile</strong> every <strong>day</strong>.",
+            "cta": "Make This Frame",
             "price_label": "",
-            "image_url": "",
-            "cta": "Make This Frame"
+            "image_url": ""
           }
         }
       },
@@ -232,8 +241,117 @@
         "border": "#e7e5e4",
         "accent": "#c83e2b",
         "fabric": "#2b2b2d",
+        "per_row": 4,
         "pt": 56,
         "pb": 56
+      }
+    },
+    "gift_ideas": {
+      "type": "p2g-gift-ideas",
+      "blocks": {
+        "wedding": {
+          "type": "idea",
+          "settings": {
+            "title": "Newly married?",
+            "text": "The party ends, but the <strong>love</strong> goes on. Put their <strong>big day</strong> on a blanket they can <strong>share</strong>.",
+            "asset": "p2g-moment-wedding.jpg",
+            "alt": "Sample design: Newly married",
+            "product": "custom-bootleg-blanket",
+            "moment": "wedding"
+          }
+        },
+        "mate": {
+          "type": "idea",
+          "settings": {
+            "title": "Got a handsome mate?",
+            "text": "Put him on a tee and let him <strong>feel like a celebrity</strong>. Watch that <strong>proud</strong> smile.",
+            "asset": "p2g-moment-best-friend.jpg",
+            "alt": "Sample design: Got a handsome mate",
+            "product": "custom-bootleg-t-shirt",
+            "moment": "best-friend"
+          }
+        },
+        "bestie": {
+          "type": "idea",
+          "settings": {
+            "title": "Does she know she is a star?",
+            "text": "Show her. Put her <strong>best photos</strong> on a tee and let her <strong>shine</strong> with <strong>pride</strong>.",
+            "asset": "p2g-moment-partner.jpg",
+            "alt": "Sample design: Does she know she is a star",
+            "product": "custom-bootleg-t-shirt",
+            "moment": "best-friend"
+          }
+        },
+        "birthday": {
+          "type": "idea",
+          "settings": {
+            "title": "Birthday coming?",
+            "text": "Anyone can buy a present. You can give <strong>old memories</strong> and one <strong>big surprise</strong>.",
+            "asset": "p2g-moment-kids-birthday.jpg",
+            "alt": "Sample design: Birthday coming",
+            "product": "",
+            "moment": ""
+          }
+        },
+        "parents": {
+          "type": "idea",
+          "settings": {
+            "title": "Parents’ anniversary?",
+            "text": "Bring back their <strong>wedding day</strong> and remind them where your <strong>family</strong> began.",
+            "asset": "p2g-moment-anniversary.jpg",
+            "alt": "Sample design: Parents’ anniversary",
+            "product": "custom-bootleg-blanket",
+            "moment": "anniversary"
+          }
+        },
+        "mum": {
+          "type": "idea",
+          "settings": {
+            "title": "Mum’s birthday?",
+            "text": "Wrap her in <strong>family memories</strong>, so she feels <strong>loved</strong> every time she <strong>cuddles</strong> up.",
+            "asset": "p2g-moment-maternity.jpg",
+            "alt": "Sample design: Mum’s birthday",
+            "product": "custom-bootleg-blanket",
+            "moment": "family"
+          }
+        },
+        "dad": {
+          "type": "idea",
+          "settings": {
+            "title": "Dad’s birthday?",
+            "text": "Put his <strong>proudest moments</strong> on a tee and make him the <strong>star</strong> of the <strong>day</strong>.",
+            "asset": "p2g-moment-grandparents.jpg",
+            "alt": "Sample design: Dad’s birthday",
+            "product": "custom-bootleg-t-shirt",
+            "moment": "family"
+          }
+        },
+        "pets": {
+          "type": "idea",
+          "settings": {
+            "title": "Love your furry mate?",
+            "text": "Keep that <strong>cute face</strong> close and <strong>smile</strong> every time you <strong>see</strong> it.",
+            "asset": "p2g-moment-pets.jpg",
+            "alt": "Sample design: Love your furry mate",
+            "product": "custom-bootleg-t-shirt",
+            "moment": "pets"
+          }
+        }
+      },
+      "block_order": [
+        "wedding",
+        "mate",
+        "bestie",
+        "birthday",
+        "parents",
+        "mum",
+        "dad",
+        "pets"
+      ],
+      "settings": {
+        "heading": "Gift Ideas They Will Never Expect",
+        "sub": "Money can buy almost anything. <strong>Your memories</strong> make this one <strong>priceless</strong>.",
+        "cta": "Make This Gift"
       }
     },
     "p2g_product_studio_GHGhDm": {
@@ -555,7 +673,9 @@
             "caption": "They will not stay little for long. Hold their <strong>happiest smiles</strong> and tell them they are your <strong>biggest star</strong>.",
             "asset": "p2g-moment-kids-birthday.jpg",
             "image_url": "",
-            "alt": "Our Little Superstar sample design"
+            "alt": "Our Little Superstar sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_1": {
@@ -567,7 +687,9 @@
             "caption": "Tiny hands grow so fast. Give the new parents a <strong>gift for the soul</strong> that keeps these <strong>first days</strong> close.",
             "asset": "p2g-moment-newborn.jpg",
             "image_url": "",
-            "alt": "A Star Is Born sample design"
+            "alt": "A Star Is Born sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_6": {
@@ -579,7 +701,9 @@
             "caption": "Make the mum-to-be feel <strong>beautiful</strong> and <strong>loved</strong> while she waits to meet her <strong>little miracle</strong>.",
             "asset": "p2g-moment-maternity.jpg",
             "image_url": "",
-            "alt": "A Little Star Is Coming sample design"
+            "alt": "A Little Star Is Coming sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_man": {
@@ -591,7 +715,9 @@
             "caption": "Show him he is still your <strong>favourite star</strong> with a gift full of the <strong>love</strong> you <strong>share</strong>.",
             "asset": "p2g-moment-partner.jpg",
             "image_url": "",
-            "alt": "My Leading Man sample design"
+            "alt": "My Leading Man sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_8": {
@@ -603,7 +729,9 @@
             "caption": "Make her feel like a <strong>Hollywood queen</strong> and let her know she is <strong>truly adored</strong>.",
             "asset": "p2g-moment-partner.jpg",
             "image_url": "",
-            "alt": "My Leading Lady sample design"
+            "alt": "My Leading Lady sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_3": {
@@ -615,7 +743,9 @@
             "caption": "Remember the day you knew. Turn your years together into a gift that may bring <strong>happy tears</strong> and <strong>sweet memories</strong>.",
             "asset": "p2g-moment-anniversary.jpg",
             "image_url": "",
-            "alt": "Our Love Story sample design"
+            "alt": "Our Love Story sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_dad": {
@@ -627,7 +757,9 @@
             "caption": "He may not say much. But seeing these <strong>memories</strong> can show him how <strong>proud</strong> you are to be <strong>his</strong>.",
             "asset": "p2g-moment-family.jpg",
             "image_url": "",
-            "alt": "Dad, You Are the Star sample design"
+            "alt": "Dad, You Are the Star sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_mum": {
@@ -639,7 +771,9 @@
             "caption": "She always puts <strong>everyone</strong> first. Today, make <strong>her</strong> the star and show her she is <strong>deeply loved</strong>.",
             "asset": "p2g-moment-family.jpg",
             "image_url": "",
-            "alt": "Mum Is the Superstar sample design"
+            "alt": "Mum Is the Superstar sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_7": {
@@ -651,7 +785,9 @@
             "caption": "Every visit matters. Give Nan and Pop the faces they <strong>love most</strong>, so they feel <strong>close</strong> even when you are <strong>away</strong>.",
             "asset": "p2g-moment-grandparents.jpg",
             "image_url": "",
-            "alt": "Our Family Legends sample design"
+            "alt": "Our Family Legends sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_2": {
@@ -663,7 +799,9 @@
             "caption": "Turn your <strong>funny moments</strong> into a gift that makes your best friend <strong>laugh</strong>, then cry <strong>happy tears</strong>.",
             "asset": "p2g-moment-best-friend.jpg",
             "image_url": "",
-            "alt": "Famous Friends sample design"
+            "alt": "Famous Friends sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_self": {
@@ -689,7 +827,9 @@
             "caption": "Keep your <strong>best little mate</strong> close with a gift full of their <strong>cute face</strong> and <strong>happy memories</strong>.",
             "asset": "p2g-moment-pets.jpg",
             "image_url": "",
-            "alt": "Our Furry Superstar sample design"
+            "alt": "Our Furry Superstar sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_5": {
@@ -701,7 +841,9 @@
             "caption": "Keep your <strong>happy tears</strong> and <strong>first dance</strong> close.",
             "asset": "p2g-moment-wedding.jpg",
             "image_url": "",
-            "alt": "Our Big Day sample design"
+            "alt": "Our Big Day sample design",
+            "cta": "",
+            "feature": false
           }
         },
         "occasion_10": {
@@ -713,7 +855,9 @@
             "caption": "Put <strong>everyone you love</strong> in one <strong>happy</strong> picture.",
             "asset": "p2g-moment-family.jpg",
             "image_url": "",
-            "alt": "Our Famous Family sample design"
+            "alt": "Our Famous Family sample design",
+            "cta": "",
+            "feature": false
           }
         }
       },
@@ -733,6 +877,7 @@
         "occasion_5",
         "occasion_10"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Who Is Your Superstar?",
@@ -760,7 +905,8 @@
             "name": "Set of two",
             "tag": "Two gifts, matching or mixed.",
             "features": "",
-            "highlight": false
+            "highlight": false,
+            "badge": ""
           }
         },
         "tier_2": {
@@ -771,7 +917,8 @@
             "name": "Set of four or more",
             "tag": "For families and groups. Mix designs, colours and sizes.",
             "features": "",
-            "highlight": true
+            "highlight": true,
+            "badge": ""
           }
         }
       },
@@ -995,122 +1142,6 @@
         "background_color": "#faf8f5",
         "margin-top": 100,
         "margin-bottom": 100
-      }
-    },
-    "boring": {
-      "type": "p2g-band",
-      "settings": {
-        "heading": "Stop Giving Boring Gifts",
-        "text": "Flowers fade and chocolates disappear. Give them their <strong>favourite memories</strong>, something that says you <strong>really know</strong> them.",
-        "cta": "Make Their Special Gift",
-        "link": "#p2g-choose-product"
-      }
-    },
-    "gift_ideas": {
-      "type": "p2g-gift-ideas",
-      "blocks": {
-        "wedding": {
-          "type": "idea",
-          "settings": {
-            "title": "Newly married?",
-            "text": "The party ends, but the <strong>love</strong> goes on. Put their <strong>big day</strong> on a blanket they can <strong>share</strong>.",
-            "moment": "wedding",
-            "asset": "p2g-moment-wedding.jpg",
-            "alt": "Sample design: Newly married",
-            "product": "custom-bootleg-blanket"
-          }
-        },
-        "mate": {
-          "type": "idea",
-          "settings": {
-            "title": "Got a handsome mate?",
-            "text": "Put him on a tee and let him <strong>feel like a celebrity</strong>. Watch that <strong>proud</strong> smile.",
-            "moment": "best-friend",
-            "asset": "p2g-moment-best-friend.jpg",
-            "alt": "Sample design: Got a handsome mate",
-            "product": "custom-bootleg-t-shirt"
-          }
-        },
-        "bestie": {
-          "type": "idea",
-          "settings": {
-            "title": "Does she know she is a star?",
-            "text": "Show her. Put her <strong>best photos</strong> on a tee and let her <strong>shine</strong> with <strong>pride</strong>.",
-            "moment": "best-friend",
-            "asset": "p2g-moment-partner.jpg",
-            "alt": "Sample design: Does she know she is a star",
-            "product": "custom-bootleg-t-shirt"
-          }
-        },
-        "birthday": {
-          "type": "idea",
-          "settings": {
-            "title": "Birthday coming?",
-            "text": "Anyone can buy a present. You can give <strong>old memories</strong> and one <strong>big surprise</strong>.",
-            "moment": "",
-            "asset": "p2g-moment-kids-birthday.jpg",
-            "alt": "Sample design: Birthday coming"
-          }
-        },
-        "parents": {
-          "type": "idea",
-          "settings": {
-            "title": "Parents’ anniversary?",
-            "text": "Bring back their <strong>wedding day</strong> and remind them where your <strong>family</strong> began.",
-            "moment": "anniversary",
-            "asset": "p2g-moment-anniversary.jpg",
-            "alt": "Sample design: Parents’ anniversary",
-            "product": "custom-bootleg-blanket"
-          }
-        },
-        "mum": {
-          "type": "idea",
-          "settings": {
-            "title": "Mum’s birthday?",
-            "text": "Wrap her in <strong>family memories</strong>, so she feels <strong>loved</strong> every time she <strong>cuddles</strong> up.",
-            "moment": "family",
-            "asset": "p2g-moment-maternity.jpg",
-            "alt": "Sample design: Mum’s birthday",
-            "product": "custom-bootleg-blanket"
-          }
-        },
-        "dad": {
-          "type": "idea",
-          "settings": {
-            "title": "Dad’s birthday?",
-            "text": "Put his <strong>proudest moments</strong> on a tee and make him the <strong>star</strong> of the <strong>day</strong>.",
-            "moment": "family",
-            "asset": "p2g-moment-grandparents.jpg",
-            "alt": "Sample design: Dad’s birthday",
-            "product": "custom-bootleg-t-shirt"
-          }
-        },
-        "pets": {
-          "type": "idea",
-          "settings": {
-            "title": "Love your furry mate?",
-            "text": "Keep that <strong>cute face</strong> close and <strong>smile</strong> every time you <strong>see</strong> it.",
-            "moment": "pets",
-            "asset": "p2g-moment-pets.jpg",
-            "alt": "Sample design: Love your furry mate",
-            "product": "custom-bootleg-t-shirt"
-          }
-        }
-      },
-      "block_order": [
-        "wedding",
-        "mate",
-        "bestie",
-        "birthday",
-        "parents",
-        "mum",
-        "dad",
-        "pets"
-      ],
-      "settings": {
-        "heading": "Gift Ideas They Will Never Expect",
-        "sub": "Money can buy almost anything. <strong>Your memories</strong> make this one <strong>priceless</strong>.",
-        "cta": "Make This Gift"
       }
     }
   },
