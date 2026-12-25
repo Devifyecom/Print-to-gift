@@ -146,7 +146,7 @@
           '<div class="ptg-ff__stagewrap" data-ff-wrap><div class="ptg-ff__stage" data-ff-stage><canvas data-ff-pvcanvas width="1000" height="1125" aria-label="Preview of your design"></canvas>' +
             '<div class="ptg-ff__area" data-ff-area hidden></div><div class="ptg-ff__sel" data-ff-sel hidden><i data-h="rot" class="ptg-ff__h ptg-ff__h--rot" aria-label="Rotate"></i><i data-h="size" class="ptg-ff__h ptg-ff__h--size" aria-label="Resize"></i></div>' +
             '<button type="button" class="ptg-ff__replace" data-ff="replace" hidden>Replace</button></div>' +
-            '<button type="button" class="ptg-ff__zoom ptg-ff__more" data-ff="gallery">More views</button><span class="ptg-ff__scale" data-ff-scale></span><button type="button" class="ptg-ff__zoom" data-ff="view" aria-pressed="false">Close-up</button></div>' +
+            '<button type="button" class="ptg-ff__zoom ptg-ff__preview" data-ff="gallery">Preview</button><span class="ptg-ff__scale" data-ff-scale></span><button type="button" class="ptg-ff__zoom" data-ff="view" aria-pressed="false">Close-up</button></div>' +
           '<div class="ptg-ff__colors" data-ff-colorbar><div class="ptg-ff__colorhead"><span data-ff-colorname></span><button type="button" data-ff="compare">Compare colours</button></div><div class="ptg-ff__swatches" data-ff-swatches role="radiogroup" aria-label="Colour"></div></div>' +
           '<p class="ptg-ff__warn" data-ff-warn role="status" hidden>Some text may be hard to read on this colour. Try another colour, or change the text colour.</p>' +
           '<div class="ptg-ff__price"><b data-ff-price></b><button type="button" data-ff="details">Price, delivery &amp; details</button></div>' +

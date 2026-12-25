@@ -171,7 +171,6 @@
 @media (max-width: 420px) { .ptg-cf__body { padding-inline: 14px; } .ptg-cf__foot { padding-inline: 14px; } }
 
 /* more views of the design */
-.ptg-ff .ptg-ff__more { left: 8px; right: auto; }
 .ptg-gal { position: fixed; inset: 0; z-index: 2100; background: #f3f2ee; display: flex; flex-direction: column; font-family: var(--ptg-sans, system-ui, sans-serif); color: #171717; padding-bottom: env(safe-area-inset-bottom); }
 .ptg-gal__bar { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #fff; }
 .ptg-gal__bar button { border: 0; background: #eee; color: #171717; width: 40px; height: 40px; border-radius: 12px; font-size: 18px; cursor: pointer; }
@@ -199,7 +198,6 @@
 /* the theme styles buttons as spaced capitals */
 .ptg-gal button, .ptg-off button, .ptg-ff__zoom { text-transform: none; letter-spacing: normal; min-height: 0; min-width: 0; line-height: 1.3; }
 .ptg-ff .ptg-ff__zoom { right: calc(var(--ff-side, 0px) + 8px); bottom: calc(var(--ff-under, 0px) + 8px); }
-.ptg-ff .ptg-ff__more { left: calc(var(--ff-side, 0px) + 8px); right: auto; }
 
 /* brand fix list */
 .ptg-ff__foot { flex: none; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #e7e4df; }
@@ -215,3 +213,6 @@
 .ptg-cf__go { background: #c83e2b; }
 .ptg-cf button.ptg-cf__go:hover, .ptg-cf a.ptg-cf__go:hover { background: #d9381e; color: #fff; }
 .ptg-ff__opt { margin: 6px 0; font-size: 13px; color: #686868; }
+/* Preview: the top right corner of the shirt picture, matching Close-up below it */
+.ptg-ff .ptg-ff__preview { top: calc(var(--ff-under, 0px) + 8px); bottom: auto; }
+@media (max-width: 859px) { .ptg-ff .ptg-ff__scale { left: calc(var(--ff-side, 0px) + 10px); transform: none; top: 20px; max-width: calc(100% - 2 * var(--ff-side, 0px) - 110px); white-space: normal; } }
