@@ -289,15 +289,17 @@
     });
   }
 
-  /** Painted on its own canvas, then faded out in an oval so a backdrop never prints as a box on a garment. */
+  /** Painted on its own canvas, then feathered along the four edges: it fills the print area but never prints as a hard box. */
   function softEdged(W, H, paint) {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'); paint(x);
     x.globalCompositeOperation = 'destination-in';
-    x.translate(W / 2, H / 2); x.scale(W / 2, H / 2);
-    const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
-    [[0, 1], [0.55, 1], [0.66, 0.85], [0.76, 0.57], [0.86, 0.28], [0.94, 0.08], [1, 0]].forEach((s) => g.addColorStop(s[0], 'rgba(0,0,0,' + s[1] + ')'));
-    x.fillStyle = g; x.fillRect(-1, -1, 2, 2);
+    const f = 0.11 * W; // width of the soft edge
+    [[W, 0, f / W], [0, H, f / H]].forEach((d) => {
+      const g = x.createLinearGradient(0, 0, d[0], d[1]), e = d[2];
+      [[0, 0], [e * 0.35, 0.3], [e * 0.7, 0.8], [e, 1], [1 - e, 1], [1 - e * 0.7, 0.8], [1 - e * 0.35, 0.3], [1, 0]].forEach((s) => g.addColorStop(s[0], 'rgba(0,0,0,' + s[1] + ')'));
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+    });
     return c;
   }
 
@@ -572,7 +574,7 @@
     if (!img || !A) return null;
     const hex = d.colorHex || BLACK, isBlack = hex === BLACK;
     let r;
-    if (d.kind === 'tee' || d.kind === 'hoodie') { r = { x: A.cx - A.w / 2, y: A.top, w: A.w, h: A.w / aspect }; }
+    if (d.kind === 'tee' || d.kind === 'hoodie') { const w = A.w * (d.areaScale || 1); r = { x: A.cx - w / 2, y: A.top, w, h: w / aspect }; }
     else if (d.kind === 'blanket') { let w = A.w, h = w / aspect; if (h > A.maxH) { h = A.maxH; w = h * aspect; } r = { x: A.cx - w / 2, y: A.cy - h / 2, w, h }; }
     else if (d.kind === 'frame') { if (Math.abs(aspect - A.w / A.h) > 0.12) return null; r = A; }
     else return null;
@@ -628,7 +630,8 @@
       ctx.font = '600 15px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('MEMORIES YOU CAN WEAR', 235, 730);
       artRect = null; // not editable in this view
     } else {
-      const pr = drawProduct(ctx, design, a);
+      // studio: the tee's design area is drawn larger (about how the print fits a size S). Same shape, so the print file is unchanged.
+      const pr = drawProduct(ctx, tab === 'studio' && design.kind === 'tee' ? Object.assign({}, design, { areaScale: 1.2 }) : design, a);
       artRect = { x: pr.x, y: pr.y, w: pr.w, h: pr.h };
     }
     return { artRect, aspect };

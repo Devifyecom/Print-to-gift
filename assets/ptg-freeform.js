@@ -91,13 +91,15 @@
     if (kind === 'blanket' || kind === 'frame') { const m = String(sizeLabel || '').match(/\d+(\.\d+)?/); if (m) return +m[0]; }
     return kind === 'hoodie' ? 15 : 15.6;
   }
-  const minPpi = (kind) => (kind === 'blanket' ? 100 : 150); // a blanket is looked at from further away
+  const minPpi = () => 100; // printing on fabric and canvas holds up at this; below it, faces look blurry
   function softLayer(l, kind, sizeLabel) {
     if (l.k !== 'img' || l.sample || !l.img) return false;
     return PTG.render.sourceRect(l).w / (l.w * printInches(kind, sizeLabel)) < minPpi(kind);
   }
-  /** The widest a new photo can be placed and still print sharp. Never below 0.35, so it stays a usable size. */
-  const sharpWidth = (l, kind, sizeLabel) => Math.max(0.35, PTG.render.sourceRect(l).w / (printInches(kind, sizeLabel) * minPpi(kind)));
+  /** The widest a new photo can be placed and still print sharp. Never below half the print width, so the person stays big. */
+  const sharpWidth = (l, kind, sizeLabel) => Math.max(0.5, PTG.render.sourceRect(l).w / (printInches(kind, sizeLabel) * minPpi(kind)));
+  /** The size a customer's only photo starts at: as large as fits between the two lines of words. */
+  const bigWidth = (l, aspect) => { const s = PTG.render.sourceRect(l); return Math.min(0.92, 0.8 / ((s.h / s.w) * aspect)); };
   const isSoft = (layers, kind, sizeLabels) => sizeLabels.some((z) => layers.some((l) => softLayer(l, kind, z)));
 
   /* ---------- is the lettering readable on this garment colour? ---------- */
@@ -189,7 +191,7 @@
       if (raf || gone) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        try { ar = R.preview(pvCv, design(), view === 'close' ? 'close' : 'full').artRect; }
+        try { ar = R.preview(pvCv, design(), view === 'close' ? 'close' : 'studio').artRect; }
         catch (e) { console.error('PTG studio preview failed', e); }
         placeSel();
       });
@@ -230,7 +232,7 @@
       $('[data-ff-price]').textContent = v.livePrice;
       $('[data-ff="bag"]').textContent = 'Add My Gift to Bag · ' + v.livePrice + ' ' + (PTG.catalog.currency || 'AUD');
       $('[data-ff-fade]').checked = D.fade !== false;
-      $('[data-ff-scale]').textContent = v.kind === 'tee' || v.kind === 'hoodie' ? 'Shown to scale on size L' : '';
+      $('[data-ff-scale]').textContent = v.kind === 'tee' ? 'Print 15.6 × 17.6 in · shown as on size S' : v.kind === 'hoodie' ? 'Shown to scale on size L' : '';
     }
     function renderColors() {
       const v = host.view(), colors = host.colors();
@@ -271,6 +273,7 @@
       } else {
         h += '<p class="ptg-ff__k">' + (l.sample ? 'Sample photo' : 'Your photo') + '</p>';
       }
+      if (l.k === 'text' && l.sample && l.placeholder) h += '<p class="ptg-ff__opt">Words are optional. If you leave the sample words, they are not printed.</p>';
       if (softLayer(l, v.kind, v.sizeLabel)) h += '<p class="ptg-ff__msg" role="status">' + SOFT_MSG + '</p>';
       h += '<div class="ptg-ff__tools">';
       if (l.k === 'img') {
@@ -311,14 +314,19 @@
     async function addFiles(files) {
       const list = Array.from(files || []).filter((f) => f.type && f.type.startsWith('image/'));
       if (!list.length) return say('Please choose an image file (JPG, PNG or WEBP).');
+      const only = list.length === 1 && !nImg();
       for (const f of list) {
         if (nImg() >= MAX_IMAGES || layers.length >= MAX_LAYERS) { say('That’s the most we can fit. Remove something to add more.'); break; }
         const bad = PTG.uploader.validate(f); if (bad) { say(bad); continue; }
         let dec; try { dec = await PTG.uploader.decode(f); } catch (e) { say(e.message); continue; }
         const rat = dec.height / dec.width, w = clamp(Math.min(0.62, 0.62 / (rat * aspect)), 0.2, 0.7); // at most 62% wide and 62% tall
         const l = mk({ k: 'img', img: dec.img, objectUrl: dec.objectUrl, file: f, name: f.name, remoteUrl: null, originalFile: null, busy: false, flip: false, w, x: 0.5 + nudge(), y: 0.46 + nudge() });
-        const view = host.view(); l.w = Math.min(l.w, sharpWidth(l, view.kind, view.sizeLabel));
-        layers.push(l); sel = layers.length - 1; say(''); touch(); panel();
+        const view = host.view();
+        if (only) Object.assign(l, { w: bigWidth(l, aspect), x: 0.5, y: 0.5 });
+        l.w = Math.min(l.w, sharpWidth(l, view.kind, view.sizeLabel));
+        if (only) l.autoW = l.w;
+        const words = layers.findIndex((x) => x.k === 'text'); // words stay on top of the photo
+        sel = words < 0 ? layers.length : words; layers.splice(sel, 0, l); say(''); touch(); panel();
         if (host.auto()) cutLayer(l, true);
       }
     }
@@ -341,11 +349,18 @@
       // the design may be re-shaped or the photo swapped while we wait: find the layer again by id and check it is the same file
       const find = () => layers.find((x) => x.id === id && x.file === src);
       try {
-        const out = await host.cut(src);
+        let out = await host.cut(src);
+        if (auto) out = await PTG.trim(out);
         const f = new File([out], (l.name || 'photo').replace(/\.[a-z0-9]+$/i, '') + '-nobg.png', { type: 'image/png' });
         const dec = await PTG.uploader.decode(f);
         const t = find(); if (!t) { say(''); return; }
+        const auto_sized = auto && t.autoW === t.w; // not resized by the customer while we worked
         Object.assign(t, { img: dec.img, objectUrl: dec.objectUrl, file: f, remoteUrl: null, originalFile: t.originalFile || src, busy: false });
+        if (auto) {
+          const view = host.view();
+          if (auto_sized) t.w = bigWidth(t, aspect);
+          t.w = Math.min(t.w, sharpWidth(t, view.kind, view.sizeLabel));
+        }
         say('');
       } catch (e) { say((e.message || 'Background removal failed.') + (auto ? ' We kept your original photo.' : ' Please try again.')); }
       finally { l.busy = false; const t = layers.find((x) => x.id === id); if (t) t.busy = false; if (!gone) { touch(); panel(); } }
@@ -359,7 +374,7 @@
       const head = !layers.some((x) => x.k === 'text' && x.role === 'headline');
       layers.push(mk(head
         ? { k: 'text', role: 'headline', sample: true, placeholder: true, text: 'HEADLINE', size: 0.14, color: 'chrome', font: 'slab', outline: true, y: 0.12 }
-        : { k: 'text', role: 'message', sample: true, placeholder: true, text: 'YOUR WORDS', size: 0.075, color: '#ffffff', font: 'condensed', outline: true, y: 0.3 + (layers.filter((x) => x.k === 'text').length % 4) * 0.14 }));
+        : { k: 'text', role: 'message', sample: true, placeholder: true, text: 'YOUR WORDS', size: 0.075, color: '#ffffff', font: 'condensed', outline: true, y: 0.9 - (layers.filter((x) => x.role === 'message').length % 4) * 0.11 }));
       sel = layers.length - 1; touch(); panel();
       const ta = $('[data-f="text"]'); if (ta) { ta.focus(); ta.select(); }
     }
@@ -448,12 +463,13 @@
       else if (a === 'view') { view = view === 'close' ? 'product' : 'close'; t.textContent = view === 'close' ? 'Full view' : 'Close-up'; t.setAttribute('aria-pressed', view === 'close'); if (view === 'close') sel = -1; panel(); redraw(); }
       else if (a === 'sample') showSample();
       else if (a === 'bag') {
-        if (!layers.length) return say('Add a photo or some text first.');
         const sample = layers.findIndex((x) => x.sample && x.k === 'img');
         if (sample >= 0) { select(sample); return say('Please replace or delete the sample photos before adding to the bag.'); }
-        const words = layers.findIndex((x) => x.sample && x.placeholder);
-        if (words >= 0) { select(words); return say('Please change or delete the sample words before adding to the bag.'); }
         if (layers.some((x) => x.busy)) return say('Please wait for the background removal to finish.');
+        // words are optional: sample words the customer left alone, and empty lines, are not printed
+        const printed = layers.filter((x) => !(x.k === 'text' && ((x.sample && x.placeholder) || !x.text.trim())));
+        if (!printed.length) return say('Add a photo or some text first.');
+        if (printed.length < layers.length) { layers = printed; sel = -1; touch(); panel(); }
         say(''); commit(); host.bag();
       }
       else if (a === 'photo') pickFile(null);

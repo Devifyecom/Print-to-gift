@@ -143,5 +143,24 @@
     return out.size > limit ? cutAt(blob, SMALL_EDGE) : out;
   }
 
+  /** Cut off the see-through space around the subject, so it fills the space the photo is given. Never goes under 600px a side. */
+  async function trim(blob) {
+    const img = await load(blob), W = img.naturalWidth, H = img.naturalHeight;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, W, H).data;
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+    if (x1 < 0) return blob;
+    const pad = Math.round(Math.max(W, H) * 0.01);
+    const span = (a, b, full) => { const size = Math.min(full, Math.max(600, b - a + 1 + pad * 2)); return [Math.max(0, Math.min(full - size, Math.round((a + b + 1 - size) / 2))), size]; };
+    const [left, w] = span(x0, x1, W), [top, h] = span(y0, y1, H);
+    if (w > W * 0.96 && h > H * 0.96) return blob;
+    const out = document.createElement('canvas'); out.width = w; out.height = h;
+    out.getContext('2d').drawImage(cv, left, top, w, h, 0, 0, w, h);
+    return new Promise((resolve) => out.toBlob((b) => resolve(b || blob), 'image/png'));
+  }
+
   PTG.cutout = cutout;
+  PTG.trim = trim;
 })();
