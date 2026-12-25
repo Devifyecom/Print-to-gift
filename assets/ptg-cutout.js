@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   const PTG = (window.PTG = window.PTG || {});
-  const MAX_EDGE = 2000;      // work (and output) at most this wide/tall; plenty for the print area
+  const MAX_EDGE = 3000;      // keeps a phone original sharp across the print area (150 dpi on a tee)
+  const SMALL_EDGE = 2000;    // used instead if the cut-out would be too big to upload
   const TOL = 42;             // colour distance (0-441) still counted as background
   const SOFT = 26;            // extra distance over which the edge fades out
 
@@ -35,9 +36,9 @@
     return { r: best.r / best.n, g: best.g / best.n, b: best.b / best.n, share: best.n / total };
   }
 
-  async function plainCutout(blob) {
+  async function plainCutout(blob, edge) {
     const img = await load(blob);
-    const s = Math.min(1, MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+    const s = Math.min(1, edge / Math.max(img.naturalWidth, img.naturalHeight));
     const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -109,12 +110,12 @@
     }
     return aiPromise;
   }
-  async function aiCutout(blob) {
+  async function aiCutout(blob, edge) {
     let lib;
     try { lib = await aiLib(); } catch (e) { throw new Error('The background remover could not load. Check your connection.'); }
     // work from a downsized copy: plenty for the print area and much faster
     const img = await load(blob);
-    const s = Math.min(1, MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+    const s = Math.min(1, edge / Math.max(img.naturalWidth, img.naturalHeight));
     const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     cv.getContext('2d').drawImage(img, 0, 0, w, h);
@@ -132,9 +133,14 @@
   }
 
   /** Plain background first (exact, instant); anything else goes to the AI cut-out. */
+  async function cutAt(blob, edge) {
+    try { return await plainCutout(blob, edge); } catch (e) { /* not a plain background: try the AI cut-out */ }
+    return aiCutout(blob, edge);
+  }
   async function cutout(blob) {
-    try { return await plainCutout(blob); } catch (e) { /* not a plain background: try the AI cut-out */ }
-    return aiCutout(blob);
+    const out = await cutAt(blob, MAX_EDGE);
+    const limit = ((((PTG.catalog || {}).storage || {}).maxFileMB) || 15) * 1024 * 1024;
+    return out.size > limit ? cutAt(blob, SMALL_EDGE) : out;
   }
 
   PTG.cutout = cutout;

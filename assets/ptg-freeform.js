@@ -96,6 +96,8 @@
     if (l.k !== 'img' || l.sample || !l.img) return false;
     return PTG.render.sourceRect(l).w / (l.w * printInches(kind, sizeLabel)) < minPpi(kind);
   }
+  /** The widest a new photo can be placed and still print sharp. Never below 0.35, so it stays a usable size. */
+  const sharpWidth = (l, kind, sizeLabel) => Math.max(0.35, PTG.render.sourceRect(l).w / (printInches(kind, sizeLabel) * minPpi(kind)));
   const isSoft = (layers, kind, sizeLabels) => sizeLabels.some((z) => layers.some((l) => softLayer(l, kind, z)));
 
   /* ---------- is the lettering readable on this garment colour? ---------- */
@@ -315,6 +317,7 @@
         let dec; try { dec = await PTG.uploader.decode(f); } catch (e) { say(e.message); continue; }
         const rat = dec.height / dec.width, w = clamp(Math.min(0.62, 0.62 / (rat * aspect)), 0.2, 0.7); // at most 62% wide and 62% tall
         const l = mk({ k: 'img', img: dec.img, objectUrl: dec.objectUrl, file: f, name: f.name, remoteUrl: null, originalFile: null, busy: false, flip: false, w, x: 0.5 + nudge(), y: 0.46 + nudge() });
+        const view = host.view(); l.w = Math.min(l.w, sharpWidth(l, view.kind, view.sizeLabel));
         layers.push(l); sel = layers.length - 1; say(''); touch(); panel();
         if (host.auto()) cutLayer(l, true);
       }
@@ -328,6 +331,7 @@
       const frame = l.fit || (l.img.naturalHeight || l.img.height) / (l.img.naturalWidth || l.img.width);
       if (l.objectUrl && !l.sample) URL.revokeObjectURL(l.objectUrl);
       Object.assign(l, { img: dec.img, objectUrl: dec.objectUrl, file: f, name: f.name, remoteUrl: null, originalFile: null, sample: false, fit: frame });
+      const view = host.view(); l.w = Math.min(l.w, sharpWidth(l, view.kind, view.sizeLabel)); // a small photo takes a smaller frame
       sel = layers.indexOf(l); say(''); touch(); panel();
       if (host.auto()) cutLayer(l, true);
     }
