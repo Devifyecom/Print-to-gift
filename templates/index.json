@@ -897,6 +897,18 @@
     "bundles": {
       "type": "p2g-bundles",
       "blocks": {
+        "tier_single": {
+          "type": "tier",
+          "settings": {
+            "qty": 1,
+            "pct": 0,
+            "name": "Single gift",
+            "tag": "One gift, made just for them.",
+            "features": "",
+            "highlight": false,
+            "badge": ""
+          }
+        },
         "tier_1": {
           "type": "tier",
           "settings": {
@@ -918,11 +930,12 @@
             "tag": "For families and groups. Mix designs, colours and sizes.",
             "features": "",
             "highlight": true,
-            "badge": ""
+            "badge": "Bestseller"
           }
         }
       },
       "block_order": [
+        "tier_single",
         "tier_1",
         "tier_2"
       ],

@@ -59,6 +59,7 @@
 .p2g-bun__note a { color:inherit; text-decoration:underline; }
 .p2g-bun__note { text-align:center; margin:20px 0 0; font-size:12.8px; color:var(--s-ink); opacity:.65; }
 @media (min-width:900px) { .p2g-bun { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:760px; margin-inline:auto; align-items:end; } }
+@media (min-width:900px) { .p2g-bun.p2g-bun--3 { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1110px; } }
 /* lookbook + reviews */
 .p2g-look { display:flex; gap:14.4px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
 .p2g-look__item { flex:0 0 72%; scroll-snap-align:center; margin:0; position:relative; border-radius:16px; overflow:hidden; background:#EFEAE3; }

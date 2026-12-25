@@ -19,7 +19,7 @@
       <h2 class="p2g-bun__title">{{ s.heading }}</h2>
       {%- if s.sub != blank -%}<p class="p2g-bun__sub">{{ s.sub }}</p>{%- endif -%}
     </header>
-    <div class="p2g-bun">
+    <div class="p2g-bun{% if section.blocks.size == 3 %} p2g-bun--3{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign q = block.settings.qty
@@ -36,14 +36,14 @@
         -%}
         <article class="p2g-bun__card{% if block.settings.highlight %} p2g-bun__card--hl{% endif %}" {{ block.shopify_attributes }}>
           <div class="p2g-bun__top">
-            {%- if pct > 0 -%}<span class="p2g-bun__badge">{{ pct }}% off{% if block.settings.badge != blank %} &bull; {{ block.settings.badge }}{% endif %}</span>{%- endif -%}
+            {%- if pct > 0 -%}<span class="p2g-bun__badge">{{ pct }}% off{% if block.settings.badge != blank %} &bull; {{ block.settings.badge }}{% endif %}</span>{%- elsif block.settings.badge != blank -%}<span class="p2g-bun__badge">{{ block.settings.badge }}</span>{%- endif -%}
             {%- if saved > 0 -%}<span class="p2g-bun__save">{{ s.save_label }} {{ saved | money }}</span>{%- endif -%}
           </div>
           <h3 class="p2g-bun__name">{{ block.settings.name }}</h3>
           {%- if block.settings.tag != blank -%}<p class="p2g-bun__tag">{{ block.settings.tag }}</p>{%- endif -%}
           <div class="p2g-bun__price">
             {%- if unit > 0 -%}
-              <p class="p2g-bun__total"><strong>{{ pack_now | money }}</strong> <s>{{ pack_orig | money }}</s></p>
+              <p class="p2g-bun__total"><strong>{{ pack_now | money }}</strong>{% if saved > 0 %} <s>{{ pack_orig | money }}</s>{% endif %}</p>
               {%- assign each_text = each_now | money -%}
               <p class="p2g-bun__each">{{ s.each_prefix }} <b>{{ each_text }}{% unless each_text contains code %} {{ code }}{% endunless %}</b> {{ s.each_suffix }}</p>
             {%- endif -%}
@@ -201,7 +201,7 @@
           "id": "qty",
           "label": "Pieces",
           "default": 3,
-          "min": 2,
+          "min": 1,
           "max": 20,
           "step": 1
         },
@@ -210,7 +210,7 @@
           "id": "pct",
           "label": "Discount (%)",
           "default": 15,
-          "min": 1,
+          "min": 0,
           "max": 60,
           "step": 1
         },
