@@ -25,7 +25,7 @@
   const WORDS = {
     base: [['CUSTOM', 68, 436, 'chrome', true, 'headline', 'slab'], ['YOUR TEXT MESSAGE', 536, 400, 'gold', true, 'message', 'condensed']],
     grandparents: [['GRANDPARENTS', 58, 438, 'chrome', false, 'headline', 'slab'], ['FOREVER LOVE', 122, 228, 'chrome', false, 'extra1', 'condensed'],
-      ['OUR FAVORITE LOVE STORY', 516, 440, 'gold', false, 'message', 'condensed'], ['LOVE ALWAYS, YOUR GRANDKIDS', 552, 350, '#ffffff', false, 'extra2', 'condensed']],
+      ['OUR FAVOURITE LOVE STORY', 516, 440, 'gold', false, 'message', 'condensed'], ['LOVE ALWAYS, YOUR GRANDKIDS', 552, 350, '#ffffff', false, 'extra2', 'condensed']],
   };
 
   /** A crop of the artwork with soft edges, as its own image, so it can be moved or swapped like any photo. */
@@ -136,7 +136,7 @@
       '<div class="ptg-ff__bar"><button type="button" class="ptg-ff__x" data-ff="close" aria-label="Close studio">✕</button>' +
         '<label class="ptg-ff__menu"><span>Product</span><select data-ff-product aria-label="Product"></select></label>' +
         '<label class="ptg-ff__menu"><span>Gift moment</span><select data-ff-moment aria-label="Gift moment"></select></label>' +
-        '<button type="button" class="ptg-ff__done" data-ff="bag">Add to bag</button></div>' +
+        '</div>' +
       '<div class="ptg-ff__body">' +
         '<div class="ptg-ff__main">' +
           '<div class="ptg-ff__stagewrap" data-ff-wrap><div class="ptg-ff__stage" data-ff-stage><canvas data-ff-pvcanvas width="1000" height="1125" aria-label="Preview of your design"></canvas>' +
@@ -149,15 +149,16 @@
         '</div>' +
         '<div class="ptg-ff__panel">' +
           '<p class="ptg-ff__msg" data-ff-msg role="status" hidden></p>' +
-          '<p class="ptg-ff__tip">Tap a photo or line to change it. Drag to move.</p>' +
+          '<p class="ptg-ff__tip">Tap a photo or words to change it. Drag to move photo.</p>' +
           '<div data-ff-ctl></div>' +
-          '<div class="ptg-ff__add"><button type="button" data-ff="photo">＋ Add photo</button><button type="button" data-ff="text">＋ Add text</button></div>' +
+          '<div class="ptg-ff__add"><button type="button" data-ff="photo"><b>Add Your Photos (1 to 5)</b><small>We remove the background for you.</small></button><button type="button" data-ff="text">＋ Add words</button></div>' +
           '<button type="button" class="ptg-ff__sample" data-ff="sample" hidden>Show the sample design</button>' +
           '<label class="ptg-ff__fade"><input type="checkbox" data-ff-fade> <span><b>Soft fade</b> blends photo edges into the garment</span></label>' +
           '<div class="ptg-ff__sec"><p class="ptg-ff__k">Layers</p><div class="ptg-ff__layers" data-ff-layers></div></div>' +
-          '<div class="ptg-ff__sec" data-ff-bgsec><p class="ptg-ff__k">Background</p><div class="ptg-ff__bgs" data-ff-bgs></div></div>' +
+          '<div class="ptg-ff__sec" data-ff-bgsec><p class="ptg-ff__k">Pick a Background</p><div class="ptg-ff__bgs" data-ff-bgs></div></div>' +
         '</div>' +
       '</div>' +
+      '<div class="ptg-ff__foot"><button type="button" class="ptg-ff__done" data-ff="bag">Add My Gift to Bag</button></div>' +
       '<div class="ptg-ff__compare" data-ff-compare hidden><div class="ptg-ff__cmpbar"><b>Compare colours</b><button type="button" class="ptg-ff__x" data-ff="cmpclose" aria-label="Close colour comparison">✕</button></div><div class="ptg-ff__cmpgrid" data-ff-cmpgrid></div></div>' +
       '<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-ff-file>';
     document.body.appendChild(el);
@@ -224,7 +225,8 @@
       const v = host.view();
       $('[data-ff-product]').innerHTML = host.products().map((p) => '<option value="' + p.id + '"' + (p.id === v.kind ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('');
       $('[data-ff-moment]').innerHTML = PTG.OCCASIONS.map((o) => '<option value="' + o.id + '"' + (o.id === v.occasion ? ' selected' : '') + '>' + esc(o.name) + '</option>').join('');
-      $('[data-ff-price]').textContent = v.price;
+      $('[data-ff-price]').textContent = v.livePrice;
+      $('[data-ff="bag"]').textContent = 'Add My Gift to Bag · ' + v.livePrice + ' ' + (PTG.catalog.currency || 'AUD');
       $('[data-ff-fade]').checked = D.fade !== false;
       $('[data-ff-scale]').textContent = v.kind === 'tee' || v.kind === 'hoodie' ? 'Shown to scale on size L' : '';
     }
@@ -258,8 +260,8 @@
       const size = l.k === 'text' ? Math.round(l.size * 1000) : Math.round(l.w * 100);
       let h = '<div class="ptg-ff__sec">';
       if (l.k === 'text') {
-        const name = l.role === 'headline' ? 'Headline' : 'Message';
-        h += '<p class="ptg-ff__k"><span>' + name + '</span><span data-ff-count>' + l.text.length + '/' + limitOf(l) + '</span></p>' +
+        const name = l.role === 'headline' ? 'Their star name' : 'Your short love message';
+        h += '<p class="ptg-ff__lead">Write the words that will make them smile</p><p class="ptg-ff__k"><span>' + name + '</span><span data-ff-count>' + (limitOf(l) - l.text.length) + ' letters left</span></p>' +
           '<input type="text" class="ptg-ff__ta" maxlength="' + limitOf(l) + '" data-f="text" aria-label="' + name + '" value="' + esc(l.text) + '" autocomplete="off" autocapitalize="characters" enterkeyhint="done">' +
           '<div class="ptg-ff__row"><select class="ptg-ff__font" data-f="font" aria-label="' + name + ' font">' + FONTS.map((f) => '<option value="' + f[0] + '"' + (l.font === f[0] ? ' selected' : '') + '>' + f[1] + '</option>').join('') + '</select>' +
           '<label class="ptg-ff__chk"><input type="checkbox" data-f="outline"' + (l.outline ? ' checked' : '') + '> Outline</label></div>' +
@@ -271,10 +273,10 @@
       h += '<div class="ptg-ff__tools">';
       if (l.k === 'img') {
         h += '<button type="button" class="ptg-ff__main-act" data-ff="replace"' + (l.busy ? ' disabled' : '') + '>' + (l.sample ? 'Choose your photo' : 'Replace') + '</button><button type="button" data-ff="flip">Flip</button>';
-        if (!l.sample) h += l.originalFile ? '<button type="button" data-ff="restore">Restore background</button>' : '<button type="button" data-ff="cut"' + (l.busy ? ' disabled' : '') + '>' + (l.busy ? 'Removing…' : 'Remove background') + '</button>';
+        if (!l.sample) h += l.originalFile ? '<button type="button" data-ff="restore">Use my original photo</button>' : '<button type="button" data-ff="cut"' + (l.busy ? ' disabled' : '') + '>' + (l.busy ? 'Removing…' : 'Remove background') + '</button>';
       }
       h += '<button type="button" data-ff="up">Bring forward</button><button type="button" data-ff="down">Send back</button><button type="button" data-ff="dup">Duplicate</button><button type="button" class="ptg-ff__del" data-ff="del">Delete</button></div>' +
-        '<label class="ptg-ff__rng">Size <input type="range" min="' + (l.k === 'text' ? 20 : 5) + '" max="' + (l.k === 'text' ? 300 : 250) + '" value="' + size + '" data-f="size"></label>' +
+        '<label class="ptg-ff__rng">Bigger or smaller <input type="range" min="' + (l.k === 'text' ? 20 : 5) + '" max="' + (l.k === 'text' ? 300 : 250) + '" value="' + size + '" data-f="size"></label>' +
         '<label class="ptg-ff__rng">Rotate <input type="range" min="-180" max="180" value="' + Math.round(l.rot || 0) + '" data-f="rot"></label></div>';
       box.innerHTML = h;
     }
@@ -472,7 +474,7 @@
         const at = e.target.selectionStart;
         l.sample = false; l.text = e.target.value.toUpperCase().slice(0, limitOf(l)); e.target.value = l.text;
         try { e.target.setSelectionRange(at, at); } catch (err) { /* not focused */ }
-        $('[data-ff-count]').textContent = l.text.length + '/' + limitOf(l); renderLayers();
+        $('[data-ff-count]').textContent = (limitOf(l) - l.text.length) + ' letters left'; renderLayers();
       }
       else if (f === 'size') { if (l.k === 'text') l.size = +e.target.value / 1000; else l.w = +e.target.value / 100; }
       else if (f === 'rot') l.rot = +e.target.value;

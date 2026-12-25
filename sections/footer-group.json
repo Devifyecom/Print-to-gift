@@ -17,10 +17,10 @@
         "newsletter_NjgTaX": {
           "type": "newsletter",
           "settings": {
-            "heading_newsletter": "Sign up to our Newsletter",
-            "text_newsletter": "<p>Be first to see new designs and order-by dates for the big occasions.<\/p>",
+            "heading_newsletter": "Never Miss a Gift Date",
+            "text_newsletter": "<p>Get new designs and order dates by email.</p>",
             "button_type": "secondary",
-            "button_label": ""
+            "button_label": "Send Me Updates"
           }
         },
         "menu_TyWCqJ": {
@@ -44,21 +44,20 @@
             "links": "customer-account-main-menu"
           }
         },
-        "text_DY7pny": {
+        "about": {
           "type": "text",
-          "disabled": true,
           "settings": {
-            "heading_text": "About Us",
-            "text": "<p>We could not have created this demo without the help of an amazing source of content and products. Visit our about page to find out where all the products used in this demo care from. &nbsp; <a href=\"\/pages\/about-us\" title=\"About us\">More Info<\/a><\/p>"
+            "heading_text": "Made to Make Someone Feel Special",
+            "text": "<p>We print your <strong>memory gift</strong> in Australia with <strong>your photos</strong> and <strong>your love</strong>.</p>"
           }
         }
       },
       "block_order": [
+        "about",
         "newsletter_NjgTaX",
         "menu_TyWCqJ",
         "menu_DzCNd6",
-        "menu_9YUhCX",
-        "text_DY7pny"
+        "menu_9YUhCX"
       ],
       "settings": {
         "show-scroll-effect": false,
@@ -69,8 +68,8 @@
         "show_language_selector": false,
         "enable_follow_on_shop": true,
         "show-payments-icons": true,
-        "show-copyright": false,
-        "text": "© 2026 PrintToGift. Powered by Shopify.",
+        "show-copyright": true,
+        "text": "© 2026 PrintToGift",
         "big-logo-width": 100,
         "margin-top": 56,
         "margin-bottom": 8

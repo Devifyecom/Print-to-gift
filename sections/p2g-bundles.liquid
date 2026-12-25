@@ -8,7 +8,7 @@
   if ex == blank and product != blank
     assign ex = product
   endif
-  assign unit = ex.selected_or_first_available_variant.price
+  assign unit = ex.price_min
   assign code = cart.currency.iso_code
 -%}
 <section id="p2g-bundles-{{ section.id }}" class="p2g-sec p2g-bundles" style="--s-bg:{{ s.bg }};--s-card:{{ s.card }};--s-ink:{{ s.ink }};--s-border:{{ s.border }};--s-accent:{{ s.accent }};--s-pt:{{ s.pt }}px;--s-pb:{{ s.pb }}px;">
@@ -36,8 +36,8 @@
         -%}
         <article class="p2g-bun__card{% if block.settings.highlight %} p2g-bun__card--hl{% endif %}" {{ block.shopify_attributes }}>
           <div class="p2g-bun__top">
-            <span class="p2g-bun__badge">{{ pct }}% off{% if block.settings.badge != blank %} &bull; {{ block.settings.badge }}{% endif %}</span>
-            {%- if unit > 0 -%}<span class="p2g-bun__save">{{ s.save_label }} {{ saved | money }}</span>{%- endif -%}
+            {%- if pct > 0 -%}<span class="p2g-bun__badge">{{ pct }}% off{% if block.settings.badge != blank %} &bull; {{ block.settings.badge }}{% endif %}</span>{%- endif -%}
+            {%- if saved > 0 -%}<span class="p2g-bun__save">{{ s.save_label }} {{ saved | money }}</span>{%- endif -%}
           </div>
           <h3 class="p2g-bun__name">{{ block.settings.name }}</h3>
           {%- if block.settings.tag != blank -%}<p class="p2g-bun__tag">{{ block.settings.tag }}</p>{%- endif -%}

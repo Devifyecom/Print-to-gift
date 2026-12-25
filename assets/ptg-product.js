@@ -129,7 +129,7 @@
   }
   const host = {
     get D() { return D; },
-    view: () => ({ kind: S.kind, sizeLabel: sizeLabel(), occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, colorName: S.color, colorHex: PTG.colorHex(S.color), price: priceLabel(), ...shapeNow() }),
+    view: () => ({ kind: S.kind, sizeLabel: sizeLabel(), occasion: S.occasion, glow: PTG.glow(PTG.occasion(S.occasion).glow).hex, colorName: S.color, colorHex: PTG.colorHex(S.color), price: priceLabel(), livePrice: PTG.money(variant().price), ...shapeNow() }),
     products: () => KINDS.map((k) => ({ id: k, name: NAMES[k] })),
     setKind(k) { if (!PRODUCTS[k] || k === S.kind) return; setProduct(k, S.wanted); save(); if (studio) studio.refresh(); renderPage(); },
     async setMoment(id) {
@@ -214,6 +214,8 @@
     }).join('');
   }
   function renderBundles() {
+    const deals = BUNDLES.some(([n]) => PTG.tierPct(n));
+    $('[data-pdp-bundlehead]').textContent = deals ? 'Gift More and Save' : 'How many gifts?';
     $('[data-pdp-bundles]').innerHTML = BUNDLES.map(([n, label]) => {
       const pct = PTG.tierPct(n), on = n === S.bundle;
       return '<button type="button" role="radio" aria-checked="' + on + '" class="ptg-pdp__bundle' + (on ? ' is-on' : '') + '" data-bundle="' + n + '">' + (pct ? '<span class="ptg-pdp__off">' + pct + '% OFF</span>' : '') + '<b>' + n + ' Gift' + (n > 1 ? 's' : '') + '</b><small>' + label + '</small></button>';
@@ -369,7 +371,7 @@
       const warn = root.querySelector('[data-pdp-warn]'); // same warning beside every order button
       if (warn && step !== 3) h += '<p class="ptg-warn">' + warn.innerHTML + '</p>';
       if (step === 1) h += '<button type="button" class="ptg-cf__go" data-cf="next" disabled>Continue</button><button type="button" class="ptg-cf__ln" data-cf="close">Go back and edit</button>';
-      else if (step === 2) h += '<button type="button" class="ptg-cf__go" data-cf="add"' + (busy || !units() ? ' disabled' : '') + '>' + (busy ? 'Working…' : 'Add to bag') + '</button>';
+      else if (step === 2) h += '<button type="button" class="ptg-cf__go" data-cf="add"' + (busy || !units() ? ' disabled' : '') + '>' + (busy ? 'Working…' : 'Add My Gift to Bag · ' + PTG.money(totals().total) + ' ' + (PTG.catalog.currency || 'AUD')) + '</button>';
       else h += '<a class="ptg-cf__go" data-cf-checkout href="' + esc((PTG.catalog.routes.root || '/').replace(/\/$/, '') + '/checkout') + '">No thanks, continue to checkout</a><div class="ptg-cf__two"><a class="ptg-cf__ln" href="' + esc(PTG.catalog.routes.cart) + '">View bag</a><button type="button" class="ptg-cf__ln" data-cf="close">Keep editing</button><button type="button" class="ptg-cf__ln" data-cf="new">Start a new design</button></div>';
       el.innerHTML = h + '</div></div>';
       el.querySelector('.ptg-cf__body').scrollTop = top;

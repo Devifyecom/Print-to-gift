@@ -802,6 +802,13 @@
       },
       {
         "type": "checkbox",
+        "id": "p2g_gift_note",
+        "default": false,
+        "label": "Call the order note a free gift note",
+        "info": "Turn on only once gift notes are printed and packed with the order."
+      },
+      {
+        "type": "checkbox",
         "id": "cart_show_order_note",
         "default": true,
         "label": "t:settings_schema.cart.settings.show_order_note.label"

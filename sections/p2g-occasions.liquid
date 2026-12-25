@@ -26,7 +26,7 @@
             assign href = s.studio_product.url | append: '?preset=' | append: block.settings.handle | append: '#p2g-studio'
           endif
         -%}
-        <li class="p2g-occ__card{% if linked %} p2g-occ__card--link{% endif %}" {{ block.shopify_attributes }}>
+        <li class="p2g-occ__card{% if linked %} p2g-occ__card--link{% endif %}{% if block.settings.feature %} p2g-occ__card--feature{% endif %}" {{ block.shopify_attributes }}>
           <div class="p2g-occ__media">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:750px) 22vw, 46vw', alt: block.settings.alt, loading: 'lazy' }}
@@ -39,7 +39,7 @@
           <div class="p2g-occ__body">
             <h3 class="p2g-occ__name">{{ block.settings.name }}</h3>
             <p class="p2g-occ__cap">{{ block.settings.caption }}</p>
-            <a class="p2g-occ__cta{% if linked %} p2g-occ__cta--cover{% endif %}" href="{{ href }}"{% unless linked %} data-p2g-preset="{{ block.settings.handle }}"{% endunless %}>{{ s.cta }}</a>
+            <a class="p2g-occ__cta{% if linked %} p2g-occ__cta--cover{% endif %}" href="{{ href }}"{% unless linked %} data-p2g-preset="{{ block.settings.handle }}"{% endunless %}>{{ block.settings.cta | default: s.cta }}</a>
           </div>
         </li>
       {%- endfor -%}
@@ -77,7 +77,7 @@
       "type": "text",
       "id": "cta",
       "label": "Button label",
-      "default": "Customize This Theme →"
+      "default": "Use This Design"
     },
     {
       "type": "text",
@@ -173,7 +173,7 @@
           "default": "Newborn"
         },
         {
-          "type": "textarea",
+          "type": "inline_richtext",
           "id": "caption",
           "label": "Caption"
         },
@@ -197,11 +197,13 @@
           "type": "text",
           "id": "alt",
           "label": "Image alt text"
-        }
+        },
+        { "type": "text", "id": "cta", "label": "Button label for this card" },
+        { "type": "checkbox", "id": "feature", "label": "Stand-out dark card", "default": false }
       ]
     }
   ],
-  "max_blocks": 12,
+  "max_blocks": 16,
   "presets": [
     {
       "name": "P2G Occasions",
@@ -213,7 +215,7 @@
             "name": "Newborn",
             "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
             "image_url": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80&auto=format&fit=crop",
-            "alt": "Newborn keepsake example"
+            "alt": "Newborn sample"
           }
         },
         {
@@ -221,9 +223,9 @@
           "settings": {
             "handle": "kids-birthdays",
             "name": "Kids' Birthdays",
-            "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
+            "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a gift.",
             "image_url": "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=800&q=80&auto=format&fit=crop",
-            "alt": "Kids' Birthdays keepsake example"
+            "alt": "Kids' Birthdays sample"
           }
         },
         {
@@ -233,7 +235,7 @@
             "name": "Grandparents",
             "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
             "image_url": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80&auto=format&fit=crop",
-            "alt": "Grandparents keepsake example"
+            "alt": "Grandparents sample"
           }
         },
         {
@@ -243,7 +245,7 @@
             "name": "Anniversaries",
             "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
             "image_url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80&auto=format&fit=crop",
-            "alt": "Anniversaries keepsake example"
+            "alt": "Anniversaries sample"
           }
         },
         {
@@ -253,7 +255,7 @@
             "name": "Maternity Couples",
             "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
             "image_url": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80&auto=format&fit=crop",
-            "alt": "Maternity Couples keepsake example"
+            "alt": "Maternity Couples sample"
           }
         },
         {
@@ -263,7 +265,7 @@
             "name": "Newlyweds",
             "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
             "image_url": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop",
-            "alt": "Newlyweds keepsake example"
+            "alt": "Newlyweds sample"
           }
         },
         {
@@ -273,7 +275,7 @@
             "name": "Friends' Birthdays",
             "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
             "image_url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop",
-            "alt": "Friends' Birthdays keepsake example"
+            "alt": "Friends' Birthdays sample"
           }
         },
         {
@@ -283,7 +285,7 @@
             "name": "Pets & Passions",
             "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
             "image_url": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80&auto=format&fit=crop",
-            "alt": "Pets & Passions keepsake example"
+            "alt": "Pets & Passions sample"
           }
         }
       ]

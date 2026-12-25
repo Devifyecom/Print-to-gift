@@ -15,21 +15,21 @@
         "badge_1": {
           "type": "badge",
           "settings": {
-            "icon": "layers",
-            "text": "Up to 5 photos"
+            "icon": "tick",
+            "text": "Use up to 5 photos"
           }
         },
         "badge_2": {
           "type": "badge",
           "settings": {
-            "icon": "eye",
-            "text": "See it before you buy"
+            "icon": "tick",
+            "text": "See your gift first"
           }
         },
         "badge_3": {
           "type": "badge",
           "settings": {
-            "icon": "heart",
+            "icon": "tick",
             "text": "Printed in Australia"
           }
         },
@@ -67,19 +67,22 @@
         "shot_6"
       ],
       "settings": {
-        "eyebrow": "Personalised keepsakes, made to be unwrapped",
-        "title": "Turn your favourite photos into a gift they’ll keep.",
-        "sub": "Add up to five photos, see your design on the product, then order. Every gift is made to order in Australia.",
-        "cta1": "Start their gift",
+        "eyebrow": "Money buys things. Memories make them priceless.",
+        "title": "Make Them a 90s Hollywood Superstar",
+        "sub": "They have had enough ordinary gifts. Turn up to 5 photos into one that makes them <strong>stop</strong>, <strong>smile</strong> and feel <strong>truly loved</strong>.",
+        "cta1": "Make Their Superstar Gift",
         "cta1_target": "p2g-choose-product",
-        "cta2": "",
-        "cta2_target": "",
+        "cta2": "Make One for Me",
+        "cta2_target": "p2g-choose-product",
         "cta1_link": "",
-        "bg": "#faf8f5",
-        "ink": "#18181b",
-        "accent": "#ea580c",
+        "bg": "#faf9f6",
+        "ink": "#141414",
+        "accent": "#c83e2b",
         "pt": 48,
-        "pb": 56
+        "pb": 56,
+        "price_product": "custom-bootleg-t-shirt",
+        "price_label": "T-shirts from",
+        "caption": "Your photos. Their big star moment."
       }
     },
     "how": {
@@ -88,50 +91,50 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "title": "Choose your keepsake",
-            "text": "Pick a tee, hoodie, blanket or framed wall art, then your colour and size."
+            "title": "Pick Their Gift",
+            "text": "Choose a tee, hoodie, blanket or wall frame."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "title": "Add your photos",
-            "text": "Upload up to five favourites. We remove the backgrounds for you, and you can move, resize and add your own words."
+            "title": "Add Your Photos",
+            "text": "Add up to 5. We remove the background for you."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "title": "Preview, then order",
-            "text": "See your design on the product before you pay. Every gift is made to order in Australia."
+            "title": "See It, Then Order",
+            "text": "Check your gift before you pay."
           }
         },
         "point_1": {
           "type": "point",
           "settings": {
-            "title": "Made for real moments",
-            "text": "Birthdays, new babies, weddings, grandparents, pets. Gifts that tell the story of the people you love."
+            "title": "For Real Moments",
+            "text": ""
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
-            "title": "Preview before you buy",
-            "text": "No guessing. You see exactly what we'll print, on the product, before checkout."
+            "title": "See It First",
+            "text": ""
           }
         },
         "point_3": {
           "type": "point",
           "settings": {
-            "title": "Made to order",
-            "text": "Each gift is printed in Australia just for you."
+            "title": "Made Just for Them",
+            "text": ""
           }
         },
         "point_4": {
           "type": "point",
           "settings": {
-            "title": "Save when you gift more",
-            "text": "Save 5% on two gifts and 10% on four or more. The discount comes off in your cart."
+            "title": "Gift More, Save More",
+            "text": ""
           }
         }
       },
@@ -146,15 +149,15 @@
       ],
       "settings": {
         "eyebrow": "How it works",
-        "heading": "From photo to keepsake in three steps",
-        "sub": "No design skills needed. If you can pick a photo, you can make a gift they'll keep for years.",
-        "cta": "Start creating",
+        "heading": "3 Easy Steps to Happy Tears",
+        "sub": "If you can <strong>pick a photo</strong>, you can make a gift they will <strong>love</strong> and <strong>remember</strong>.",
+        "cta": "Start Their Gift",
         "cta_link": "#p2g-choose-product",
-        "bg": "#faf8f5",
+        "bg": "#faf9f6",
         "card": "#ffffff",
-        "ink": "#18181b",
+        "ink": "#2b2b2b",
         "border": "#e7e5e4",
-        "accent": "#ea580c",
+        "accent": "#c83e2b",
         "pt": 56,
         "pb": 56
       }
@@ -167,10 +170,11 @@
           "settings": {
             "product": "custom-bootleg-t-shirt",
             "type": "tee",
-            "title": "T-shirt",
-            "spec": "Soft ring-spun cotton, sizes XS to 5XL",
+            "title": "The Superstar Tee",
+            "spec": "Do not just give a tee. Give them their <strong>favourite faces</strong> and watch them feel like a <strong>star</strong> the moment they <strong>see</strong> it.",
             "price_label": "",
-            "image_url": ""
+            "image_url": "",
+            "cta": "Make This Tee"
           }
         },
         "canvas_1": {
@@ -178,10 +182,11 @@
           "settings": {
             "product": "custom-bootleg-hoodie",
             "type": "hoodie",
-            "title": "Hoodie",
-            "spec": "Warm cotton and polyester blend, sizes S to 5XL",
+            "title": "The Superstar Hoodie",
+            "spec": "For cold mornings and <strong>missing you</strong> days, keep the people they <strong>love</strong> right over their <strong>heart</strong>.",
             "price_label": "",
-            "image_url": ""
+            "image_url": "",
+            "cta": "Make This Hoodie"
           }
         },
         "canvas_3": {
@@ -189,10 +194,11 @@
           "settings": {
             "product": "custom-bootleg-blanket",
             "type": "blanket",
-            "title": "Blanket",
-            "spec": "Plush fleece, printed on one side, three sizes",
+            "title": "The Big Hug Blanket",
+            "spec": "You cannot be there every night. This <strong>warm hug</strong> of <strong>memories</strong> can keep them <strong>close</strong> to you.",
             "price_label": "",
-            "image_url": ""
+            "image_url": "",
+            "cta": "Make This Blanket"
           }
         },
         "canvas_2": {
@@ -200,30 +206,31 @@
           "settings": {
             "product": "custom-bootleg-wall-art",
             "type": "blanket",
-            "title": "Framed wall art",
-            "spec": "Framed canvas in a range of sizes and frame colours",
+            "title": "The Star Wall Frame",
+            "spec": "Some moments are too <strong>precious</strong> to stay on a phone. Put them where they can <strong>smile</strong> every <strong>day</strong>.",
             "price_label": "",
-            "image_url": ""
+            "image_url": "",
+            "cta": "Make This Frame"
           }
         }
       },
       "block_order": [
         "canvas_4",
-        "canvas_1",
         "canvas_3",
+        "canvas_1",
         "canvas_2"
       ],
       "settings": {
-        "eyebrow": "Step 1",
-        "heading": "Choose your canvas",
-        "sub": "Pick the keepsake, then design it with up to 5 photos in our live studio.",
-        "cta": "Design this →",
+        "eyebrow": "Step 01",
+        "heading": "Choose the Gift They Will Love",
+        "sub": "",
+        "cta": "Make This Gift",
         "anchor": "p2g-choose-product",
-        "bg": "#faf8f5",
+        "bg": "#faf9f6",
         "card": "#ffffff",
-        "ink": "#18181b",
+        "ink": "#2b2b2b",
         "border": "#e7e5e4",
-        "accent": "#ea580c",
+        "accent": "#c83e2b",
         "fabric": "#2b2b2d",
         "pt": 56,
         "pb": 56
@@ -539,64 +546,28 @@
     "occasions": {
       "type": "p2g-occasions",
       "blocks": {
-        "occasion_1": {
-          "type": "occasion",
-          "settings": {
-            "product": "custom-bootleg-t-shirt",
-            "handle": "newborn",
-            "name": "Newborn Superstar",
-            "caption": "Their very first hello, wrapped in softness. Gift the tiny fingers and sleepy smiles you'll never want to forget.",
-            "asset": "p2g-moment-newborn.jpg",
-            "image_url": "",
-            "alt": "Newborn Superstar custom shirt design"
-          }
-        },
-        "occasion_2": {
-          "type": "occasion",
-          "settings": {
-            "product": "custom-bootleg-t-shirt",
-            "handle": "friends-pets",
-            "name": "Best Friend Star",
-            "caption": "The people who make every day an adventure. Surprise your favourite crew with a gift that gets the loudest gasp.",
-            "asset": "p2g-moment-best-friend.jpg",
-            "image_url": "",
-            "alt": "Best Friend Star custom shirt design"
-          }
-        },
-        "occasion_3": {
-          "type": "occasion",
-          "settings": {
-            "product": "custom-bootleg-t-shirt",
-            "handle": "anniversary",
-            "name": "Couple Anniversary",
-            "caption": "Every year, a new chapter. Celebrate the love story that keeps getting better.",
-            "asset": "p2g-moment-anniversary.jpg",
-            "image_url": "",
-            "alt": "Couple Anniversary custom shirt design"
-          }
-        },
         "occasion_4": {
           "type": "occasion",
           "settings": {
             "product": "custom-bootleg-t-shirt",
             "handle": "kids-birthdays",
-            "name": "Kids’ Birthday Star",
-            "caption": "Cake smudges, party hats and pure joy. Turn the loudest, happiest day of the year into a keepsake.",
+            "name": "Our Little Superstar",
+            "caption": "They will not stay little for long. Hold their <strong>happiest smiles</strong> and tell them they are your <strong>biggest star</strong>.",
             "asset": "p2g-moment-kids-birthday.jpg",
             "image_url": "",
-            "alt": "Kids’ Birthday Star custom shirt design"
+            "alt": "Our Little Superstar sample design"
           }
         },
-        "occasion_5": {
+        "occasion_1": {
           "type": "occasion",
           "settings": {
             "product": "custom-bootleg-t-shirt",
-            "handle": "newlyweds",
-            "name": "Wedding & Engagement",
-            "caption": "The vows, the dance, the happy tears. Keep the best day of your life close, every day after.",
-            "asset": "p2g-moment-wedding.jpg",
+            "handle": "newborn",
+            "name": "A Star Is Born",
+            "caption": "Tiny hands grow so fast. Give the new parents a <strong>gift for the soul</strong> that keeps these <strong>first days</strong> close.",
+            "asset": "p2g-moment-newborn.jpg",
             "image_url": "",
-            "alt": "Wedding & Engagement custom shirt design"
+            "alt": "A Star Is Born sample design"
           }
         },
         "occasion_6": {
@@ -604,23 +575,23 @@
           "settings": {
             "product": "custom-bootleg-t-shirt",
             "handle": "maternity",
-            "name": "Maternity & Expecting",
-            "caption": "Two hearts, one tiny miracle on the way. Capture the glow of waiting for hello.",
+            "name": "A Little Star Is Coming",
+            "caption": "Make the mum-to-be feel <strong>beautiful</strong> and <strong>loved</strong> while she waits to meet her <strong>little miracle</strong>.",
             "asset": "p2g-moment-maternity.jpg",
             "image_url": "",
-            "alt": "Maternity & Expecting custom shirt design"
+            "alt": "A Little Star Is Coming sample design"
           }
         },
-        "occasion_7": {
+        "occasion_man": {
           "type": "occasion",
           "settings": {
             "product": "custom-bootleg-t-shirt",
-            "handle": "grandparents",
-            "name": "Grandparents Tribute",
-            "caption": "The ones who always had time for us. Give them a hug they can wear, covered in the faces they love most.",
-            "asset": "p2g-moment-grandparents.jpg",
+            "handle": "partner",
+            "name": "My Leading Man",
+            "caption": "Show him he is still your <strong>favourite star</strong> with a gift full of the <strong>love</strong> you <strong>share</strong>.",
+            "asset": "p2g-moment-partner.jpg",
             "image_url": "",
-            "alt": "Grandparents Tribute custom shirt design"
+            "alt": "My Leading Man sample design"
           }
         },
         "occasion_8": {
@@ -628,11 +599,85 @@
           "settings": {
             "product": "custom-bootleg-t-shirt",
             "handle": "partner",
-            "name": "Romantic Partner",
-            "caption": "Show off the person who owns your heart every single day. Put 5 of your cutest selfies together on a shirt they will never stop wearing.",
+            "name": "My Leading Lady",
+            "caption": "Make her feel like a <strong>Hollywood queen</strong> and let her know she is <strong>truly adored</strong>.",
             "asset": "p2g-moment-partner.jpg",
             "image_url": "",
-            "alt": "Romantic Partner custom shirt design"
+            "alt": "My Leading Lady sample design"
+          }
+        },
+        "occasion_3": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "anniversary",
+            "name": "Our Love Story",
+            "caption": "Remember the day you knew. Turn your years together into a gift that may bring <strong>happy tears</strong> and <strong>sweet memories</strong>.",
+            "asset": "p2g-moment-anniversary.jpg",
+            "image_url": "",
+            "alt": "Our Love Story sample design"
+          }
+        },
+        "occasion_dad": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "family",
+            "name": "Dad, You Are the Star",
+            "caption": "He may not say much. But seeing these <strong>memories</strong> can show him how <strong>proud</strong> you are to be <strong>his</strong>.",
+            "asset": "p2g-moment-family.jpg",
+            "image_url": "",
+            "alt": "Dad, You Are the Star sample design"
+          }
+        },
+        "occasion_mum": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "family",
+            "name": "Mum Is the Superstar",
+            "caption": "She always puts <strong>everyone</strong> first. Today, make <strong>her</strong> the star and show her she is <strong>deeply loved</strong>.",
+            "asset": "p2g-moment-family.jpg",
+            "image_url": "",
+            "alt": "Mum Is the Superstar sample design"
+          }
+        },
+        "occasion_7": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "grandparents",
+            "name": "Our Family Legends",
+            "caption": "Every visit matters. Give Nan and Pop the faces they <strong>love most</strong>, so they feel <strong>close</strong> even when you are <strong>away</strong>.",
+            "asset": "p2g-moment-grandparents.jpg",
+            "image_url": "",
+            "alt": "Our Family Legends sample design"
+          }
+        },
+        "occasion_2": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "friends-pets",
+            "name": "Famous Friends",
+            "caption": "Turn your <strong>funny moments</strong> into a gift that makes your best friend <strong>laugh</strong>, then cry <strong>happy tears</strong>.",
+            "asset": "p2g-moment-best-friend.jpg",
+            "image_url": "",
+            "alt": "Famous Friends sample design"
+          }
+        },
+        "occasion_self": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "friends-pets",
+            "name": "Stop wearing celebrities. Be the celebrity.",
+            "caption": "Wear <strong>your own story</strong> with <strong>pride</strong> and feel like a <strong>star</strong>.",
+            "asset": "",
+            "image_url": "",
+            "alt": "Stop wearing celebrities. Be the celebrity. sample design",
+            "cta": "Make Me the Star",
+            "feature": true
           }
         },
         "occasion_9": {
@@ -640,11 +685,23 @@
           "settings": {
             "product": "custom-bootleg-t-shirt",
             "handle": "friends-pets",
-            "name": "Beloved Pets",
-            "caption": "Muddy paws, morning walks, the thing they love most. Because they're family too.",
+            "name": "Our Furry Superstar",
+            "caption": "Keep your <strong>best little mate</strong> close with a gift full of their <strong>cute face</strong> and <strong>happy memories</strong>.",
             "asset": "p2g-moment-pets.jpg",
             "image_url": "",
-            "alt": "Beloved Pets custom shirt design"
+            "alt": "Our Furry Superstar sample design"
+          }
+        },
+        "occasion_5": {
+          "type": "occasion",
+          "settings": {
+            "product": "custom-bootleg-t-shirt",
+            "handle": "newlyweds",
+            "name": "Our Big Day",
+            "caption": "Keep your <strong>happy tears</strong> and <strong>first dance</strong> close.",
+            "asset": "p2g-moment-wedding.jpg",
+            "image_url": "",
+            "alt": "Our Big Day sample design"
           }
         },
         "occasion_10": {
@@ -652,38 +709,42 @@
           "settings": {
             "product": "custom-bootleg-t-shirt",
             "handle": "family",
-            "name": "Family Portrait",
-            "caption": "Mum, dad and the kids on one lightning-bolt keepsake. Put the whole family together on a shirt, hoodie or blanket that says everything without a word.",
+            "name": "Our Famous Family",
+            "caption": "Put <strong>everyone you love</strong> in one <strong>happy</strong> picture.",
             "asset": "p2g-moment-family.jpg",
             "image_url": "",
-            "alt": "Family Portrait custom shirt design"
+            "alt": "Our Famous Family sample design"
           }
         }
       },
       "block_order": [
-        "occasion_1",
-        "occasion_2",
-        "occasion_3",
         "occasion_4",
-        "occasion_5",
+        "occasion_1",
         "occasion_6",
-        "occasion_7",
+        "occasion_man",
         "occasion_8",
+        "occasion_3",
+        "occasion_dad",
+        "occasion_mum",
+        "occasion_7",
+        "occasion_2",
+        "occasion_self",
         "occasion_9",
+        "occasion_5",
         "occasion_10"
       ],
       "settings": {
-        "eyebrow": "Gift occasions",
-        "heading": "Every moment deserves to be worn",
-        "sub": "Pick a moment and we'll load a ready-made design into the studio. Swap in your own photos in seconds.",
-        "cta": "Customize This Theme →",
+        "eyebrow": "",
+        "heading": "Who Is Your Superstar?",
+        "sub": "",
+        "cta": "Use This Design",
         "anchor": "p2g-occasions",
         "studio_product": "",
-        "bg": "#faf8f5",
+        "bg": "#faf9f6",
         "card": "#ffffff",
-        "ink": "#18181b",
+        "ink": "#2b2b2b",
         "border": "#e7e5e4",
-        "accent": "#ea580c",
+        "accent": "#c83e2b",
         "pt": 56,
         "pb": 56
       }
@@ -719,22 +780,22 @@
         "tier_2"
       ],
       "settings": {
-        "eyebrow": "Matching sets",
-        "heading": "Make it a matching set",
-        "sub": "Order two and save 5%. Order four or more and save 10%. The discount comes off in your cart.",
-        "cta": "Start your set",
-        "save_label": "Save",
+        "eyebrow": "",
+        "heading": "Make Everyone Feel Like a Star",
+        "sub": "Give your family or friends a <strong>matching memory</strong> they can smile about <strong>together</strong>.",
+        "cta": "Start Their Gift",
+        "save_label": "You save",
         "each_prefix": "Only",
         "each_suffix": "for each gift",
         "anchor": "p2g-bundles",
-        "note": "Ordering for a bigger group? <a href=\"/pages/contact\">Email us for a quote.</a>",
+        "note": "Need more than 10? <a href=\"/pages/contact\">Email us and we will help.</a>",
         "example_product": "custom-bootleg-t-shirt",
         "studio_product": "custom-bootleg-t-shirt",
-        "bg": "#181717",
-        "card": "#1c1a19",
-        "ink": "#ffffff",
-        "border": "#2b2826",
-        "accent": "#db642c",
+        "bg": "#fff3d6",
+        "card": "#ffffff",
+        "ink": "#141414",
+        "border": "#ead9ad",
+        "accent": "#c83e2b",
         "pt": 38,
         "pb": 50
       }
@@ -789,42 +850,6 @@
             "alt": "Lookbook photo placeholder",
             "caption": ""
           }
-        },
-        "block_7": {
-          "type": "review",
-          "settings": {
-            "name": "Jason & Chloe T.",
-            "location": "Melbourne, VIC",
-            "stars": 5,
-            "text": "“He laughed so hard when he opened the box!”\n“My best friend always posts model photos on Instagram, so we made him this Hollywood Superstar shirt for his birthday. Nobody expected it—everyone at dinner wanted a photo!”",
-            "product_name": "",
-            "photo": "shopify://shop_images/Gemini_Generated_Image_49cef69c00c650a0.jpg",
-            "placeholder": false
-          }
-        },
-        "block_8": {
-          "type": "review",
-          "settings": {
-            "name": "Rajesh & Anita P.",
-            "location": "Sydney, NSW",
-            "stars": 5,
-            "text": "“Grandma cried happy tears on her birthday!”\n“We put all 5 grandkids on the Sherpa blanket for Grandma. The blanket is super soft and warm, and the photos look bright and clear. Fast delivery to Sydney in 3 days!”",
-            "product_name": "",
-            "photo": "shopify://shop_images/5055447575161340815_2048.jpg",
-            "placeholder": false
-          }
-        },
-        "block_9": {
-          "type": "review",
-          "settings": {
-            "name": "Mei Lin W. •",
-            "location": "Brisbane, QLD",
-            "stars": 5,
-            "text": "“My husband wears his anniversary shirt everywhere!”\n“I wanted something more meaningful than a normal gift card for our anniversary. I put 5 of our favorite couple photos on this vintage tee and he loved it so much!”",
-            "product_name": "",
-            "photo": "shopify://shop_images/f8fc5d45-e48d-4abd-83a4-52ca78f365f5.webp",
-            "placeholder": false
-          }
         }
       },
       "block_order": [
@@ -833,10 +858,7 @@
         "block_3",
         "block_4",
         "block_5",
-        "block_6",
-        "block_7",
-        "block_8",
-        "block_9"
+        "block_6"
       ],
       "disabled": true,
       "settings": {
@@ -847,7 +869,7 @@
         "look_sub": "Real moments, printed on pieces made to be loved. Get inspired, then make your own.",
         "show_rev": true,
         "rev_anchor": "p2g-reviews",
-        "rev_heading": "What our customers say",
+        "rev_heading": "Real Gifts. Real Happy Tears.",
         "bg": "#faf8f5",
         "card": "#ffffff",
         "ink": "#18181b",
@@ -863,90 +885,74 @@
         "q1": {
           "type": "faq",
           "settings": {
-            "question": "How does customising work?",
-            "answer": "<p>Choose a product, tap Customise, add your photos and words, then move and resize them. You see your design on the product before you order.</p>"
+            "question": "How do I make my gift?",
+            "answer": "<p>Pick a gift, add your photos and words, then check it.</p>"
+          }
+        },
+        "q11": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use my phone?",
+            "answer": "<p>Yes. It works on phones, tablets and computers.</p>"
           }
         },
         "q2": {
           "type": "faq",
           "settings": {
-            "question": "How many photos can I add?",
-            "answer": "<p>Up to five photos looks great, and a single great photo works too.</p>"
-          }
-        },
-        "q3": {
-          "type": "faq",
-          "settings": {
-            "question": "Do I need to remove the background from my photos?",
-            "answer": "<p>No. When you upload a photo we remove the background automatically so your people pop out on the design. You can turn it off for any photo if you prefer to keep the original.</p>"
-          }
-        },
-        "q4": {
-          "type": "faq",
-          "settings": {
-            "question": "What makes a good photo?",
-            "answer": "<p>Clear, well-lit photos where faces are easy to see. Larger images print sharper, so use the original from your phone or camera rather than a screenshot or a photo sent through a chat app.</p>"
+            "question": "What photos should I use?",
+            "answer": "<p>Use 1 to 5 photos.</p><p>We remove backgrounds for you, and you can turn this off.</p><p>Use clear, bright photos from your phone, not screenshots.</p>"
           }
         },
         "q5": {
           "type": "faq",
           "settings": {
             "question": "Can I see my design before I buy?",
-            "answer": "<p>Yes. You see a live preview on the product before you order.</p>"
+            "answer": "<p>Yes. You see a preview on the product before you order.</p>"
           }
         },
         "q7": {
           "type": "faq",
           "settings": {
             "question": "How long does it take to arrive?",
-            "answer": "<p>Every gift is made to order. Most orders arrive in 5 to 10 business days. We’ll email tracking when yours is sent. If you need it for a date, email us before you order.</p>"
+            "answer": "<p>Most gifts arrive in <strong>5 to 10</strong> business days. Need it for a date? Email us before you order.</p>"
           }
         },
         "q8": {
           "type": "faq",
           "settings": {
             "question": "Do you offer discounts for more than one item?",
-            "answer": "<p>Yes. Save 5% when you buy two and 10% when you buy four or more. You can mix designs, colours and sizes.</p>"
+            "answer": "<p>Yes. Buy 2 and save 5%. Buy 4 or more and save 10%.</p>"
           }
         },
         "q10": {
           "type": "faq",
           "settings": {
             "question": "What if something is wrong with my order?",
-            "answer": "<p>Tell us and send a photo. If your item is faulty, damaged, or not what you ordered, we’ll put it right with a repair, replacement or refund, as the law requires.</p><p>Because each gift is made just for you, we can’t take it back if you change your mind or choose the wrong size. Please check your design, size and colour before you order.</p>"
-          }
-        },
-        "q11": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I design on my phone?",
-            "answer": "<p>Yes. The customiser works on phones and tablets as well as desktop.</p>"
+            "answer": "<p>If your gift is faulty, damaged or wrong, send us a photo. We will repair, replace or refund it as the law requires. We cannot take it back for a change of mind or wrong size choice.</p>"
           }
         },
         "q12": {
           "type": "faq",
           "settings": {
             "question": "How do I take care of my print?",
-            "answer": "<p>Wash inside out in cool water, don't bleach, and tumble dry low or hang dry. Avoid ironing directly on the print.</p>"
+            "answer": "<p>Wash inside out in cool water. No bleach. Tumble dry low or hang dry. Do not iron the print.</p>"
           }
         }
       },
       "block_order": [
         "q1",
+        "q11",
         "q2",
-        "q3",
-        "q4",
         "q5",
         "q7",
         "q8",
         "q10",
-        "q11",
         "q12"
       ],
       "settings": {
-        "heading": "Questions, answered",
-        "sub": "Everything you need to know before you create.",
-        "accent": "#ea580c",
+        "heading": "Questions? We Can Help.",
+        "sub": "",
+        "accent": "#c83e2b",
         "pad_top": 40,
         "pad_bottom": 40
       }
@@ -990,12 +996,130 @@
         "margin-top": 100,
         "margin-bottom": 100
       }
+    },
+    "boring": {
+      "type": "p2g-band",
+      "settings": {
+        "heading": "Stop Giving Boring Gifts",
+        "text": "Flowers fade and chocolates disappear. Give them their <strong>favourite memories</strong>, something that says you <strong>really know</strong> them.",
+        "cta": "Make Their Special Gift",
+        "link": "#p2g-choose-product"
+      }
+    },
+    "gift_ideas": {
+      "type": "p2g-gift-ideas",
+      "blocks": {
+        "wedding": {
+          "type": "idea",
+          "settings": {
+            "title": "Newly married?",
+            "text": "The party ends, but the <strong>love</strong> goes on. Put their <strong>big day</strong> on a blanket they can <strong>share</strong>.",
+            "moment": "wedding",
+            "asset": "p2g-moment-wedding.jpg",
+            "alt": "Sample design: Newly married",
+            "product": "custom-bootleg-blanket"
+          }
+        },
+        "mate": {
+          "type": "idea",
+          "settings": {
+            "title": "Got a handsome mate?",
+            "text": "Put him on a tee and let him <strong>feel like a celebrity</strong>. Watch that <strong>proud</strong> smile.",
+            "moment": "best-friend",
+            "asset": "p2g-moment-best-friend.jpg",
+            "alt": "Sample design: Got a handsome mate",
+            "product": "custom-bootleg-t-shirt"
+          }
+        },
+        "bestie": {
+          "type": "idea",
+          "settings": {
+            "title": "Does she know she is a star?",
+            "text": "Show her. Put her <strong>best photos</strong> on a tee and let her <strong>shine</strong> with <strong>pride</strong>.",
+            "moment": "best-friend",
+            "asset": "p2g-moment-partner.jpg",
+            "alt": "Sample design: Does she know she is a star",
+            "product": "custom-bootleg-t-shirt"
+          }
+        },
+        "birthday": {
+          "type": "idea",
+          "settings": {
+            "title": "Birthday coming?",
+            "text": "Anyone can buy a present. You can give <strong>old memories</strong> and one <strong>big surprise</strong>.",
+            "moment": "",
+            "asset": "p2g-moment-kids-birthday.jpg",
+            "alt": "Sample design: Birthday coming"
+          }
+        },
+        "parents": {
+          "type": "idea",
+          "settings": {
+            "title": "Parents’ anniversary?",
+            "text": "Bring back their <strong>wedding day</strong> and remind them where your <strong>family</strong> began.",
+            "moment": "anniversary",
+            "asset": "p2g-moment-anniversary.jpg",
+            "alt": "Sample design: Parents’ anniversary",
+            "product": "custom-bootleg-blanket"
+          }
+        },
+        "mum": {
+          "type": "idea",
+          "settings": {
+            "title": "Mum’s birthday?",
+            "text": "Wrap her in <strong>family memories</strong>, so she feels <strong>loved</strong> every time she <strong>cuddles</strong> up.",
+            "moment": "family",
+            "asset": "p2g-moment-maternity.jpg",
+            "alt": "Sample design: Mum’s birthday",
+            "product": "custom-bootleg-blanket"
+          }
+        },
+        "dad": {
+          "type": "idea",
+          "settings": {
+            "title": "Dad’s birthday?",
+            "text": "Put his <strong>proudest moments</strong> on a tee and make him the <strong>star</strong> of the <strong>day</strong>.",
+            "moment": "family",
+            "asset": "p2g-moment-grandparents.jpg",
+            "alt": "Sample design: Dad’s birthday",
+            "product": "custom-bootleg-t-shirt"
+          }
+        },
+        "pets": {
+          "type": "idea",
+          "settings": {
+            "title": "Love your furry mate?",
+            "text": "Keep that <strong>cute face</strong> close and <strong>smile</strong> every time you <strong>see</strong> it.",
+            "moment": "pets",
+            "asset": "p2g-moment-pets.jpg",
+            "alt": "Sample design: Love your furry mate",
+            "product": "custom-bootleg-t-shirt"
+          }
+        }
+      },
+      "block_order": [
+        "wedding",
+        "mate",
+        "bestie",
+        "birthday",
+        "parents",
+        "mum",
+        "dad",
+        "pets"
+      ],
+      "settings": {
+        "heading": "Gift Ideas They Will Never Expect",
+        "sub": "Money can buy almost anything. <strong>Your memories</strong> make this one <strong>priceless</strong>.",
+        "cta": "Make This Gift"
+      }
     }
   },
   "order": [
     "hero",
+    "boring",
     "how",
     "canvas_picker",
+    "gift_ideas",
     "p2g_product_studio_GHGhDm",
     "occasions",
     "bundles",

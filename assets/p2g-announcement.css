@@ -1,4 +1,4 @@
-.p2g-ann { background: var(--p2g-ann-bg); color: var(--p2g-ann-fg); font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.4; overflow: hidden; }
+.p2g-ann { background: var(--p2g-ann-bg); color: var(--p2g-ann-fg); font-family: Inter,system-ui, sans-serif; font-size: 13px; line-height: 1.4; overflow: hidden; }
 .p2g-ann *, .p2g-ann *::before, .p2g-ann *::after { box-sizing: border-box; }
 .p2g-ann__inner { display: flex; justify-content: center; align-items: center; gap: 8px 24px; padding: 8.8px 16px; flex-wrap: wrap; text-align: center; }
 .p2g-ann__item { margin: 0; font-weight: 600; letter-spacing: .01em; display: inline-flex; align-items: center; gap: 24px; }

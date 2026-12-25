@@ -18,11 +18,14 @@
         {%- if section.settings.cta1 != blank -%}<a class="p2g-hero__btn p2g-hero__btn--primary" href="{{ t1 }}">{{ section.settings.cta1 }}</a>{%- endif -%}
         {%- if section.settings.cta2 != blank -%}<a class="p2g-hero__btn p2g-hero__btn--secondary" href="{{ t2 }}">{{ section.settings.cta2 }}</a>{%- endif -%}
       </div>
+      {%- assign price_p = section.settings.price_product -%}
+      {%- if price_p != blank -%}<p class="p2g-hero__price">{{ section.settings.price_label }} {{ price_p.price_min | money }}{% assign m = price_p.price_min | money %}{% unless m contains cart.currency.iso_code %} {{ cart.currency.iso_code }}{% endunless %}</p>{%- endif -%}
       <ul class="p2g-hero__badges">
         {%- for block in section.blocks -%}{%- if block.type == 'badge' -%}
           <li class="p2g-hero__badge p2g-hero__badge--{{ block.settings.icon }}" {{ block.shopify_attributes }}>
             {%- case block.settings.icon -%}
               {%- when 'star' -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5L9 8.9z"/></svg>
+              {%- when 'tick' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
               {%- when 'layers' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>
               {%- when 'eye' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
               {%- else -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>
@@ -32,6 +35,10 @@
         {%- endif -%}{%- endfor -%}
       </ul>
     </div>
+    <div class="p2g-hero__media">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'p2g-hero__video' }}
+    {%- else -%}
     <div class="p2g-hero__show" role="list" aria-label="{{ section.settings.title | escape }}">
       {%- assign shot_i = 0 -%}
       {%- for block in section.blocks -%}{%- if block.type == 'shot' -%}
@@ -45,6 +52,9 @@
           {%- endif -%}
         </figure>
       {%- endif -%}{%- endfor -%}
+    </div>
+    {%- endif -%}
+    {%- if section.settings.caption != blank -%}<p class="p2g-hero__caption">{{ section.settings.caption }}</p>{%- endif -%}
     </div>
   </div>
 </section>
@@ -70,7 +80,7 @@
       "default": "Turn fleeting moments into wearable heirlooms."
     },
     {
-      "type": "textarea",
+      "type": "inline_richtext",
       "id": "sub",
       "label": "Subheadline",
       "default": "Preserve life's most meaningful memories on everyday keepsakes. Add up to 5 photos of your favourite people, milestones or pets, and watch them gasp when they unwrap it."
@@ -104,6 +114,10 @@
       "id": "cta1_link",
       "label": "Primary button link (use on pages without the studio)"
     },
+    { "type": "product", "id": "price_product", "label": "Price badge: product", "info": "Shows this product's lowest price." },
+    { "type": "text", "id": "price_label", "label": "Price badge: text before the price", "default": "T-shirts from" },
+    { "type": "video", "id": "video", "label": "Short silent loop (replaces the images)", "info": "About 3 seconds, under 2 MB. Set a cover image on the video as the backup." },
+    { "type": "text", "id": "caption", "label": "Caption under images or video" },
     {
       "type": "header",
       "content": "Colors"
@@ -160,6 +174,10 @@
           "label": "Icon",
           "default": "star",
           "options": [
+            {
+              "value": "tick",
+              "label": "Tick"
+            },
             {
               "value": "star",
               "label": "Star"

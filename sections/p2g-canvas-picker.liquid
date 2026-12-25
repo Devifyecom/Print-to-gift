@@ -29,10 +29,10 @@
             {%- endif -%}
           </div>
           <div class="p2g-occ__body">
-            <h3 class="p2g-occ__name">{{ prod.title | default: block.settings.title }}</h3>
+            <h3 class="p2g-occ__name">{{ block.settings.title | default: prod.title }}</h3>
             <p class="p2g-occ__cap">{{ block.settings.spec }}</p>
-            <p style="margin:0;font-weight:800;color:var(--s-accent)">{%- if prod != blank -%}{{ prod.price_min | money_with_currency }}{%- else -%}{{ block.settings.price_label }}{%- endif -%}</p>
-            <a class="p2g-occ__cta p2g-occ__cta--cover" href="{% if prod != blank %}{{ prod.url }}{% else %}#{% endif %}"{% if prod != blank %} aria-label="{{ s.cta | strip_html | escape }}: {{ prod.title | escape }}"{% endif %}>{{ s.cta }}</a>
+            <p class="p2g-occ__price">{%- if prod != blank -%}{% if prod.price_varies %}From {% endif %}{% assign m = prod.price_min | money %}{{ m }}{% unless m contains cart.currency.iso_code %} {{ cart.currency.iso_code }}{% endunless %}{%- else -%}{{ block.settings.price_label }}{%- endif -%}</p>
+            <a class="p2g-occ__cta p2g-occ__cta--cover" href="{% if prod != blank %}{{ prod.url }}{% else %}#{% endif %}"{% if prod != blank %} aria-label="{{ block.settings.cta | default: s.cta | escape }}"{% endif %}>{{ block.settings.cta | default: s.cta }}</a>
           </div>
         </li>
       {%- endfor -%}
@@ -64,7 +64,7 @@
       "type": "textarea",
       "id": "sub",
       "label": "Subheading",
-      "default": "Pick the keepsake, then design it with up to 5 photos in our live studio."
+      "default": "Pick the gift, then design it with up to 5 photos in our live studio."
     },
     {
       "type": "text",
@@ -193,9 +193,14 @@
           "default": "Heavyweight Vintage T-Shirt"
         },
         {
-          "type": "text",
+          "type": "inline_richtext",
           "id": "spec",
-          "label": "Fabric spec line"
+          "label": "Card text"
+          },
+          {
+          "type": "text",
+          "id": "cta",
+          "label": "Button label for this card"
         },
         {
           "type": "text",

@@ -1,0 +1,23 @@
+{{ 'p2g-sections.css' | asset_url | stylesheet_tag }}
+{%- render 'p2g-fonts' -%}
+{%- assign s = section.settings -%}
+<section class="p2g-sec p2g-band">
+  <div class="p2g-sec__wrap">
+    <h2 class="p2g-band__title">{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p class="p2g-band__text">{{ s.text }}</p>{%- endif -%}
+    {%- if s.cta != blank -%}<a class="p2g-btn" href="{{ s.link }}">{{ s.cta }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "P2G Dark band",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stop Giving Boring Gifts" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cta", "label": "Button text" },
+    { "type": "text", "id": "link", "label": "Button link", "default": "#p2g-choose-product" }
+  ],
+  "presets": [{ "name": "P2G Dark band" }]
+}
+{% endschema %}

@@ -1,6 +1,11 @@
+{%- assign p2g_gift = settings.p2g_gift_note -%}
+{%- assign p2g_add = 'sections.cart.note' | t -%}
+{%- assign p2g_hint = 'sections.cart.note_placeholder' | t -%}
+{%- assign p2g_max = 5000 -%}
+{%- if p2g_gift -%}{%- assign p2g_add = 'Add a free gift note' -%}{%- assign p2g_hint = 'Write a few kind words for them.' -%}{%- assign p2g_max = 200 -%}{%- endif -%}
 <drawer-cart-note class="wt-cart__giftnote giftnote">
   <a href="#" role="button" tabindex="-1" class="giftnote__drawercart__item giftnote__drawercart__addnote">
-    {{ 'sections.cart.note' | t }}
+    {{ p2g_add }}
   </a>
 
   <div class="wt-cart__giftnote__body giftnote__body">
@@ -12,14 +17,14 @@
       {% render 'icons', id: 'close' %}
     </button>
     <label class="giftnote__body__headline" for="cart-drawer-order-note">
-      {{ 'sections.cart.note' | t }}
+      {{ p2g_add }}
     </label>
     <textarea
       rows="3"
       name="note"
       id="CartDrawer-note"
       class="giftnote__textarea"
-      placeholder="{{ 'sections.cart.note_placeholder' | t }}"
+      placeholder="{{ p2g_hint }}" maxlength="{{ p2g_max }}"
       aria-label="Note"
       tabindex="-1"
     >{{ cart.note }}</textarea>
@@ -43,7 +48,7 @@
       if (textarea.value.length > 0) {
         noteLink.innerHTML = "{{ 'sections.cart.edit_note' | t }}";
       } else {
-        noteLink.innerHTML = "{{ 'sections.cart.note' | t }}";
+        noteLink.innerHTML = "{{ p2g_add }}";
       }
     });
   });

@@ -3,10 +3,19 @@
 {{ 'ptg-freeform.css' | asset_url | stylesheet_tag }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Alfa+Slab+One&family=Oswald:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Alfa+Slab+One&family=Oswald:wght@600&display=swap">
 {%- liquid
   assign product_obj = product
   assign first_v = product_obj.selected_or_first_available_variant
+  assign display_title = product_obj.title
+  assign name_keys = 'tee,hoodie,blanket,frame,towel' | split: ','
+  for key in name_keys
+    assign product_setting = 'ptg_product_' | append: key
+    assign name_setting = 'name_' | append: key
+    if section.settings[product_setting].id == product_obj.id and section.settings[name_setting] != blank
+      assign display_title = section.settings[name_setting]
+    endif
+  endfor
   assign compare = first_v.compare_at_price
   if compare <= first_v.price
     assign compare = 0
@@ -16,7 +25,7 @@
 <section class="ptg-pdp" id="ptg-pdp-{{ section.id }}" data-ptg-pdp {{ section.shopify_attributes }}>
   <div class="ptg-container">
     <nav class="ptg-pdp__crumbs" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a><span>/</span><a href="{{ section.settings.crumb_url | default: routes.all_products_collection_url }}">{{ section.settings.crumb_label | escape }}</a><span>/</span><b>{{ product_obj.title | escape }}</b>
+      <a href="{{ routes.root_url }}">Home</a><span>/</span><a href="{{ section.settings.crumb_url | default: routes.all_products_collection_url }}">{{ section.settings.crumb_label | escape }}</a><span>/</span><b>{{ display_title | escape }}</b>
     </nav>
 
     <div class="ptg-pdp__grid">
@@ -31,34 +40,35 @@
       <div class="ptg-pdp__buy">
         <div class="ptg-pdp__head">
           <p class="ptg-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-          <h1 class="ptg-pdp__title" data-pdp-title>{{ product_obj.title | escape }}</h1>
+          <h1 class="ptg-pdp__title" data-pdp-title>{{ display_title | escape }}</h1>
+          {%- if section.settings.intro != blank -%}<p class="ptg-pdp__intro">{{ section.settings.intro }}</p>{%- endif -%}
           {%- if section.settings.rating != blank and section.settings.review_count != blank -%}
           <p class="ptg-pdp__rating"><span aria-hidden="true">★★★★★</span> <b>{{ section.settings.rating | escape }}/5</b> <a href="#ptg-pdp-reviews-{{ section.id }}">({{ section.settings.review_count | escape }} verified reviews)</a></p>
           {%- endif -%}
         </div>
 
         <section class="ptg-pdp__card" data-pdp-prodstep>
-          <p class="ptg-pdp__k">Step 1 · Choose your keepsake</p>
-          <h2 class="ptg-pdp__h">Pick a Product</h2>
+          <h2 class="ptg-pdp__h">Pick Their Gift</h2>
           <div class="ptg-pdp__prods" data-pdp-products role="radiogroup" aria-label="Product"></div>
         </section>
 
         <section class="ptg-pdp__card">
-          <div class="ptg-pdp__cardhead"><div><p class="ptg-pdp__k">1-click gift moments</p><h2 class="ptg-pdp__h">Choose From 10 Special Life Moments</h2></div><span class="ptg-pdp__pillmini">Moments Only</span></div>
+          <div class="ptg-pdp__cardhead"><div><h2 class="ptg-pdp__h">Pick Their Special Moment</h2><p class="ptg-pdp__deal">10 designs</p></div></div>
           <div class="ptg-pdp__moments" data-pdp-moments></div>
         </section>
 
         <section class="ptg-pdp__card">
           <div data-pdp-colorstep>
-            <p class="ptg-pdp__k">Choose fabric colour</p>
+            <p class="ptg-pdp__k">Choose your colour</p>
             <h3 class="ptg-pdp__colorname" data-pdp-colorname></h3>
             <div class="ptg-pdp__swatches" data-pdp-swatches role="radiogroup" aria-label="Fabric colour"></div>
           </div>
           <div data-pdp-sizestep>
             <p class="ptg-pdp__k ptg-pdp__k--top">Choose size</p>
+            {%- if section.settings.size_tip != blank -%}<p class="ptg-pdp__tip">📏 {{ section.settings.size_tip | escape }}</p>{%- endif -%}
             <div class="ptg-pdp__sizes" data-pdp-sizes role="radiogroup" aria-label="Size"></div>
           </div>
-          <p class="ptg-pdp__k ptg-pdp__k--gap">Buy more &amp; save money <i class="ptg-pdp__inst">Instant Discount</i></p>
+          <p class="ptg-pdp__k ptg-pdp__k--gap" data-pdp-bundlehead>Gift More and Save</p>
           <div class="ptg-pdp__bundles" data-pdp-bundles role="radiogroup" aria-label="Bundle size"></div>
           <div class="ptg-pdp__totals">
             <div class="ptg-pdp__trow"><span>Total Price ({{ cart.currency.iso_code }})</span><span data-pdp-ship></span></div>
@@ -68,6 +78,9 @@
             <p class="ptg-warn" data-pdp-warn role="note"><strong>{{ section.settings.warn_title | escape }}</strong> {{ section.settings.warn_text | escape }}</p>
           {%- endif -%}
           <button type="button" class="ptg-pdp__cta" data-pdp-open disabled>Customise</button>
+          {%- if section.settings.gift_line != blank -%}
+            <p class="ptg-pdp__giftline"><img src="{{ 'ptg-moment-best-friend.jpg' | asset_url }}" alt="" width="44" height="44" loading="lazy"><span>{{ section.settings.gift_line | escape }}</span></p>
+          {%- endif -%}
           <p class="ptg-pdp__err" data-pdp-error role="alert" hidden></p>
           <p class="ptg-pdp__note">{{ section.settings.dispatch_note | escape }}</p>
         </section>
@@ -103,19 +116,7 @@
       {%- endfor -%}
     </ul>
 
-    <div class="ptg-pdp__how">
-      <p class="ptg-eyebrow" style="text-align:center">{{ section.settings.how_eyebrow | escape }}</p>
-      <h2 class="ptg-h2" style="text-align:center">{{ section.settings.how_heading | escape }}</h2>
-      <div class="ptg-pdp__steps">
-        {%- assign step_n = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'step' -%}
-            {%- assign step_n = step_n | plus: 1 -%}
-            <div class="ptg-pdp__stepcard" {{ block.shopify_attributes }}><span>{{ step_n }}</span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-    </div>
+    {%- if section.settings.how_line != blank -%}<p class="ptg-pdp__how">{{ section.settings.how_line | escape }}</p>{%- endif -%}
 
     {%- assign has_reviews = false -%}
     {%- for block in section.blocks -%}{%- if block.type == 'review' and block.settings.text != blank -%}{%- assign has_reviews = true -%}{%- endif -%}{%- endfor -%}
@@ -128,7 +129,7 @@
           {%- if block.type == 'review' and block.settings.text != blank -%}
             <figure class="ptg-pdp__rev" {{ block.shopify_attributes }}>
               <div aria-label="5 stars">★★★★★</div>
-              <blockquote>“{{ block.settings.text | escape }}”</blockquote>
+              <p class="ptg-pdp__revtext">{{ block.settings.text | escape }}</p>
               <figcaption><b>{{ block.settings.name | escape }}</b><small>{{ block.settings.place | escape }}</small>{% if block.settings.verified %}<i>Verified buyer</i>{% endif %}</figcaption>
             </figure>
           {%- endif -%}
@@ -210,13 +211,7 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "5-PHOTO STUDIO · CUSTOM KEEPSAKE"
-    },
-    {
-      "type": "textarea",
-      "id": "tagline",
-      "label": "Tagline",
-      "default": "Wear the people you love most. Turn your favorite memories into an heirloom vintage tee — hand-blended to look like a 90s original."
+      "default": "Step 02: Make Them the Star"
     },
     {
       "type": "text",
@@ -231,22 +226,34 @@
       "info": "Only enter figures from real customer reviews. Leave empty to hide."
     },
     {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro under the title",
+      "default": "Add your photos and see your gift before you buy. We remove the background so their <strong>beautiful faces</strong> can <strong>shine</strong> like <strong>stars</strong>."
+    },
+    {
+      "type": "text",
+      "id": "size_tip",
+      "label": "Size tip above the sizes",
+      "info": "Add only after testing on a real shirt."
+    },
+    {
+      "type": "text",
+      "id": "gift_line",
+      "label": "Gift idea line",
+      "default": "Know someone who should be famous? Put them on a tee."
+    },
+    {
+      "type": "text",
+      "id": "how_line",
+      "label": "How it works line",
+      "default": "Add your favourite photos, check your gift, and we print it in Australia."
+    },
+    {
       "type": "text",
       "id": "dispatch_note",
       "label": "Note under the button",
       "default": "$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days."
-    },
-    {
-      "type": "text",
-      "id": "how_eyebrow",
-      "label": "How it works eyebrow",
-      "default": "EFFORTLESS CUSTOM STUDIO"
-    },
-    {
-      "type": "text",
-      "id": "how_heading",
-      "label": "How it works heading",
-      "default": "How It Works"
     },
     {
       "type": "text",
@@ -287,7 +294,31 @@
     },
     {
       "type": "header",
-      "content": "Keepsake products"
+      "content": "Products"
+    },
+    {
+      "type": "text",
+      "id": "name_tee",
+      "label": "T-shirt: name shown to shoppers",
+      "default": "The Superstar Tee"
+    },
+    {
+      "type": "text",
+      "id": "name_hoodie",
+      "label": "Hoodie: name shown to shoppers",
+      "default": "The Superstar Hoodie"
+    },
+    {
+      "type": "text",
+      "id": "name_blanket",
+      "label": "Blanket: name shown to shoppers",
+      "default": "The Big Hug Blanket"
+    },
+    {
+      "type": "text",
+      "id": "name_frame",
+      "label": "Wall art: name shown to shoppers",
+      "default": "The Star Wall Frame"
     },
     {
       "type": "product",
@@ -403,7 +434,7 @@
       "type": "textarea",
       "id": "warn_text",
       "label": "Warning text",
-      "default": "Look closely at the faces, spelling, size and colour. We can’t change a design once printing starts, or take it back for a change of mind. If it arrives faulty or wrong, we’ll fix it."
+      "default": "Please check faces, spelling, size and colour. We cannot change it once printing starts."
     },
     {
       "type": "header",
@@ -449,25 +480,6 @@
           "id": "text",
           "label": "Text",
           "default": "$9.95 under $99"
-        }
-      ]
-    },
-    {
-      "type": "step",
-      "name": "How it works step",
-      "limit": 3,
-      "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title",
-          "default": "Upload Photos"
-        },
-        {
-          "type": "textarea",
-          "id": "text",
-          "label": "Text",
-          "default": "Pick up to 5 favorite selfies, couple shots, pet photos, or family portraits right from your phone."
         }
       ]
     },

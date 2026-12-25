@@ -1,5 +1,5 @@
-.p2g-pp { --p2g-ink:#18181B; --p2g-bg:#fff; --p2g-line:#E4E4E7; --p2g-mute:#71717A; --p2g-accent:#EA580C;
-  font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif; font-size:14px; line-height:1.5; color:var(--p2g-ink); background:var(--p2g-bg);
+.p2g-pp { --p2g-ink:#18181B; --p2g-bg:#fff; --p2g-line:#E4E4E7; --p2g-mute:#71717A; --p2g-accent:#c83e2b;
+  font-family:Inter,system-ui,sans-serif; font-size:14px; line-height:1.5; color:var(--p2g-ink); background:var(--p2g-bg);
   padding:var(--p2g-pt,32px) 20px var(--p2g-pb,40px); }
 .p2g-pp *, .p2g-pp *::before, .p2g-pp *::after { box-sizing:border-box; }
 .p2g-pp [hidden] { display:none !important; }

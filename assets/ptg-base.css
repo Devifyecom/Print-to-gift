@@ -1,11 +1,11 @@
 /* PrintToGift design system: tokens, header, buttons, cards and homepage sections. Pixel units on purpose:
    Dawn sets html{font-size:62.5%}, so rem would not be 16px. */
 :root {
-  --ptg-bg: #faf9f6; --ptg-bg2: #f3f1ed; --ptg-text: #171717; --ptg-muted: #686868;
-  --ptg-orange: #eb5a08; --ptg-orange-h: #d94e00; --ptg-yellow: #f4c84a; --ptg-green: #169b72;
+  --ptg-bg: #faf9f6; --ptg-bg2: #f3f1ed; --ptg-text: #2b2b2b; --ptg-muted: #686868;
+  --ptg-orange: #c83e2b; --ptg-orange-h: #d9381e; --ptg-yellow: #f4c84a; --ptg-green: #1f7a4d;
   --ptg-border: #e7e4df; --ptg-white: #fff; --ptg-dark: #171717;
-  --ptg-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --ptg-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ptg-serif: Montserrat, Inter, system-ui, sans-serif;
+  --ptg-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ptg-radius: 28px; --ptg-radius-s: 16px; --ptg-shadow: 0 18px 40px -22px rgba(23, 23, 23, .28);
   --ptg-pad: clamp(18px, 4vw, 56px);
 }
@@ -56,7 +56,7 @@ body.ptg-lock { overflow: hidden; }
 .ptg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 16px; padding: 14px 24px; font: 700 15px/1.2 var(--ptg-sans); cursor: pointer; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s, border-color .2s; color: var(--ptg-text); background: none; min-height: 46px; }
 .ptg-btn:focus-visible, .ptg-sw:focus-visible, .ptg-slot:focus-visible, .ptg-mbtn:focus-visible, .ptg-pillbtn:focus-visible, .ptg-bpick:focus-visible, .ptg-nav a:focus-visible, .ptg-seg button:focus-visible, .ptg-gtab:focus-visible { outline: 3px solid #1b6ef3; outline-offset: 2px; }
 .ptg-btn:disabled { opacity: .55; cursor: not-allowed; }
-.ptg-btn--primary { background: var(--ptg-orange); color: #fff; box-shadow: 0 14px 28px -14px rgba(235, 90, 8, .8); }
+.ptg-btn--primary { background: var(--ptg-orange); color: #fff; box-shadow: 0 14px 28px -14px rgba(200, 62, 43, .8); }
 .ptg-btn--primary:hover:not(:disabled) { background: var(--ptg-orange-h); transform: translateY(-1px); }
 .ptg-btn--ghost { background: #fff; border-color: var(--ptg-border); }
 .ptg-btn--ghost:hover { border-color: #cfcac2; transform: translateY(-1px); }
@@ -156,7 +156,7 @@ body.ptg-lock { overflow: hidden; }
 /* product cards */
 .ptg-pcard { position: relative; background: #fff; border: 2px solid var(--ptg-border); border-radius: 32px; overflow: hidden; transition: border-color .2s, box-shadow .2s, transform .2s; display: flex; flex-direction: column; }
 .ptg-pcard:hover { transform: translateY(-3px); box-shadow: var(--ptg-shadow); }
-.ptg-pcard.is-selected { border-color: var(--ptg-orange); box-shadow: 0 24px 44px -24px rgba(235, 90, 8, .55); }
+.ptg-pcard.is-selected { border-color: var(--ptg-orange); box-shadow: 0 24px 44px -24px rgba(200, 62, 43, .55); }
 .ptg-pcard__hit { position: absolute; inset: 0; z-index: 2; background: none; border: 0; cursor: pointer; border-radius: 32px; }
 .ptg-pcard__media { background: #efeeec; padding: 16px; position: relative; flex: 1; display: flex; flex-direction: column; }
 .ptg-pcard__media .ptg-chip { align-self: flex-start; }
@@ -184,7 +184,7 @@ body.ptg-lock { overflow: hidden; }
 /* bundles */
 .ptg-bundles { align-items: end; margin-top: 12px; }
 .ptg-bcard { background: #1b1a19; border: 1px solid #2c2a28; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; color: #fff; }
-.ptg-bcard--featured { background: #fff; color: var(--ptg-text); border: 3px solid var(--ptg-orange); padding-block: 36px; box-shadow: 0 30px 60px -28px rgba(235, 90, 8, .6); }
+.ptg-bcard--featured { background: #fff; color: var(--ptg-text); border: 3px solid var(--ptg-orange); padding-block: 36px; box-shadow: 0 30px 60px -28px rgba(200, 62, 43, .6); }
 .ptg-bcard__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 18px; }
 .ptg-bcard--featured .ptg-chip--gold { background: var(--ptg-orange); color: #fff; }
 .ptg-bcard__save { color: #4fd9a0; font-weight: 800; font-size: 14px; } .ptg-bcard--featured .ptg-bcard__save { color: var(--ptg-green); }

@@ -1,0 +1,22 @@
+/* PrintToGift brand rules for the whole site: colours, type, one button style. */
+:root { --p2g-bg:#faf9f6; --p2g-dark:#141414; --p2g-red:#c83e2b; --p2g-red-h:#d9381e; --p2g-ink:#2b2b2b; --p2g-gold:#e5a93c; --p2g-pale:#fff3d6; --p2g-saving:#1f7a4d; }
+body { background-color:var(--p2g-bg); color:var(--p2g-ink); }
+body, input, select, textarea, button { font-family:Inter,system-ui,sans-serif; }
+h1, h2, .wt-footer__title, .wt-cart__drawer__title { font-family:Montserrat,Inter,system-ui,sans-serif; font-weight:800; }
+body .p2g-sec__title, body .p2g-bundles .p2g-bun__title, body .p2g-faq__title, body .p2g-band__title { font-family:Montserrat,Inter,system-ui,sans-serif; font-weight:800; font-size:26px; line-height:1.2; letter-spacing:-.01em; }
+body .p2g-hero__title { font-weight:800; font-size:34px; color:var(--p2g-dark); }
+body .p2g-sec, body .p2g-hero { line-height:1.5; font-size:16px; }
+body .p2g-sec__sub, body .p2g-bundles .p2g-bun__sub, body .p2g-occ__cap, body .p2g-how__step p { font-size:16px; line-height:1.5; opacity:1; color:inherit; }
+@media (min-width:750px) { body .p2g-sec__title, body .p2g-bundles .p2g-bun__title, body .p2g-faq__title, body .p2g-band__title { font-size:36px; } body .p2g-hero__title { font-size:52px; } }
+/* footer and newsletter: dark, white text, underlined links, red button */
+.wt-footer { background:var(--p2g-dark); color:#fff; }
+.wt-footer :is(.wt-footer__title,.wt-footer__text,.wt-footer__text p,.wt-footer__aside__copy,a,label,p,li,summary) { color:#fff; }
+.wt-footer a { text-decoration:underline; }
+.wt-footer .wt-newsletter__field { background:#fff; color:var(--p2g-ink); }
+.wt-footer .wt-newsletter__send { background:var(--p2g-red); border-color:var(--p2g-red); color:#fff; font-weight:700; min-height:48px; }
+.wt-footer .wt-newsletter__send:hover { background:var(--p2g-red-h); }
+.wt-footer .wt-newsletter__send * { color:#fff; fill:currentColor; }
+/* cart */
+body #CartDrawer-Checkout, body .wt-cart__cta, body .wt-cart__cta:link, body .wt-cart__cta:visited { background:var(--p2g-red) !important; border-color:var(--p2g-red) !important; color:#fff !important; font-weight:700; width:100%; min-height:48px; }
+body #CartDrawer-Checkout:hover, body .wt-cart__cta:hover { background:var(--p2g-red-h) !important; }
+body .p2g-cart__bar span { background:var(--p2g-saving) !important; }

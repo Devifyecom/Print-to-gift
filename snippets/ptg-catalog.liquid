@@ -92,7 +92,8 @@
             "id": {{ ptg_p.id }},
             "handle": {{ ptg_p.handle | json }},
             "url": {{ ptg_p.url | json }},
-            "title": {{ ptg_p.title | json }},
+            {%- assign name_setting = 'name_' | append: key -%}
+            "title": {{ s[name_setting] | default: ptg_p.title | json }},
             "options": {{ ptg_p.options | json }},
             "images": [
               {%- for img in ptg_p.images limit: 8 -%}

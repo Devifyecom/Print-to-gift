@@ -54,6 +54,8 @@
     <link rel="preload" href="{{ 'main.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{{ 'main.css' | asset_url }}"></noscript>
     {{ 'custom.css' | asset_url | stylesheet_tag }}
+    {%- render 'p2g-fonts' -%}
+    {{ 'p2g-brand.css' | asset_url | stylesheet_tag }}
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>

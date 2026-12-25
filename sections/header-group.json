@@ -17,7 +17,7 @@
         "message_1": {
           "type": "message",
           "settings": {
-            "text": "Printed in Australia · Free standard shipping over $99",
+            "text": "Printed in Australia · Free Standard Shipping over $99",
             "link": ""
           }
         }
@@ -26,13 +26,13 @@
         "message_1"
       ],
       "settings": {
-        "marquee": true,
+        "marquee": false,
         "speed": 24,
-        "bg": "#18181b",
-        "fg": "#faf8f5",
+        "bg": "#141414",
+        "fg": "#ffffff",
         "enhance_header": false,
         "bag_label": "Gift Bag",
-        "accent": "#ea580c"
+        "accent": "#c83e2b"
       }
     },
     "announcement-bar": {
@@ -112,7 +112,7 @@
         "header_always_blurred": false,
         "show_line_separator": true,
         "show_shadow": false,
-        "logo": "shopify:\/\/shop_images\/print-to-gift-logo.png",
+        "logo": "shopify://shop_images/print-to-gift-logo.png",
         "large_screen_logo_width": 150,
         "mobile_screen_logo_width": 120,
         "menu": "main-menu",
@@ -161,7 +161,7 @@
         "paragraph_RW4bNP": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Be the first to know about new collections and exclusive offers.<\/p>",
+            "paragraph": "<p>Be the first to know about new collections and exclusive offers.</p>",
             "text_disable_on_mobile": false
           }
         },
@@ -196,8 +196,8 @@
       "settings": {
         "enabled": true,
         "threshold": 99,
-        "ship_text": "You're ||amount|| away from free standard shipping",
-        "ship_done": "🎉 You've unlocked free standard shipping",
+        "ship_text": "Add ||amount|| more for free standard shipping.",
+        "ship_done": "Great news! Your shipping is free.",
         "savings_label": "Bundle savings",
         "nudge": "Add ||count|| more to save ||percent||%",
         "nudge_done": "You've unlocked our biggest bundle saving!",
@@ -212,8 +212,8 @@
         "upsell_sub": "Same design, wrapped in softness.",
         "upsell_btn": "Add",
         "upsell_added": "Added to your Gift Bag",
-        "accent": "#ea580c",
-        "ink": "#18181b"
+        "accent": "#c83e2b",
+        "ink": "#2b2b2b"
       }
     }
   },
@@ -226,4 +226,3 @@
     "p2g-cart-drawer"
   ]
 }
-
