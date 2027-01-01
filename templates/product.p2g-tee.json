@@ -93,7 +93,7 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & returns",
-            "content": "<p>$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days.<\/p><p>Tell us and send a photo. If your item is faulty, damaged, or not what you ordered, we’ll put it right with a repair, replacement or refund, as the law requires.<\/p><p>Because each gift is made just for you, we can’t take it back if you change your mind or choose the wrong size. Please check your design, size and colour before you order.<\/p>"
+            "content": "<p>$9.95 standard shipping, or free over $99. Made to order in Australia. Please allow 7 to 14 business days, including printing.<\/p><p>Tell us and send a photo. If your item is faulty, damaged, or not what you ordered, we’ll put it right with a repair, replacement or refund, as the law requires.<\/p><p>Because each gift is made just for you, we can’t take it back if you change your mind or choose the wrong size. Please check your design, size and colour before you order.<\/p>"
           }
         },
         "acc_2": {
@@ -420,7 +420,7 @@
           "type": "faq",
           "settings": {
             "question": "How long will it take to arrive?",
-            "answer": "<p>Every gift is made to order. Most orders arrive in 5 to 10 business days. We’ll email tracking when yours is sent. If you need it for a date, email us before you order.<\/p>"
+            "answer": "<p>Every gift is made to order. Please allow 7 to 14 business days, including printing. We’ll email tracking when yours is sent. If you need it for a date, email us before you order.<\/p>"
           }
         },
         "q11": {

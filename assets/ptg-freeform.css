@@ -216,3 +216,7 @@
 /* Preview: the top right corner of the shirt picture, matching Close-up below it */
 .ptg-ff .ptg-ff__preview { top: calc(var(--ff-under, 0px) + 8px); bottom: auto; }
 @media (max-width: 859px) { .ptg-ff .ptg-ff__scale { left: calc(var(--ff-side, 0px) + 10px); transform: none; top: 20px; max-width: calc(100% - 2 * var(--ff-side, 0px) - 110px); white-space: normal; } }
+
+/* small phones: one size per row, so size names and prices never break across lines */
+.ptg-cf__size b, .ptg-cf__size small { white-space: nowrap; }
+@media (max-width: 480px) { .ptg-cf__sizes { grid-template-columns: 1fr; } }

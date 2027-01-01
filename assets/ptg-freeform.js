@@ -316,6 +316,10 @@
       if (!list.length) return say('Please choose an image file (JPG, PNG or WEBP).');
       const only = list.length === 1 && !nImg();
       for (const f of list) {
+        // the customer's photos fill the sample frames first, biggest frame first
+        const area = (x) => x.w * x.w * ((x.img.naturalHeight || x.img.height) / (x.img.naturalWidth || x.img.width));
+        const frame = layers.filter((x) => x.k === 'img' && x.sample).sort((p, q) => area(q) - area(p))[0];
+        if (frame) { await replacePhoto(frame, f); continue; }
         if (nImg() >= MAX_IMAGES || layers.length >= MAX_LAYERS) { say('That’s the most we can fit. Remove something to add more.'); break; }
         const bad = PTG.uploader.validate(f); if (bad) { say(bad); continue; }
         let dec; try { dec = await PTG.uploader.decode(f); } catch (e) { say(e.message); continue; }
@@ -463,11 +467,13 @@
       else if (a === 'view') { view = view === 'close' ? 'product' : 'close'; t.textContent = view === 'close' ? 'Full view' : 'Close-up'; t.setAttribute('aria-pressed', view === 'close'); if (view === 'close') sel = -1; panel(); redraw(); }
       else if (a === 'sample') showSample();
       else if (a === 'bag') {
-        const sample = layers.findIndex((x) => x.sample && x.k === 'img');
-        if (sample >= 0) { select(sample); return say('Please replace or delete the sample photos before adding to the bag.'); }
+        // once the customer has a photo of their own in, unused sample photos are left out, like the sample words
+        const own = layers.some((x) => x.k === 'img' && !x.sample);
+        const sample = own ? -1 : layers.findIndex((x) => x.sample && x.k === 'img');
+        if (sample >= 0) { select(sample); return say('Please add your own photo first. Tap Add Your Photos.'); }
         if (layers.some((x) => x.busy)) return say('Please wait for the background removal to finish.');
         // words are optional: sample words the customer left alone, and empty lines, are not printed
-        const printed = layers.filter((x) => !(x.k === 'text' && ((x.sample && x.placeholder) || !x.text.trim())));
+        const printed = layers.filter((x) => !(x.k === 'img' && x.sample) && !(x.k === 'text' && ((x.sample && x.placeholder) || !x.text.trim())));
         if (!printed.length) return say('Add a photo or some text first.');
         if (printed.length < layers.length) { layers = printed; sel = -1; touch(); panel(); }
         say(''); commit(); host.bag();

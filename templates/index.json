@@ -253,10 +253,10 @@
           "type": "idea",
           "settings": {
             "title": "Newly married?",
-            "text": "The party ends, but the <strong>love</strong> goes on. Put their <strong>big day</strong> on a blanket they can <strong>share</strong>.",
+            "text": "The party ends, but the <strong>love</strong> goes on. Put their <strong>big day</strong> on a tee they can <strong>wear and remember</strong>.",
             "asset": "p2g-moment-wedding.jpg",
             "alt": "Sample design: Newly married",
-            "product": "custom-bootleg-blanket",
+            "product": "custom-bootleg-t-shirt",
             "moment": "wedding"
           }
         },
@@ -1074,7 +1074,7 @@
           "type": "faq",
           "settings": {
             "question": "How long does it take to arrive?",
-            "answer": "<p>Most gifts arrive in <strong>5 to 10</strong> business days. Need it for a date? Email us before you order.</p>"
+            "answer": "<p>Please allow <strong>7 to 14</strong> business days, including printing. Holidays can add a few days. Need it for a date? Email us before you order.</p>"
           }
         },
         "q8": {
@@ -1123,7 +1123,7 @@
         "164916093728eec38a-0": {
           "type": "heading",
           "settings": {
-            "heading": "Get 20% off your first order",
+            "heading": "Never Miss a Gift Date",
             "heading_disable_on_mobile": false,
             "size_heading": 200,
             "size_heading_mobile": 180

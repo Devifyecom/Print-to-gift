@@ -70,11 +70,11 @@
         "image_ratio": "square",
         "show_video": false,
         "show_secondary_image": true,
-        "show_vendor": true,
+        "show_vendor": false,
         "enable_vendor_link": true,
         "show_product_rating": false,
         "enable_product_url_within_collection": false,
-        "enable_quick_add_button": true,
+        "enable_quick_add_button": false,
         "text_alignment": "left",
         "toolbar_style": "buttons",
         "enable_sorting": true,
@@ -269,8 +269,8 @@
           "type": "image",
           "settings": {
             "select_icon": "bag",
-            "heading": "Fast & Free Shipping",
-            "text": "<p>Doorstep delivery to most of the US.</p>",
+            "heading": "Free Shipping Over $99",
+            "text": "<p>Standard shipping in Australia is $9.95 under $99.</p>",
             "link": ""
           }
         },
@@ -278,8 +278,8 @@
           "type": "image",
           "settings": {
             "select_icon": "bag",
-            "heading": "Secure checkout",
-            "text": "<p>Credit card, Apple Pay, Google Pay, Shop Pay or Klarna.</p>",
+            "heading": "Secure Checkout",
+            "text": "<p>You pay through Shopify’s secure checkout.</p>",
             "link": ""
           }
         },
@@ -287,8 +287,8 @@
           "type": "image",
           "settings": {
             "select_icon": "bag",
-            "heading": "Customer service",
-            "text": "<p>Any questions? Write to us via our</p>",
+            "heading": "Here to Help",
+            "text": "<p>Any questions? <a href=\"/pages/contact\">Send us a message</a>.</p>",
             "link": ""
           }
         },
@@ -334,7 +334,7 @@
         "heading_KhxnCQ": {
           "type": "heading",
           "settings": {
-            "heading": "Get 20% off your first order",
+            "heading": "Never Miss a Gift Date",
             "heading_disable_on_mobile": false,
             "size_heading": 200,
             "size_heading_mobile": 160
@@ -343,7 +343,7 @@
         "paragraph_KJ3cj8": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>Be the first to know about new collections and exclusive offers.</p>",
+            "paragraph": "<p>Get new designs and order dates by email.</p>",
             "text_disable_on_mobile": false
           }
         },
@@ -365,7 +365,8 @@
         "background_color": "#EEF0FA",
         "margin-top": 100,
         "margin-bottom": 100
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

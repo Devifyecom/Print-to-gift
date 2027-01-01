@@ -37,7 +37,7 @@
           "type": "trust",
           "settings": {
             "title": "Printed in Australia",
-            "text": "Most orders arrive in 5 to 10 business days"
+            "text": "Allow 7 to 14 business days"
           }
         }
       },
@@ -48,7 +48,7 @@
         "trust-4"
       ],
       "settings": {
-        "dispatch_note": "$9.95 standard shipping, or free over $99. Made to order in Australia. Most orders arrive in 5 to 10 business days.",
+        "dispatch_note": "$9.95 standard shipping, or free over $99. Made to order in Australia. Please allow 7 to 14 business days, including printing.",
         "ptg_product_tee": "custom-bootleg-t-shirt",
         "ptg_product_blanket": "custom-bootleg-blanket",
         "ptg_product_hoodie": "custom-bootleg-hoodie",
@@ -58,7 +58,9 @@
         "ptg_free_ship_threshold": 99,
         "ptg_upload_endpoint": "https://jdsqptpfimxuhqpxuzbp.supabase.co/functions/v1/ptg-upload",
         "eyebrow": "Step 02: Make Them the Star",
-        "warn_text": "Please check faces, spelling, size and colour. We cannot change it once printing starts."
+        "warn_text": "Please check faces, spelling, size and colour. We cannot change it once printing starts.",
+        "size_guide_tee": "<p>Lay a tee that fits you flat and compare. Width is measured across the chest.</p><ul><li><strong>XS:</strong> 41 cm wide, 69 cm long</li><li><strong>S:</strong> 46 cm wide, 71 cm long</li><li><strong>M:</strong> 51 cm wide, 74 cm long</li><li><strong>L:</strong> 56 cm wide, 76 cm long</li><li><strong>XL:</strong> 61 cm wide, 79 cm long</li><li><strong>2XL:</strong> 66 cm wide, 81 cm long</li><li><strong>3XL:</strong> 71 cm wide, 84 cm long</li><li><strong>4XL:</strong> 76 cm wide, 86 cm long</li><li><strong>5XL:</strong> 81 cm wide, 89 cm long</li></ul><p>Sizes can vary by up to 4 cm. Between two sizes? Choose the bigger one.</p>",
+        "size_guide_hoodie": "<p>Lay a hoodie that fits you flat and compare. Width is measured across the chest.</p><ul><li><strong>S:</strong> 51 cm wide, 69 cm long</li><li><strong>M:</strong> 56 cm wide, 71 cm long</li><li><strong>L:</strong> 61 cm wide, 74 cm long</li><li><strong>XL:</strong> 66 cm wide, 76 cm long</li><li><strong>2XL:</strong> 71 cm wide, 79 cm long</li><li><strong>3XL:</strong> 76 cm wide, 81 cm long</li><li><strong>4XL:</strong> 81 cm wide, 84 cm long</li><li><strong>5XL:</strong> 86 cm wide, 86 cm long</li></ul><p>Sizes can vary by up to 4 cm. Between two sizes? Choose the bigger one.</p>"
       }
     },
     "studio_old": {

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
  {
     "sections": {
       "main": {
@@ -279,7 +288,7 @@
             "settings": {
               "select_icon": "bag",
               "heading": "Fast & Free Shipping",
-              "text": "<p>Doorstep delivery to most of the US</p>",
+              "text": "<p>Free standard shipping in Australia over $99</p>",
               "link": ""
             }
           },
