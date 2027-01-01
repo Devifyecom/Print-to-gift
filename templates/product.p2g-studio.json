@@ -15,8 +15,8 @@
         "trust-1": {
           "type": "trust",
           "settings": {
-            "title": "Free standard shipping over $99",
-            "text": "$9.95 under $99"
+            "title": "Free Australian shipping over $99",
+            "text": "$9.95 under $99. Overseas cost shown at checkout"
           }
         },
         "trust-2": {

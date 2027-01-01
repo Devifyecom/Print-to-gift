@@ -82,7 +82,7 @@
             <p class="ptg-pdp__giftline"><img src="{{ 'ptg-moment-best-friend.jpg' | asset_url }}" alt="" width="44" height="44" loading="lazy"><span>{{ section.settings.gift_line | escape }}</span></p>
           {%- endif -%}
           <p class="ptg-pdp__err" data-pdp-error role="alert" hidden></p>
-          <p class="ptg-pdp__note">{{ section.settings.dispatch_note | escape }}</p>
+          <p class="ptg-pdp__note">{% if localization.country.iso_code == 'AU' %}{{ section.settings.dispatch_note | escape }}{% else %}{{ section.settings.dispatch_note_overseas | escape }}{% endif %}</p>
         </section>
 
         {%- assign desc_keys = 'tee,hoodie,blanket,frame,towel' | split: ',' -%}
@@ -248,6 +248,12 @@
       "id": "how_line",
       "label": "How it works line",
       "default": "Add your favourite photos, check your gift, and we print it in Australia."
+    },
+    {
+      "type": "textarea",
+      "id": "dispatch_note_overseas",
+      "label": "Delivery note outside Australia",
+      "default": "Shipping is added at checkout. Made to order in Australia. Delivery can take 12 to 35 business days after printing. Your country may charge import tax or duty when it arrives."
     },
     {
       "type": "text",

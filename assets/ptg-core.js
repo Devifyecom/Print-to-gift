@@ -94,7 +94,7 @@
     return {
       count, subtotal, pct, discount, total,
       perGift: count ? Math.round(total / count) : 0,
-      freeShip: total >= threshold,
+      freeShip: threshold > 0 && total >= threshold, // 0 = no free shipping (outside Australia)
       shipGap: Math.max(0, threshold - total),
     };
   };

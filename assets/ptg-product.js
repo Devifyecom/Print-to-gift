@@ -227,7 +227,7 @@
     const was = $('[data-pdp-compare]'), save = $('[data-pdp-save]');
     was.hidden = save.hidden = !t.discount;
     if (t.discount) { was.textContent = PTG.money(t.subtotal); save.textContent = 'You save ' + PTG.money(t.discount) + ' (' + t.pct + '% off)'; }
-    $('[data-pdp-ship]').textContent = t.freeShip ? '✓ Free standard shipping' : 'Add ' + PTG.money(t.shipGap) + ' for free standard shipping';
+    $('[data-pdp-ship]').textContent = !PTG.catalog.rules.freeShipThreshold ? 'Shipping added at checkout' : t.freeShip ? '✓ Free standard shipping' : 'Add ' + PTG.money(t.shipGap) + ' for free standard shipping';
     $('[data-pdp-sticky-total]').textContent = PTG.money(t.total);
   }
   async function pickMoment(id) {

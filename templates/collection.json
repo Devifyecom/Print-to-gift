@@ -269,8 +269,8 @@
           "type": "image",
           "settings": {
             "select_icon": "bag",
-            "heading": "Free Shipping Over $99",
-            "text": "<p>Standard shipping in Australia is $9.95 under $99.</p>",
+            "heading": "Free Australian Shipping Over $99",
+            "text": "<p>$9.95 under $99 in Australia. Overseas shipping is shown at checkout.</p>",
             "link": ""
           }
         },

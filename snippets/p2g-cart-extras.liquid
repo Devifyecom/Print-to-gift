@@ -87,10 +87,13 @@
     endif
   -%}
   <div class="p2g-cart" data-p2g-cart>
+    {%- comment -%} free shipping is offered in Australia only {%- endcomment -%}
+    {%- if localization.country.iso_code == 'AU' -%}
     <div class="p2g-cart__ship">
       <p class="p2g-cart__ship-text">{% if remaining > 0 %}{{ ship_text }}{% else %}{{ ship_done }}{% endif %}</p>
       <div class="p2g-cart__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><span style="width:{{ pct }}%"></span></div>
     </div>
+    {%- endif -%}
 
     {%- if savings > 0 -%}
       <p class="p2g-cart__save"><span>{{ cfg.savings_label | default: 'Bundle savings' }}{%- if title_list.size > 0 -%}: {{ title_list | first }}{%- endif -%}</span> <strong>-{{ savings | money }}</strong></p>

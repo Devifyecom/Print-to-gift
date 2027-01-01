@@ -17,7 +17,7 @@
         { "min": 4, "pct": {{ s.ptg_tier4_pct | default: 10 }} },
         { "min": 2, "pct": {{ s.ptg_tier2_pct | default: 5 }} }
       ],
-      "freeShipThreshold": {{ s.ptg_free_ship_threshold | default: 99 | times: 100 | round }}
+      "freeShipThreshold": {% if localization.country.iso_code == 'AU' %}{{ s.ptg_free_ship_threshold | default: 99 | times: 100 | round }}{% else %}0{% endif %}
     },
     "storage": {
       "endpoint": {{ s.ptg_upload_endpoint | json }},
