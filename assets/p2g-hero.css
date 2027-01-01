@@ -34,8 +34,9 @@
 .p2g-hero__eyebrow { letter-spacing: 1px; }
 .p2g-hero__sub { font-size: 17px; color: #2b2b2b; opacity: 1; }
 .p2g-hero__btn { border-radius: 10px; }
-.p2g-hero__btn--primary:hover { background: #d9381e; border-color: #d9381e; }
+.p2g-hero .p2g-hero__btn.p2g-hero__btn--primary:is(:hover,:focus-visible) { background: #a93222; border-color: #a93222; color: #fff; }
 .p2g-hero__btn--secondary { color: #141414; border-color: #141414; }
+.p2g-hero .p2g-hero__btn.p2g-hero__btn--secondary:is(:hover,:focus-visible) { background: #141414; color: #fff; }
 .p2g-hero__price { display: inline-block; margin: 0 0 20px; padding: 8px 16px; border-radius: 999px; background: #fff3d6; color: #141414; font-weight: 700; }
 .p2g-hero__badge { padding: 0; background: none; border: 0; margin-right: 8px; }
 .p2g-hero__video { width: 100%; height: auto; border-radius: 20px; display: block; }

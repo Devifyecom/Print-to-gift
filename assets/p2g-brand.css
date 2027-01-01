@@ -1,5 +1,5 @@
 /* PrintToGift brand rules for the whole site: colours, type, one button style. */
-:root { --p2g-bg:#faf9f6; --p2g-dark:#141414; --p2g-red:#c83e2b; --p2g-red-h:#d9381e; --p2g-ink:#2b2b2b; --p2g-gold:#e5a93c; --p2g-pale:#fff3d6; --p2g-saving:#1f7a4d; }
+:root { --p2g-bg:#faf9f6; --p2g-dark:#141414; --p2g-red:#c83e2b; --p2g-red-h:#a93222; --p2g-ink:#2b2b2b; --p2g-gold:#e5a93c; --p2g-pale:#fff3d6; --p2g-saving:#1f7a4d; }
 body { background-color:var(--p2g-bg); color:var(--p2g-ink); }
 body, input, select, textarea, button { font-family:Inter,system-ui,sans-serif; }
 h1, h2, .wt-footer__title, .wt-cart__drawer__title { font-family:Montserrat,Inter,system-ui,sans-serif; font-weight:800; }

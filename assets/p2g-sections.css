@@ -105,7 +105,8 @@
 
 /* brand fix list */
 .p2g-btn { border-radius:10px; min-height:48px; font-size:16px; }
-.p2g-btn:hover { background:#d9381e; border-color:#d9381e; }
+.p2g-sec .p2g-btn.p2g-btn:is(:hover,:focus-visible) { background:#a93222; border-color:#a93222; color:#fff; }
+.p2g-sec .p2g-btn.p2g-btn--ghost:is(:hover,:focus-visible) { background:#141414; border-color:#141414; color:#fff; }
 .p2g-occ__price { margin:0; font-weight:700; font-size:20px; color:#141414; }
 .p2g-occ__name { font-family:Montserrat,Inter,system-ui,sans-serif; font-weight:800; font-size:20px; text-transform:none; letter-spacing:0; }
 .p2g-occ__cta { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 10px; border:2px solid #141414; border-radius:10px; color:#141414; text-align:center; }

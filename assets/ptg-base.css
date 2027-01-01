@@ -2,7 +2,7 @@
    Dawn sets html{font-size:62.5%}, so rem would not be 16px. */
 :root {
   --ptg-bg: #faf9f6; --ptg-bg2: #f3f1ed; --ptg-text: #2b2b2b; --ptg-muted: #686868;
-  --ptg-orange: #c83e2b; --ptg-orange-h: #d9381e; --ptg-yellow: #f4c84a; --ptg-green: #1f7a4d;
+  --ptg-orange: #c83e2b; --ptg-orange-h: #a93222; --ptg-yellow: #f4c84a; --ptg-green: #1f7a4d;
   --ptg-border: #e7e4df; --ptg-white: #fff; --ptg-dark: #171717;
   --ptg-serif: Montserrat, Inter, system-ui, sans-serif;
   --ptg-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;

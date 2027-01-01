@@ -218,3 +218,4 @@
 .ptg-pdp .ptg-warn { background: #fff3d6; }
 .ptg-pdp__revtext { margin: 12px 0 18px; font-size: 16px; }
 .ptg-pdp__save, .ptg-pdp__price em { color: #1f7a4d; background: #e6f4ec; }
+:is(.ptg-pdp__prod, .ptg-pdp__size, .ptg-pdp__bundle):hover:not(:disabled) { border-color: var(--ptg-orange); }

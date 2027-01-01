@@ -600,7 +600,8 @@ button,
   transition: background 0.3s ease-in, color 0.3s ease-in;
 }
 @media (hover: hover) {
-  button:hover,
+  /* ptg-/p2g- sections style their own buttons: this rule put white text on their light options */
+  button:where(:not([class^="ptg-"], [class^="p2g-"], [class^="ptg-"] *, [class^="p2g-"] *)):hover,
   .wt-button:hover {
     background: var(--color-button-secondary-background-hover);
     color: var(--color-button-secondary-text-hover);
