@@ -11,6 +11,12 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
+          # outside Australia, ideas for a product that is not sold there are left out (a moment is only set with a product)
+          if localization.country.iso_code != 'AU' and b.moment != blank
+            unless b.product.available
+              continue
+            endunless
+          endif
           assign href = '#p2g-choose-product'
           if b.product != blank
             assign href = b.product.url
